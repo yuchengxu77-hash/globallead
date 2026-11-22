@@ -1,0 +1,98 @@
+name: globallead
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: globallead
+      POSTGRES_USER: globallead
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "globallead", "-d", "globallead"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    image: globallead-api:local
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+    environment:
+      DATABASE_URL: &database_url postgresql+psycopg://globallead:${POSTGRES_PASSWORD}@db:5432/globallead
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    image: globallead-api:local
+    build:
+      context: .
+      dockerfile: infra/api.Dockerfile
+    environment:
+      DATABASE_URL: *database_url
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      MOCK_EMAIL_PAUSED: ${MOCK_EMAIL_PAUSED:-false}
+      MOCK_EMAIL_ORG_DAILY_LIMIT: ${MOCK_EMAIL_ORG_DAILY_LIMIT:-40}
+      MOCK_EMAIL_ACCOUNT_DAILY_LIMIT: ${MOCK_EMAIL_ACCOUNT_DAILY_LIMIT:-20}
+      MOCK_EMAIL_TEST_EVENTS: ${MOCK_EMAIL_TEST_EVENTS:-false}
+      SEARCH_DAILY_LIMIT: ${SEARCH_DAILY_LIMIT:-50}
+      SEARCH_OPEN_LIMIT: ${SEARCH_OPEN_LIMIT:-10}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  worker: &search_worker
+    image: globallead-worker:local
+    build:
+      context: .
+      dockerfile: infra/worker.Dockerfile
+    environment:
+      CELERY_BROKER_URL: redis://redis:6379/0
+      MOCK_EMAIL_PAUSED: ${MOCK_EMAIL_PAUSED:-false}
+      MOCK_EMAIL_ORG_DAILY_LIMIT: ${MOCK_EMAIL_ORG_DAILY_LIMIT:-40}
+      MOCK_EMAIL_ACCOUNT_DAILY_LIMIT: ${MOCK_EMAIL_ACCOUNT_DAILY_LIMIT:-20}
+      DATABASE_URL: *database_url
+      SEARCH_RUNNING_LIMIT: ${SEARCH_RUNNING_LIMIT:-2}
+      WEBSITE_PSL_PRIVATE: ${WEBSITE_PSL_PRIVATE:-true}
+      WEBSITE_EXTRACTION_ENABLED: ${WEBSITE_EXTRACTION_ENABLED:-true}
+      FIXTURE_EVIDENCE_RETAIN_DAYS: ${FIXTURE_EVIDENCE_RETAIN_DAYS:-90}
+    restart: on-failure
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+  dispatcher:
+    <<: *search_worker
+    command: ["python", "-m", "dispatcher"]
+  web:
+    build:
+      context: .
+      dockerfile: infra/web.Dockerfile
+    environment:
+      API_INTERNAL_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  postgres_data:
+  redis_data:

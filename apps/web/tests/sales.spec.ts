@@ -1,0 +1,97 @@
+import { expect, test } from "@playwright/test";
+
+test("CRM contact, draft review, follow-up and timeline", async ({ page, request }) => {
+  test.setTimeout(60_000);
+  const email = process.env.E2E_EMAIL;
+  const password = process.env.E2E_PASSWORD;
+  test.skip(!email || !password, "Provide isolated QA credentials.");
+  const headers = { "X-GlobalLead-Request": "1" };
+  expect((await request.post("/api/v1/auth/login", { headers, data: { email, password } })).ok()).toBeTruthy();
+  const stamp = Date.now();
+  const response = await request.post("/api/v1/companies", { headers, data: { name: "QA Sales CRM " + stamp } });
+  expect(response.status()).toBe(201);
+  const company = await response.json();
+  try {
+    await page.goto("/login");
+    await page.getByLabel("邮箱").fill(email!);
+    await page.getByLabel("密码").fill(password!);
+    await page.getByRole("button", { name: "登录", exact: true }).click();
+    await expect(page.getByRole("navigation", { name: "主导航" })).toBeVisible();
+
+    await page.goto("/contacts?company=" + company.id);
+    await page.getByRole("button", { name: "新增联系人" }).click();
+    const contact = page.getByRole("region", { name: "新增联系人" });
+    await expect(contact.getByLabel("CRM 企业")).toHaveValue(company.id);
+    await contact.getByLabel("联系人姓名").fill("QA Buyer " + stamp);
+    await contact.getByLabel("职位").fill("Sourcing Specialist");
+    await contact.getByLabel("商务邮箱").fill("qa-buyer@example.com");
+    await contact.getByLabel("来源依据").fill("Authorized test business card");
+    await contact.getByLabel("收集用途").fill("Product inquiry");
+    await contact.getByLabel("联系许可依据").fill("QA authorization");
+    await contact.getByRole("button", { name: "保存联系人" }).click();
+    const details = page.getByRole("region", { name: "联系人详情" });
+    await expect(details).toContainText("qa-buyer@example.com");
+    const contactId = page.url().split("/").pop()!;
+    await details.getByLabel("联系许可", { exact: true }).selectOption("allowed");
+    await details.getByLabel("偏好依据").fill("QA approval");
+    await details.getByLabel("变更原因").fill("Authorized test");
+    await details.getByRole("button", { name: "保存联系偏好" }).click();
+    await expect(details.getByText("邮件 · 未核验", { exact: false })).toBeVisible();
+    await details.getByLabel("人工核验结果").selectOption("verified");
+    await details.getByLabel("核验方法与记录").fill("QA manual check");
+    await details.getByRole("button", { name: "记录邮箱核验" }).click();
+    await expect(details.getByText("邮件 · 已记录允许联系", { exact: false })).toBeVisible();
+
+    await page.goto("/emails?company=" + company.id);
+    await page.getByRole("button", { name: "管理模板" }).click();
+    await page.getByRole("button", { name: "新建模板" }).click();
+    const templateName = "QA Intro " + stamp;
+    await page.getByLabel("模板名称").fill(templateName);
+    await page.getByLabel("主题模板").fill("Introduction to {{product_name}}");
+    await page.getByLabel("正文模板").fill("Hello {{contact_name}}, would you like to discuss {{product_name}}?");
+    await page.getByRole("button", { name: "保存模板" }).click();
+    await expect(page.getByRole("button", { name: templateName })).toBeVisible();
+    await page.getByRole("button", { name: "生成开发信" }).click();
+    const generate = page.getByRole("region", { name: "生成开发信" });
+    await expect(generate.getByLabel("CRM 企业")).toHaveValue(company.id);
+    await generate.getByLabel("联系人", { exact: true }).selectOption(contactId);
+    await generate.getByLabel("英文开发信模板").selectOption({ label: templateName });
+    await generate.getByLabel("产品名称").fill("Industrial valves");
+    await generate.getByLabel("发送方姓名").fill("QA Agent");
+    await generate.getByLabel("发送方公司").fill("QA Export");
+    await generate.getByRole("button", { name: "生成并保存草稿" }).click();
+    const draft = page.getByRole("region", { name: "草稿详情与审批状态" });
+    await expect(draft.getByLabel("邮件正文")).toHaveValue(new RegExp("Hello QA Buyer"));
+    await draft.getByLabel("邮件正文").fill("<script>literal safety sample</script>\nCould we discuss your valve requirements?");
+    await draft.getByRole("button", { name: "保存草稿修改" }).click();
+    await expect(draft.getByText("v2 · 编辑草稿", { exact: false })).toBeVisible();
+    await expect(page.locator("script").filter({ hasText: "literal safety sample" })).toHaveCount(0);
+    await draft.getByRole("button", { name: "提交审核" }).click();
+    await draft.getByRole("button", { name: "审核通过" }).click();
+    await expect(draft.getByText("已审核 · 规则生成", { exact: false })).toBeVisible();
+    const draftId = page.url().split("/").pop()!;
+
+    await page.goto("/tasks?company=" + company.id);
+    await page.getByRole("button", { name: "创建跟进任务" }).click();
+    const followup = page.getByRole("region", { name: "创建跟进任务" });
+    await expect(followup.getByLabel("CRM 企业")).toHaveValue(company.id);
+    await followup.getByLabel("联系人", { exact: true }).selectOption(contactId);
+    await followup.getByLabel("关联草稿").selectOption(draftId);
+    await followup.getByLabel("任务标题").fill("Prepare QA quote");
+    await followup.getByRole("button", { name: "保存跟进任务" }).click();
+    await expect(page.getByRole("heading", { name: "Prepare QA quote" })).toBeVisible();
+    await page.getByRole("link", { name: "查看企业与活动时间线" }).click();
+    const timeline = page.getByRole("region", { name: "客户开发时间线" });
+    await expect(timeline).toContainText("创建联系人");
+    await expect(timeline).toContainText("审核通过");
+    await expect(timeline).toContainText("创建跟进任务");
+    await timeline.getByRole("button", { name: "添加沟通记录" }).click();
+    await timeline.getByLabel("活动说明").fill("QA meeting preparation");
+    await timeline.getByRole("button", { name: "保存人工记录" }).click();
+    await expect(timeline).toContainText("人工记录");
+    await page.reload();
+    await expect(page.getByRole("region", { name: "客户开发时间线" })).toContainText("QA meeting preparation");
+  } finally {
+    await request.delete("/api/v1/companies/" + company.id, { headers });
+  }
+});
