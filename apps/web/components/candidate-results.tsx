@@ -177,9 +177,23 @@ export function CandidateResults({ jobId, progress }: { jobId: string; progress:
       <ul>{row.sources.map(source => <li key={source.query_id}>来源关键词 · {source.query_text}</li>)}</ul>
       <Button variant="outline" aria-expanded={expanded === row.id}
         onClick={() => setExpanded(expanded === row.id ? null : row.id)}>网页资料与证据</Button>
+      {row.source_type === "ted_notice" && profile?.role === "admin" && <Button variant="outline" disabled={busy === row.id}
+        onClick={async () => {
+          setBusy(row.id);
+          setError("");
+          try {
+            await api("/acquisition/procurement/ted/" + row.id + "/collect", { method: "POST" });
+            setExpanded(row.id);
+            setRevision(value => value + 1);
+          } catch {
+            setError("公告采集未提交，请检查 TED 许可和队列状态。");
+          } finally {
+            setBusy(null);
+          }
+        }}>采集获准的公告页面</Button>}
       {expanded === row.id && <WebsiteEvidence key={row.id}
         path={path + "/" + row.id + "/website-evidence"}
-        revision={progress + ":" + (row.review?.decision ?? "pending")} />}
+        revision={progress + ":" + revision + ":" + (row.review?.decision ?? "pending")} />}
       <Button variant="outline" className="ml-2" aria-expanded={analysis === row.id}
         onClick={() => setAnalysis(analysis === row.id ? null : row.id)}>{row.fixture ? "模拟分析报告" : "企业分析报告"}</Button>
       {analysis === row.id && <LeadAnalysis fixture={row.fixture} path={path + "/" + row.id + "/analysis"}

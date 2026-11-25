@@ -4,7 +4,9 @@
 
 从 `codex/globallead-v4` 的 `70321ac` 接管，保留了已有 V4.3 工作树。独立模块位于 `G:\globallead`，当前模板库、行业评分引擎沿用仓库已集成的 1.0.0 源码。
 
-原独立 QA 的 Workbench CLI 1.0.6 已连通。复核时 Web、API、Worker 和 Dispatcher 仍运行 `v4-07a1232-qa`，数据库为 `0013`。迁移 `0014` 新增获客任务、域名许可及模板发布状态。数据库与有效 Compose 配置备份已保存在原主机的 `/opt/globallead-mvp-backups/v43-precut-20261125T134429Z`。数据库归档目录可读，SHA-256 校验通过。
+原独立 QA 项目 `globallead-mvp` 已通过 Workbench CLI 1.0.6 切换到 `v43-98c55ce-qa`。发布源码提交为 `98c55ce`。数据库从 `0013` 升到 `0014`，新增获客任务、域名许可及模板发布状态。API、Web 登录页、公开 Fetch Gateway 和 Authority 启动检查通过。
+
+数据库与有效 Compose 配置备份位于原 QA 主机的 `/opt/globallead-mvp-backups/v43-precut-20261125T134429Z`。数据库归档目录可读，SHA-256 校验通过。发布目录为 `/opt/globallead-mvp-releases/v43-98c55ce-qa`，其中 `runtime.env` 和 `fetch-images.compose.yaml` 与原 Compose 配置清单共同定义发布参数。采集通道密钥保存在原秘密目录。恢复上一应用镜像时使用备份内的 Compose 文件清单和原 `v4-07a1232-qa` 镜像。数据库恢复须在独立库验证归档并核对切换后写入。
 
 ## 代码状态
 
@@ -16,7 +18,7 @@
 
 ## 德国真实试点
 
-在原 QA API 容器中以仅本次进程生效的开关调用已配置的 DeepSeek 凭据。三个产品分别使用德文搜索词，未从试点脚本写入候选或 CRM。
+切换前在原 QA API 容器中以仅本次进程生效的开关调用已有 DeepSeek 凭据。三个产品分别使用德文搜索词。这组连通性复验未写入候选或 CRM。
 
 | 产品 | DeepSeek 搜索调用 | 供应商结果 |
 | --- | ---: | ---: |
@@ -30,6 +32,10 @@
 本地完整搜索回执保存在 `.local/v43-qa-provider.log`，只含搜索结果元数据及运行摘要。
 
 本地 PostgreSQL 回归覆盖迁移元数据、任务并发、许可隔离和撤销、证据、分析以及 Fetch 策略，72 项通过。Windows 跳过一项须在 Linux 执行的 Unix socket 测试。前端 Webpack 生产构建和 Compose 合并配置检查通过。
+
+上线后的三项 DeepSeek 任务均进入人工审核。座椅骨架运行 12 次搜索得到 339 条结果，冲压件 14 次得到 443 条，焊接总成 12 次得到 424 条。合计 38 次、1,206 条结果和 370 个不同来源域名。按名称与域名初步匹配得到 7 个候选域名。账本对 38 次搜索均记录人民币实际费用未知。QA 模型账本显示已报告的累计缓存命中率为 0%。[批量获客截图](mvp-evidence/v43-live-acquisition.png)
+
+首批许可记录已在 QA 审核中心录入。图书来源为公开虚构沙盒，正式 CRM 不接受该来源。TED 发布的公告原则上可按其法律说明复用，个别限制和个人信息须排除。TED 官方接口返回德国采购方、CPV 343 类下 496 份命中，实际读取前两页共 100 份，保守按法人名称去重得到 55 个中标企业候选。CPV 343 包含较广的汽车零部件范围。记录可以作为采购信号线索，试点产品适配和企业身份仍待进一步核验。[许可审核截图](mvp-evidence/v43-live-permissions.png) · [Books to Scrape](https://toscrape.com/) · [TED 法律说明](https://ted.europa.eu/en/legal-notice) · [TED Search API](https://docs.ted.europa.eu/api/latest/search.html)
 
 ## 尚待验收
 

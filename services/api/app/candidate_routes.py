@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
@@ -6,8 +7,9 @@ from pydantic import BaseModel, ConfigDict, StringConstraints
 from sqlalchemy import select, update
 
 from .auth import CurrentUser, Db
+from .autonomous_models import WebsitePermission
 from .autonomous_search import DISCOVERY_SOURCE
-from .analysis_evidence import admitted_fixture_source, approved_public_source
+from .analysis_evidence import admitted_fetch, admitted_fixture_source, approved_public_source
 from .candidate_relations import relationship
 from .candidate_review_models import CandidateReview
 from .search_jobs import get_job
@@ -195,9 +197,19 @@ def website_evidence(job_id: UUID, candidate_id: UUID, user: CurrentUser, db: Db
         return {"status": "withheld", "reason": "review_rejected", "pages": []}
     summary = candidate.extraction_summary or {"status": "not_collected", "reason": "not_processed"}
     now = database_now(db)
+    source = admitted_fixture_source(now) | (FetchSnapshot.source_type == DISCOVERY_SOURCE)
+    if candidate.source_type in ("ted_notice", "qa_crawl_sandbox"):
+        scopes = {permission.domain for permission in db.scalars(select(WebsitePermission).where(
+            WebsitePermission.organization_id == user.organization_id, WebsitePermission.status == "approved",
+            WebsitePermission.domain.in_(("ted.europa.eu", "api.ted.europa.eu", "books.toscrape.com")),
+        )) if datetime.fromisoformat(permission.terms["expires_at"]) > now}
+        if candidate.normalized_host in scopes:
+            source = source | (FetchSnapshot.source_type.in_(("ted_notice_html", "qa_crawl_sandbox_html")) & admitted_fetch(now))
+        if candidate.source_type == "ted_notice" and "api.ted.europa.eu" in scopes:
+            source = source | (FetchSnapshot.source_type == "ted_notice_metadata")
     pages = db.scalars(select(FetchSnapshot).where(
         FetchSnapshot.organization_id == user.organization_id, FetchSnapshot.candidate_id == candidate.id,
-        admitted_fixture_source(now) | (FetchSnapshot.source_type == DISCOVERY_SOURCE),
+        source,
         FetchSnapshot.retain_until > now,
     ).order_by(FetchSnapshot.created_at, FetchSnapshot.source_url)).all()
     ids = [page.id for page in pages]
@@ -215,7 +227,9 @@ def website_evidence(job_id: UUID, candidate_id: UUID, user: CurrentUser, db: Db
     if not pages and summary["status"] in ("success", "partial", "insufficient_evidence"):
         summary = {**summary, "status": "expired_or_removed"}
     elif candidate.extraction_summary is None and pages:
-        summary = {"status": "discovery_only"} if all(page.source_type == DISCOVERY_SOURCE for page in pages) else {
+        summary = {"status": "discovery_only"} if all(
+            page.source_type in (DISCOVERY_SOURCE, "ted_notice_metadata") for page in pages
+        ) else {
             "status": "success" if by_page else "insufficient_evidence",
         }
     return {**summary, "pages": [{

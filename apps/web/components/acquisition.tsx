@@ -107,8 +107,46 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
       </details>)}
     </details>)}
     <DiscoveryDirectory openJob={openJob} />
-    {profile?.role === "admin" && <PermissionReview />}
+    {profile?.role === "admin" && <>
+      <ProcurementPilot openJob={openJob} />
+      <PermissionReview />
+    </>}
   </section>;
+}
+
+function ProcurementPilot({ openJob }: { openJob: (id: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
+
+  async function run(route: string, body: object) {
+    setBusy(true);
+    setStatus("");
+    try {
+      const result = await api<{ job_id: string; count?: number }>(route, { method: "POST", body: JSON.stringify(body) });
+      setStatus(result.count === undefined ? "QA 采集任务已提交。" : `已保存 ${result.count} 份 TED 搜索公告。`);
+      openJob(result.job_id);
+    } catch {
+      setStatus("公开来源操作失败，请检查许可范围和服务状态。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <details className="border-t py-3">
+    <summary>德国采购公告与采集沙盒</summary>
+    <form className="flex flex-wrap items-end gap-2" onSubmit={event => {
+      event.preventDefault();
+      if (busy) return;
+      const page = Number(new FormData(event.currentTarget).get("page"));
+      void run("/acquisition/procurement/ted/search", { request_id: crypto.randomUUID(), page });
+    }}>
+      <label>TED 公告页<Input type="number" name="page" min={1} max={200} defaultValue={1} required /></label>
+      <Button disabled={busy}>查询德国汽车零部件公告</Button>
+      <Button type="button" variant="outline" disabled={busy}
+        onClick={() => void run("/acquisition/sandbox/books/collect", {})}>运行图书采集沙盒</Button>
+    </form>
+    {status && <p role="status">{status}</p>}
+  </details>;
 }
 
 type CompanyPage = {
@@ -175,6 +213,7 @@ function PermissionReview() {
             usage_basis: fields.get("usage_basis"), expires_at: new Date(String(fields.get("expires_at"))).toISOString(),
             website_url: fields.get("website_url") || null,
             allowed_paths: String(fields.get("allowed_paths")).split(",").map(path => path.trim()).filter(Boolean),
+            allowed_patterns: fields.getAll("allowed_patterns"),
             template_id: String(fields.get("template_id")).trim() || null,
           }),
         });
@@ -195,6 +234,12 @@ function PermissionReview() {
       <label>用途及授权范围<Input name="usage_basis" required maxLength={2000} /></label>
       <label>已核验官网 URL<Input name="website_url" type="url" /></label>
       <label>许可路径（英文逗号分隔）<Input name="allowed_paths" placeholder="/, /unternehmen, /produkte" /></label>
+      <fieldset>
+        <legend>限定来源路径（可选）</legend>
+        {["/catalogue/*", "/en/notice/*/html", "/de/notice/*/html"].map(pattern =>
+          <label key={pattern} className="block"><input type="checkbox" name="allowed_patterns" value={pattern} /> {pattern}</label>
+        )}
+      </fieldset>
       <label>已发布模板 ID（可选）<Input name="template_id" maxLength={80} /></label>
       <label>有效期（本地时间）<Input name="expires_at" type="datetime-local" required /></label>
       <Button disabled={busy}>{busy ? "正在保存…" : "保存审核"}</Button>

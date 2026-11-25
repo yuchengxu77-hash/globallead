@@ -1,7 +1,10 @@
 from datetime import datetime, timezone
+from hashlib import sha256
+import json
+from urllib.error import URLError
 from urllib.parse import urlsplit
 from uuid import UUID, uuid5
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, StringConstraints
@@ -15,9 +18,10 @@ from .fetch_models import FetchAuthorization, FetchJob
 from .fetch_routes import invalidate_approval
 from .fetch_state import FIXTURE_ORIGIN, FetchConflict, enqueue, org_approval, public_collection_enabled
 from .outreach_routes import deepseek_admin
+from .procurement_source import NOTICE_HOST, NOTICE_ORIGIN, NOTICE_PATH, search_notices
 from .sales_common import WRITE, admin
 from .schemas import CompanyInput
-from .search_models import SearchCandidate
+from .search_models import CompanyEvidence, FetchSnapshot, SearchCandidate, SearchJob
 from .search_state import database_now
 
 router = APIRouter(prefix="/acquisition", tags=["Autonomous acquisition"])
@@ -152,6 +156,190 @@ class PermissionInput(BaseModel):
     website_url: HttpUrl | None = None
     allowed_paths: list[CollectionPath] = Field(default_factory=list, max_length=10)
     template_id: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_-]{1,80}$")
+    allowed_patterns: list[Literal["/catalogue/*", "/en/notice/*/html", "/de/notice/*/html"]] = Field(default_factory=list)
+
+
+class ProcurementSearchInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    request_id: UUID
+    page: int = Field(default=1, ge=1, le=200)
+
+
+def current_scope(db, organization_id, domain, now):
+    permission = db.scalar(select(WebsitePermission).where(
+        WebsitePermission.organization_id == organization_id, WebsitePermission.domain == domain,
+        WebsitePermission.status == "approved",
+    ))
+    if permission is None or datetime.fromisoformat(permission.terms["expires_at"]) <= now:
+        raise HTTPException(409, "公开来源许可未批准或已到期")
+    return permission
+
+
+@router.post("/procurement/ted/search", dependencies=WRITE)
+def ted_search(body: ProcurementSearchInput, user: CurrentUser, db: Db):
+    from .saas import enforce, lock_organization
+
+    admin(user)
+    lock_organization(db, user.organization_id)
+    enforce(db, user.organization_id, "search")
+    now = database_now(db)
+    scope = current_scope(db, user.organization_id, "api.ted.europa.eu", now)
+    if "/v3/notices/search" not in scope.terms.get("allowed_paths", []):
+        raise HTTPException(409, "TED Search API 路径尚未审核")
+    existing = db.scalar(select(SearchJob).where(
+        SearchJob.organization_id == user.organization_id, SearchJob.request_id == body.request_id,
+    ))
+    product = f"TED 德国汽车零部件 · {body.page}"
+    if existing:
+        if existing.product_keyword != product:
+            raise HTTPException(409, "请求编号已用于其他任务")
+        count = db.scalar(select(func.count()).select_from(SearchCandidate).where(
+            SearchCandidate.organization_id == user.organization_id, SearchCandidate.job_id == existing.id,
+        ))
+        return {"job_id": existing.id, "count": count, "reused": True}
+    try:
+        notices, total = search_notices(body.page)
+    except (URLError, TimeoutError, ValueError, KeyError, TypeError) as error:
+        raise HTTPException(503, "TED 公告搜索暂时不可用") from error
+    job = SearchJob(
+        organization_id=user.organization_id, created_by=user.id, request_id=body.request_id,
+        product_keyword=product, target_countries=["DE"], target_customer_types=[],
+        status="completed" if notices else "partial", current_stage="result_processing", progress=100,
+        budget_limit=0, external_call_count=1, started_at=now, completed_at=database_now(db),
+    )
+    db.add(job)
+    db.flush()
+    company_names = set()
+    for notice in notices:
+        winners = notice["winner-name"]
+        company_names.update(winners)
+        row = SearchCandidate(
+            organization_id=user.organization_id, job_id=job.id, website_url=notice["url"], normalized_host=NOTICE_HOST,
+            candidate_type="unknown", source_type="ted_notice", company_name=winners[0] if len(winners) == 1 else None,
+            evaluated_at=now, identity_assessment={"explanation": "TED 采购公告及法人中标候选，待核验", "notice": notice},
+        )
+        db.add(row)
+        db.flush()
+        digest = sha256(json.dumps(notice, sort_keys=True).encode()).hexdigest()
+        snapshot = FetchSnapshot(
+            organization_id=user.organization_id, candidate_id=row.id, source_url=notice["url"],
+            source_type="ted_notice_metadata", permission_basis="ted_public_procurement_reuse",
+            fetched_at=now, retain_until=datetime.fromisoformat(scope.terms["expires_at"]),
+            content_sha256=digest, extractor_version="ted-search-v3", ingest_key=digest,
+            page_details={"status": "discovery_only", "page_type": "procurement_notice", "language": "de"},
+        )
+        db.add(snapshot)
+        db.flush()
+        for field, sources in notice.items():
+            if field != "url":
+                db.add_all(CompanyEvidence(
+                    organization_id=user.organization_id, candidate_id=row.id, snapshot_id=snapshot.id,
+                    field_name="ted_" + field, excerpt=value, source_locator="ted_search." + field,
+                    verification_status="observed",
+                ) for value in (sources if isinstance(sources, list) else [sources]))
+    identity = job.id
+    db.commit()
+    return {"job_id": identity, "count": len(notices), "total": total, "unique_legal_names": len(company_names)}
+
+
+@router.post("/procurement/ted/{candidate_id}/collect", dependencies=WRITE)
+def collect_ted_notice(candidate_id: UUID, user: CurrentUser, db: Db):
+    from .saas import lock_organization
+
+    admin(user)
+    if not public_collection_enabled():
+        raise HTTPException(503, "公开网站采集尚未开启")
+    lock_organization(db, user.organization_id)
+    now = database_now(db)
+    scope = current_scope(db, user.organization_id, NOTICE_HOST, now)
+    candidate = db.scalar(select(SearchCandidate).where(
+        SearchCandidate.organization_id == user.organization_id, SearchCandidate.id == candidate_id,
+        SearchCandidate.source_type == "ted_notice",
+    ))
+    if candidate is None:
+        raise HTTPException(404, "TED 公告不存在")
+    path = urlsplit(candidate.website_url).path
+    if (not NOTICE_PATH.fullmatch(path) or candidate.website_url != NOTICE_ORIGIN + path
+            or f"/{path.split('/')[1]}/notice/*/html" not in scope.terms.get("allowed_patterns", [])):
+        raise HTTPException(409, "TED 公告路径超出许可范围")
+    approval = db.scalar(select(FetchAuthorization).where(
+        FetchAuthorization.organization_id == user.organization_id, FetchAuthorization.candidate_id == candidate.id,
+        FetchAuthorization.origin == NOTICE_ORIGIN, FetchAuthorization.status == "approved",
+        FetchAuthorization.expires_at > now,
+    ).limit(1))
+    if approval is None:
+        expiry = datetime.fromisoformat(scope.terms["expires_at"])
+        approval = FetchAuthorization(
+            organization_id=user.organization_id, candidate_id=candidate.id, origin=NOTICE_ORIGIN,
+            paths=[path], fields=["page_heading_observed"], purpose="TED 采购公告公开字段验证",
+            basis="website_permission:ted.europa.eu", status="approved", reviewer_id=scope.reviewed_by,
+            approved_at=now, expires_at=expiry, retain_until=expiry, request_budget=2, byte_budget=262144,
+        )
+        db.add(approval)
+        db.flush()
+    try:
+        job = enqueue(db, approval, uuid5(approval.id, path), candidate.website_url)
+    except FetchConflict as error:
+        raise HTTPException(409, str(error)) from error
+    result = {"id": job.id, "status": job.status}
+    db.commit()
+    return result
+
+
+@router.post("/sandbox/books/collect", dependencies=WRITE)
+def collect_book_sandbox(user: CurrentUser, db: Db):
+    from .saas import lock_organization
+
+    admin(user)
+    if not public_collection_enabled():
+        raise HTTPException(503, "公开网站采集尚未开启")
+    lock_organization(db, user.organization_id)
+    now = database_now(db)
+    domain = "books.toscrape.com"
+    origin = "https://" + domain
+    scope = current_scope(db, user.organization_id, domain, now)
+    if "/" not in scope.terms.get("allowed_paths", []) or "/catalogue/*" not in scope.terms.get("allowed_patterns", []):
+        raise HTTPException(409, "沙盒首页和目录路径尚未审核")
+    candidate_id = uuid5(scope.id, "books-candidate")
+    candidate = db.get(SearchCandidate, candidate_id)
+    if candidate is None:
+        search = SearchJob(
+            organization_id=user.organization_id, created_by=user.id, request_id=uuid5(scope.id, "books-job"),
+            product_keyword="Books to Scrape · QA 沙盒", target_countries=[], target_customer_types=[],
+            status="partial", current_stage="result_processing", progress=100, budget_limit=0,
+            started_at=now, completed_at=now,
+        )
+        db.add(search)
+        db.flush()
+        candidate = SearchCandidate(
+            id=candidate_id, organization_id=user.organization_id, job_id=search.id, website_url=origin + "/",
+            normalized_host=domain, candidate_type="unknown", source_type="qa_crawl_sandbox",
+            evaluated_at=now, identity_assessment={"explanation": "Books to Scrape QA 沙盒数据"},
+        )
+        db.add(candidate)
+        db.flush()
+    approval = db.scalar(select(FetchAuthorization).where(
+        FetchAuthorization.organization_id == user.organization_id, FetchAuthorization.candidate_id == candidate.id,
+        FetchAuthorization.status == "approved", FetchAuthorization.expires_at > now,
+    ).limit(1))
+    if approval is None:
+        expiry = datetime.fromisoformat(scope.terms["expires_at"])
+        approval = FetchAuthorization(
+            organization_id=user.organization_id, candidate_id=candidate.id, origin=origin,
+            paths=["/", "/catalogue/page-2.html"], fields=["sandbox_book_name"],
+            purpose="公开图书 QA 沙盒采集", basis="website_permission:books.toscrape.com",
+            status="approved", reviewer_id=scope.reviewed_by, approved_at=now,
+            expires_at=expiry, retain_until=expiry, request_budget=4, byte_budget=524288,
+        )
+        db.add(approval)
+        db.flush()
+    try:
+        queued = enqueue(db, approval, uuid5(approval.id, "/"), origin + "/")
+    except FetchConflict as error:
+        raise HTTPException(409, str(error)) from error
+    result = {"id": queued.id, "status": queued.status, "job_id": candidate.job_id, "candidate_id": candidate.id}
+    db.commit()
+    return result
 
 
 @router.get("/permissions")
@@ -183,6 +371,10 @@ def review_permission(body: PermissionInput, user: CurrentUser, db: Db):
         raise HTTPException(422, "域名无效") from None
     if not domain or body.expires_at.tzinfo is None or body.expires_at <= datetime.now(timezone.utc):
         raise HTTPException(422, "请提供有效域名和未来的授权到期时间")
+    supported = {"books.toscrape.com": {"/catalogue/*"},
+                 "ted.europa.eu": {"/en/notice/*/html", "/de/notice/*/html"}}
+    if set(body.allowed_patterns) - supported.get(domain, set()):
+        raise HTTPException(422, "此域名不支持所选公开数据路径")
     origin = home_path = None
     if body.website_url is not None:
         url = urlsplit(str(body.website_url))

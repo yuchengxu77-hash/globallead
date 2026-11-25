@@ -33,6 +33,7 @@ from crawl_templates import template_for_product
 from html_extraction import EXTRACTOR_VERSION, discover, extract_page, parse
 from secure_fetch import FetchError
 from site_access import POLICY_VERSION
+from sandbox_extraction import extract_catalog
 
 logger = logging.getLogger(__name__)
 
@@ -116,10 +117,24 @@ def settle(db, identity, token, input_bytes, signed, body, task_key, result_key)
         return
     search = db.get(SearchJob, candidate.job_id)
     template = template_for_product(search.product_keyword if search else "")
+    sandbox = candidate.source_type == "qa_crawl_sandbox"
+    ted_notice = candidate.source_type == "ted_notice"
     home = approval.origin + approval.paths[0]
     page_type = "homepage"
     links = {}
-    if public and row.url == home:
+    catalog = []
+    categories = []
+    if sandbox:
+        page_type = "sandbox_catalog"
+        try:
+            catalog, categories, next_url = extract_catalog(body, result["final_url"])
+            if next_url and row.url == home:
+                links["next"] = next_url
+        except (UnicodeError, TypeError, ValueError, AttributeError, etree.Error):
+            logger.info("Books sandbox catalog could not be extracted")
+    elif ted_notice:
+        page_type = "procurement_notice"
+    elif public and row.url == home:
         try:
             links = discover(result["final_url"], parse(body))
         except (ValueError, etree.Error):
@@ -144,17 +159,21 @@ def settle(db, identity, token, input_bytes, signed, body, task_key, result_key)
                 ExtractionTemplateRevision.template_id == template_id,
                 ExtractionTemplateRevision.published_at.is_not(None),
             ))
-    page = extract_page(body, page_type, template=template, source_url=result["final_url"], revision=revision)
+    page = extract_page(body, page_type, template=template, source_url=None if sandbox else result["final_url"], revision=revision)
+    source_type = ("qa_crawl_sandbox_html" if sandbox else "ted_notice_html" if ted_notice
+                   else "approved_public_html" if public else "approved_test_html")
     snapshot = FetchSnapshot(
         organization_id=row.organization_id, candidate_id=row.candidate_id, source_url=result["final_url"],
-        source_type="approved_public_html" if public else "approved_test_html",
+        source_type=source_type,
         permission_basis=approval.basis if public else "approved_test_fixture",
         fetched_at=at, retain_until=min(approval.retain_until, approval.expires_at), content_sha256=page.sha256,
         extractor_version=EXTRACTOR_VERSION, ingest_key=str(row.id),
-        page_details={"status": page.status, "page_type": page_type, "language": page.language,
+        page_details={"status": ("success" if catalog else "insufficient_evidence") if sandbox else page.status,
+                      "page_type": page_type, "language": page.language,
                       "template_version": page.template_version,
                       "template_review_fields": page.template_review_fields,
-                      **({"discovered_pages": links} if links else {})},
+                      **({"discovered_pages": links} if links else {}),
+                      **({"items": catalog, "categories": categories, "fixture": True} if sandbox else {})},
     )
     db.add(snapshot)
     db.flush()
@@ -163,16 +182,23 @@ def settle(db, identity, token, input_bytes, signed, body, task_key, result_key)
         organization_id=row.organization_id, candidate_id=row.candidate_id, snapshot_id=snapshot.id,
         field_name=item.field, source_locator=item.locator, excerpt=item.excerpt, verification_status="observed",
     ) for item in page.observations if item.field in approval.fields)
+    if sandbox:
+        db.add_all(CompanyEvidence(
+            organization_id=row.organization_id, candidate_id=row.candidate_id, snapshot_id=snapshot.id,
+            field_name="sandbox_book_name", source_locator=f"article.product_pod[{index}].title",
+            excerpt=item["name"], verification_status="observed",
+        ) for index, item in enumerate(catalog))
     finish(row, "completed", now)
     db.flush()
     if not public:
         persist_mock(db, row, candidate)
         return
-    bundle = EvidenceBundleBuilder().build(db, candidate)
-    if search and any(item.field == "company_name_observed" for item in bundle.items):
-        request = AnalysisInput(bundle, search.product_keyword, tuple(search.target_countries),
-                                tuple(search.target_customer_types))
-        industry_assessment(db, request, save=True)
+    if not (sandbox or ted_notice):
+        bundle = EvidenceBundleBuilder().build(db, candidate)
+        if search and any(item.field == "company_name_observed" for item in bundle.items):
+            request = AnalysisInput(bundle, search.product_keyword, tuple(search.target_countries),
+                                    tuple(search.target_customer_types))
+            industry_assessment(db, request, save=True)
     for url in links.values():
         path = urlsplit(url).path
         if path in approval.paths and url == approval.origin + path:

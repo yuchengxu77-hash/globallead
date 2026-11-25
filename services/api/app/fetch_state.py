@@ -1,5 +1,5 @@
 """Durable fetch delivery state. A committed handoff is never automatically replayed."""
-from datetime import timedelta
+from datetime import datetime, timedelta
 from os import getenv
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -7,6 +7,7 @@ from uuid import uuid4
 from sqlalchemy import func, select
 
 from .candidate_review_models import CandidateReview
+from .autonomous_models import WebsitePermission
 from .fetch_models import FetchAuthorization, FetchJob
 from .saas import decision, lock_organization, month_bounds, subscription
 from .saas_models import PlanVersion
@@ -53,9 +54,29 @@ def eligible_candidate(db, approval):
     if approval.origin == FIXTURE_ORIGIN:
         if candidate.source_type != "fixture":
             return None
-    elif (not public_collection_enabled() or candidate.source_type != "deepseek_search"
-          or urlsplit(approval.origin).hostname.removeprefix("www.") != candidate.normalized_host):
-        return None
+    else:
+        host = urlsplit(approval.origin).hostname
+        if (not public_collection_enabled() or not host or host.removeprefix("www.") != candidate.normalized_host
+                or candidate.source_type not in ("deepseek_search", "ted_notice", "qa_crawl_sandbox")):
+            return None
+        if candidate.source_type in ("ted_notice", "qa_crawl_sandbox"):
+            scoped = db.scalar(select(WebsitePermission).where(
+                WebsitePermission.organization_id == approval.organization_id,
+                WebsitePermission.domain == host, WebsitePermission.status == "approved",
+            ))
+            if (scoped is None or datetime.fromisoformat(scoped.terms["expires_at"]) <= database_now(db)
+                    or (candidate.source_type == "ted_notice" and host != "ted.europa.eu")
+                    or (candidate.source_type == "qa_crawl_sandbox" and host != "books.toscrape.com")):
+                return None
+            patterns = scoped.terms.get("allowed_patterns", [])
+            if candidate.source_type == "ted_notice" and any(
+                f"/{path.split('/')[1]}/notice/*/html" not in patterns for path in approval.paths
+            ):
+                return None
+            if candidate.source_type == "qa_crawl_sandbox" and (
+                "/catalogue/*" not in patterns or "/" not in scoped.terms.get("allowed_paths", [])
+            ):
+                return None
     search = lock_job(db, approval.organization_id, candidate.job_id)
     if search is None or search.cancel_requested or search.status == "cancelled":
         return None
