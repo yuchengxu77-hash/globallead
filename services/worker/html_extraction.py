@@ -77,9 +77,10 @@ class ExtractedPage:
     observations: tuple[Observation, ...]
     quality: tuple[str, ...]
     template_version: str | None = None
+    template_review_fields: tuple[str, ...] = ()
 
 
-def extract_page(data: bytes, page_type: str, *, template=GENERAL) -> ExtractedPage:
+def extract_page(data: bytes, page_type: str, *, template=GENERAL, source_url=None) -> ExtractedPage:
     digest = sha256(data).hexdigest()
     try:
         root = parse(data)
@@ -120,6 +121,21 @@ def extract_page(data: bytes, page_type: str, *, template=GENERAL) -> ExtractedP
         observations.append(Observation(field, value, locator))
         seen.add((field, value))
 
+    template_version = template.identifier
+    review_fields = ()
+    if source_url and page_type != "contact":
+        from globallead_templates import GlobalLeadError
+        from industry_extraction import extract_industry
+
+        try:
+            selected, industry_values, review = extract_industry(data, source_url)
+            template_version = selected or template_version
+            review_fields = tuple(review)
+            for field, value, locator in industry_values:
+                add(field, value, locator)
+        except GlobalLeadError:
+            quality.append("industry_template_fallback")
+
     for node in root.xpath("//title|//main//h1|//article//h1")[:4]:
         add("page_heading_observed", node.text_content(), "visible_heading_exact")
     if page_type == "homepage":
@@ -158,4 +174,4 @@ def extract_page(data: bytes, page_type: str, *, template=GENERAL) -> ExtractedP
     else:
         status = "success"
     return ExtractedPage(digest, len(data), status, language, "render_required" in quality,
-                         tuple(observations), tuple(quality), template.identifier)
+                         tuple(observations), tuple(quality), template_version, review_fields)

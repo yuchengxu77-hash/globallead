@@ -1,0 +1,24 @@
+{
+  "company.legal_name": "临港新片区公共交通有限公司",
+  "notice.tender_title": "临港新片区公交充电站设备采购项目招标公告",
+  "notice.buyer_name": "临港新片区公共交通有限公司",
+  "notice.reference_no": "LGZB-2026-0147",
+  "notice.published_at": "2026-11-18",
+  "notice.deadline_at": "2026-12-09T09:30:00",
+  "notice.bid_open_at": "2026-12-09T09:30:00",
+  "notice.category": "货物类",
+  "notice.budget": "12800000",
+  "notice.currency": "CNY",
+  "notice.delivery_place": "上海市浦东新区",
+  "notice.contact_name": "王工",
+  "notice.contact_phone": "+86 21 6828 1234",
+  "notice.contact_email": "tender@lgpt.example",
+  "notice.documents": [
+    "https://www.lgpt-tender.example/files/2026-0147-tender.pdf",
+    "https://www.lgpt-tender.example/files/2026-0147-form.docx"
+  ],
+  "notice.qualification_requirements": [
+    "具有独立法人资格",
+    "近三年无重大违法记录"
+  ]
+}

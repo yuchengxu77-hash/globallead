@@ -11,6 +11,7 @@ from app import sales_models  # noqa: F401
 from app import mail_models  # noqa: F401
 from app import saas_models  # noqa: F401
 from app import fetch_models  # noqa: F401
+from app import template_models  # noqa: F401
 
 if context.is_offline_mode():
     context.configure(url=engine.url, target_metadata=Base.metadata, literal_binds=True)

@@ -1,0 +1,4629 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "scope": "Tradable automotive parts and manufacturing services; not vehicle-level HS classification.",
+  "systems": [
+    {
+      "id": "SYS-01",
+      "name_zh": "动力总成与电动化",
+      "name_en": "Powertrain & Electrification",
+      "description_zh": "内燃机、变速器、传动系统以及电驱动和动力电池相关零部件。",
+      "scope_zh": "从发动机本体、变速器、传动轴到驱动电机、逆变器和动力电池包。"
+    },
+    {
+      "id": "SYS-02",
+      "name_zh": "底盘、转向与制动",
+      "name_en": "Chassis, Steering & Braking",
+      "description_zh": "负责车辆运动控制、制动、转向、悬架、车轮和轮胎的系统与零件。",
+      "scope_zh": "制动器、转向机、悬架件、轮毂单元、轮毂和轮胎。"
+    },
+    {
+      "id": "SYS-03",
+      "name_zh": "车身、外饰与结构",
+      "name_en": "Body, Exterior & Structural",
+      "description_zh": "白车身冲压件、车身结构、外覆盖件、玻璃、灯具等。",
+      "scope_zh": "冲压车身件、保险杠、车门、发动机罩、尾门、车架、外饰、玻璃和大灯。"
+    },
+    {
+      "id": "SYS-04",
+      "name_zh": "内饰与乘员安全",
+      "name_en": "Interior & Occupant Safety",
+      "description_zh": "座椅、约束系统、方向盘、仪表板和内饰件。",
+      "scope_zh": "座椅总成及零件、安全带、安全气囊、方向盘、仪表板和内饰。"
+    },
+    {
+      "id": "SYS-05",
+      "name_zh": "电气、电子与连接",
+      "name_en": "Electrical, Electronics & Connectivity",
+      "description_zh": "线束、连接器、传感器、控制器、信息娱乐、摄像头和雷达。",
+      "scope_zh": "低压/高压线束、连接器、传感器、ECU、座舱电子和 ADAS 感知硬件。"
+    },
+    {
+      "id": "SYS-06",
+      "name_zh": "热管理",
+      "name_en": "Thermal Management",
+      "description_zh": "发动机冷却、空调、电池热管理和相关换热部件。",
+      "scope_zh": "散热器、中冷器、空调总成、压缩机、冷却泵和电池冷却板。"
+    },
+    {
+      "id": "SYS-07",
+      "name_zh": "流体、排气与密封",
+      "name_en": "Fluid, Exhaust & Sealing",
+      "description_zh": "燃油、润滑、进气、排气、密封和流体管路。",
+      "scope_zh": "燃油箱、燃油泵、滤清器、排气歧管、催化器、消声器、垫片、密封件和软管。"
+    },
+    {
+      "id": "SYS-08",
+      "name_zh": "材料、紧固与工装",
+      "name_en": "Materials, Fasteners & Tooling",
+      "description_zh": "紧固件、轴承、弹簧、铸锻件、机加工件、模具和聚合物件。",
+      "scope_zh": "标准件、轴承、弹簧、铸件、锻件、机加工件、冲压模具、注塑模具、注塑件和橡胶件。"
+    },
+    {
+      "id": "SYS-09",
+      "name_zh": "售后、再制造与耗材",
+      "name_en": "Aftermarket, Reman & Consumables",
+      "description_zh": "独立售后件、再制造件、附件和维修耗材。",
+      "scope_zh": "售后制动套件、售后滤清器、再制造件和维修耗材。"
+    },
+    {
+      "id": "SYS-10",
+      "name_zh": "商用车、挂车与非公路",
+      "name_en": "Commercial Vehicle, Trailer & Off-Highway",
+      "description_zh": "商用车、挂车、工程机械和农业机械的专用零部件。",
+      "scope_zh": "商用车制动、商用车车桥、挂车车轴和非公路传动系统。"
+    }
+  ],
+  "categories": [
+    {
+      "id": "CAT-01-01",
+      "system_id": "SYS-01",
+      "name_zh": "发动机及零件",
+      "name_en": "Engine & Components",
+      "description_zh": "内燃机本体、曲柄连杆机构、增压和燃油喷射部件。"
+    },
+    {
+      "id": "CAT-01-02",
+      "system_id": "SYS-01",
+      "name_zh": "变速器与传动",
+      "name_en": "Transmission & Driveline",
+      "description_zh": "变速器壳体、齿轮、传动轴和等速万向节。"
+    },
+    {
+      "id": "CAT-01-03",
+      "system_id": "SYS-01",
+      "name_zh": "电驱动",
+      "name_en": "Electric Propulsion",
+      "description_zh": "驱动电机、定转子、逆变器、车载充电机和 DC-DC。"
+    },
+    {
+      "id": "CAT-01-04",
+      "system_id": "SYS-01",
+      "name_zh": "能量存储",
+      "name_en": "Energy Storage",
+      "description_zh": "电芯、模组、电池包壳体、BMS 和热失控防护。"
+    },
+    {
+      "id": "CAT-02-01",
+      "system_id": "SYS-02",
+      "name_zh": "制动",
+      "name_en": "Braking",
+      "description_zh": "盘/片/钳、主缸和 ABS/ESC 模块。"
+    },
+    {
+      "id": "CAT-02-02",
+      "system_id": "SYS-02",
+      "name_zh": "转向",
+      "name_en": "Steering",
+      "description_zh": "转向机、EPS 电机和转向管柱。"
+    },
+    {
+      "id": "CAT-02-03",
+      "system_id": "SYS-02",
+      "name_zh": "悬架",
+      "name_en": "Suspension",
+      "description_zh": "控制臂、减震器、弹簧、稳定杆和轮毂轴承单元。"
+    },
+    {
+      "id": "CAT-02-04",
+      "system_id": "SYS-02",
+      "name_zh": "车轮与轮胎",
+      "name_en": "Wheels & Tyres",
+      "description_zh": "铝合金轮毂、钢轮和汽车轮胎。"
+    },
+    {
+      "id": "CAT-03-01",
+      "system_id": "SYS-03",
+      "name_zh": "白车身与冲压",
+      "name_en": "Body-in-White & Stampings",
+      "description_zh": "车身结构冲压件、覆盖件、车门、发动机罩、尾门和车架。"
+    },
+    {
+      "id": "CAT-03-02",
+      "system_id": "SYS-03",
+      "name_zh": "外饰与玻璃",
+      "name_en": "Exterior Trim & Glazing",
+      "description_zh": "保险杠外罩、外饰件、挡风玻璃和侧窗。"
+    },
+    {
+      "id": "CAT-03-03",
+      "system_id": "SYS-03",
+      "name_zh": "灯具",
+      "name_en": "Lighting",
+      "description_zh": "前大灯、尾灯、雾灯和信号灯。"
+    },
+    {
+      "id": "CAT-04-01",
+      "system_id": "SYS-04",
+      "name_zh": "座椅",
+      "name_en": "Seating",
+      "description_zh": "座椅骨架、发泡、面套和座椅总成。"
+    },
+    {
+      "id": "CAT-04-02",
+      "system_id": "SYS-04",
+      "name_zh": "乘员约束",
+      "name_en": "Occupant Safety",
+      "description_zh": "安全带、安全气囊和方向盘。"
+    },
+    {
+      "id": "CAT-04-03",
+      "system_id": "SYS-04",
+      "name_zh": "座舱与内饰",
+      "name_en": "Cockpit & Interior Trim",
+      "description_zh": "仪表板、门板内饰、立柱和顶棚。"
+    },
+    {
+      "id": "CAT-05-01",
+      "system_id": "SYS-05",
+      "name_zh": "线束与连接",
+      "name_en": "Wiring & Connection",
+      "description_zh": "整车线束、高压线、连接器和端子。"
+    },
+    {
+      "id": "CAT-05-02",
+      "system_id": "SYS-05",
+      "name_zh": "传感器与控制器",
+      "name_en": "Sensors & ECUs",
+      "description_zh": "温度、压力、位置、速度传感器和电子控制单元。"
+    },
+    {
+      "id": "CAT-05-03",
+      "system_id": "SYS-05",
+      "name_zh": "信息娱乐与 ADAS",
+      "name_en": "Infotainment & ADAS",
+      "description_zh": "座舱主机、摄像头、毫米波雷达和天线。"
+    },
+    {
+      "id": "CAT-06-01",
+      "system_id": "SYS-06",
+      "name_zh": "冷却与换热",
+      "name_en": "Cooling & Heat Exchange",
+      "description_zh": "散热器、中冷器、冷却泵和换热器。"
+    },
+    {
+      "id": "CAT-06-02",
+      "system_id": "SYS-06",
+      "name_zh": "空调与电池热管理",
+      "name_en": "HVAC & Battery Thermal",
+      "description_zh": "空调总成、压缩机、电池冷却板和热管理模块。"
+    },
+    {
+      "id": "CAT-07-01",
+      "system_id": "SYS-07",
+      "name_zh": "燃油与润滑",
+      "name_en": "Fuel & Lubrication",
+      "description_zh": "燃油箱、燃油泵、机油泵和油路件。"
+    },
+    {
+      "id": "CAT-07-02",
+      "system_id": "SYS-07",
+      "name_zh": "进气与排气",
+      "name_en": "Air Intake & Exhaust",
+      "description_zh": "空气/机油滤清器、排气歧管、催化器和消声器。"
+    },
+    {
+      "id": "CAT-07-03",
+      "system_id": "SYS-07",
+      "name_zh": "密封与流体管路",
+      "name_en": "Sealing & Fluid Lines",
+      "description_zh": "垫片、油封、O 形圈和橡胶/塑料软管。"
+    },
+    {
+      "id": "CAT-08-01",
+      "system_id": "SYS-08",
+      "name_zh": "紧固件与轴承",
+      "name_en": "Fasteners & Bearings",
+      "description_zh": "螺栓、螺母、弹簧、轴承和标准件。"
+    },
+    {
+      "id": "CAT-08-02",
+      "system_id": "SYS-08",
+      "name_zh": "铸锻件与机加工",
+      "name_en": "Castings, Forgings & Machined Parts",
+      "description_zh": "铸件、锻件和按图机加工件。"
+    },
+    {
+      "id": "CAT-08-03",
+      "system_id": "SYS-08",
+      "name_zh": "工装与聚合物件",
+      "name_en": "Tooling & Polymer Parts",
+      "description_zh": "冲压模具、注塑模具、注塑件和橡胶模压件。"
+    },
+    {
+      "id": "CAT-09-01",
+      "system_id": "SYS-09",
+      "name_zh": "售后市场",
+      "name_en": "Aftermarket",
+      "description_zh": "独立售后品牌、经销渠道和维修套件。"
+    },
+    {
+      "id": "CAT-09-02",
+      "system_id": "SYS-09",
+      "name_zh": "再制造",
+      "name_en": "Remanufacturing",
+      "description_zh": "发动机、变速器、制动和转向件的再制造。"
+    },
+    {
+      "id": "CAT-10-01",
+      "system_id": "SYS-10",
+      "name_zh": "商用车",
+      "name_en": "Commercial Vehicle",
+      "description_zh": "重卡、轻卡、客车和公交的专用制动与车桥。"
+    },
+    {
+      "id": "CAT-10-02",
+      "system_id": "SYS-10",
+      "name_zh": "挂车与非公路",
+      "name_en": "Trailer & Off-Highway",
+      "description_zh": "挂车车轴、牵引装置、工程机械和农机传动。"
+    }
+  ],
+  "products": [
+    {
+      "id": "P-001",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "name_zh": "气缸体",
+      "name_en": "Cylinder block",
+      "term_id": "TRM-PD-001",
+      "aliases": [
+        "发动机缸体",
+        "engine block",
+        "Zylinderblock"
+      ],
+      "description_zh": "发动机的基础结构件，承载曲轴、缸套、冷却水道和油道，决定缸心距和主轴承孔精度。",
+      "materials": [
+        "灰铸铁",
+        "蠕墨铸铁",
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8409-91",
+        "HS-8409-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_27",
+        "CLEANLINESS",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "气缸体",
+        "发动机缸体",
+        "cylinder block",
+        "engine block",
+        "Zylinderblock"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-002",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "name_zh": "气缸盖",
+      "name_en": "Cylinder head",
+      "term_id": "TRM-PD-002",
+      "aliases": [
+        "缸盖",
+        "cylinder head",
+        "Zylinderkopf"
+      ],
+      "description_zh": "封闭气缸上部并形成燃烧室，集成进排气道、气门座圈、导管和凸轮轴孔。",
+      "materials": [
+        "铝合金",
+        "铸铁"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8409-91",
+        "HS-8409-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_27",
+        "CLEANLINESS",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "气缸盖",
+        "缸盖",
+        "cylinder head",
+        "Zylinderkopf",
+        "culata"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-003",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "name_zh": "曲轴",
+      "name_en": "Crankshaft",
+      "term_id": "TRM-PD-003",
+      "aliases": [
+        "crankshaft",
+        "Kurbelwelle"
+      ],
+      "description_zh": "将活塞往复运动转化为旋转运动，承受交变弯曲和扭转载荷，对疲劳强度和动平衡要求高。",
+      "materials": [
+        "锻钢",
+        "球墨铸铁"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-HEAT",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8409-91",
+        "HS-8409-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_9",
+        "TRACEABILITY",
+        "BALANCING"
+      ],
+      "keywords": [
+        "曲轴",
+        "crankshaft",
+        "Kurbelwelle",
+        "vilebrequin",
+        "cigüeñal"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-004",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "name_zh": "连杆",
+      "name_en": "Connecting rod",
+      "term_id": null,
+      "aliases": [
+        "conrod",
+        "Pleuelstange"
+      ],
+      "description_zh": "连接活塞与曲轴，传递燃气压力和往复惯性力，典型锻钢件并需重量分组。",
+      "materials": [
+        "锻钢",
+        "粉末冶金"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-HEAT"
+      ],
+      "hs_ids": [
+        "HS-8409-91",
+        "HS-8409-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_9",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "连杆",
+        "connecting rod",
+        "conrod",
+        "Pleuelstange",
+        "bielle"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-005",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "name_zh": "活塞",
+      "name_en": "Piston",
+      "term_id": "TRM-PD-005",
+      "aliases": [
+        "piston",
+        "Kolben"
+      ],
+      "description_zh": "在气缸内承受燃烧压力并导向，包含顶部、环槽、裙部和销孔，对热膨胀和摩擦控制要求高。",
+      "materials": [
+        "铝合金",
+        "铸铁",
+        "钢"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8409-91",
+        "HS-8409-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "TRACEABILITY",
+        "CLEANLINESS"
+      ],
+      "keywords": [
+        "活塞",
+        "piston",
+        "Kolben",
+        "pistón",
+        "ピストン"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-006",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "name_zh": "涡轮增压器",
+      "name_en": "Turbocharger",
+      "term_id": "TRM-PD-006",
+      "aliases": [
+        "turbo",
+        "Turbolader"
+      ],
+      "description_zh": "利用排气能量驱动压气机提高进气密度，包含涡轮、压气机、轴承壳和电控执行器。",
+      "materials": [
+        "镍基高温合金",
+        "铝合金",
+        "铸铁"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8414-80"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "BALANCING",
+        "CLEANLINESS",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "涡轮增压器",
+        "turbocharger",
+        "Turbolader",
+        "turbocompresseur",
+        "turbocargador"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-007",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "name_zh": "喷油器",
+      "name_en": "Fuel injector",
+      "term_id": null,
+      "aliases": [
+        "injector",
+        "Einspritzventil"
+      ],
+      "description_zh": "按 ECU 指令精确计量和雾化燃油，汽油直喷和高压共轨系统对流量一致性、泄漏和响应时间要求极高。",
+      "materials": [
+        "不锈钢",
+        "合金钢",
+        "陶瓷"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8409-91",
+        "HS-8409-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CLEANLINESS",
+        "TRACEABILITY",
+        "CALIBRATION"
+      ],
+      "keywords": [
+        "喷油器",
+        "喷油嘴",
+        "fuel injector",
+        "injector",
+        "Einspritzventil",
+        "inyector"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-008",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-02",
+      "name_zh": "变速器壳体",
+      "name_en": "Transmission housing",
+      "term_id": "TRM-PD-008",
+      "aliases": [
+        "gearbox housing",
+        "Getriebegehäuse"
+      ],
+      "description_zh": "承载变速器轴系、轴承和换挡机构，提供密封、刚度和 NVH 约束，多为压铸铝合金。",
+      "materials": [
+        "铝合金",
+        "镁合金",
+        "铸铁"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-40"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_27",
+        "CLEANLINESS",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "变速器壳体",
+        "变速箱壳体",
+        "transmission housing",
+        "gearbox housing",
+        "Getriebegehäuse"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-009",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-02",
+      "name_zh": "齿轮组",
+      "name_en": "Gear set",
+      "term_id": null,
+      "aliases": [
+        "gears",
+        "Zahnradsatz"
+      ],
+      "description_zh": "通过齿面啮合传递扭矩和转速，涉及模数、压力角、螺旋角、热处理变形和噪声控制。",
+      "materials": [
+        "合金钢",
+        "粉末冶金"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-HEAT",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-40",
+        "HS-8483-40"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_9",
+        "TRACEABILITY",
+        "NVH"
+      ],
+      "keywords": [
+        "齿轮",
+        "齿轮组",
+        "gear set",
+        "gears",
+        "Zahnradsatz",
+        "engranaje"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-010",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-02",
+      "name_zh": "传动轴",
+      "name_en": "Driveshaft",
+      "term_id": "TRM-PD-010",
+      "aliases": [
+        "prop shaft",
+        "Gelenkwelle"
+      ],
+      "description_zh": "在变速器/分动器与车桥之间传递扭矩，需控制动平衡、临界转速、万向节相位和花键磨损。",
+      "materials": [
+        "合金钢",
+        "铝合金",
+        "碳纤维"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-WELD",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-50",
+        "HS-8483-10"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "BALANCING",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "传动轴",
+        "driveshaft",
+        "prop shaft",
+        "Gelenkwelle",
+        "arbre de transmission"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-011",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-02",
+      "name_zh": "等速万向节",
+      "name_en": "CV joint",
+      "term_id": "TRM-PD-011",
+      "aliases": [
+        "constant velocity joint",
+        "Gleichlaufgelenk"
+      ],
+      "description_zh": "在转向和悬架跳动时保持等速传递，包含球笼、三球销、钟形壳和防尘罩。",
+      "materials": [
+        "合金钢",
+        "橡胶",
+        "润滑脂"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-HEAT",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-50"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_9",
+        "TRACEABILITY",
+        "CLEANLINESS"
+      ],
+      "keywords": [
+        "等速万向节",
+        "球笼",
+        "CV joint",
+        "constant velocity joint",
+        "Gleichlaufgelenk",
+        "junta homocinética"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-012",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-03",
+      "name_zh": "驱动电机",
+      "name_en": "Traction motor",
+      "term_id": "TRM-PD-012",
+      "aliases": [
+        "EV motor",
+        "Traktionsmotor"
+      ],
+      "description_zh": "将电能转化为机械驱动力的电机，需与逆变器、减速器和整车热管理协同，关注效率地图、NVH 和可靠性。",
+      "materials": [
+        "硅钢片",
+        "铜绕组",
+        "永磁体",
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8501-32",
+        "HS-8501-53"
+      ],
+      "buyer_ids": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FUNCTIONAL_SAFETY",
+        "TRACEABILITY",
+        "EOL_TEST"
+      ],
+      "keywords": [
+        "驱动电机",
+        "电机",
+        "traction motor",
+        "EV motor",
+        "Traktionsmotor",
+        "moteur de traction"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-013",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-04",
+      "name_zh": "电芯",
+      "name_en": "Battery cell",
+      "term_id": "TRM-PD-013",
+      "aliases": [
+        "Li-ion cell",
+        "Batteriezelle"
+      ],
+      "description_zh": "锂离子电池的最小电化学单元，形态包括圆柱、方形和软包，关注能量密度、倍率、循环寿命和安全。",
+      "materials": [
+        "正极材料",
+        "负极材料",
+        "隔膜",
+        "电解液",
+        "铝/钢壳"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8507-60"
+      ],
+      "buyer_ids": [
+        "B03",
+        "B04"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "UN38_3",
+        "TRACEABILITY",
+        "EOL_TEST"
+      ],
+      "keywords": [
+        "电芯",
+        "锂离子电芯",
+        "battery cell",
+        "Li-ion cell",
+        "Batteriezelle",
+        "celda de batería"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-014",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-04",
+      "name_zh": "电池包壳体",
+      "name_en": "Battery pack enclosure",
+      "term_id": "TRM-PD-014",
+      "aliases": [
+        "battery housing",
+        "Batteriegehäuse"
+      ],
+      "description_zh": "承载电芯/模组并提供密封、碰撞、防火和热管理接口，常见铝合金挤压/压铸或钢制结构。",
+      "materials": [
+        "铝合金",
+        "高强钢",
+        "复合材料"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-CAST",
+        "PROC-WELD",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8507-90",
+        "HS-8708-99"
+      ],
+      "buyer_ids": [
+        "B03",
+        "B04",
+        "B11"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "SEALING",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "电池包壳体",
+        "电池箱体",
+        "battery pack enclosure",
+        "battery housing",
+        "Batteriegehäuse"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-082",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "name_zh": "火花塞",
+      "name_en": "Spark plug",
+      "term_id": null,
+      "aliases": [
+        "spark plug",
+        "Zündkerze"
+      ],
+      "description_zh": "点燃式发动机点火系统的核心件，通过电极间高压火花点燃混合气，关注热值、耐污、耐蚀和寿命。",
+      "materials": [
+        "陶瓷",
+        "镍合金",
+        "铂/铱",
+        "钢"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8511-10"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "EMC",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "火花塞",
+        "spark plug",
+        "Zündkerze",
+        "bougie d'allumage",
+        "bujía"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-083",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "name_zh": "起动机",
+      "name_en": "Starter motor",
+      "term_id": null,
+      "aliases": [
+        "starter",
+        "Anlasser"
+      ],
+      "description_zh": "通过小齿轮驱动发动机飞轮实现起动，关注扭矩、啮合、耐久、电磁兼容和低温性能。",
+      "materials": [
+        "铜",
+        "钢",
+        "铝合金",
+        "工程塑料"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8511-40"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "EMC",
+        "EOL_TEST"
+      ],
+      "keywords": [
+        "起动机",
+        "starter motor",
+        "starter",
+        "Anlasser",
+        "démarreur",
+        "motor de arranque"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-084",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "name_zh": "发电机",
+      "name_en": "Alternator",
+      "term_id": null,
+      "aliases": [
+        "alternator",
+        "Lichtmaschine"
+      ],
+      "description_zh": "由发动机驱动发电并为蓄电池/整车电气系统供电，关注输出、效率、调节器、噪声和耐久。",
+      "materials": [
+        "铜",
+        "钢",
+        "铝合金",
+        "电子件"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8511-50"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "EMC",
+        "EOL_TEST"
+      ],
+      "keywords": [
+        "发电机",
+        "alternator",
+        "Lichtmaschine",
+        "alternateur",
+        "alternador"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-085",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-02",
+      "name_zh": "离合器",
+      "name_en": "Clutch",
+      "term_id": null,
+      "aliases": [
+        "clutch",
+        "Kupplung"
+      ],
+      "description_zh": "在发动机与变速器之间传递/切断动力，包含压盘、摩擦片、分离轴承和飞轮，关注扭矩容量、热衰退和耐久。",
+      "materials": [
+        "钢",
+        "铸铁",
+        "摩擦材料",
+        "橡胶"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-93"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "TRACEABILITY",
+        "NVH"
+      ],
+      "keywords": [
+        "离合器",
+        "clutch",
+        "Kupplung",
+        "embrayage",
+        "embrague"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-015",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-01",
+      "name_zh": "制动盘",
+      "name_en": "Brake disc",
+      "term_id": "TRM-PD-015",
+      "aliases": [
+        "brake rotor",
+        "Bremsscheibe"
+      ],
+      "description_zh": "与制动片摩擦产生制动力，关注热容量、热变形、抖动、锈蚀和磨损寿命，常见灰铸铁或双金属结构。",
+      "materials": [
+        "灰铸铁",
+        "高碳铸铁",
+        "双金属"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-30"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08",
+        "B09"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_27",
+        "TRACEABILITY",
+        "BALANCING"
+      ],
+      "keywords": [
+        "制动盘",
+        "刹车盘",
+        "brake disc",
+        "brake rotor",
+        "Bremsscheibe",
+        "disco de freno"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-016",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-01",
+      "name_zh": "制动片",
+      "name_en": "Brake pad",
+      "term_id": "TRM-PD-016",
+      "aliases": [
+        "brake lining",
+        "Bremsbelag"
+      ],
+      "description_zh": "摩擦材料与背板组成的制动摩擦副，关注摩擦系数稳定性、噪声、粉尘、磨损和环保配方。",
+      "materials": [
+        "摩擦材料",
+        "钢背板",
+        "消音片"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-30"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08",
+        "B09"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "EMC",
+        "TRACEABILITY",
+        "HOMOLOGATION"
+      ],
+      "keywords": [
+        "制动片",
+        "刹车片",
+        "brake pad",
+        "brake lining",
+        "Bremsbelag",
+        "pastilla de freno"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-017",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-01",
+      "name_zh": "制动钳",
+      "name_en": "Brake caliper",
+      "term_id": "TRM-PD-017",
+      "aliases": [
+        "caliper",
+        "Bremssattel"
+      ],
+      "description_zh": "将液压转为夹紧力，包含钳体、活塞、密封件和导向销，需控制泄漏、拖滞和腐蚀。",
+      "materials": [
+        "铝合金",
+        "铸铁",
+        "不锈钢"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-30"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08",
+        "B09"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_27",
+        "CLEANLINESS",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "制动钳",
+        "刹车卡钳",
+        "brake caliper",
+        "caliper",
+        "Bremssattel",
+        "pinza de freno"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-018",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-01",
+      "name_zh": "ABS/ESC 模块",
+      "name_en": "ABS/ESC module",
+      "term_id": null,
+      "aliases": [
+        "ABS modulator",
+        "ESC hydraulic unit",
+        "ABS-Steuergerät"
+      ],
+      "description_zh": "集成液压阀体、泵、电机和电子控制，实现防抱死、车身稳定和制动辅助，属于安全相关件。",
+      "materials": [
+        "铝合金",
+        "钢",
+        "电子元件"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-30",
+        "HS-9032-89"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FUNCTIONAL_SAFETY",
+        "CLEANLINESS",
+        "EOL_TEST"
+      ],
+      "keywords": [
+        "ABS模块",
+        "ESC模块",
+        "ABS/ESC module",
+        "ABS modulator",
+        "ABS-Steuergerät"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-019",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-02",
+      "name_zh": "转向机",
+      "name_en": "Steering gear",
+      "term_id": "TRM-PD-019",
+      "aliases": [
+        "steering rack",
+        "Lenkgetriebe"
+      ],
+      "description_zh": "将方向盘转动转换为车轮转向，包含齿轮齿条、助力机构和壳体，关注回正、间隙、泄漏和手感。",
+      "materials": [
+        "铝合金",
+        "钢",
+        "工程塑料"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-94"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FUNCTIONAL_SAFETY",
+        "CLEANLINESS",
+        "EOL_TEST"
+      ],
+      "keywords": [
+        "转向机",
+        "转向器",
+        "steering gear",
+        "steering rack",
+        "Lenkgetriebe",
+        "crémaillère de direction"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-020",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-02",
+      "name_zh": "转向管柱",
+      "name_en": "Steering column",
+      "term_id": null,
+      "aliases": [
+        "column assembly",
+        "Lenksäule"
+      ],
+      "description_zh": "连接方向盘与转向机，集成角度传感器、锁止、溃缩吸能和电动调节功能。",
+      "materials": [
+        "钢",
+        "铝合金",
+        "工程塑料"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-94"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FUNCTIONAL_SAFETY",
+        "TRACEABILITY",
+        "EOL_TEST"
+      ],
+      "keywords": [
+        "转向管柱",
+        "steering column",
+        "Lenksäule",
+        "colonne de direction",
+        "columna de dirección"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-021",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-03",
+      "name_zh": "控制臂",
+      "name_en": "Control arm",
+      "term_id": "TRM-PD-021",
+      "aliases": [
+        "A-arm",
+        "wishbone",
+        "Querlenker"
+      ],
+      "description_zh": "连接车身与轮毂，控制车轮定位参数，包含锻铝/钢臂、衬套和球头，关注疲劳和腐蚀。",
+      "materials": [
+        "锻铝",
+        "钢",
+        "铸铁"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-80"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "TRACEABILITY",
+        "FATIGUE"
+      ],
+      "keywords": [
+        "控制臂",
+        "摆臂",
+        "control arm",
+        "wishbone",
+        "Querlenker",
+        "brazo de suspensión"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-022",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-03",
+      "name_zh": "减震器",
+      "name_en": "Shock absorber",
+      "term_id": "TRM-PD-022",
+      "aliases": [
+        "damper",
+        "Stoßdämpfer"
+      ],
+      "description_zh": "通过液压/气室阻尼控制车身和车轮运动，关注阻尼曲线、泄漏、异响、耐久和温度特性。",
+      "materials": [
+        "钢",
+        "铝合金",
+        "橡胶",
+        "液压油"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-WELD",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-80"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08",
+        "B09"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "TRACEABILITY",
+        "EOL_TEST"
+      ],
+      "keywords": [
+        "减震器",
+        "避震器",
+        "shock absorber",
+        "damper",
+        "Stoßdämpfer",
+        "amortiguador"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-023",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-03",
+      "name_zh": "螺旋弹簧",
+      "name_en": "Coil spring",
+      "term_id": null,
+      "aliases": [
+        "suspension spring",
+        "Schraubenfeder"
+      ],
+      "description_zh": "支撑车身载荷并吸收路面冲击，关注刚度、自由长度、疲劳寿命、涂层和端部成形。",
+      "materials": [
+        "弹簧钢",
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-HEAT",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-80",
+        "HS-7320-20"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_9",
+        "TRACEABILITY",
+        "FATIGUE"
+      ],
+      "keywords": [
+        "螺旋弹簧",
+        "悬架弹簧",
+        "coil spring",
+        "suspension spring",
+        "Schraubenfeder",
+        "resorte helicoidal"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-024",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-03",
+      "name_zh": "轮毂轴承单元",
+      "name_en": "Wheel hub bearing",
+      "term_id": "TRM-PD-024",
+      "aliases": [
+        "hub unit",
+        "Radlagereinheit"
+      ],
+      "description_zh": "集成轴承、法兰和传感器接口，承受径向/轴向载荷，关注游隙、密封、ABS 信号和耐久。",
+      "materials": [
+        "轴承钢",
+        "铝合金",
+        "橡胶"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-HEAT",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-70",
+        "HS-8482-10"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_9",
+        "TRACEABILITY",
+        "EOL_TEST"
+      ],
+      "keywords": [
+        "轮毂轴承",
+        "轮毂单元",
+        "wheel hub bearing",
+        "hub unit",
+        "Radlagereinheit",
+        "buje de rueda"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-025",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-04",
+      "name_zh": "铝合金轮毂",
+      "name_en": "Alloy wheel",
+      "term_id": "TRM-PD-025",
+      "aliases": [
+        "wheel rim",
+        "Alufelge"
+      ],
+      "description_zh": "承载轮胎并传递载荷，关注造型、铸造/锻造工艺、动平衡、强度、涂装和腐蚀。",
+      "materials": [
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-70"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B08",
+        "B09"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_27",
+        "BALANCING",
+        "HOMOLOGATION"
+      ],
+      "keywords": [
+        "铝合金轮毂",
+        "轮毂",
+        "alloy wheel",
+        "wheel rim",
+        "Alufelge",
+        "llanta de aleación"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-026",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-04",
+      "name_zh": "汽车轮胎",
+      "name_en": "Tyre",
+      "term_id": "TRM-PD-026",
+      "aliases": [
+        "tire",
+        "Reifen"
+      ],
+      "description_zh": "与地面接触传递驱动力、制动力和转向力，关注滚动阻力、抓地、噪声、耐久和法规标签。",
+      "materials": [
+        "橡胶",
+        "钢丝",
+        "纤维帘布",
+        "炭黑"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-4011-10",
+        "HS-4011-20"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B02",
+        "B08",
+        "B09"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "HOMOLOGATION",
+        "LABELING",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "轮胎",
+        "汽车轮胎",
+        "tyre",
+        "tire",
+        "Reifen",
+        "neumático"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-027",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "name_zh": "车身冲压件",
+      "name_en": "Body stamping",
+      "term_id": "TRM-PD-027",
+      "aliases": [
+        "BIW stamping",
+        "sheet metal part",
+        "Karosseriestanzteil"
+      ],
+      "description_zh": "由钢板/铝板经落料、拉延、修边、冲孔、翻边和整形得到的车身结构件或覆盖件。",
+      "materials": [
+        "低碳钢",
+        "高强钢",
+        "铝合金",
+        "镀锌板"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-29",
+        "HS-8708-99"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "DIMENSIONAL",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "车身冲压件",
+        "冲压件",
+        "body stamping",
+        "BIW stamping",
+        "Karosseriestanzteil",
+        "pièce emboutie"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-028",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "name_zh": "保险杠横梁",
+      "name_en": "Bumper beam",
+      "term_id": "TRM-PD-028",
+      "aliases": [
+        "bumper reinforcement",
+        "Stoßfängerträger"
+      ],
+      "description_zh": "保险杠内部的承载/吸能结构，常见高强钢辊压件、铝合金挤压件或复合材料。",
+      "materials": [
+        "高强钢",
+        "铝合金",
+        "复合材料"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-10"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "CRASH",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "保险杠横梁",
+        "防撞梁",
+        "bumper beam",
+        "bumper reinforcement",
+        "Stoßfängerträger"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-029",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "name_zh": "车门板",
+      "name_en": "Door panel",
+      "term_id": null,
+      "aliases": [
+        "door outer panel",
+        "Türblech"
+      ],
+      "description_zh": "车门内外板及加强件，关注尺寸匹配、抗凹陷、包边、涂装和 NVH。",
+      "materials": [
+        "钢板",
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-SURF",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-29"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "DIMENSIONAL",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "车门板",
+        "车门",
+        "door panel",
+        "Türblech",
+        "panneau de porte"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-030",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "name_zh": "发动机罩",
+      "name_en": "Hood",
+      "term_id": null,
+      "aliases": [
+        "bonnet",
+        "Motorhaube"
+      ],
+      "description_zh": "覆盖发动机舱的外覆盖件，涉及行人保护、铰链、锁扣、抗凹陷和涂装外观。",
+      "materials": [
+        "钢板",
+        "铝合金",
+        "复合材料"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-SURF",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-29"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "DIMENSIONAL",
+        "PEDESTRIAN"
+      ],
+      "keywords": [
+        "发动机罩",
+        "引擎盖",
+        "hood",
+        "bonnet",
+        "Motorhaube",
+        "capó"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-031",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "name_zh": "尾门",
+      "name_en": "Tailgate",
+      "term_id": null,
+      "aliases": [
+        "liftgate",
+        "Heckklappe"
+      ],
+      "description_zh": "SUV/两厢车后部开口盖板，集成玻璃、锁、撑杆/电动尾门机构和密封。",
+      "materials": [
+        "钢板",
+        "铝合金",
+        "复合材料"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-SURF",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-29"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "DIMENSIONAL",
+        "SEALING"
+      ],
+      "keywords": [
+        "尾门",
+        "后备箱盖",
+        "tailgate",
+        "liftgate",
+        "Heckklappe",
+        "portón trasero"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-032",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "name_zh": "车架",
+      "name_en": "Chassis frame",
+      "term_id": null,
+      "aliases": [
+        "frame",
+        "Rahmen"
+      ],
+      "description_zh": "非承载式车辆或商用车的承载骨架，由纵梁、横梁和连接件焊接/铆接而成。",
+      "materials": [
+        "高强钢",
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-29",
+        "HS-8708-99"
+      ],
+      "buyer_ids": [
+        "B02",
+        "B04",
+        "B12"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "FATIGUE",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "车架",
+        "大梁",
+        "chassis frame",
+        "frame",
+        "Rahmen",
+        "chasis"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-033",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-02",
+      "name_zh": "保险杠外罩",
+      "name_en": "Bumper fascia",
+      "term_id": "TRM-PD-033",
+      "aliases": [
+        "bumper cover",
+        "Stoßfängerverkleidung"
+      ],
+      "description_zh": "外观和空气动力学件，通常注塑成型并涂装，需控制缩痕、变形、色差和雷达/摄像头透过性。",
+      "materials": [
+        "PP",
+        "TPO",
+        "PC/ABS"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-SURF",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-10"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_23",
+        "DIMENSIONAL",
+        "PAINT"
+      ],
+      "keywords": [
+        "保险杠外罩",
+        "保险杠",
+        "bumper fascia",
+        "bumper cover",
+        "Stoßfängerverkleidung",
+        "parachoques"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-034",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-02",
+      "name_zh": "外饰件",
+      "name_en": "Exterior trim",
+      "term_id": null,
+      "aliases": [
+        "exterior molding",
+        "Außenverkleidung"
+      ],
+      "description_zh": "格栅、饰条、轮眉、扰流板等外观件，关注耐候、色差、装配间隙和行人保护。",
+      "materials": [
+        "ABS",
+        "PC/ABS",
+        "PP",
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-SURF",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-29",
+        "HS-3926-90"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_23",
+        "WEATHERING",
+        "PAINT"
+      ],
+      "keywords": [
+        "外饰件",
+        "格栅",
+        "饰条",
+        "exterior trim",
+        "Außenverkleidung",
+        "moldura exterior"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-035",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-02",
+      "name_zh": "挡风玻璃",
+      "name_en": "Windshield",
+      "term_id": "TRM-PD-035",
+      "aliases": [
+        "windscreen",
+        "Windschutzscheibe"
+      ],
+      "description_zh": "夹层安全玻璃，承担视野、结构、行人保护和 ADAS 摄像头支架集成。",
+      "materials": [
+        "夹层玻璃",
+        "PVB",
+        "陶瓷油墨"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-22",
+        "HS-7007-11"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "HOMOLOGATION",
+        "OPTICAL",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "挡风玻璃",
+        "前挡玻璃",
+        "windshield",
+        "windscreen",
+        "Windschutzscheibe",
+        "parabrisas"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-036",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-03",
+      "name_zh": "前大灯",
+      "name_en": "Headlamp",
+      "term_id": "TRM-PD-036",
+      "aliases": [
+        "headlight",
+        "Scheinwerfer"
+      ],
+      "description_zh": "集成了光源、反射/投影、配光镜、电子驱动和散热，关注配光、法规、密封、雾气和 EMC。",
+      "materials": [
+        "PC",
+        "PMMA",
+        "LED",
+        "电子元件",
+        "散热铝"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8512-20",
+        "HS-8512-90"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "HOMOLOGATION",
+        "EMC",
+        "SEALING"
+      ],
+      "keywords": [
+        "前大灯",
+        "大灯",
+        "headlamp",
+        "headlight",
+        "Scheinwerfer",
+        "faro delantero"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-037",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-01",
+      "name_zh": "座椅骨架",
+      "name_en": "Seat frame",
+      "term_id": null,
+      "aliases": [
+        "seat structure",
+        "Sitzrahmen"
+      ],
+      "description_zh": "座椅的承载结构，连接滑轨、靠背、头枕和安全带固定点，关注强度、疲劳、精度和轻量化。",
+      "materials": [
+        "高强钢",
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-9401-99",
+        "HS-8708-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "CRASH",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "座椅骨架",
+        "seat frame",
+        "seat structure",
+        "Sitzrahmen",
+        "estructura de asiento"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-038",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-01",
+      "name_zh": "座椅发泡",
+      "name_en": "Seat foam",
+      "term_id": null,
+      "aliases": [
+        "polyurethane foam",
+        "Sitzschaum"
+      ],
+      "description_zh": "聚氨酯软泡/模塑泡沫，决定坐感、支撑、耐久、VOC 和阻燃性能。",
+      "materials": [
+        "聚氨酯",
+        "添加剂"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-9401-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "VOC",
+        "FLAMMABILITY",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "座椅发泡",
+        "座椅泡沫",
+        "seat foam",
+        "polyurethane foam",
+        "Sitzschaum",
+        "espuma de asiento"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-039",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-01",
+      "name_zh": "座椅面套",
+      "name_en": "Seat cover",
+      "term_id": null,
+      "aliases": [
+        "trim cover",
+        "Sitzbezug"
+      ],
+      "description_zh": "织物、皮革或人造革面套，关注缝制、版型、耐磨、色牢度、阻燃和 VOC。",
+      "materials": [
+        "织物",
+        "真皮",
+        "人造革",
+        "缝线"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-9401-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FLAMMABILITY",
+        "VOC",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "座椅面套",
+        "座椅套",
+        "seat cover",
+        "trim cover",
+        "Sitzbezug",
+        "funda de asiento"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-040",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-01",
+      "name_zh": "座椅总成",
+      "name_en": "Seat assembly",
+      "term_id": "TRM-PD-040",
+      "aliases": [
+        "complete seat",
+        "Sitzmodul"
+      ],
+      "description_zh": "完整座椅模块，集成骨架、发泡、面套、滑轨、调角器、头枕和电子功能。",
+      "materials": [
+        "钢",
+        "铝合金",
+        "聚氨酯",
+        "织物/皮革",
+        "电子件"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-INJECT",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-9401-20",
+        "HS-9401-99"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CRASH",
+        "FLAMMABILITY",
+        "VOC",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "座椅总成",
+        "汽车座椅",
+        "seat assembly",
+        "complete seat",
+        "Sitzmodul",
+        "asiento completo"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-041",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-02",
+      "name_zh": "安全带",
+      "name_en": "Seat belt",
+      "term_id": "TRM-PD-041",
+      "aliases": [
+        "safety belt",
+        "Sicherheitsgurt"
+      ],
+      "description_zh": "由织带、卷收器、锁扣、预紧器和限力器组成，属于强法规和碰撞安全件。",
+      "materials": [
+        "涤纶织带",
+        "钢",
+        "工程塑料",
+        "火药/气体发生剂"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-STAMP",
+        "PROC-INJECT"
+      ],
+      "hs_ids": [
+        "HS-8708-21"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "HOMOLOGATION",
+        "CRASH",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "安全带",
+        "seat belt",
+        "safety belt",
+        "Sicherheitsgurt",
+        "ceinture de sécurité",
+        "cinturón de seguridad"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-042",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-02",
+      "name_zh": "安全气囊模块",
+      "name_en": "Airbag module",
+      "term_id": "TRM-PD-042",
+      "aliases": [
+        "airbag",
+        "Airbagmodul"
+      ],
+      "description_zh": "由气体发生器、气囊袋、壳体和线束组成，需与整车碰撞标定和 ECU 匹配，属于危险品/爆炸物管理范围。",
+      "materials": [
+        "尼龙织物",
+        "钢",
+        "铝合金",
+        "气体发生剂"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-INJECT",
+        "PROC-STAMP"
+      ],
+      "hs_ids": [
+        "HS-8708-95"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "HOMOLOGATION",
+        "DANGEROUS_GOODS",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "安全气囊",
+        "气囊模块",
+        "airbag",
+        "airbag module",
+        "Airbagmodul",
+        "módulo de airbag"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-043",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-02",
+      "name_zh": "方向盘",
+      "name_en": "Steering wheel",
+      "term_id": null,
+      "aliases": [
+        "steering wheel assembly",
+        "Lenkrad"
+      ],
+      "description_zh": "集成轮圈、轮辐、气囊盖、多功能开关和加热功能，关注手感、NVH、碰撞和安全气囊展开。",
+      "materials": [
+        "镁合金",
+        "铝合金",
+        "聚氨酯",
+        "真皮",
+        "电子件"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-INJECT",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-94"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CRASH",
+        "EMC",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "方向盘",
+        "steering wheel",
+        "Lenkrad",
+        "volant",
+        "volante"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-044",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-03",
+      "name_zh": "仪表板",
+      "name_en": "Instrument panel",
+      "term_id": null,
+      "aliases": [
+        "dashboard",
+        "IP",
+        "Instrumententafel"
+      ],
+      "description_zh": "座舱前部大型内饰总成，集成出风口、气囊、仪表、屏幕和线束，关注外观、气味、VOC 和碰撞。",
+      "materials": [
+        "PP",
+        "ABS",
+        "PC/ABS",
+        "PU",
+        "电子件"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-29",
+        "HS-8708-99"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_23",
+        "VOC",
+        "CRASH"
+      ],
+      "keywords": [
+        "仪表板",
+        "dashboard",
+        "instrument panel",
+        "Instrumententafel",
+        "planche de bord",
+        "panel de instrumentos"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-045",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-03",
+      "name_zh": "内饰件",
+      "name_en": "Interior trim",
+      "term_id": null,
+      "aliases": [
+        "door trim",
+        "headliner",
+        "Innenverkleidung"
+      ],
+      "description_zh": "门板、立柱、顶棚、地毯等内饰件，关注外观、装配、气味、VOC、阻燃和隔音。",
+      "materials": [
+        "PP",
+        "ABS",
+        "织物",
+        "无纺布",
+        "PU"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-29",
+        "HS-3926-90"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_23",
+        "VOC",
+        "FLAMMABILITY"
+      ],
+      "keywords": [
+        "内饰件",
+        "门板",
+        "顶棚",
+        "interior trim",
+        "door trim",
+        "Innenverkleidung",
+        "moldura interior"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-046",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-01",
+      "name_zh": "线束",
+      "name_en": "Wiring harness",
+      "term_id": "TRM-PD-046",
+      "aliases": [
+        "cable harness",
+        "Kabelbaum"
+      ],
+      "description_zh": "由导线、端子、连接器、护套和固定件组成的整车/系统电气网络，关注压接、导通、密封、EMC 和防火。",
+      "materials": [
+        "铜导线",
+        "铝导线",
+        "PVC",
+        "XLPE",
+        "连接器"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-WELD",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8544-30",
+        "HS-8544-42",
+        "HS-8544-60"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "EMC",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "线束",
+        "汽车线束",
+        "wiring harness",
+        "cable harness",
+        "Kabelbaum",
+        "mazo de cables"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-047",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-01",
+      "name_zh": "连接器",
+      "name_en": "Connector",
+      "term_id": "TRM-PD-047",
+      "aliases": [
+        "automotive connector",
+        "Steckverbinder"
+      ],
+      "description_zh": "实现线束与ECU/传感器/执行器之间的电气和机械连接，关注端子保持力、密封、防呆、插拔力和振动。",
+      "materials": [
+        "PA",
+        "PBT",
+        "铜合金",
+        "硅胶"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-STAMP",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8536-69"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_23",
+        "EMC",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "连接器",
+        "插接件",
+        "connector",
+        "automotive connector",
+        "Steckverbinder",
+        "conector"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-048",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-02",
+      "name_zh": "传感器",
+      "name_en": "Sensor",
+      "term_id": "TRM-PD-048",
+      "aliases": [
+        "automotive sensor",
+        "Sensor"
+      ],
+      "description_zh": "将温度、压力、位置、速度、电流等物理量转为电信号，需与ECU接口、EMC和功能安全匹配。",
+      "materials": [
+        "半导体",
+        "陶瓷",
+        "工程塑料",
+        "金属壳"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-9025-19",
+        "HS-9026-20",
+        "HS-9031-80",
+        "HS-8536-50"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FUNCTIONAL_SAFETY",
+        "EMC",
+        "CALIBRATION"
+      ],
+      "keywords": [
+        "传感器",
+        "温度传感器",
+        "压力传感器",
+        "sensor",
+        "Sensor",
+        "capteur",
+        "sensor"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-049",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-02",
+      "name_zh": "电子控制单元",
+      "name_en": "ECU",
+      "term_id": "TRM-PD-049",
+      "aliases": [
+        "electronic control unit",
+        "Steuergerät"
+      ],
+      "description_zh": "包含PCB、MCU、电源、驱动和通信接口的控制器，关注功能安全、网络安全、EMC、散热和软件刷写。",
+      "materials": [
+        "PCB",
+        "半导体",
+        "铝合金",
+        "连接器"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8537-10",
+        "HS-9032-89"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FUNCTIONAL_SAFETY",
+        "CYBERSECURITY",
+        "EMC"
+      ],
+      "keywords": [
+        "电子控制单元",
+        "控制器",
+        "ECU",
+        "electronic control unit",
+        "Steuergerät",
+        "unidad de control"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-050",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-03",
+      "name_zh": "信息娱乐主机",
+      "name_en": "Infotainment head unit",
+      "term_id": null,
+      "aliases": [
+        "head unit",
+        "IVI",
+        "Infotainment-Steuergerät"
+      ],
+      "description_zh": "集成收音、导航、显示、音频、蓝牙/USB和车联网功能，关注启动时间、EMC、热设计和网络安全。",
+      "materials": [
+        "PCB",
+        "显示屏",
+        "铝合金",
+        "工程塑料"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8527-91",
+        "HS-8537-10"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CYBERSECURITY",
+        "EMC",
+        "EOL_TEST"
+      ],
+      "keywords": [
+        "信息娱乐主机",
+        "车机",
+        "infotainment head unit",
+        "head unit",
+        "Infotainment-Steuergerät",
+        "unidad central de infoentretenimiento"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-051",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-03",
+      "name_zh": "摄像头模组",
+      "name_en": "Camera module",
+      "term_id": null,
+      "aliases": [
+        "ADAS camera",
+        "Kameramodul"
+      ],
+      "description_zh": "由镜头、图像传感器、ISP、壳体和连接器组成，用于环视、倒车、行车记录和 ADAS，关注光学、标定和可靠性。",
+      "materials": [
+        "镜头",
+        "CMOS",
+        "PCB",
+        "铝合金",
+        "工程塑料"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8525-89"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FUNCTIONAL_SAFETY",
+        "CYBERSECURITY",
+        "CALIBRATION"
+      ],
+      "keywords": [
+        "摄像头模组",
+        "车载摄像头",
+        "camera module",
+        "ADAS camera",
+        "Kameramodul",
+        "módulo de cámara"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-052",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-03",
+      "name_zh": "毫米波雷达",
+      "name_en": "Radar module",
+      "term_id": null,
+      "aliases": [
+        "radar sensor",
+        "Radarmodul"
+      ],
+      "description_zh": "用于自适应巡航、盲区监测和自动紧急制动，关注射频性能、标定、抗干扰、功能安全和网络安全。",
+      "materials": [
+        "PCB",
+        "射频芯片",
+        "天线",
+        "铝合金",
+        "工程塑料"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8526-10"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FUNCTIONAL_SAFETY",
+        "CYBERSECURITY",
+        "EMC"
+      ],
+      "keywords": [
+        "毫米波雷达",
+        "雷达",
+        "radar module",
+        "radar sensor",
+        "Radarmodul",
+        "módulo de radar"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-053",
+      "system_id": "SYS-06",
+      "category_id": "CAT-06-01",
+      "name_zh": "散热器",
+      "name_en": "Radiator",
+      "term_id": "TRM-PD-053",
+      "aliases": [
+        "radiator",
+        "Kühler"
+      ],
+      "description_zh": "通过冷却液与空气换热控制发动机/电机温度，关注散热能力、压降、密封、耐压和腐蚀。",
+      "materials": [
+        "铝合金",
+        "铜",
+        "塑料"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-91"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "PRESSURE_TEST",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "散热器",
+        "水箱",
+        "radiator",
+        "Kühler",
+        "radiateur",
+        "radiador"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-054",
+      "system_id": "SYS-06",
+      "category_id": "CAT-06-02",
+      "name_zh": "空调总成",
+      "name_en": "HVAC module",
+      "term_id": "TRM-PD-054",
+      "aliases": [
+        "HVAC",
+        "Klimaanlage"
+      ],
+      "description_zh": "集成蒸发器、加热器、鼓风机、风门和执行器，控制座舱温度、除霜和空气分配。",
+      "materials": [
+        "PP",
+        "PA",
+        "铝",
+        "电子件"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8415-20"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_23",
+        "NVH",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "空调总成",
+        "暖通空调",
+        "HVAC module",
+        "HVAC",
+        "Klimaanlage",
+        "módulo de climatización"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-055",
+      "system_id": "SYS-06",
+      "category_id": "CAT-06-02",
+      "name_zh": "空调压缩机",
+      "name_en": "AC compressor",
+      "term_id": null,
+      "aliases": [
+        "compressor",
+        "Klimakompressor"
+      ],
+      "description_zh": "压缩制冷剂驱动空调循环，包含机械/电动压缩机、离合器和控制阀，关注效率、NVH、泄漏和耐久。",
+      "materials": [
+        "铝合金",
+        "钢",
+        "工程塑料",
+        "制冷剂"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8414-30"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CLEANLINESS",
+        "NVH",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "空调压缩机",
+        "压缩机",
+        "AC compressor",
+        "compressor",
+        "Klimakompressor",
+        "compresor de aire acondicionado"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-056",
+      "system_id": "SYS-06",
+      "category_id": "CAT-06-02",
+      "name_zh": "电池冷却板",
+      "name_en": "Battery cooling plate",
+      "term_id": null,
+      "aliases": [
+        "cold plate",
+        "Batteriekühlplatte"
+      ],
+      "description_zh": "与电芯/模组底面换热，采用冲压/挤压/钎焊流道，关注换热均匀性、压降、泄漏和绝缘。",
+      "materials": [
+        "铝合金",
+        "不锈钢"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-99",
+        "HS-8419-50"
+      ],
+      "buyer_ids": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "LEAK_TEST",
+        "CLEANLINESS"
+      ],
+      "keywords": [
+        "电池冷却板",
+        "液冷板",
+        "cold plate",
+        "battery cooling plate",
+        "Batteriekühlplatte",
+        "placa de refrigeración"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-057",
+      "system_id": "SYS-06",
+      "category_id": "CAT-06-01",
+      "name_zh": "冷却液泵",
+      "name_en": "Coolant pump",
+      "term_id": null,
+      "aliases": [
+        "water pump",
+        "Kühlmittelpumpe"
+      ],
+      "description_zh": "驱动冷却液循环，包含机械泵或电子泵、叶轮、密封和电机，关注流量、扬程、泄漏、NVH 和寿命。",
+      "materials": [
+        "铝合金",
+        "工程塑料",
+        "陶瓷",
+        "橡胶"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8413-70"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CLEANLINESS",
+        "NVH",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "冷却液泵",
+        "水泵",
+        "coolant pump",
+        "water pump",
+        "Kühlmittelpumpe",
+        "bomba de refrigerante"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-058",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-01",
+      "name_zh": "燃油箱",
+      "name_en": "Fuel tank",
+      "term_id": "TRM-PD-058",
+      "aliases": [
+        "fuel tank",
+        "Kraftstofftank"
+      ],
+      "description_zh": "储存燃油并满足蒸发排放、碰撞安全、加注和液位测量要求，常见塑料吹塑或钢制焊接结构。",
+      "materials": [
+        "HDPE",
+        "多层塑料",
+        "钢"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-WELD",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-99"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "EVAP",
+        "CRASH",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "燃油箱",
+        "油箱",
+        "fuel tank",
+        "Kraftstofftank",
+        "réservoir de carburant",
+        "depósito de combustible"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-059",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-01",
+      "name_zh": "燃油泵",
+      "name_en": "Fuel pump",
+      "term_id": null,
+      "aliases": [
+        "fuel pump",
+        "Kraftstoffpumpe"
+      ],
+      "description_zh": "将燃油从油箱输送到发动机，包含电动泵、泵芯、滤网、压力调节和液位传感器。",
+      "materials": [
+        "钢",
+        "工程塑料",
+        "铜",
+        "橡胶"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-INJECT",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8413-30"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CLEANLINESS",
+        "EMC",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "燃油泵",
+        "汽油泵",
+        "fuel pump",
+        "Kraftstoffpumpe",
+        "pompe à carburant",
+        "bomba de combustible"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-060",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-02",
+      "name_zh": "空气滤清器",
+      "name_en": "Air filter",
+      "term_id": "TRM-PD-060",
+      "aliases": [
+        "air filter",
+        "Luftfilter"
+      ],
+      "description_zh": "过滤发动机进气中的颗粒，关注过滤效率、压降、容尘量、密封和壳体匹配。",
+      "materials": [
+        "滤纸",
+        "无纺布",
+        "聚氨酯",
+        "塑料"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-INJECT"
+      ],
+      "hs_ids": [
+        "HS-8421-31"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B08",
+        "B09"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FILTRATION",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "空气滤清器",
+        "空滤",
+        "air filter",
+        "Luftfilter",
+        "filtre à air",
+        "filtro de aire"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-061",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-02",
+      "name_zh": "机油滤清器",
+      "name_en": "Oil filter",
+      "term_id": null,
+      "aliases": [
+        "oil filter",
+        "Ölfilter"
+      ],
+      "description_zh": "过滤发动机润滑油中的颗粒和杂质，关注过滤精度、旁通阀、耐压、密封和寿命。",
+      "materials": [
+        "滤纸",
+        "钢",
+        "橡胶",
+        "塑料"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8421-23"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B08",
+        "B09"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FILTRATION",
+        "PRESSURE_TEST"
+      ],
+      "keywords": [
+        "机油滤清器",
+        "机滤",
+        "oil filter",
+        "Ölfilter",
+        "filtre à huile",
+        "filtro de aceite"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-062",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-02",
+      "name_zh": "排气歧管",
+      "name_en": "Exhaust manifold",
+      "term_id": "TRM-PD-062",
+      "aliases": [
+        "exhaust manifold",
+        "Abgaskrümmer"
+      ],
+      "description_zh": "汇集各缸排气并导入涡轮/催化器，承受高温热疲劳，常见铸铁、不锈钢焊接或铸造不锈钢。",
+      "materials": [
+        "铸铁",
+        "不锈钢",
+        "耐热合金"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-WELD",
+        "PROC-MACH"
+      ],
+      "hs_ids": [
+        "HS-8708-92"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "THERMAL_FATIGUE",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "排气歧管",
+        "exhaust manifold",
+        "Abgaskrümmer",
+        "collecteur d'échappement",
+        "colector de escape"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-063",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-02",
+      "name_zh": "催化转化器",
+      "name_en": "Catalytic converter",
+      "term_id": "TRM-PD-063",
+      "aliases": [
+        "catalyst",
+        "Katalysator"
+      ],
+      "description_zh": "通过贵金属涂层催化转化 CO/HC/NOx，关注背压、转化效率、耐热、封装和贵金属含量。",
+      "materials": [
+        "陶瓷载体",
+        "贵金属",
+        "不锈钢",
+        "膨胀垫"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-WELD",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-92"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "EMISSIONS",
+        "TRACEABILITY",
+        "HOMOLOGATION"
+      ],
+      "keywords": [
+        "催化转化器",
+        "三元催化",
+        "catalytic converter",
+        "catalyst",
+        "Katalysator",
+        "catalizador"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-064",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-02",
+      "name_zh": "消声器",
+      "name_en": "Muffler",
+      "term_id": null,
+      "aliases": [
+        "silencer",
+        "Schalldämpfer"
+      ],
+      "description_zh": "通过抗性/阻性消声降低排气噪声，关注声学、背压、耐热、腐蚀和冷凝水排水。",
+      "materials": [
+        "不锈钢",
+        "铝化钢",
+        "陶瓷纤维"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-WELD",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-92"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_15",
+        "NVH",
+        "CORROSION"
+      ],
+      "keywords": [
+        "消声器",
+        "排气消声器",
+        "muffler",
+        "silencer",
+        "Schalldämpfer",
+        "silenciador"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-065",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-03",
+      "name_zh": "垫片",
+      "name_en": "Gasket",
+      "term_id": null,
+      "aliases": [
+        "gasket",
+        "Dichtung"
+      ],
+      "description_zh": "在法兰/接合面之间实现静态密封，材料包括无石棉、金属、橡胶和复合材料，关注压缩回弹和耐介质。",
+      "materials": [
+        "无石棉纤维",
+        "金属",
+        "橡胶",
+        "石墨"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8484-10",
+        "HS-4016-93"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "SEALING",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "垫片",
+        "密封垫",
+        "gasket",
+        "Dichtung",
+        "joint",
+        "junta"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-066",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-03",
+      "name_zh": "密封件",
+      "name_en": "Seal",
+      "term_id": null,
+      "aliases": [
+        "oil seal",
+        "O-ring",
+        "Dichtring"
+      ],
+      "description_zh": "油封、O 形圈、唇形密封等，防止液体/气体泄漏和污染物进入，关注材料相容性、压缩永久变形和摩擦。",
+      "materials": [
+        "NBR",
+        "FKM",
+        "EPDM",
+        "PTFE",
+        "硅胶"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-4016-93",
+        "HS-3926-90"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_23",
+        "SEALING",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "密封件",
+        "油封",
+        "O型圈",
+        "seal",
+        "oil seal",
+        "O-ring",
+        "Dichtring",
+        "junta tórica"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-067",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-03",
+      "name_zh": "软管",
+      "name_en": "Hose",
+      "term_id": null,
+      "aliases": [
+        "rubber hose",
+        "Schlauch"
+      ],
+      "description_zh": "输送冷却液、燃油、机油、空气或制冷剂，关注耐压、耐温、耐介质、脉冲和接头密封。",
+      "materials": [
+        "EPDM",
+        "NBR",
+        "硅胶",
+        "PA",
+        "纤维增强层"
+      ],
+      "process_ids": [
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-4009-12",
+        "HS-3917-32"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "PRESSURE_TEST",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "软管",
+        "胶管",
+        "hose",
+        "rubber hose",
+        "Schlauch",
+        "manguera"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-068",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-01",
+      "name_zh": "紧固件",
+      "name_en": "Fastener",
+      "term_id": "TRM-PD-068",
+      "aliases": [
+        "bolt",
+        "nut",
+        "screw",
+        "Befestigungselement"
+      ],
+      "description_zh": "螺栓、螺母、螺钉、卡扣等连接件，关注强度等级、螺纹精度、摩擦系数、防松、防腐和装配扭矩。",
+      "materials": [
+        "碳钢",
+        "合金钢",
+        "不锈钢",
+        "工程塑料"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-HEAT",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-7318-15",
+        "HS-7318-16"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_9",
+        "CQI_11",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "紧固件",
+        "螺栓",
+        "螺母",
+        "fastener",
+        "bolt",
+        "nut",
+        "Befestigungselement",
+        "sujetador"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-069",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-01",
+      "name_zh": "轴承",
+      "name_en": "Bearing",
+      "term_id": "TRM-PD-069",
+      "aliases": [
+        "ball bearing",
+        "roller bearing",
+        "Wälzlager"
+      ],
+      "description_zh": "支撑旋转轴并降低摩擦，包含球轴承、滚子轴承、轴承单元和保持架，关注游隙、噪声、寿命和润滑。",
+      "materials": [
+        "轴承钢",
+        "陶瓷",
+        "黄铜",
+        "工程塑料"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-HEAT",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8482-10",
+        "HS-8482-20",
+        "HS-8482-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_9",
+        "NVH",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "轴承",
+        "滚珠轴承",
+        "bearing",
+        "ball bearing",
+        "Wälzlager",
+        "rodamiento"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-070",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-02",
+      "name_zh": "铸件",
+      "name_en": "Casting",
+      "term_id": "TRM-PD-070",
+      "aliases": [
+        "cast part",
+        "Gussteil"
+      ],
+      "description_zh": "通过砂型、压铸、重力或低压铸造获得的近净成形件，关注材质、致密度、尺寸、表面和内部缺陷。",
+      "materials": [
+        "铸铁",
+        "铝合金",
+        "镁合金",
+        "铸钢"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-HEAT",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-99",
+        "HS-7325-99",
+        "HS-7616-99"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_27",
+        "XRAY_CT",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "铸件",
+        "压铸件",
+        "casting",
+        "cast part",
+        "Gussteil",
+        "pieza fundida"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-071",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-02",
+      "name_zh": "锻件",
+      "name_en": "Forging",
+      "term_id": "TRM-PD-071",
+      "aliases": [
+        "forged part",
+        "Schmiedeteil"
+      ],
+      "description_zh": "通过模锻/自由锻获得的高强度近净成形件，关注流线、折叠、过热、尺寸和热处理。",
+      "materials": [
+        "合金钢",
+        "铝合金",
+        "钛合金"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-HEAT",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-8708-99",
+        "HS-7326-90"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_9",
+        "NDT",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "锻件",
+        "模锻件",
+        "forging",
+        "forged part",
+        "Schmiedeteil",
+        "pieza forjada"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-072",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-02",
+      "name_zh": "机加工件",
+      "name_en": "Machined part",
+      "term_id": "TRM-PD-072",
+      "aliases": [
+        "CNC part",
+        "Zerspanungsteil"
+      ],
+      "description_zh": "按图进行车、铣、钻、磨、珩磨等切削加工，关注尺寸公差、形位公差、表面粗糙度、毛刺和清洁度。",
+      "materials": [
+        "钢",
+        "铝合金",
+        "铸铁",
+        "铜合金"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-HEAT",
+        "PROC-SURF",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-99",
+        "HS-7326-90"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CMM",
+        "CLEANLINESS",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "机加工件",
+        "CNC加工",
+        "machined part",
+        "CNC part",
+        "Zerspanungsteil",
+        "pieza mecanizada"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-073",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-03",
+      "name_zh": "冲压模具",
+      "name_en": "Stamping die",
+      "term_id": null,
+      "aliases": [
+        "press tool",
+        "Stanzwerkzeug"
+      ],
+      "description_zh": "用于落料、拉延、修边、冲孔和成形的工装，关注型面精度、间隙、材料、热处理、寿命和调试。",
+      "materials": [
+        "模具钢",
+        "硬质合金",
+        "铸铁"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-HEAT",
+        "PROC-SURF",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8207-30"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CMM",
+        "DIMENSIONAL",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "冲压模具",
+        "冲模",
+        "stamping die",
+        "press tool",
+        "Stanzwerkzeug",
+        "matriz de estampado"
+      ],
+      "oe_relevance": "medium",
+      "aftermarket_relevance": "low",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-074",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-03",
+      "name_zh": "注塑件",
+      "name_en": "Plastic molding",
+      "term_id": "TRM-PD-074",
+      "aliases": [
+        "injection molded part",
+        "Spritzgussteil"
+      ],
+      "description_zh": "通过注塑成形的塑料件，关注材料、收缩、翘曲、熔接线、缩痕、尺寸和外观。",
+      "materials": [
+        "PP",
+        "ABS",
+        "PA",
+        "PC/ABS",
+        "PBT"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-3926-90",
+        "HS-8708-29"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_23",
+        "DIMENSIONAL",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "注塑件",
+        "塑料件",
+        "plastic molding",
+        "injection molded part",
+        "Spritzgussteil",
+        "pieza de plástico"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "medium",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-075",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-03",
+      "name_zh": "橡胶模压件",
+      "name_en": "Rubber molding",
+      "term_id": null,
+      "aliases": [
+        "rubber part",
+        "GummiFormteil"
+      ],
+      "description_zh": "通过模压/注射成形的橡胶件，如衬套、防尘罩、密封圈，关注配方、硫化、压缩永久变形和耐老化。",
+      "materials": [
+        "NBR",
+        "EPDM",
+        "FKM",
+        "硅胶",
+        "天然橡胶"
+      ],
+      "process_ids": [
+        "PROC-INJECT",
+        "PROC-ASSY",
+        "PROC-SURF"
+      ],
+      "hs_ids": [
+        "HS-4016-93"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_23",
+        "MATERIAL",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "橡胶件",
+        "橡胶模压件",
+        "rubber molding",
+        "rubber part",
+        "GummiFormteil",
+        "pieza de goma"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-076",
+      "system_id": "SYS-09",
+      "category_id": "CAT-09-01",
+      "name_zh": "售后制动套件",
+      "name_en": "Aftermarket brake kit",
+      "term_id": "TRM-PD-076",
+      "aliases": [
+        "brake kit",
+        "Bremsen-Kit"
+      ],
+      "description_zh": "面向独立售后市场的制动盘+片+附件组合，关注车型覆盖、品质分级、包装、目录和法规。",
+      "materials": [
+        "铸铁",
+        "摩擦材料",
+        "钢",
+        "橡胶"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-30"
+      ],
+      "buyer_ids": [
+        "B08",
+        "B09",
+        "B10"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "HOMOLOGATION",
+        "TRACEABILITY",
+        "PACKAGING"
+      ],
+      "keywords": [
+        "售后制动套件",
+        "刹车套件",
+        "aftermarket brake kit",
+        "brake kit",
+        "Bremsen-Kit",
+        "kit de frenos"
+      ],
+      "oe_relevance": "low",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-077",
+      "system_id": "SYS-09",
+      "category_id": "CAT-09-01",
+      "name_zh": "售后滤清器",
+      "name_en": "Aftermarket filter",
+      "term_id": null,
+      "aliases": [
+        "aftermarket filter",
+        "Ersatzfilter"
+      ],
+      "description_zh": "面向独立售后的机油、空气、燃油、空调滤清器，关注车型覆盖、过滤效率、寿命、包装和品牌授权。",
+      "materials": [
+        "滤纸",
+        "无纺布",
+        "钢",
+        "橡胶",
+        "塑料"
+      ],
+      "process_ids": [
+        "PROC-STAMP",
+        "PROC-ASSY",
+        "PROC-INJECT"
+      ],
+      "hs_ids": [
+        "HS-8421-23",
+        "HS-8421-31"
+      ],
+      "buyer_ids": [
+        "B08",
+        "B09"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "FILTRATION",
+        "TRACEABILITY",
+        "PACKAGING"
+      ],
+      "keywords": [
+        "售后滤清器",
+        "滤清器",
+        "aftermarket filter",
+        "Ersatzfilter",
+        "filtro de posventa"
+      ],
+      "oe_relevance": "low",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-078",
+      "system_id": "SYS-09",
+      "category_id": "CAT-09-02",
+      "name_zh": "再制造件",
+      "name_en": "Remanufactured part",
+      "term_id": "TRM-PD-078",
+      "aliases": [
+        "reman part",
+        "wiederaufbereitetes Teil"
+      ],
+      "description_zh": "对旧件进行拆解、清洗、检测、更换易损件、再装配和测试，达到原厂或约定性能，常见发动机、变速器、转向机和制动件。",
+      "materials": [
+        "原核心件",
+        "新易损件",
+        "密封件",
+        "涂层"
+      ],
+      "process_ids": [
+        "PROC-MACH",
+        "PROC-ASSY",
+        "PROC-SURF",
+        "PROC-HEAT"
+      ],
+      "hs_ids": [
+        "HS-8708-30",
+        "HS-8708-40",
+        "HS-8708-94",
+        "HS-8708-99"
+      ],
+      "buyer_ids": [
+        "B08",
+        "B09",
+        "B10"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CORE_TRACEABILITY",
+        "EOL_TEST",
+        "WARRANTY"
+      ],
+      "keywords": [
+        "再制造件",
+        "再制造",
+        "remanufactured part",
+        "reman part",
+        "wiederaufbereitetes Teil",
+        "pieza remanufacturada"
+      ],
+      "oe_relevance": "low",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-079",
+      "system_id": "SYS-10",
+      "category_id": "CAT-10-01",
+      "name_zh": "商用车制动器",
+      "name_en": "Commercial vehicle brake",
+      "term_id": null,
+      "aliases": [
+        "CV brake",
+        "Nutzfahrzeugbremse"
+      ],
+      "description_zh": "重卡/客车用气压盘式或鼓式制动器，关注制动力矩、热容量、磨损、气密性和法规。",
+      "materials": [
+        "铸铁",
+        "钢",
+        "摩擦材料",
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-30"
+      ],
+      "buyer_ids": [
+        "B02",
+        "B04",
+        "B08"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "HOMOLOGATION",
+        "CQI_27",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "商用车制动器",
+        "卡车制动器",
+        "commercial vehicle brake",
+        "CV brake",
+        "Nutzfahrzeugbremse",
+        "freno de vehículo comercial"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-080",
+      "system_id": "SYS-10",
+      "category_id": "CAT-10-01",
+      "name_zh": "商用车车桥",
+      "name_en": "Commercial vehicle axle",
+      "term_id": null,
+      "aliases": [
+        "CV axle",
+        "Nutzfahrzeugachse"
+      ],
+      "description_zh": "重卡/客车用驱动桥、转向桥或挂车桥，包含桥壳、主减、轮端和制动接口，关注载荷、疲劳和齿轮噪声。",
+      "materials": [
+        "铸钢",
+        "锻钢",
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-CAST",
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8708-50"
+      ],
+      "buyer_ids": [
+        "B02",
+        "B04",
+        "B12"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "CQI_9",
+        "FATIGUE",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "商用车车桥",
+        "卡车车桥",
+        "commercial vehicle axle",
+        "CV axle",
+        "Nutzfahrzeugachse",
+        "eje de vehículo comercial"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    },
+    {
+      "id": "P-081",
+      "system_id": "SYS-10",
+      "category_id": "CAT-10-02",
+      "name_zh": "挂车车轴",
+      "name_en": "Trailer axle",
+      "term_id": null,
+      "aliases": [
+        "trailer axle",
+        "Anhängerachse"
+      ],
+      "description_zh": "挂车承载和制动接口，包含轴梁、轮端、制动器和悬架连接，关注载荷、疲劳、制动匹配和法规。",
+      "materials": [
+        "锻钢",
+        "铸钢",
+        "铝合金"
+      ],
+      "process_ids": [
+        "PROC-FORGE",
+        "PROC-MACH",
+        "PROC-WELD",
+        "PROC-ASSY"
+      ],
+      "hs_ids": [
+        "HS-8716-90"
+      ],
+      "buyer_ids": [
+        "B13",
+        "B04"
+      ],
+      "quality_flags": [
+        "IATF",
+        "PPAP",
+        "HOMOLOGATION",
+        "FATIGUE",
+        "TRACEABILITY"
+      ],
+      "keywords": [
+        "挂车车轴",
+        "拖车轴",
+        "trailer axle",
+        "Anhängerachse",
+        "eje de remolque"
+      ],
+      "oe_relevance": "high",
+      "aftermarket_relevance": "high",
+      "lifecycle_stage": "serial_supply",
+      "notes": ""
+    }
+  ],
+  "stats": {
+    "systems": 10,
+    "categories": 29,
+    "products": 85,
+    "products_with_glossary_term": 46
+  },
+  "term_coverage_note": "Products without a multilingual term link keep zh/en names and use the glossary for core industry terms."
+}

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "globallead-scoring"
+version = "1.0.0"
+description = "Standalone explainable customer scoring engine for industrial and automotive parts exporters"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "jsonschema>=4.20"]
+
+[project.scripts]
+globallead = "globallead.cli:main"
+
+[tool.setuptools]
+packages = ["globallead"]
+
+[tool.setuptools.package-data]
+globallead = ["knowledge/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

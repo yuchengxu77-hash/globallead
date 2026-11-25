@@ -1,0 +1,2017 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "framework": {
+    "current_edition": "HS 2022",
+    "current_since": "2022-01-01",
+    "next_edition": "HS 2028",
+    "next_edition_note": "HS 2028 amendments have been adopted and are expected to apply from 1 January 2028; HS 2022 remains in force until then. Revalidate all codes before 2028.",
+    "legal_basis": "General Rules for the Interpretation (GRI), Section/Chapter Notes and the heading texts. Product names, marketing categories and industry slang are not legal classification criteria."
+  },
+  "disclaimer": "本文件中的 HS 编码仅为候选映射和筛查起点，不构成正式报关、预归类或法律意见。最终编码取决于产品的实际材料、结构、功能、用途、加工程度、包装和进口国税则；应由进口商/报关行向主管海关申请预归类、BTI 或 Advance Ruling 后确定。",
+  "candidates": [
+    {
+      "id": "HS-8409-91",
+      "code": "8409-91",
+      "code_display": "8409.91",
+      "description_zh": "专用于或主要用于点燃式内燃机的零件",
+      "description_en": "Parts suitable for use solely or principally with spark-ignition internal combustion piston engines",
+      "product_ids": [
+        "P-001",
+        "P-002",
+        "P-003",
+        "P-004",
+        "P-005",
+        "P-007"
+      ],
+      "applicable_when": "零件按功能/结构专用于或主要用于 8407 点燃式发动机（汽油机），如缸体、缸盖、曲轴、连杆、活塞、喷油器本体。",
+      "not_applicable_when": "通用机械零件、电动机零件、柴油机专用件、未构成发动机零件特征的毛坯。",
+      "key_factors": [
+        "发动机类型（点燃式）",
+        "零件是否专用于发动机",
+        "是否已具备零件基本特征",
+        "材料"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC",
+        "SRC-USITC-HTS"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8409-99",
+      "code": "8409-99",
+      "code_display": "8409.99",
+      "description_zh": "其他内燃机零件（含压燃式）",
+      "description_en": "Other parts suitable for use solely or principally with internal combustion piston engines",
+      "product_ids": [
+        "P-001",
+        "P-002",
+        "P-003",
+        "P-004",
+        "P-005",
+        "P-007"
+      ],
+      "applicable_when": "零件专用于或主要用于 8408 压燃式发动机（柴油机）或其他内燃机，且未归入 8409.91。",
+      "not_applicable_when": "点燃式发动机专用件（归 8409.91）、通用零件、电气件。",
+      "key_factors": [
+        "发动机类型（压燃式/其他）",
+        "专用性",
+        "是否在其他品目列名"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8413-30",
+      "code": "8413-30",
+      "code_display": "8413.30",
+      "description_zh": "内燃机用燃油泵、润滑油泵或冷却液泵",
+      "description_en": "Fuel, lubricating or cooling medium pumps for internal combustion piston engines",
+      "product_ids": [
+        "P-059"
+      ],
+      "applicable_when": "泵为内燃机配套的燃油泵、机油泵或冷却液泵，且未构成 8413.70 离心泵等更具体品目。",
+      "not_applicable_when": "独立于发动机的通用工业泵、电动燃油泵总成若按车辆零件分类、非内燃机专用泵。",
+      "key_factors": [
+        "泵的类型",
+        "是否内燃机专用",
+        "驱动方式",
+        "是否带计量/控制功能"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8413-70",
+      "code": "8413-70",
+      "code_display": "8413.70",
+      "description_zh": "离心泵（其他）",
+      "description_en": "Centrifugal pumps, other",
+      "product_ids": [
+        "P-057"
+      ],
+      "applicable_when": "冷却液泵为离心式且不专用于内燃机，或按泵本身特征归类。",
+      "not_applicable_when": "内燃机专用泵（8413.30）、手持泵、计量泵。",
+      "key_factors": [
+        "泵结构（离心式）",
+        "用途",
+        "流量/扬程",
+        "是否带电机"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8414-30",
+      "code": "8414-30",
+      "code_display": "8414.30",
+      "description_zh": "制冷设备用压缩机",
+      "description_en": "Compressors used in refrigerating equipment",
+      "product_ids": [
+        "P-055"
+      ],
+      "applicable_when": "汽车空调压缩机按制冷设备压缩机归类，即使专为车辆设计。",
+      "not_applicable_when": "空气压缩机（8414.80）、涡轮增压器（8414.80）、非制冷用途压缩机。",
+      "key_factors": [
+        "制冷用途",
+        "压缩机类型（活塞/涡旋/电动）",
+        "是否带离合器",
+        "制冷剂"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8414-80",
+      "code": "8414-80",
+      "code_display": "8414.80",
+      "description_zh": "其他空气泵、真空泵、压缩机、风机及涡轮增压器",
+      "description_en": "Other air or vacuum pumps, air or other gas compressors, fans and turbochargers",
+      "product_ids": [
+        "P-006"
+      ],
+      "applicable_when": "涡轮增压器、空气压缩机、冷却风扇等按功能归入 8414.80；涡轮增压器通常作为空气压缩机的一种。",
+      "not_applicable_when": "制冷压缩机（8414.30）、车辆专用风扇若按 8414.59 等更具体子目、发动机零件。",
+      "key_factors": [
+        "是否为涡轮增压器/空气压缩机",
+        "驱动方式",
+        "是否专用于车辆",
+        "流量/压力"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8415-20",
+      "code": "8415-20",
+      "code_display": "8415.20",
+      "description_zh": "机动车用空调器",
+      "description_en": "Air conditioning machines of a kind used for persons, in motor vehicles",
+      "product_ids": [
+        "P-054"
+      ],
+      "applicable_when": "完整机动车空调总成（含蒸发器、鼓风机、控制），按 8415.20 归类。",
+      "not_applicable_when": "仅空调零件（8415.90）、独立压缩机（8414.30）、非车辆用空调。",
+      "key_factors": [
+        "是否完整空调机组",
+        "车辆用途",
+        "是否含制冷循环",
+        "电压/驱动"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8419-50",
+      "code": "8419-50",
+      "code_display": "8419.50",
+      "description_zh": "热交换装置",
+      "description_en": "Heat exchange units",
+      "product_ids": [
+        "P-056"
+      ],
+      "applicable_when": "电池冷却板作为独立热交换器，且未构成车辆零件特征时，可考虑 8419.50。",
+      "not_applicable_when": "已明显构成电池包/车辆专用零件（可能归 8708.99 或 8507.90）、家用换热器。",
+      "key_factors": [
+        "是否独立热交换器",
+        "是否专用于车辆",
+        "结构与接口",
+        "是否含流道/钎焊"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "电池冷却板是典型争点，建议按实际结构与用途做预归类。"
+    },
+    {
+      "id": "HS-8421-23",
+      "code": "8421-23",
+      "code_display": "8421.23",
+      "description_zh": "内燃机用机油或燃油滤清器",
+      "description_en": "Oil or petrol-filters for internal combustion engines",
+      "product_ids": [
+        "P-061",
+        "P-077"
+      ],
+      "applicable_when": "机油滤清器、燃油滤清器为内燃机配套，按 8421.23 归类。",
+      "not_applicable_when": "空气滤清器（8421.31）、液压油滤清器、非内燃机用滤清器。",
+      "key_factors": [
+        "过滤介质（机油/燃油）",
+        "是否内燃机专用",
+        "壳体/滤芯结构"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8421-31",
+      "code": "8421-31",
+      "code_display": "8421.31",
+      "description_zh": "内燃机用进气空气滤清器",
+      "description_en": "Intake air filters for internal combustion engines",
+      "product_ids": [
+        "P-060",
+        "P-077"
+      ],
+      "applicable_when": "空气滤清器为内燃机进气过滤，按 8421.31 归类。",
+      "not_applicable_when": "空调滤清器（可能归 8421.39）、工业除尘、非内燃机用空气过滤。",
+      "key_factors": [
+        "是否进气过滤",
+        "是否内燃机专用",
+        "滤芯/总成"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8482-10",
+      "code": "8482-10",
+      "code_display": "8482.10",
+      "description_zh": "球轴承",
+      "description_en": "Ball bearings",
+      "product_ids": [
+        "P-069",
+        "P-024"
+      ],
+      "applicable_when": "球轴承作为轴承本身归类；轮毂轴承单元若已集成法兰/传感器，可能按 8708.70 归类。",
+      "not_applicable_when": "轮毂单元总成（8708.70）、滑动轴承、轴承零件。",
+      "key_factors": [
+        "轴承类型（球）",
+        "是否集成轮毂/法兰",
+        "是否车辆专用"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8482-20",
+      "code": "8482-20",
+      "code_display": "8482.20",
+      "description_zh": "锥形滚子轴承",
+      "description_en": "Tapered roller bearings, including cone and tapered roller assemblies",
+      "product_ids": [
+        "P-069"
+      ],
+      "applicable_when": "锥形滚子轴承作为轴承本身归类，常用于轮毂/车桥。",
+      "not_applicable_when": "轮毂单元总成（8708.70）、其他类型轴承。",
+      "key_factors": [
+        "轴承类型（锥形滚子）",
+        "是否带法兰/传感器",
+        "尺寸"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8482-99",
+      "code": "8482-99",
+      "code_display": "8482.99",
+      "description_zh": "轴承零件",
+      "description_en": "Other parts of ball or roller bearings",
+      "product_ids": [
+        "P-069"
+      ],
+      "applicable_when": "滚珠、滚子、保持架、套圈等轴承零件，且未构成完整轴承。",
+      "not_applicable_when": "完整轴承（8482.10-50）、车辆轮毂单元（8708.70）。",
+      "key_factors": [
+        "是否为轴承零件",
+        "是否完整轴承",
+        "材料"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8483-10",
+      "code": "8483-10",
+      "code_display": "8483.10",
+      "description_zh": "传动轴及曲柄",
+      "description_en": "Transmission shafts (including cam shafts and crank shafts) and cranks",
+      "product_ids": [
+        "P-010"
+      ],
+      "applicable_when": "通用机械传动轴、曲轴、凸轮轴，且不构成车辆专用零件时归 8483.10。",
+      "not_applicable_when": "车辆用传动轴（8708.50）、发动机曲轴（8409.91/99）。",
+      "key_factors": [
+        "是否车辆专用",
+        "是否发动机零件",
+        "是否带万向节/接头"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8483-40",
+      "code": "8483-40",
+      "code_display": "8483.40",
+      "description_zh": "齿轮箱及其他变速装置",
+      "description_en": "Gear boxes and other speed changers",
+      "product_ids": [
+        "P-009"
+      ],
+      "applicable_when": "通用工业齿轮箱/减速机，且不构成车辆变速器时归 8483.40。",
+      "not_applicable_when": "车辆变速器（8708.40）、车辆齿轮（8708.40）。",
+      "key_factors": [
+        "是否车辆变速器",
+        "用途",
+        "是否含离合器/差速器"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8484-10",
+      "code": "8484-10",
+      "code_display": "8484.10",
+      "description_zh": "金属片与其他材料组合的垫片",
+      "description_en": "Gaskets and similar joints of metal sheeting combined with other material or of two or more layers of metal",
+      "product_ids": [
+        "P-065"
+      ],
+      "applicable_when": "金属+非金属复合垫片、多层金属垫片，按 8484.10 归类。",
+      "not_applicable_when": "纯橡胶/塑料垫片（4016/3926）、机械密封（8484.20）。",
+      "key_factors": [
+        "结构（金属复合/多层）",
+        "材料",
+        "是否机械密封"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8484-90",
+      "code": "8484-90",
+      "code_display": "8484.90",
+      "description_zh": "其他垫片及类似接头",
+      "description_en": "Other gaskets and similar joints",
+      "product_ids": [
+        "P-065"
+      ],
+      "applicable_when": "非金属复合/其他材料垫片，未归入 8484.10 或 8484.20。",
+      "not_applicable_when": "金属复合垫片（8484.10）、机械密封（8484.20）、纯橡胶垫片（4016.93）。",
+      "key_factors": [
+        "材料",
+        "结构",
+        "是否机械密封"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8501-32",
+      "code": "8501-32",
+      "code_display": "8501.32",
+      "description_zh": "直流电动机/发电机，输出 750W-75kW",
+      "description_en": "DC motors and generators, output >750 W but <=75 kW",
+      "product_ids": [
+        "P-012"
+      ],
+      "applicable_when": "驱动电机为直流电机且功率在 750W-75kW 区间时考虑 8501.32。",
+      "not_applicable_when": "交流电机（8501.53）、车辆专用电机总成若按 8708.99、功率超出范围。",
+      "key_factors": [
+        "电机类型（DC/AC）",
+        "输出功率",
+        "是否车辆专用",
+        "是否含减速器/逆变器"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "电动车驱动电机常按 8501 归类，但‘车辆专用零件’与‘电机’存在争点，需预归类。"
+    },
+    {
+      "id": "HS-8501-53",
+      "code": "8501-53",
+      "code_display": "8501.53",
+      "description_zh": "交流多相电动机，输出超过 75kW",
+      "description_en": "AC multi-phase motors, output >75 kW",
+      "product_ids": [
+        "P-012"
+      ],
+      "applicable_when": "驱动电机为交流多相电机且输出 >75kW 时考虑 8501.53。",
+      "not_applicable_when": "直流电机（8501.32）、小功率电机、完整电驱动桥（可能 8708.99）。",
+      "key_factors": [
+        "电机类型（AC 多相）",
+        "输出功率",
+        "是否集成逆变器/减速器"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "与 8501.32 类似，需结合电机结构、功率和车辆专用性判断。"
+    },
+    {
+      "id": "HS-8504-40",
+      "code": "8504-40",
+      "code_display": "8504.40",
+      "description_zh": "静止式变流器",
+      "description_en": "Static converters",
+      "product_ids": [
+        "P-016",
+        "P-017",
+        "P-018"
+      ],
+      "applicable_when": "逆变器、车载充电机、DC-DC 转换器等静止式变流器，按 8504.40 归类。",
+      "not_applicable_when": "旋转式变流机（8502）、变压器（8504.31-39）、车辆控制模块（8537.10）。",
+      "key_factors": [
+        "是否为静止式变流器",
+        "功率/电压",
+        "是否与电机/电池集成",
+        "是否车辆专用"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8507-10",
+      "code": "8507-10",
+      "code_display": "8507.10",
+      "description_zh": "铅酸启动电池",
+      "description_en": "Lead-acid electric accumulators of a kind used for starting piston engines",
+      "product_ids": [],
+      "applicable_when": "用于启动内燃机的铅酸蓄电池，按 8507.10 归类。",
+      "not_applicable_when": "锂离子电池（8507.60）、其他铅酸电池（8507.20）、电池零件（8507.90）。",
+      "key_factors": [
+        "电化学体系（铅酸）",
+        "用途（启动）",
+        "电压/容量"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "参考映射；当前产品库未单列铅酸启动电池。"
+    },
+    {
+      "id": "HS-8507-60",
+      "code": "8507-60",
+      "code_display": "8507.60",
+      "description_zh": "锂离子蓄电池",
+      "description_en": "Lithium-ion electric accumulators",
+      "product_ids": [
+        "P-013"
+      ],
+      "applicable_when": "锂离子电芯、模组、电池包，按 8507.60 归类；具体取决于是否构成完整蓄电池。",
+      "not_applicable_when": "铅酸电池（8507.10/20）、镍氢电池（8507.50）、电池零件/壳体（8507.90）。",
+      "key_factors": [
+        "电化学体系（锂离子）",
+        "电芯/模组/包",
+        "能量密度",
+        "是否含 BMS/热管理"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "电池包与电芯通常同属 8507.60，但各国 10 位 line 和电池法规可能不同。"
+    },
+    {
+      "id": "HS-8507-90",
+      "code": "8507-90",
+      "code_display": "8507.90",
+      "description_zh": "蓄电池零件",
+      "description_en": "Parts of electric accumulators",
+      "product_ids": [
+        "P-014"
+      ],
+      "applicable_when": "电池壳体、盖板、端子、隔板等专用于蓄电池的零件，且未构成完整电池。",
+      "not_applicable_when": "完整电芯/模组/包（8507.60）、车辆结构件（8708.99）。",
+      "key_factors": [
+        "是否为蓄电池专用零件",
+        "是否构成完整电池",
+        "材料/结构"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8511-10",
+      "code": "8511-10",
+      "code_display": "8511.10",
+      "description_zh": "火花塞",
+      "description_en": "Spark plugs",
+      "product_ids": [
+        "P-082"
+      ],
+      "applicable_when": "点燃式发动机用火花塞，按 8511.10 归类。",
+      "not_applicable_when": "电热塞（8511.80）、点火线圈（8511.30/8504.50）。",
+      "key_factors": [
+        "是否为火花塞",
+        "发动机类型",
+        "结构"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8511-40",
+      "code": "8511-40",
+      "code_display": "8511.40",
+      "description_zh": "起动电机",
+      "description_en": "Starter motors and dual-purpose starters",
+      "product_ids": [
+        "P-083"
+      ],
+      "applicable_when": "内燃机起动电机及起动/发电一体机，按 8511.40 归类。",
+      "not_applicable_when": "发电机（8511.50）、车辆其他电机（8501）。",
+      "key_factors": [
+        "是否为起动电机",
+        "是否起动/发电一体",
+        "电压/功率"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8511-50",
+      "code": "8511-50",
+      "code_display": "8511.50",
+      "description_zh": "其他发电机",
+      "description_en": "Other generators",
+      "product_ids": [
+        "P-084"
+      ],
+      "applicable_when": "内燃机用交流发电机/直流发电机，按 8511.50 归类。",
+      "not_applicable_when": "起动电机（8511.40）、发电机组（8502）、车辆驱动电机（8501）。",
+      "key_factors": [
+        "是否为内燃机发电机",
+        "电压/功率",
+        "是否与起动机一体"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8512-20",
+      "code": "8512-20",
+      "code_display": "8512.20",
+      "description_zh": "其他照明或视觉信号装置",
+      "description_en": "Other lighting or visual signalling equipment",
+      "product_ids": [
+        "P-036"
+      ],
+      "applicable_when": "车辆前大灯、尾灯、雾灯、信号灯等，按 8512.20 归类。",
+      "not_applicable_when": "自行车灯具（8512.10）、灯泡/灯管（8539）、LED 元件（8541）、灯具零件（8512.90）。",
+      "key_factors": [
+        "是否为完整灯具",
+        "车辆用途",
+        "光源类型",
+        "是否含电子控制"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8512-40",
+      "code": "8512-40",
+      "code_display": "8512.40",
+      "description_zh": "挡风玻璃刮水器、除霜器、除雾器",
+      "description_en": "Windscreen wipers, defrosters and demisters",
+      "product_ids": [],
+      "applicable_when": "雨刮器总成、除霜/除雾装置，按 8512.40 归类。",
+      "not_applicable_when": "雨刮电机（8501）、雨刮片（8512.90）、玻璃（7007）。",
+      "key_factors": [
+        "是否为刮水/除霜装置",
+        "是否完整总成",
+        "车辆用途"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "参考映射；当前产品库未单列雨刮器总成。"
+    },
+    {
+      "id": "HS-8512-90",
+      "code": "8512-90",
+      "code_display": "8512.90",
+      "description_zh": "照明/信号/刮水器零件",
+      "description_en": "Parts of lighting or signalling equipment, windscreen wipers, defrosters or demisters",
+      "product_ids": [
+        "P-036"
+      ],
+      "applicable_when": "车灯壳体、配光镜、雨刮臂/片等专用零件，且未构成完整装置。",
+      "not_applicable_when": "完整灯具（8512.20）、灯泡（8539）、通用塑料件（3926）。",
+      "key_factors": [
+        "是否为专用零件",
+        "是否完整装置",
+        "材料"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8525-89",
+      "code": "8525-89",
+      "code_display": "8525.89",
+      "description_zh": "其他电视摄像机、数字摄像机",
+      "description_en": "Other television cameras, digital cameras and video camera recorders",
+      "product_ids": [
+        "P-051"
+      ],
+      "applicable_when": "车载摄像头模组按摄像机归类，未归入 8525.81/82 等更具体子目时考虑 8525.89。",
+      "not_applicable_when": "倒车雷达（8526.10）、行车记录仪（可能 8525.89）、车辆后视镜（7009）。",
+      "key_factors": [
+        "是否为摄像机",
+        "是否含记录/传输",
+        "分辨率/接口",
+        "车辆专用性"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "车载摄像头可能随整车/模块归类，单独出口时需按功能和结构判断。"
+    },
+    {
+      "id": "HS-8526-10",
+      "code": "8526-10",
+      "code_display": "8526.10",
+      "description_zh": "雷达装置",
+      "description_en": "Radar apparatus",
+      "product_ids": [
+        "P-052"
+      ],
+      "applicable_when": "毫米波雷达、激光雷达（光学雷达可能 8526.10 或 9031.49）等雷达装置，按 8526.10 归类。",
+      "not_applicable_when": "摄像头（8525.89）、超声波传感器（8536.50/9031.80）、无线电导航（8526.91）。",
+      "key_factors": [
+        "是否为雷达",
+        "频段/体制",
+        "是否车辆专用",
+        "是否含数据处理"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8527-91",
+      "code": "8527-91",
+      "code_display": "8527.91",
+      "description_zh": "带录音/放音功能的无线电广播接收机",
+      "description_en": "Radio-broadcast receivers combined with sound recording or reproducing apparatus",
+      "product_ids": [
+        "P-050"
+      ],
+      "applicable_when": "车载信息娱乐主机若以无线电广播接收+录音/放音为主要功能，可考虑 8527.91。",
+      "not_applicable_when": "仅显示/导航（8528.59）、无广播接收的媒体中心、车辆控制模块（8537.10）。",
+      "key_factors": [
+        "是否含无线电广播接收",
+        "是否含录音/放音",
+        "是否含导航/显示",
+        "车辆专用性"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "信息娱乐主机功能复合，归类取决于主要功能；建议提供功能框图做预归类。"
+    },
+    {
+      "id": "HS-8536-50",
+      "code": "8536-50",
+      "code_display": "8536.50",
+      "description_zh": "其他开关",
+      "description_en": "Other switches",
+      "product_ids": [
+        "P-048"
+      ],
+      "applicable_when": "接近开关、限位开关、按钮等，按 8536.50 归类；部分车辆传感器可能归 9031.80。",
+      "not_applicable_when": "继电器（8536.41）、连接器（8536.69）、自动调节仪器（9032）。",
+      "key_factors": [
+        "是否为开关",
+        "动作原理",
+        "电压/电流",
+        "车辆专用性"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8536-69",
+      "code": "8536-69",
+      "code_display": "8536.69",
+      "description_zh": "其他插头、插座、连接器",
+      "description_en": "Other plugs and sockets / connectors",
+      "product_ids": [
+        "P-047"
+      ],
+      "applicable_when": "连接器、插头、插座（电压 ≤1000V），按 8536.69 归类。",
+      "not_applicable_when": "线束总成（8544.30）、光导连接器（8536.70）、高压连接器（8536.69 仍可能适用）。",
+      "key_factors": [
+        "电压",
+        "是否含线缆",
+        "是否光连接",
+        "车辆专用性"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8537-10",
+      "code": "8537-10",
+      "code_display": "8537.10",
+      "description_zh": "电压 ≤1000V 的控制板/盘/台",
+      "description_en": "Boards, panels, consoles, desks, cabinets and other bases for electric control, for a voltage <=1000 V",
+      "product_ids": [
+        "P-049",
+        "P-050"
+      ],
+      "applicable_when": "ECU/控制模块以控制板/盘/台形式呈现，或车身控制器、BMS 主控等，按 8537.10 归类。",
+      "not_applicable_when": "自动调节仪器（9032.89）、静态变流器（8504.40）、仅含元件的 PCB（8534）。",
+      "key_factors": [
+        "是否为控制板/盘/台",
+        "电压",
+        "是否含编程/调节",
+        "车辆专用性"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8544-30",
+      "code": "8544-30",
+      "code_display": "8544.30",
+      "description_zh": "车辆/航空器/船舶用点火线组及其他线束",
+      "description_en": "Ignition wiring sets and other wiring sets of a kind used in vehicles, aircraft or ships",
+      "product_ids": [
+        "P-046"
+      ],
+      "applicable_when": "已制成线束、带端子/连接器的车辆用点火线组或线束，按 8544.30 归类。",
+      "not_applicable_when": "单根绝缘导线（8544.42/49）、不带连接器的线缆、光缆（8544.70）。",
+      "key_factors": [
+        "是否已制成线束",
+        "是否带连接器/端子",
+        "车辆用途",
+        "电压"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8544-42",
+      "code": "8544-42",
+      "code_display": "8544.42",
+      "description_zh": "电压 ≤1000V 的带连接器绝缘导线",
+      "description_en": "Insulated electric conductors for a voltage <=1000 V, fitted with connectors",
+      "product_ids": [
+        "P-046"
+      ],
+      "applicable_when": "单根/多芯绝缘导线，带连接器，电压 ≤1000V，未构成 8544.30 车辆线束时考虑 8544.42。",
+      "not_applicable_when": "车辆线束（8544.30）、电压 >1000V（8544.60）、不带连接器（8544.49）。",
+      "key_factors": [
+        "电压",
+        "是否带连接器",
+        "是否车辆线束",
+        "导体材料"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8544-60",
+      "code": "8544-60",
+      "code_display": "8544.60",
+      "description_zh": "电压 >1000V 的绝缘导线",
+      "description_en": "Insulated electric conductors for a voltage >1000 V",
+      "product_ids": [
+        "P-046"
+      ],
+      "applicable_when": "高压线缆（如 800V 平台）电压 >1000V，按 8544.60 归类；若电压 ≤1000V 则考虑 8544.42/49。",
+      "not_applicable_when": "低压线束（8544.30/42）、光缆（8544.70）、高压连接器单独（8536.69）。",
+      "key_factors": [
+        "额定电压",
+        "是否带连接器",
+        "是否车辆专用",
+        "导体/屏蔽结构"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "800V 平台高压线束的额定电压和结构是关键；不要仅凭‘新能源’判断。"
+    },
+    {
+      "id": "HS-8708-10",
+      "code": "8708-10",
+      "code_display": "8708.10",
+      "description_zh": "保险杠及其零件",
+      "description_en": "Bumpers and parts thereof",
+      "product_ids": [
+        "P-028",
+        "P-033"
+      ],
+      "applicable_when": "车辆保险杠横梁、外罩、吸能盒等专用于 8701-8705 车辆的保险杠及其零件。",
+      "not_applicable_when": "通用塑料/金属件、灯具、格栅（可能 8708.29）、非车辆用保险杠。",
+      "key_factors": [
+        "是否保险杠或其零件",
+        "车辆类型",
+        "材料",
+        "是否含灯/传感器"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-21",
+      "code": "8708-21",
+      "code_display": "8708.21",
+      "description_zh": "安全带",
+      "description_en": "Safety seat belts",
+      "product_ids": [
+        "P-041"
+      ],
+      "applicable_when": "车辆用安全带总成，按 8708.21 归类。",
+      "not_applicable_when": "安全带零件、工业安全绳、儿童座椅（9401.80）。",
+      "key_factors": [
+        "是否为完整安全带",
+        "车辆用途",
+        "是否含预紧/限力",
+        "法规认证"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-22",
+      "code": "8708-22",
+      "code_display": "8708.22",
+      "description_zh": "已装框的挡风玻璃、后窗及其他车窗",
+      "description_en": "Front windscreens (windshields), rear windows and other windows, framed, and parts thereof",
+      "product_ids": [
+        "P-035"
+      ],
+      "applicable_when": "已装框/带密封条或连接件的车辆车窗总成，按 8708.22 归类（HS 2022 新增子目）。",
+      "not_applicable_when": "未装框的安全玻璃（7007.11/21）、车窗升降器（8708.29）、通用玻璃。",
+      "key_factors": [
+        "是否已装框",
+        "是否车辆专用",
+        "玻璃类型（钢化/夹层）",
+        "是否含天线/传感器"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "未装框玻璃优先归 7007；装框总成才考虑 8708.22。"
+    },
+    {
+      "id": "HS-8708-29",
+      "code": "8708-29",
+      "code_display": "8708.29",
+      "description_zh": "其他车身零件及附件",
+      "description_en": "Other parts and accessories of bodies",
+      "product_ids": [
+        "P-027",
+        "P-029",
+        "P-030",
+        "P-031",
+        "P-032",
+        "P-034",
+        "P-044",
+        "P-045"
+      ],
+      "applicable_when": "车门、发动机罩、尾门、侧围、仪表板骨架、外饰/内饰结构件等专用于 8701-8705 车辆的车身零件，且未归入 8708.10/21/22。",
+      "not_applicable_when": "保险杠（8708.10）、安全带（8708.21）、装框车窗（8708.22）、通用冲压件、灯具。",
+      "key_factors": [
+        "是否为车身零件",
+        "车辆专用性",
+        "是否在其他子目列名",
+        "材料/结构"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-30",
+      "code": "8708-30",
+      "code_display": "8708.30",
+      "description_zh": "制动器、助力制动器及其零件",
+      "description_en": "Brakes, servo-brakes and parts thereof",
+      "product_ids": [
+        "P-015",
+        "P-016",
+        "P-017",
+        "P-018",
+        "P-076",
+        "P-078",
+        "P-079"
+      ],
+      "applicable_when": "制动盘、制动片、制动钳、制动主缸、ABS 液压单元等专用于车辆的制动系统零件。",
+      "not_applicable_when": "制动灯（8512.20）、制动踏板（8708.99）、通用摩擦材料（6813）、轮胎（4011）。",
+      "key_factors": [
+        "是否为制动系统零件",
+        "车辆专用性",
+        "液压/气压/电子",
+        "是否含摩擦材料"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-40",
+      "code": "8708-40",
+      "code_display": "8708.40",
+      "description_zh": "变速器及其零件",
+      "description_en": "Gear boxes and parts thereof",
+      "product_ids": [
+        "P-008",
+        "P-009",
+        "P-078"
+      ],
+      "applicable_when": "车辆变速器、齿轮箱、变速器壳体、齿轮、同步器、变矩器等专用于车辆的传动零件。",
+      "not_applicable_when": "通用工业齿轮箱（8483.40）、离合器（8708.93）、驱动桥（8708.50）。",
+      "key_factors": [
+        "是否为变速器/零件",
+        "车辆专用性",
+        "手动/自动/AT/DCT",
+        "是否含电控"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-50",
+      "code": "8708-50",
+      "code_display": "8708.50",
+      "description_zh": "驱动桥、非驱动桥及其零件",
+      "description_en": "Drive axles with differential, non-driving axles and parts thereof",
+      "product_ids": [
+        "P-010",
+        "P-011",
+        "P-080"
+      ],
+      "applicable_when": "车辆驱动桥、非驱动桥、差速器、半轴、CV 接头、传动轴等专用于车辆的桥/传动零件。",
+      "not_applicable_when": "通用传动轴（8483.10）、变速器（8708.40）、轮毂（8708.70）、挂车桥（8716.90）。",
+      "key_factors": [
+        "是否为桥/传动零件",
+        "车辆专用性",
+        "驱动/非驱动",
+        "是否含差速器"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-70",
+      "code": "8708-70",
+      "code_display": "8708.70",
+      "description_zh": "车轮及其零件附件",
+      "description_en": "Road wheels and parts and accessories thereof",
+      "product_ids": [
+        "P-024",
+        "P-025"
+      ],
+      "applicable_when": "铝合金/钢制轮毂、轮辐、轮辋、轮毂单元等专用于车辆车轮的零件。",
+      "not_applicable_when": "轮胎（4011）、轴承本身（8482）、轮毂螺栓（7318）、轮毂盖（8708.70 或 3926）。",
+      "key_factors": [
+        "是否为车轮/零件",
+        "车辆专用性",
+        "材料",
+        "是否含轴承/传感器"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-80",
+      "code": "8708-80",
+      "code_display": "8708.80",
+      "description_zh": "悬架系统及其零件",
+      "description_en": "Suspension systems and parts thereof",
+      "product_ids": [
+        "P-021",
+        "P-022",
+        "P-023"
+      ],
+      "applicable_when": "控制臂、减震器、螺旋弹簧、稳定杆、悬架衬套等专用于车辆悬架的零件。",
+      "not_applicable_when": "通用弹簧（7320.20）、通用轴承（8482）、转向节（8708.99）、车轮（8708.70）。",
+      "key_factors": [
+        "是否为悬架零件",
+        "车辆专用性",
+        "被动/主动悬架",
+        "材料"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-91",
+      "code": "8708-91",
+      "code_display": "8708.91",
+      "description_zh": "散热器及其零件",
+      "description_en": "Radiators and parts thereof",
+      "product_ids": [
+        "P-053"
+      ],
+      "applicable_when": "车辆发动机/电机散热器及其零件，按 8708.91 归类。",
+      "not_applicable_when": "通用热交换器（8419.50）、空调冷凝器（8415.90）、冷却风扇（8414.59）。",
+      "key_factors": [
+        "是否为车辆散热器",
+        "车辆专用性",
+        "冷却介质",
+        "是否含风扇/框架"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-92",
+      "code": "8708-92",
+      "code_display": "8708.92",
+      "description_zh": "消声器、排气管及其零件",
+      "description_en": "Silencers (mufflers), exhaust pipes and parts thereof",
+      "product_ids": [
+        "P-062",
+        "P-063",
+        "P-064"
+      ],
+      "applicable_when": "排气歧管、催化转化器、消声器、排气管及零件，专用于车辆排气系统。",
+      "not_applicable_when": "通用管道/管件（7306/7307）、工业催化器、涡轮增压器（8414.80）。",
+      "key_factors": [
+        "是否为排气系统零件",
+        "车辆专用性",
+        "是否含催化涂层",
+        "材料"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "催化转化器通常随排气系统归 8708.92，但贵金属回收/独立催化器可能有不同归类。"
+    },
+    {
+      "id": "HS-8708-93",
+      "code": "8708-93",
+      "code_display": "8708.93",
+      "description_zh": "离合器及其零件",
+      "description_en": "Clutches and parts thereof",
+      "product_ids": [
+        "P-085"
+      ],
+      "applicable_when": "车辆离合器总成、离合器片、压盘、分离轴承等，按 8708.93 归类。",
+      "not_applicable_when": "通用离合器（8483.60）、变速器（8708.40）、液力变矩器（8708.40）。",
+      "key_factors": [
+        "是否为车辆离合器",
+        "车辆专用性",
+        "干式/湿式",
+        "是否含飞轮"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-94",
+      "code": "8708-94",
+      "code_display": "8708.94",
+      "description_zh": "转向盘、转向柱、转向器及其零件",
+      "description_en": "Steering wheels, steering columns, steering boxes and parts thereof",
+      "product_ids": [
+        "P-019",
+        "P-020",
+        "P-043",
+        "P-078"
+      ],
+      "applicable_when": "转向机、转向管柱、方向盘、EPS 电机/传感器等专用于车辆转向系统的零件。",
+      "not_applicable_when": "通用齿轮箱（8483.40）、转向节（8708.99）、轮胎（4011）。",
+      "key_factors": [
+        "是否为转向系统零件",
+        "车辆专用性",
+        "机械/液压/电动",
+        "是否含气囊/开关"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8708-95",
+      "code": "8708-95",
+      "code_display": "8708.95",
+      "description_zh": "安全气囊及带充气系统的安全气囊装置",
+      "description_en": "Safety airbags with inflator system and parts thereof",
+      "product_ids": [
+        "P-042"
+      ],
+      "applicable_when": "安全气囊模块、气体发生器、气囊袋等，按 8708.95 归类。",
+      "not_applicable_when": "安全带（8708.21）、方向盘（8708.94）、气囊 ECU（8708.95 或 8537）。",
+      "key_factors": [
+        "是否为气囊/充气系统",
+        "车辆专用性",
+        "是否含气体发生器",
+        "危险品运输"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "安全气囊属于危险品/爆炸物，运输和出口需额外合规审查。"
+    },
+    {
+      "id": "HS-8708-99",
+      "code": "8708-99",
+      "code_display": "8708.99",
+      "description_zh": "其他车辆零件及附件",
+      "description_en": "Other parts and accessories of vehicles of headings 8701 to 8705",
+      "product_ids": [
+        "P-014",
+        "P-032",
+        "P-037",
+        "P-044",
+        "P-056",
+        "P-058",
+        "P-070",
+        "P-071",
+        "P-072",
+        "P-078"
+      ],
+      "applicable_when": "专用于或主要用于 8701-8705 车辆、但未归入 8708 其他子目的零件，如燃油箱、踏板、部分支架、电池包结构件、铸锻件等。",
+      "not_applicable_when": "已归入更具体品目的零件（如 8409、8507、8512、8544、9401）、通用工业件。",
+      "key_factors": [
+        "车辆专用性",
+        "是否在其他品目列名",
+        "功能/结构",
+        "材料"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "8708.99 是 residual 子目，只有在前面的子目和品目都不适用时才使用。"
+    },
+    {
+      "id": "HS-8716-90",
+      "code": "8716-90",
+      "code_display": "8716.90",
+      "description_zh": "挂车、半挂车及其他非机动车辆零件",
+      "description_en": "Parts of trailers, semi-trailers and other vehicles not mechanically propelled",
+      "product_ids": [
+        "P-081"
+      ],
+      "applicable_when": "挂车车轴、悬挂、牵引装置、制动件等专用于 8716 车辆的零件。",
+      "not_applicable_when": "机动车辆零件（8708）、通用车轴（8483）、挂车整车（8716.10-40）。",
+      "key_factors": [
+        "是否为挂车零件",
+        "车辆类型",
+        "是否机动",
+        "功能"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-9401-20",
+      "code": "9401-20",
+      "code_display": "9401.20",
+      "description_zh": "机动车辆用座椅",
+      "description_en": "Seats of a kind used for motor vehicles",
+      "product_ids": [
+        "P-040"
+      ],
+      "applicable_when": "完整汽车座椅总成，按 9401.20 归类。",
+      "not_applicable_when": "座椅零件（9401.99）、儿童座椅（9401.80）、办公椅（9401.30/40）。",
+      "key_factors": [
+        "是否为完整座椅",
+        "车辆用途",
+        "是否含骨架/发泡/面套",
+        "是否含电子功能"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-9401-99",
+      "code": "9401-99",
+      "code_display": "9401.99",
+      "description_zh": "其他座椅零件",
+      "description_en": "Parts of seats, other than those of heading 9401.10 to 9401.80",
+      "product_ids": [
+        "P-037",
+        "P-038",
+        "P-039",
+        "P-040"
+      ],
+      "applicable_when": "座椅骨架、发泡、面套、滑轨、调角器等座椅专用零件。",
+      "not_applicable_when": "完整座椅（9401.20）、车辆车身零件（8708.29）、通用金属/塑料件。",
+      "key_factors": [
+        "是否为座椅零件",
+        "是否完整座椅",
+        "车辆专用性",
+        "材料"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8207-30",
+      "code": "8207-30",
+      "code_display": "8207.30",
+      "description_zh": "压印、冲压、冲孔用工具",
+      "description_en": "Tools for pressing, stamping or punching",
+      "product_ids": [
+        "P-073"
+      ],
+      "applicable_when": "冲压模具/冲头/凹模等用于金属冲压的工具，按 8207.30 归类。",
+      "not_applicable_when": "注塑模具（8480.71）、机床夹具（8466）、手工具（8205）。",
+      "key_factors": [
+        "是否为冲压工具",
+        "是否模具/冲头",
+        "材料",
+        "是否电动"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8480-71",
+      "code": "8480-71",
+      "code_display": "8480.71",
+      "description_zh": "注塑或压塑用模具",
+      "description_en": "Moulds for injection or compression moulding",
+      "product_ids": [],
+      "applicable_when": "注塑模具、压塑模具，按 8480.71 归类。",
+      "not_applicable_when": "冲压模具（8207.30）、压铸模具（8480.41/49）、玻璃模具（8480.50）。",
+      "key_factors": [
+        "是否为注塑/压塑模具",
+        "型腔数",
+        "材料",
+        "是否含热流道"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "参考映射；当前产品库未单列注塑模具。"
+    },
+    {
+      "id": "HS-4009-12",
+      "code": "4009-12",
+      "code_display": "4009.12",
+      "description_zh": "带接头的硫化橡胶管",
+      "description_en": "Tubes, pipes and hoses of vulcanised rubber, with fittings",
+      "product_ids": [
+        "P-067"
+      ],
+      "applicable_when": "带接头/连接件的橡胶软管，按 4009.12 归类。",
+      "not_applicable_when": "不带接头（4009.32 等）、塑料软管（3917）、纯橡胶密封件（4016.93）。",
+      "key_factors": [
+        "是否带接头",
+        "材料（硫化橡胶）",
+        "增强层",
+        "用途"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-3917-32",
+      "code": "3917-32",
+      "code_display": "3917.32",
+      "description_zh": "塑料软管（未增强、不带接头）",
+      "description_en": "Plastic tubes, pipes and hoses, not reinforced or otherwise combined with other materials, without fittings",
+      "product_ids": [
+        "P-067"
+      ],
+      "applicable_when": "塑料软管、未增强、不带接头时考虑 3917.32；若带接头或增强则可能归 3917.33/39。",
+      "not_applicable_when": "橡胶软管（4009）、带接头塑料管（3917.33/39）、车辆专用管路总成（8708.99）。",
+      "key_factors": [
+        "材料（塑料）",
+        "是否增强",
+        "是否带接头",
+        "用途"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-4011-10",
+      "code": "4011-10",
+      "code_display": "4011.10",
+      "description_zh": "汽车用新充气轮胎",
+      "description_en": "New pneumatic tyres, of rubber, of a kind used on motor cars",
+      "product_ids": [
+        "P-026"
+      ],
+      "applicable_when": "轿车/轻型车用新充气橡胶轮胎，按 4011.10 归类。",
+      "not_applicable_when": "巴士/卡车轮胎（4011.20）、摩托车轮胎（4011.40）、翻新轮胎（4012）、实心轮胎（4012.90）。",
+      "key_factors": [
+        "车辆类型",
+        "轮胎规格",
+        "是否新胎",
+        "是否充气"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-4011-20",
+      "code": "4011-20",
+      "code_display": "4011.20",
+      "description_zh": "巴士/卡车用新充气轮胎",
+      "description_en": "New pneumatic tyres, of rubber, of a kind used on buses or lorries",
+      "product_ids": [
+        "P-026"
+      ],
+      "applicable_when": "客车/卡车用新充气橡胶轮胎，按 4011.20 归类。",
+      "not_applicable_when": "轿车轮胎（4011.10）、工程机械轮胎（4011.80）、翻新胎（4012）。",
+      "key_factors": [
+        "车辆类型",
+        "轮胎规格",
+        "是否新胎",
+        "载重等级"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-7007-11",
+      "code": "7007-11",
+      "code_display": "7007.11",
+      "description_zh": "钢化安全玻璃（车辆/航空/船舶等）",
+      "description_en": "Tempered safety glass, of a kind used for vehicles, aircraft, ships or boats",
+      "product_ids": [
+        "P-035"
+      ],
+      "applicable_when": "车辆用钢化安全玻璃，未装框，按 7007.11 归类。",
+      "not_applicable_when": "夹层玻璃（7007.21）、装框车窗总成（8708.22）、建筑玻璃（7007.19）。",
+      "key_factors": [
+        "玻璃类型（钢化）",
+        "是否车辆用",
+        "是否装框",
+        "尺寸/形状"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-7007-21",
+      "code": "7007-21",
+      "code_display": "7007.21",
+      "description_zh": "夹层安全玻璃（车辆/航空/船舶等）",
+      "description_en": "Laminated safety glass, of a kind used for vehicles, aircraft, ships or boats",
+      "product_ids": [
+        "P-035"
+      ],
+      "applicable_when": "车辆用夹层安全玻璃（如挡风玻璃），未装框，按 7007.21 归类。",
+      "not_applicable_when": "钢化玻璃（7007.11）、装框车窗（8708.22）、建筑夹层玻璃（7007.29）。",
+      "key_factors": [
+        "玻璃类型（夹层）",
+        "是否车辆用",
+        "是否装框",
+        "是否含天线/加热"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-7009-10",
+      "code": "7009-10",
+      "code_display": "7009.10",
+      "description_zh": "后视镜",
+      "description_en": "Rear-view mirrors",
+      "product_ids": [],
+      "applicable_when": "车辆后视镜（含内/外后视镜），按 7009.10 归类。",
+      "not_applicable_when": "摄像头后视镜（可能 8525.89）、镜片（7009.91/92）、车辆车身零件（8708.29）。",
+      "key_factors": [
+        "是否为后视镜",
+        "光学/电子",
+        "是否含摄像头/显示",
+        "车辆用途"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "参考映射；当前产品库未单列后视镜。"
+    },
+    {
+      "id": "HS-7318-15",
+      "code": "7318-15",
+      "code_display": "7318.15",
+      "description_zh": "钢铁制螺钉、螺栓",
+      "description_en": "Screws and bolts, of iron or steel",
+      "product_ids": [
+        "P-068"
+      ],
+      "applicable_when": "钢铁制螺钉、螺栓（带/不带螺母或垫圈），按 7318.15 归类。",
+      "not_applicable_when": "螺母（7318.16）、垫圈（7318.22）、不锈钢制（7318.15 仍可能适用）、塑料紧固件（3926）。",
+      "key_factors": [
+        "材料（钢铁）",
+        "螺纹/头部结构",
+        "强度等级",
+        "是否带螺母/垫圈"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-7318-16",
+      "code": "7318-16",
+      "code_display": "7318.16",
+      "description_zh": "钢铁制螺母",
+      "description_en": "Nuts, of iron or steel",
+      "product_ids": [
+        "P-068"
+      ],
+      "applicable_when": "钢铁制螺母，按 7318.16 归类。",
+      "not_applicable_when": "螺栓（7318.15）、垫圈（7318.22）、塑料螺母（3926）。",
+      "key_factors": [
+        "材料（钢铁）",
+        "螺纹规格",
+        "强度等级",
+        "防松结构"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-7320-20",
+      "code": "7320-20",
+      "code_display": "7320.20",
+      "description_zh": "螺旋弹簧",
+      "description_en": "Helical springs",
+      "product_ids": [
+        "P-023"
+      ],
+      "applicable_when": "钢铁制螺旋弹簧（压缩/拉伸/扭转），按 7320.20 归类；车辆悬架弹簧若专用于车辆也可能归 8708.80。",
+      "not_applicable_when": "片簧（7320.10）、车辆悬架总成（8708.80）、橡胶弹簧（4016）。",
+      "key_factors": [
+        "是否为螺旋弹簧",
+        "材料",
+        "车辆专用性",
+        "是否构成悬架总成"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "弹簧本身与车辆悬架零件的归类存在争点，取决于是否已构成车辆专用零件。"
+    },
+    {
+      "id": "HS-7325-99",
+      "code": "7325-99",
+      "code_display": "7325.99",
+      "description_zh": "其他钢铁铸件",
+      "description_en": "Other cast articles of iron or steel",
+      "product_ids": [
+        "P-070"
+      ],
+      "applicable_when": "钢铁铸件，未在其他品目列名，且未构成车辆专用零件时考虑 7325.99。",
+      "not_applicable_when": "车辆专用铸件（8708.99）、铸铁管件（7307）、铸钢车轮（8607）。",
+      "key_factors": [
+        "材料（钢铁铸件）",
+        "是否车辆专用",
+        "是否进一步加工",
+        "用途"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-7326-90",
+      "code": "7326-90",
+      "code_display": "7326.90",
+      "description_zh": "其他钢铁制品",
+      "description_en": "Other articles of iron or steel",
+      "product_ids": [
+        "P-071",
+        "P-072"
+      ],
+      "applicable_when": "钢铁锻件/机加工件，未在其他品目列名，且未构成车辆专用零件时考虑 7326.90。",
+      "not_applicable_when": "车辆专用零件（8708.99）、紧固件（7318）、弹簧（7320）、铸件（7325）。",
+      "key_factors": [
+        "材料（钢铁）",
+        "是否车辆专用",
+        "是否进一步加工",
+        "功能"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-7616-99",
+      "code": "7616-99",
+      "code_display": "7616.99",
+      "description_zh": "其他铝制品",
+      "description_en": "Other articles of aluminium",
+      "product_ids": [
+        "P-070"
+      ],
+      "applicable_when": "铝铸件/铝制品，未在其他品目列名，且未构成车辆专用零件时考虑 7616.99。",
+      "not_applicable_when": "车辆专用铝件（8708.99）、铝板/型材（7606/7604）、铝车轮（8708.70）。",
+      "key_factors": [
+        "材料（铝）",
+        "是否车辆专用",
+        "是否进一步加工",
+        "功能"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-3926-90",
+      "code": "3926-90",
+      "code_display": "3926.90",
+      "description_zh": "其他塑料制品",
+      "description_en": "Other articles of plastics",
+      "product_ids": [
+        "P-034",
+        "P-045",
+        "P-066",
+        "P-074"
+      ],
+      "applicable_when": "塑料件未在其他品目列名，且未构成车辆专用零件时考虑 3926.90。",
+      "not_applicable_when": "车辆专用塑料件（8708.29/99）、塑料管（3917）、塑料紧固件（3926.90 仍可能）。",
+      "key_factors": [
+        "材料（塑料）",
+        "是否车辆专用",
+        "是否在其他品目列名",
+        "功能"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-4016-93",
+      "code": "4016-93",
+      "code_display": "4016.93",
+      "description_zh": "硫化橡胶制垫片、垫圈、密封件",
+      "description_en": "Gaskets, washers and other seals, of vulcanised rubber",
+      "product_ids": [
+        "P-065",
+        "P-066",
+        "P-075"
+      ],
+      "applicable_when": "橡胶密封件、O 形圈、垫片、油封等，按 4016.93 归类。",
+      "not_applicable_when": "金属复合垫片（8484.10）、塑料密封件（3926.90）、机械密封（8484.20）。",
+      "key_factors": [
+        "材料（硫化橡胶）",
+        "是否为密封件",
+        "是否金属复合",
+        "用途"
+      ],
+      "confidence": "high",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-8481-80",
+      "code": "8481-80",
+      "code_display": "8481.80",
+      "description_zh": "其他阀门及类似装置",
+      "description_en": "Other valves and similar appliances",
+      "product_ids": [],
+      "applicable_when": "车辆/发动机用阀、控制阀、单向阀等，按 8481.80 归类；若构成车辆专用总成可能归 8708.99。",
+      "not_applicable_when": "减压阀（8481.10）、止回阀（8481.30）、安全阀（8481.40）、车辆制动阀（8708.30）。",
+      "key_factors": [
+        "阀门类型",
+        "是否车辆专用",
+        "压力/介质",
+        "是否含执行器"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "参考映射；当前产品库未单列阀类产品。"
+    },
+    {
+      "id": "HS-9025-19",
+      "code": "9025-19",
+      "code_display": "9025.19",
+      "description_zh": "其他温度计/高温计",
+      "description_en": "Other thermometers and pyrometers",
+      "product_ids": [
+        "P-048"
+      ],
+      "applicable_when": "温度传感器/温度计，未与其他测量装置组合时考虑 9025.19。",
+      "not_applicable_when": "压力传感器（9026.20）、组合仪表（9029）、车辆专用传感器总成（9031.80/8708.99）。",
+      "key_factors": [
+        "测量量（温度）",
+        "是否车辆专用",
+        "是否组合仪表",
+        "输出信号"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-9026-20",
+      "code": "9026-20",
+      "code_display": "9026.20",
+      "description_zh": "压力测量/检测仪器",
+      "description_en": "Instruments for measuring or checking pressure",
+      "product_ids": [
+        "P-048"
+      ],
+      "applicable_when": "压力传感器、压力表，按 9026.20 归类。",
+      "not_applicable_when": "温度传感器（9025）、流量/液位（9026.10）、车辆专用组合传感器（9031.80）。",
+      "key_factors": [
+        "测量量（压力）",
+        "是否车辆专用",
+        "输出信号",
+        "量程"
+      ],
+      "confidence": "medium",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-9031-80",
+      "code": "9031-80",
+      "code_display": "9031.80",
+      "description_zh": "其他测量/检验仪器",
+      "description_en": "Other measuring or checking instruments, appliances and machines",
+      "product_ids": [
+        "P-048"
+      ],
+      "applicable_when": "位置、速度、角度、振动等车辆传感器，未归入 9025/9026/9032 等更具体品目时考虑 9031.80。",
+      "not_applicable_when": "温度（9025）、压力（9026）、自动调节（9032）、开关（8536.50）。",
+      "key_factors": [
+        "测量量",
+        "是否车辆专用",
+        "是否闭环控制",
+        "输出信号"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": ""
+    },
+    {
+      "id": "HS-9032-89",
+      "code": "9032-89",
+      "code_display": "9032.89",
+      "description_zh": "其他自动调节/控制仪器",
+      "description_en": "Other automatic regulating or controlling instruments and apparatus",
+      "product_ids": [
+        "P-018",
+        "P-049"
+      ],
+      "applicable_when": "BMS 主控、ESC 控制器、自动调节模块等以闭环控制为主要功能的装置，可考虑 9032.89。",
+      "not_applicable_when": "控制板/盘（8537.10）、静态变流器（8504.40）、测量仪器（9031）。",
+      "key_factors": [
+        "是否自动调节/闭环控制",
+        "是否车辆专用",
+        "是否含执行器",
+        "电压"
+      ],
+      "confidence": "low",
+      "source_ids": [
+        "SRC-WCO-HS2022",
+        "SRC-EU-TARIC"
+      ],
+      "national_note": "在目标国税则中确认 8/10 位编码、税率、原产地规则和贸易救济措施；必要时申请预归类/BTI。",
+      "note": "ECU/BMS 在 8537.10 与 9032.89 之间存在争点，取决于主要功能和结构。"
+    }
+  ],
+  "classification_factors": [
+    "产品是什么：材料、结构、功能、工作原理，而不是品名或营销名称。",
+    "专用于何处：是否专用于或主要用于 8701-8705 的机动车辆；通用件优先归其功能品目。",
+    "是否在其他品目列名：如轮胎 4011、玻璃 7007、座椅 9401、电池 8507、灯具 8512、线束 8544、轴承 8482、发动机零件 8409。",
+    "加工程度：毛坯、半成品、零件、总成、模块的归类可能不同。",
+    "车辆类型：乘用车、商用车、挂车、非公路车辆、摩托车分别对应不同品目。",
+    "动力类型：点燃式/压燃式/电动/混合动力影响发动机零件、电池、电机和电控的归类。",
+    "国家差异：HS 前六位统一，8/10 位 national line、税率、原产地规则和贸易救济由各国决定。"
+  ],
+  "verification_workflow": [
+    "1. 收集产品规格书、图纸、材料清单、功能说明、照片、包装和用途。",
+    "2. 用 GRI 和章注/品目注释做首轮判断，列出 2-3 个候选编码并写明排除理由。",
+    "3. 在目标国官方税则中核对 8/10 位编码、税率、附加税、反倾销/反补贴、配额和许可证。",
+    "4. 核对原产地规则和 FTA 优惠资格；不要假设中国原产或零关税。",
+    "5. 对高价值、争议或高风险产品，申请 BTI/预归类/Advance Ruling，保留决定书。",
+    "6. 建立内部 HS 复核记录：产品版本、判断依据、生效日期、复核人、下一次复核日期。",
+    "7. 2028 年前用 WCO HS 2022-2028 对照表做迁移测试。"
+  ],
+  "stats": {
+    "candidates": 78
+  }
+}

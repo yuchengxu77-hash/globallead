@@ -1,0 +1,1115 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "accessed_at": "2026-11-24",
+  "policy": "Primary/official sources are preferred. Every source records publisher, URL, publication/update date where known, access date and what it supports.",
+  "sources": [
+    {
+      "id": "SRC-WCO-HS2022",
+      "title": "HS Nomenclature 2022 Edition",
+      "publisher": "World Customs Organization (WCO)",
+      "url": "https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx",
+      "published_or_updated": "2022-01-01",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "hs_framework",
+        "heading_text",
+        "classification_rules"
+      ],
+      "notes": "HS 2022 entered into force on 1 January 2022 and remains the edition in force until the HS 2028 edition applies."
+    },
+    {
+      "id": "SRC-WCO-HS2028",
+      "title": "HS 2028 Amendments - Adapting the Harmonized System to Global Priorities and Trade Evolution",
+      "publisher": "World Customs Organization (WCO)",
+      "url": "https://www.wcoomd.org/en/media/newsroom/2026/january/hs-2028-amendments-adapting-the-harmonized-system-to-global-priorities-and-trade-evolution.aspx",
+      "published_or_updated": "2026-01",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "hs_watchlist",
+        "version_currency"
+      ],
+      "notes": "The HS 2028 amendment package has been adopted; economic operators should revalidate codes before 1 January 2028."
+    },
+    {
+      "id": "SRC-WCO-HS2028-CORR",
+      "title": "Correlation Tables HS 2022 - 2028",
+      "publisher": "World Customs Organization (WCO)",
+      "url": "https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2028-edition/correlation-tables-hs-2022-2028.aspx",
+      "published_or_updated": "2026",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "hs_transition"
+      ],
+      "notes": "Use the official correlation tables when migrating classifications from HS 2022 to HS 2028."
+    },
+    {
+      "id": "SRC-IATE",
+      "title": "IATE - Interactive Terminology for Europe",
+      "publisher": "European Union",
+      "url": "https://iate.europa.eu/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_terminology_database",
+      "jurisdiction": "EU",
+      "used_for": [
+        "multilingual_terminology"
+      ],
+      "notes": "EU interinstitutional terminology database covering many technical and trade terms; use as a cross-check, not as the only terminology source."
+    },
+    {
+      "id": "SRC-WCO-GRI",
+      "title": "General Rules for the Interpretation of the Harmonized System",
+      "publisher": "World Customs Organization (WCO)",
+      "url": "https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx",
+      "published_or_updated": "2022-01-01",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "hs_classification_method"
+      ],
+      "notes": "The six General Rules and the chapter/section notes are the legal basis for classification; product names alone are not."
+    },
+    {
+      "id": "SRC-EU-TARIC",
+      "title": "TARIC Consultation",
+      "publisher": "European Commission, Directorate-General for Taxation and Customs Union",
+      "url": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_tariff_database",
+      "jurisdiction": "EU",
+      "used_for": [
+        "national_tariff_lines",
+        "duty_rates",
+        "measures"
+      ],
+      "notes": "EU 8-digit Combined Nomenclature and 10-digit TARIC lines, including anti-dumping and import measures. Consult the live database for the import date."
+    },
+    {
+      "id": "SRC-EU-A2M",
+      "title": "Access2Markets",
+      "publisher": "European Commission",
+      "url": "https://trade.ec.europa.eu/access-to-markets/en/home",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_trade_portal",
+      "jurisdiction": "EU",
+      "used_for": [
+        "duty_rates",
+        "rules_of_origin",
+        "import_formalities"
+      ],
+      "notes": "Practical EU import/export information by product and destination; useful for first-pass feasibility, not a binding ruling."
+    },
+    {
+      "id": "SRC-EU-BTI",
+      "title": "European Binding Tariff Information (BTI)",
+      "publisher": "European Commission",
+      "url": "https://ec.europa.eu/taxation_customs/dds2/ebti/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_ruling_database",
+      "jurisdiction": "EU",
+      "used_for": [
+        "hs_verification",
+        "binding_ruling"
+      ],
+      "notes": "A BTI decision is legally binding in the EU for the holder and the customs authority that issued it, subject to its conditions and validity."
+    },
+    {
+      "id": "SRC-USITC-HTS",
+      "title": "Harmonized Tariff Schedule of the United States (HTSUS)",
+      "publisher": "U.S. International Trade Commission",
+      "url": "https://hts.usitc.gov/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_tariff_database",
+      "jurisdiction": "US",
+      "used_for": [
+        "national_tariff_lines",
+        "duty_rates",
+        "trade_remedies"
+      ],
+      "notes": "10-digit HTSUS lines and Chapter 99 measures; verify the revision in force on the date of entry."
+    },
+    {
+      "id": "SRC-US-CBP-RULINGS",
+      "title": "CBP Rulings Online Search System (CROSS)",
+      "publisher": "U.S. Customs and Border Protection",
+      "url": "https://rulings.cbp.gov/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_ruling_database",
+      "jurisdiction": "US",
+      "used_for": [
+        "hs_verification",
+        "binding_ruling"
+      ],
+      "notes": "Searchable tariff and country-of-origin rulings; a ruling is binding only for the facts and parties stated in it."
+    },
+    {
+      "id": "SRC-UK-TARIFF",
+      "title": "UK Trade Tariff",
+      "publisher": "HM Revenue & Customs",
+      "url": "https://www.trade-tariff.service.gov.uk/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_tariff_database",
+      "jurisdiction": "UK",
+      "used_for": [
+        "national_tariff_lines",
+        "duty_rates"
+      ],
+      "notes": "UK Global Tariff and related measures; use the date-specific version for the import date."
+    },
+    {
+      "id": "SRC-CA-TARIFF",
+      "title": "Customs Tariff 2026",
+      "publisher": "Canada Border Services Agency",
+      "url": "https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/menu-eng.html",
+      "published_or_updated": "2026",
+      "accessed_at": "2026-11-24",
+      "type": "official_tariff_database",
+      "jurisdiction": "Canada",
+      "used_for": [
+        "national_tariff_lines",
+        "duty_rates"
+      ],
+      "notes": "Canadian 10-digit tariff lines and MFN/FTM rates."
+    },
+    {
+      "id": "SRC-JP-TARIFF",
+      "title": "Japan Customs Tariff Schedule",
+      "publisher": "Japan Customs",
+      "url": "https://www.customs.go.jp/english/tariff/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_tariff_database",
+      "jurisdiction": "Japan",
+      "used_for": [
+        "national_tariff_lines",
+        "duty_rates"
+      ],
+      "notes": "Japan's statistical codes and tariff rates; confirm the current year's schedule."
+    },
+    {
+      "id": "SRC-CN-CUSTOMS",
+      "title": "China Customs Tariff and Import/Export Classification",
+      "publisher": "General Administration of Customs of China",
+      "url": "http://www.customs.gov.cn/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_tariff_database",
+      "jurisdiction": "China",
+      "used_for": [
+        "national_tariff_lines",
+        "duty_rates"
+      ],
+      "notes": "Chinese 8/10-digit tariff lines and annual provisional rates; the annual Tariff Implementation Plan controls."
+    },
+    {
+      "id": "SRC-WTO-TARIFF",
+      "title": "WTO Tariff & Trade Data",
+      "publisher": "World Trade Organization",
+      "url": "https://tariffdata.wto.org/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_trade_database",
+      "jurisdiction": "global",
+      "used_for": [
+        "cross_country_duty_comparison"
+      ],
+      "notes": "Applied and bound tariff data for WTO members; useful for screening, not for declaration."
+    },
+    {
+      "id": "SRC-WTO-ROO",
+      "title": "Rules of Origin",
+      "publisher": "World Trade Organization",
+      "url": "https://www.wto.org/english/tratop_e/roi_e/roi_e.htm",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_trade_framework",
+      "jurisdiction": "global",
+      "used_for": [
+        "origin_rules"
+      ],
+      "notes": "WTO rules-of-origin gateway; FTA-specific origin rules prevail for preferential claims."
+    },
+    {
+      "id": "SRC-ICC-INCOTERMS",
+      "title": "Incoterms 2020",
+      "publisher": "International Chamber of Commerce",
+      "url": "https://iccwbo.org/resources-for-business/incoterms-rules/incoterms-2020/",
+      "published_or_updated": "2020",
+      "accessed_at": "2026-11-24",
+      "type": "official_trade_terms",
+      "jurisdiction": "global",
+      "used_for": [
+        "trade_terms"
+      ],
+      "notes": "Defines seller/buyer obligations for delivery, risk and cost; does not determine title or payment."
+    },
+    {
+      "id": "SRC-OFAC",
+      "title": "Sanctions List Search",
+      "publisher": "U.S. Department of the Treasury, OFAC",
+      "url": "https://ofac.treasury.gov/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_sanctions_list",
+      "jurisdiction": "US",
+      "used_for": [
+        "sanctions_screening"
+      ],
+      "notes": "Screening must be against the current SDN and other applicable lists, with ownership/control analysis."
+    },
+    {
+      "id": "SRC-EU-SANCTIONS",
+      "title": "EU Sanctions Map",
+      "publisher": "European Union",
+      "url": "https://www.sanctionsmap.eu/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_sanctions_list",
+      "jurisdiction": "EU",
+      "used_for": [
+        "sanctions_screening"
+      ],
+      "notes": "Consolidated view of EU restrictive measures; check the legal acts for scope and derogations."
+    },
+    {
+      "id": "SRC-UN-SANCTIONS",
+      "title": "UN Security Council Consolidated List",
+      "publisher": "United Nations",
+      "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_sanctions_list",
+      "jurisdiction": "global",
+      "used_for": [
+        "sanctions_screening"
+      ],
+      "notes": "UN consolidated list; national implementations may add further designations."
+    },
+    {
+      "id": "SRC-BIS-ENTITY",
+      "title": "Entity List",
+      "publisher": "U.S. Bureau of Industry and Security",
+      "url": "https://www.bis.gov/entity-list",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_export_control_list",
+      "jurisdiction": "US",
+      "used_for": [
+        "export_control_screening"
+      ],
+      "notes": "U.S. export-control screening is fact-specific; this list is one input, not a complete compliance programme."
+    },
+    {
+      "id": "SRC-EU-DUALUSE",
+      "title": "Dual-use export controls",
+      "publisher": "European Commission",
+      "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/dual-use-export-controls_en",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_export_control_framework",
+      "jurisdiction": "EU",
+      "used_for": [
+        "export_control_screening"
+      ],
+      "notes": "EU dual-use Regulation and control lists; classification of a civil automotive part still requires end-use/end-user checks."
+    },
+    {
+      "id": "SRC-IATF",
+      "title": "International Automotive Task Force",
+      "publisher": "IATF Global Oversight",
+      "url": "https://www.iatfglobaloversight.org/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_standard_body",
+      "jurisdiction": "global",
+      "used_for": [
+        "iatf_16949",
+        "certification_scheme"
+      ],
+      "notes": "Official IATF information; IATF 16949:2016 remains the published automotive QMS standard as of the research cut-off."
+    },
+    {
+      "id": "SRC-IATF-PUBS",
+      "title": "IATF Publications",
+      "publisher": "IATF Global Oversight",
+      "url": "https://www.iatfglobaloversight.org/iatf-publications/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_standard_body",
+      "jurisdiction": "global",
+      "used_for": [
+        "iatf_rules",
+        "sanctioned_interpretations"
+      ],
+      "notes": "Rules, sanctioned interpretations and stakeholder communiqués."
+    },
+    {
+      "id": "SRC-IATF-RULES6",
+      "title": "Rules for Achieving and Maintaining IATF Recognition, 6th Edition (2025)",
+      "publisher": "IATF Global Oversight",
+      "url": "https://www.iatfglobaloversight.org/wp/wp-content/uploads/2024/01/IATF-Stakeholder-Communique-SC-2024-002-Release-of-Rules-6th-Edition.pdf",
+      "published_or_updated": "2024-01",
+      "accessed_at": "2026-11-24",
+      "type": "official_certification_rule",
+      "jurisdiction": "global",
+      "used_for": [
+        "iatf_rules",
+        "audit_planning"
+      ],
+      "notes": "Rules 6th Edition, 2025; the 2025 edition governs IATF recognition and audit processes. Always check the latest sanctioned interpretations."
+    },
+    {
+      "id": "SRC-IATF-2ND",
+      "title": "IATF 16949 2nd Edition Update Information (SC-2026-005)",
+      "publisher": "IATF Global Oversight",
+      "url": "https://iatfglobaloversight.org.cn/news/30-july-2026-iatf-stakeholder-communique-iatf-16949-2nd-edition-update-information/",
+      "published_or_updated": "2026-07-30",
+      "accessed_at": "2026-11-24",
+      "type": "official_stakeholder_communique",
+      "jurisdiction": "global",
+      "used_for": [
+        "iatf_16949_status",
+        "watchlist"
+      ],
+      "notes": "The 2nd Edition is in development with a planned 2027 publication; it is not the current certification standard as of 2026-11-24."
+    },
+    {
+      "id": "SRC-ISO9001-2026",
+      "title": "ISO 9001:2026 has been released",
+      "publisher": "ISO/TC 176/SC 2",
+      "url": "https://www.iso.org/news/2026/09/ISO9001-2026",
+      "published_or_updated": "2026-09",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard_body",
+      "jurisdiction": "global",
+      "used_for": [
+        "iso_9001",
+        "transition"
+      ],
+      "notes": "ISO 9001:2026 was published in September 2026. Certification transition arrangements are set by IAF and accreditation bodies."
+    },
+    {
+      "id": "SRC-ISO14001-2026",
+      "title": "ISO 14001:2026 published - raising the bar for environmental performance",
+      "publisher": "International Organization for Standardization",
+      "url": "https://www.iso.org/news/2026/04/iso-14001-2026-published",
+      "published_or_updated": "2026-04",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard_body",
+      "jurisdiction": "global",
+      "used_for": [
+        "iso_14001",
+        "transition"
+      ],
+      "notes": "ISO 14001:2026 was published in April 2026; transition arrangements follow IAF/accreditation-body rules."
+    },
+    {
+      "id": "SRC-ISO45001",
+      "title": "ISO 45001:2018 Occupational health and safety management systems",
+      "publisher": "International Organization for Standardization",
+      "url": "https://www.iso.org/standard/63787.html",
+      "published_or_updated": "2018-03",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "iso_45001"
+      ],
+      "notes": "ISO 45001:2018 remains current at the research cut-off; a revision is expected in 2027, so confirm status before quoting."
+    },
+    {
+      "id": "SRC-ISO26262",
+      "title": "ISO 26262:2018 Road vehicles - Functional safety",
+      "publisher": "International Organization for Standardization",
+      "url": "https://www.iso.org/standard/68383.html",
+      "published_or_updated": "2018-12",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "functional_safety"
+      ],
+      "notes": "Applicable to electrical/electronic safety-related systems; ASIL determination is vehicle/project-specific."
+    },
+    {
+      "id": "SRC-ISO21434",
+      "title": "ISO/SAE 21434:2021 Road vehicles - Cybersecurity engineering",
+      "publisher": "International Organization for Standardization / SAE International",
+      "url": "https://www.iso.org/standard/70918.html",
+      "published_or_updated": "2021-08",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "cybersecurity"
+      ],
+      "notes": "Applies to the cybersecurity engineering lifecycle of road-vehicle electrical/electronic systems."
+    },
+    {
+      "id": "SRC-VDA-QMC",
+      "title": "VDA Quality Management Center (VDA QMC)",
+      "publisher": "Verband der Automobilindustrie (VDA)",
+      "url": "https://www.vda-qmc.de/en/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "industry_standard_body",
+      "jurisdiction": "Germany / global",
+      "used_for": [
+        "vda_6_3",
+        "vda_6_5",
+        "customer_requirements"
+      ],
+      "notes": "VDA 6.3 process audit (4th revised edition, 2023) and VDA 6.5 product audit are widely used by German OEMs and their suppliers."
+    },
+    {
+      "id": "SRC-VDA63",
+      "title": "VDA 6.3 Process Audit, 4th Edition 2023",
+      "publisher": "VDA QMC",
+      "url": "https://webshop-dev.vda.de/qmc/de/volume-06-part-03-auditor-edition-2023_en",
+      "published_or_updated": "2023",
+      "accessed_at": "2026-11-24",
+      "type": "industry_standard",
+      "jurisdiction": "Germany / global",
+      "used_for": [
+        "process_audit"
+      ],
+      "notes": "Process-audit questionnaire and maturity-level logic; customer-specific requirements can add or override questions."
+    },
+    {
+      "id": "SRC-AIAG",
+      "title": "Automotive Industry Action Group (AIAG)",
+      "publisher": "AIAG",
+      "url": "https://www.aiag.org/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "industry_standard_body",
+      "jurisdiction": "global",
+      "used_for": [
+        "core_tools",
+        "cqi_assessments"
+      ],
+      "notes": "Publisher of APQP, PPAP, FMEA, MSA, SPC and the CQI special-process assessments used across the automotive supply chain."
+    },
+    {
+      "id": "SRC-AIAG-APQP",
+      "title": "AIAG APQP-3:2024",
+      "publisher": "AIAG / ANSI",
+      "url": "https://webstore.ansi.org/standards/aiag/aiagapqp2024",
+      "published_or_updated": "2024",
+      "accessed_at": "2026-11-24",
+      "type": "industry_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "apqp",
+        "control_plan"
+      ],
+      "notes": "APQP 3rd Edition (2024); PPAP remains the 4th Edition (2006) unless a customer specifies otherwise."
+    },
+    {
+      "id": "SRC-IMDS",
+      "title": "International Material Data System (IMDS)",
+      "publisher": "IMDS / DXC Technology",
+      "url": "https://public.mdsystem.com/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "industry_database",
+      "jurisdiction": "global",
+      "used_for": [
+        "material_compliance",
+        "imds"
+      ],
+      "notes": "Automotive material-data reporting system used by many OEMs; acceptance rules are customer-specific."
+    },
+    {
+      "id": "SRC-REACH",
+      "title": "REACH Regulation",
+      "publisher": "European Chemicals Agency (ECHA)",
+      "url": "https://echa.europa.eu/regulations/reach/understanding-reach",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_regulation",
+      "jurisdiction": "EU",
+      "used_for": [
+        "chemical_compliance"
+      ],
+      "notes": "Substances of Very High Concern, authorisation and restriction obligations; article-supplier communication duties apply."
+    },
+    {
+      "id": "SRC-ROHS",
+      "title": "RoHS Directive",
+      "publisher": "European Commission",
+      "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_regulation",
+      "jurisdiction": "EU",
+      "used_for": [
+        "chemical_compliance",
+        "electronics"
+      ],
+      "notes": "Restricts hazardous substances in electrical and electronic equipment; automotive exemptions and scope must be checked."
+    },
+    {
+      "id": "SRC-ELV",
+      "title": "End-of-Life Vehicles Directive",
+      "publisher": "European Commission",
+      "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/end-life-vehicles_en",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_regulation",
+      "jurisdiction": "EU",
+      "used_for": [
+        "material_compliance",
+        "recyclability"
+      ],
+      "notes": "Restrictions on lead, mercury, cadmium and hexavalent chromium in vehicle materials, with exemptions."
+    },
+    {
+      "id": "SRC-UNECE",
+      "title": "UNECE Vehicle Regulations (WP.29)",
+      "publisher": "United Nations Economic Commission for Europe",
+      "url": "https://unece.org/transport/vehicle-regulations",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_regulation",
+      "jurisdiction": "UNECE / global",
+      "used_for": [
+        "homologation",
+        "vehicle_regulations"
+      ],
+      "notes": "UN Regulations and Global Technical Regulations; type-approval applicability depends on market and vehicle category."
+    },
+    {
+      "id": "SRC-NHTSA",
+      "title": "Federal Motor Vehicle Safety Standards (FMVSS)",
+      "publisher": "U.S. National Highway Traffic Safety Administration",
+      "url": "https://www.nhtsa.gov/laws-regulations/fmvss",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_regulation",
+      "jurisdiction": "US",
+      "used_for": [
+        "homologation",
+        "safety_parts"
+      ],
+      "notes": "FMVSS apply to motor vehicles and specified items of motor vehicle equipment; manufacturer certification obligations are detailed."
+    },
+    {
+      "id": "SRC-IAF-CERTSEARCH",
+      "title": "IAF CertSearch",
+      "publisher": "International Accreditation Forum",
+      "url": "https://www.iafcertsearch.org/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_certification_database",
+      "jurisdiction": "global",
+      "used_for": [
+        "certificate_verification"
+      ],
+      "notes": "Verify accredited management-system certificates; an IATF certificate should also be checked in the relevant IATF certification scheme records."
+    },
+    {
+      "id": "SRC-ACEA",
+      "title": "ACEA - European Automobile Manufacturers' Association",
+      "publisher": "ACEA",
+      "url": "https://www.acea.auto/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "industry_association",
+      "jurisdiction": "EU",
+      "used_for": [
+        "market_context",
+        "vehicle_categories"
+      ],
+      "notes": "Production, registration and policy data for the EU automotive industry."
+    },
+    {
+      "id": "SRC-CLEPA",
+      "title": "CLEPA - European Association of Automotive Suppliers",
+      "publisher": "CLEPA",
+      "url": "https://clepa.eu/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "industry_association",
+      "jurisdiction": "EU",
+      "used_for": [
+        "supply_chain_context",
+        "supplier_landscape"
+      ],
+      "notes": "Represents automotive suppliers; useful for supplier-base and technology-transition context."
+    },
+    {
+      "id": "SRC-MEMA",
+      "title": "MEMA - Motor & Equipment Manufacturers Association",
+      "publisher": "MEMA",
+      "url": "https://www.mema.org/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "industry_association",
+      "jurisdiction": "US",
+      "used_for": [
+        "supply_chain_context",
+        "aftermarket"
+      ],
+      "notes": "U.S. motor-vehicle parts supplier and aftermarket industry association."
+    },
+    {
+      "id": "SRC-OICA",
+      "title": "OICA - International Organization of Motor Vehicle Manufacturers",
+      "publisher": "OICA",
+      "url": "https://www.oica.net/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "industry_association",
+      "jurisdiction": "global",
+      "used_for": [
+        "market_context",
+        "production_statistics"
+      ],
+      "notes": "Global vehicle production and sales statistics by country and manufacturer."
+    },
+    {
+      "id": "SRC-UNCTAD-EXPORT",
+      "title": "Exporting automotive components",
+      "publisher": "UNCTAD / International Trade Centre",
+      "url": "https://digitallibrary.un.org/nanna/record/510484/files/Exporting_automotive_components.pdf",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "intergovernmental_report",
+      "jurisdiction": "global",
+      "used_for": [
+        "tier_structure",
+        "export_readiness"
+      ],
+      "notes": "Explains the tiered automotive value chain and the capabilities needed by component exporters."
+    },
+    {
+      "id": "SRC-UNDP-MSME",
+      "title": "Building MSME Resilience in South and Southeast Asia",
+      "publisher": "UNDP",
+      "url": "https://irff.undp.org/sites/default/files/2025/Nov/Building-MSME-Resilience-in-South-and-Southeast-Asia.pdf",
+      "published_or_updated": "2025-11",
+      "accessed_at": "2026-11-24",
+      "type": "intergovernmental_report",
+      "jurisdiction": "Asia",
+      "used_for": [
+        "tier_structure",
+        "sme_suppliers"
+      ],
+      "notes": "Describes the tiered automotive value chain anchored by OEMs; useful for SME supplier segmentation."
+    },
+    {
+      "id": "SRC-EC-AUTO",
+      "title": "Automotive industry",
+      "publisher": "European Commission",
+      "url": "https://single-market-economy.ec.europa.eu/sectors/automotive-industry_en",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_industry_portal",
+      "jurisdiction": "EU",
+      "used_for": [
+        "market_context",
+        "policy"
+      ],
+      "notes": "EU automotive policy, value-chain and transition context."
+    },
+    {
+      "id": "SRC-DOE-VTO",
+      "title": "Vehicle Technologies Office",
+      "publisher": "U.S. Department of Energy",
+      "url": "https://www.energy.gov/eere/vehicles",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_technology_program",
+      "jurisdiction": "US",
+      "used_for": [
+        "ev_technology",
+        "battery_supply_chain"
+      ],
+      "notes": "Public information on vehicle electrification, batteries and manufacturing R&D."
+    },
+    {
+      "id": "SRC-IEA-EV",
+      "title": "Global EV Outlook",
+      "publisher": "International Energy Agency",
+      "url": "https://www.iea.org/reports/global-ev-outlook-2026",
+      "published_or_updated": "2026",
+      "accessed_at": "2026-11-24",
+      "type": "intergovernmental_report",
+      "jurisdiction": "global",
+      "used_for": [
+        "ev_market_context"
+      ],
+      "notes": "Annual EV market and supply-chain outlook; use the latest edition and cite the page/table."
+    },
+    {
+      "id": "SRC-ICCT",
+      "title": "International Council on Clean Transportation",
+      "publisher": "ICCT",
+      "url": "https://theicct.org/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "research_organization",
+      "jurisdiction": "global",
+      "used_for": [
+        "ev_policy",
+        "emissions_technology"
+      ],
+      "notes": "Technical and policy research on vehicle emissions and electrification; check funding/positioning when citing."
+    },
+    {
+      "id": "SRC-TED",
+      "title": "Tenders Electronic Daily (TED)",
+      "publisher": "European Union",
+      "url": "https://ted.europa.eu/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_procurement_portal",
+      "jurisdiction": "EU",
+      "used_for": [
+        "procurement_signals"
+      ],
+      "notes": "EU public procurement notices above threshold; useful for buses, municipal fleets and public transport."
+    },
+    {
+      "id": "SRC-SAM",
+      "title": "SAM.gov",
+      "publisher": "U.S. General Services Administration",
+      "url": "https://sam.gov/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_procurement_portal",
+      "jurisdiction": "US",
+      "used_for": [
+        "procurement_signals",
+        "supplier_registration"
+      ],
+      "notes": "U.S. federal contracting opportunities and entity registration."
+    },
+    {
+      "id": "SRC-UNGM",
+      "title": "UN Global Marketplace",
+      "publisher": "United Nations",
+      "url": "https://www.ungm.org/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_procurement_portal",
+      "jurisdiction": "global",
+      "used_for": [
+        "procurement_signals"
+      ],
+      "notes": "UN procurement notices and vendor registration."
+    },
+    {
+      "id": "SRC-WB-PROC",
+      "title": "World Bank Projects & Operations",
+      "publisher": "World Bank",
+      "url": "https://projects.worldbank.org/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_procurement_portal",
+      "jurisdiction": "global",
+      "used_for": [
+        "procurement_signals"
+      ],
+      "notes": "Project pipeline and procurement notices; transport projects can create fleet/parts demand."
+    },
+    {
+      "id": "SRC-AUTOMECHANIKA",
+      "title": "Automechanika Frankfurt",
+      "publisher": "Messe Frankfurt",
+      "url": "https://automechanika.messefrankfurt.com/frankfurt/en.html",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "trade_fair",
+      "jurisdiction": "global",
+      "used_for": [
+        "events",
+        "aftermarket_signals"
+      ],
+      "notes": "Leading aftermarket trade fair; exhibitor and visitor profiles are useful for channel mapping."
+    },
+    {
+      "id": "SRC-IAA-TRANSPORT",
+      "title": "IAA Transportation",
+      "publisher": "VDA / Messe Hannover",
+      "url": "https://www.iaa-transportation.com/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "trade_fair",
+      "jurisdiction": "global",
+      "used_for": [
+        "events",
+        "commercial_vehicle_signals"
+      ],
+      "notes": "Commercial vehicle, bus and logistics technology fair."
+    },
+    {
+      "id": "SRC-HANNOVER",
+      "title": "Hannover Messe",
+      "publisher": "Deutsche Messe",
+      "url": "https://www.hannovermesse.de/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "trade_fair",
+      "jurisdiction": "global",
+      "used_for": [
+        "events",
+        "industrial_supply_signals"
+      ],
+      "notes": "Industrial technology fair with automation, motion and supply-chain exhibitors."
+    },
+    {
+      "id": "SRC-BATTERY-SHOW",
+      "title": "The Battery Show",
+      "publisher": "Informa Markets",
+      "url": "https://www.thebatteryshow.com/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "trade_fair",
+      "jurisdiction": "global",
+      "used_for": [
+        "events",
+        "battery_supply_chain_signals"
+      ],
+      "notes": "Battery and EV technology exhibition; useful for cell, pack and thermal-management supplier discovery."
+    },
+    {
+      "id": "SRC-ISO3833",
+      "title": "ISO 3833:1977 Road vehicles - Types - Terms and definitions",
+      "publisher": "International Organization for Standardization",
+      "url": "https://www.iso.org/standard/9381.html",
+      "published_or_updated": "1977",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "vehicle_categories",
+        "terminology"
+      ],
+      "notes": "Basic road-vehicle type terminology; national classifications and homologation categories may differ."
+    },
+    {
+      "id": "SRC-ISO20457",
+      "title": "ISO 20457:2018 Plastics moulded parts - Tolerances and acceptance conditions",
+      "publisher": "International Organization for Standardization",
+      "url": "https://www.iso.org/standard/68097.html",
+      "published_or_updated": "2018",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "injection_molding_tolerances"
+      ],
+      "notes": "Provides tolerance grades and acceptance conditions for moulded plastic parts; customer drawings take precedence."
+    },
+    {
+      "id": "SRC-ISO2768",
+      "title": "ISO 2768-1:1989 General tolerances",
+      "publisher": "International Organization for Standardization",
+      "url": "https://www.iso.org/standard/9169.html",
+      "published_or_updated": "1989",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "general_tolerances"
+      ],
+      "notes": "General tolerances for linear/angular dimensions without individual tolerance indications; check whether a newer national adoption applies."
+    },
+    {
+      "id": "SRC-ISO1101",
+      "title": "ISO 1101:2017 Geometrical product specifications - Geometrical tolerancing",
+      "publisher": "International Organization for Standardization",
+      "url": "https://www.iso.org/standard/66777.html",
+      "published_or_updated": "2017",
+      "accessed_at": "2026-11-24",
+      "type": "official_standard",
+      "jurisdiction": "global",
+      "used_for": [
+        "gdt",
+        "inspection"
+      ],
+      "notes": "Defines form, orientation, location and run-out tolerances used on automotive drawings."
+    },
+    {
+      "id": "SRC-OSHA-WELDING",
+      "title": "Welding, Cutting, and Brazing",
+      "publisher": "U.S. Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/welding-cutting-brazing",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_safety_guidance",
+      "jurisdiction": "US",
+      "used_for": [
+        "welding_safety",
+        "process_context"
+      ],
+      "notes": "Hazard and control guidance for welding, cutting and brazing; not an automotive process specification."
+    },
+    {
+      "id": "SRC-EPA-FOUNDRY",
+      "title": "Metal Molding and Casting (Foundries) Effluent Guidelines",
+      "publisher": "U.S. Environmental Protection Agency",
+      "url": "https://www.epa.gov/eg/metal-molding-and-casting-foundries-effluent-guidelines",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_environmental_guidance",
+      "jurisdiction": "US",
+      "used_for": [
+        "casting_environmental_context"
+      ],
+      "notes": "Environmental profile of foundry processes; use for ESG/supplier-risk context, not product qualification."
+    },
+    {
+      "id": "SRC-NIST-MANUFACTURING",
+      "title": "Manufacturing process taxonomy / advanced manufacturing",
+      "publisher": "U.S. National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_research_body",
+      "jurisdiction": "US",
+      "used_for": [
+        "process_taxonomy"
+      ],
+      "notes": "NIST public research on manufacturing processes and measurement; used as a neutral process-taxonomy reference."
+    },
+    {
+      "id": "SRC-SME-STAMPING",
+      "title": "Sheet-metal stamping process fundamentals",
+      "publisher": "Society of Manufacturing Engineers (SME)",
+      "url": "https://www.sme.org/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "professional_society",
+      "jurisdiction": "global",
+      "used_for": [
+        "stamping_process"
+      ],
+      "notes": "SME technical resources on blanking, drawing, trimming and piercing; use customer/process specs for acceptance criteria."
+    },
+    {
+      "id": "SRC-DEEPSEEK-CACHE",
+      "title": "Context Caching",
+      "publisher": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/guides/kv_cache/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "vendor_documentation",
+      "jurisdiction": "global",
+      "used_for": [
+        "prompt_prefix_caching"
+      ],
+      "notes": "DeepSeek context caching benefits repeated identical prefixes; cache behavior, minimum length and TTL are governed by the current API documentation."
+    },
+    {
+      "id": "SRC-GDPR",
+      "title": "Regulation (EU) 2016/679 (GDPR)",
+      "publisher": "European Union",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "published_or_updated": "2016-04-27",
+      "accessed_at": "2026-11-24",
+      "type": "official_regulation",
+      "jurisdiction": "EU",
+      "used_for": [
+        "outreach_compliance",
+        "personal_data"
+      ],
+      "notes": "B2B contact processing still needs a lawful basis, transparency and respect for objections; local law may add requirements."
+    },
+    {
+      "id": "SRC-CANSPAM",
+      "title": "CAN-SPAM Act: A Compliance Guide for Business",
+      "publisher": "U.S. Federal Trade Commission",
+      "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_guidance",
+      "jurisdiction": "US",
+      "used_for": [
+        "outreach_compliance"
+      ],
+      "notes": "Commercial email requirements including accurate headers, identification, opt-out and honouring opt-outs."
+    },
+    {
+      "id": "SRC-PECR",
+      "title": "Direct marketing and privacy and electronic communications",
+      "publisher": "UK Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_guidance",
+      "jurisdiction": "UK",
+      "used_for": [
+        "outreach_compliance"
+      ],
+      "notes": "UK PECR rules for electronic marketing, including B2B email and soft opt-in conditions."
+    },
+    {
+      "id": "SRC-CASL",
+      "title": "Canada's Anti-Spam Legislation (CASL)",
+      "publisher": "Canadian Radio-television and Telecommunications Commission",
+      "url": "https://crtc.gc.ca/eng/com500/guide.htm",
+      "published_or_updated": null,
+      "accessed_at": "2026-11-24",
+      "type": "official_guidance",
+      "jurisdiction": "Canada",
+      "used_for": [
+        "outreach_compliance"
+      ],
+      "notes": "Consent, identification and unsubscribe requirements for commercial electronic messages."
+    }
+  ],
+  "stats": {
+    "sources": 73,
+    "by_type": {
+      "official_standard": 11,
+      "official_terminology_database": 1,
+      "official_tariff_database": 6,
+      "official_trade_portal": 1,
+      "official_ruling_database": 2,
+      "official_trade_database": 1,
+      "official_trade_framework": 1,
+      "official_trade_terms": 1,
+      "official_sanctions_list": 3,
+      "official_export_control_list": 1,
+      "official_export_control_framework": 1,
+      "official_standard_body": 4,
+      "official_certification_rule": 1,
+      "official_stakeholder_communique": 1,
+      "industry_standard_body": 2,
+      "industry_standard": 2,
+      "industry_database": 1,
+      "official_regulation": 6,
+      "official_certification_database": 1,
+      "industry_association": 4,
+      "intergovernmental_report": 3,
+      "official_industry_portal": 1,
+      "official_technology_program": 1,
+      "research_organization": 1,
+      "official_procurement_portal": 4,
+      "trade_fair": 4,
+      "official_safety_guidance": 1,
+      "official_environmental_guidance": 1,
+      "official_research_body": 1,
+      "professional_society": 1,
+      "vendor_documentation": 1,
+      "official_guidance": 3
+    }
+  }
+}

@@ -1,0 +1,3082 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "language_order": [
+    "zh",
+    "en",
+    "de",
+    "fr",
+    "es",
+    "ja"
+  ],
+  "categories": [
+    {
+      "id": "supply_chain",
+      "name_zh": "供应链与商务",
+      "name_en": "Supply chain & business"
+    },
+    {
+      "id": "quality",
+      "name_zh": "质量与标准",
+      "name_en": "Quality & standards"
+    },
+    {
+      "id": "process",
+      "name_zh": "制造工艺",
+      "name_en": "Manufacturing processes"
+    },
+    {
+      "id": "trade",
+      "name_zh": "贸易与合规",
+      "name_en": "Trade & compliance"
+    },
+    {
+      "id": "product",
+      "name_zh": "产品与系统",
+      "name_en": "Products & systems"
+    }
+  ],
+  "terms": [
+    {
+      "id": "TRM-SC-001",
+      "category": "supply_chain",
+      "zh": "原始设备制造商",
+      "en": "Original Equipment Manufacturer (OEM)",
+      "de": "Erstausrüster (OEM)",
+      "fr": "constructeur automobile (OEM)",
+      "es": "fabricante de equipos originales (OEM)",
+      "ja": "完成車メーカー（OEM）",
+      "definition_zh": "拥有车型品牌、负责整车设计/集成/销售并将零部件采购外包的整车制造商。",
+      "definition_en": "The vehicle manufacturer that owns the brand, designs and integrates the vehicle, and buys parts from suppliers.",
+      "aliases": [
+        "OEM",
+        "整车厂",
+        "主机厂"
+      ],
+      "search_keywords": [
+        "OEM",
+        "整车厂",
+        "主机厂",
+        "car manufacturer",
+        "Automobilhersteller",
+        "constructeur automobile",
+        "fabricante de automóviles",
+        "自動車メーカー"
+      ],
+      "source_ids": [
+        "SRC-ISO3833"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-002",
+      "category": "supply_chain",
+      "zh": "一级供应商",
+      "en": "Tier 1 supplier",
+      "de": "Tier-1-Zulieferer",
+      "fr": "fournisseur de rang 1",
+      "es": "proveedor de nivel 1",
+      "ja": "一次サプライヤー",
+      "definition_zh": "直接向 OEM 供货、通常交付系统/模块并承担部分设计集成和项目管理责任的供应商。",
+      "definition_en": "A supplier that sells directly to the OEM, often delivering systems or modules with design-integration and programme-management responsibility.",
+      "aliases": [
+        "Tier 1",
+        "一级配套商"
+      ],
+      "search_keywords": [
+        "Tier 1",
+        "一级供应商",
+        "tier one supplier",
+        "Tier-1-Zulieferer",
+        "fournisseur de rang 1",
+        "proveedor de nivel 1",
+        "一次サプライヤー"
+      ],
+      "source_ids": [
+        "SRC-UNCTAD-EXPORT",
+        "SRC-UNDP-MSME"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-003",
+      "category": "supply_chain",
+      "zh": "二级供应商",
+      "en": "Tier 2 supplier",
+      "de": "Tier-2-Zulieferer",
+      "fr": "fournisseur de rang 2",
+      "es": "proveedor de nivel 2",
+      "ja": "二次サプライヤー",
+      "definition_zh": "向一级供应商提供零部件、材料、工艺或服务，通常不直接向 OEM 开票的供应商。",
+      "definition_en": "A supplier that provides components, materials, processes or services to a Tier 1, usually without invoicing the OEM directly.",
+      "aliases": [
+        "Tier 2",
+        "二级配套商"
+      ],
+      "search_keywords": [
+        "Tier 2",
+        "二级供应商",
+        "tier two supplier",
+        "Tier-2-Zulieferer",
+        "fournisseur de rang 2",
+        "proveedor de nivel 2",
+        "二次サプライヤー"
+      ],
+      "source_ids": [
+        "SRC-UNCTAD-EXPORT",
+        "SRC-UNDP-MSME"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-004",
+      "category": "supply_chain",
+      "zh": "三级供应商",
+      "en": "Tier 3 supplier",
+      "de": "Tier-3-Zulieferer",
+      "fr": "fournisseur de rang 3",
+      "es": "proveedor de nivel 3",
+      "ja": "三次サプライヤー",
+      "definition_zh": "位于供应链更上游，提供原材料、标准件、基础工艺或服务的供应商；层级是相对关系而非永久身份。",
+      "definition_en": "An upstream supplier of raw materials, standard parts, basic processes or services; the tier is relational, not a permanent status.",
+      "aliases": [
+        "Tier 3",
+        "三级配套商"
+      ],
+      "search_keywords": [
+        "Tier 3",
+        "三级供应商",
+        "tier three supplier",
+        "Tier-3-Zulieferer",
+        "fournisseur de rang 3",
+        "proveedor de nivel 3",
+        "三次サプライヤー"
+      ],
+      "source_ids": [
+        "SRC-UNCTAD-EXPORT",
+        "SRC-UNDP-MSME"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-005",
+      "category": "supply_chain",
+      "zh": "采购",
+      "en": "Procurement",
+      "de": "Beschaffung",
+      "fr": "achats",
+      "es": "compras",
+      "ja": "調達",
+      "definition_zh": "企业获取生产所需货物和服务的组织活动，包括寻源、询价、比价、定点、合同和供应商绩效管理。",
+      "definition_en": "The organizational activity of acquiring goods and services, covering sourcing, RFQ, comparison, nomination, contracting and supplier performance.",
+      "aliases": [
+        "采购",
+        "寻源"
+      ],
+      "search_keywords": [
+        "采购",
+        "寻源",
+        "procurement",
+        "sourcing",
+        "Beschaffung",
+        "achats",
+        "compras",
+        "調達"
+      ],
+      "source_ids": [
+        "SRC-UNCTAD-EXPORT"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-006",
+      "category": "supply_chain",
+      "zh": "供应商开发",
+      "en": "Supplier development",
+      "de": "Lieferantenentwicklung",
+      "fr": "développement fournisseurs",
+      "es": "desarrollo de proveedores",
+      "ja": "サプライヤー育成",
+      "definition_zh": "采购方通过培训、审核、技术支持和绩效改进提升现有或潜在供应商能力的活动。",
+      "definition_en": "Activities through which a buyer improves the capability of current or potential suppliers via training, audits, technical support and performance plans.",
+      "aliases": [
+        "供应商培育",
+        "供应商发展"
+      ],
+      "search_keywords": [
+        "供应商开发",
+        "supplier development",
+        "Lieferantenentwicklung",
+        "développement fournisseurs",
+        "desarrollo de proveedores",
+        "サプライヤー育成"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-007",
+      "category": "supply_chain",
+      "zh": "询价",
+      "en": "Request for Quotation (RFQ)",
+      "de": "Angebotsanfrage",
+      "fr": "demande de devis",
+      "es": "solicitud de cotización",
+      "ja": "見積依頼",
+      "definition_zh": "买方向潜在供应商发出图纸、规范、数量和交付要求并请求报价的正式流程。",
+      "definition_en": "A formal buyer request asking potential suppliers to quote against drawings, specifications, volumes and delivery requirements.",
+      "aliases": [
+        "RFQ",
+        "报价请求"
+      ],
+      "search_keywords": [
+        "询价",
+        "报价",
+        "RFQ",
+        "request for quotation",
+        "Angebotsanfrage",
+        "demande de devis",
+        "solicitud de cotización",
+        "見積依頼"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-008",
+      "category": "supply_chain",
+      "zh": "招标",
+      "en": "Tender",
+      "de": "Ausschreibung",
+      "fr": "appel d'offres",
+      "es": "licitación",
+      "ja": "入札",
+      "definition_zh": "买方公开发布采购需求、接收投标并按预定规则评标定标的流程，常见于公共采购和大宗项目。",
+      "definition_en": "A buyer's published procurement process inviting bids and awarding under stated evaluation rules, common in public procurement and large projects.",
+      "aliases": [
+        "招标",
+        "投标"
+      ],
+      "search_keywords": [
+        "招标",
+        "tender",
+        "call for tenders",
+        "Ausschreibung",
+        "appel d'offres",
+        "licitación",
+        "入札"
+      ],
+      "source_ids": [
+        "SRC-TED"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-009",
+      "category": "supply_chain",
+      "zh": "本地化",
+      "en": "Localization",
+      "de": "Lokalisierung",
+      "fr": "localisation",
+      "es": "localización",
+      "ja": "現地化",
+      "definition_zh": "为满足本地含量、关税、交付或客户要求，在目标市场建立生产、采购或研发能力。",
+      "definition_en": "Building production, sourcing or engineering capability in a target market to meet local-content, tariff, delivery or customer requirements.",
+      "aliases": [
+        "本地化",
+        "国产化"
+      ],
+      "search_keywords": [
+        "本地化",
+        "国产化",
+        "localization",
+        "localisation",
+        "Lokalisierung",
+        "localización",
+        "現地化"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-010",
+      "category": "supply_chain",
+      "zh": "近岸外包",
+      "en": "Nearshoring",
+      "de": "Nearshoring",
+      "fr": "nearshoring",
+      "es": "nearshoring",
+      "ja": "ニアショアリング",
+      "definition_zh": "将生产或采购转移到地理上邻近目标市场的国家，以缩短交期、降低物流和地缘风险。",
+      "definition_en": "Moving production or sourcing to a country geographically close to the target market to shorten lead time and reduce logistics/geopolitical risk.",
+      "aliases": [
+        "近岸外包"
+      ],
+      "search_keywords": [
+        "近岸外包",
+        "nearshoring",
+        "Nearshoring",
+        "nearshoring",
+        "nearshoring",
+        "ニアショアリング"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-011",
+      "category": "supply_chain",
+      "zh": "回流",
+      "en": "Reshoring",
+      "de": "Reshoring",
+      "fr": "relocalisation",
+      "es": "relocalización",
+      "ja": "リショアリング",
+      "definition_zh": "将原先离岸的生产或采购迁回本国或原市场，常由关税、韧性、质量或政策驱动。",
+      "definition_en": "Bringing previously offshore production or sourcing back to the home country or original market, often driven by tariffs, resilience, quality or policy.",
+      "aliases": [
+        "回流",
+        "制造业回流"
+      ],
+      "search_keywords": [
+        "回流",
+        "制造业回流",
+        "reshoring",
+        "Reshoring",
+        "relocalisation",
+        "relocalización",
+        "リショアリング"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-012",
+      "category": "supply_chain",
+      "zh": "售后市场",
+      "en": "Aftermarket",
+      "de": "Aftermarket / Ersatzteilmarkt",
+      "fr": "marché de l'après-vente",
+      "es": "mercado de posventa",
+      "ja": "アフターマーケット",
+      "definition_zh": "车辆售出后的维修、保养、配件和改装市场，分为 OES 渠道和独立售后（IAM）渠道。",
+      "definition_en": "The post-sale market for repair, maintenance, parts and accessories, split between OES and independent aftermarket (IAM) channels.",
+      "aliases": [
+        "售后",
+        "AM"
+      ],
+      "search_keywords": [
+        "售后市场",
+        "汽车后市场",
+        "aftermarket",
+        "Ersatzteilmarkt",
+        "après-vente",
+        "posventa",
+        "アフターマーケット"
+      ],
+      "source_ids": [
+        "SRC-MEMA"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-013",
+      "category": "supply_chain",
+      "zh": "再制造",
+      "en": "Remanufacturing",
+      "de": "Remanufacturing / Wiederaufbereitung",
+      "fr": "remanufacturation",
+      "es": "remanufactura",
+      "ja": "リマニュファクチャリング",
+      "definition_zh": "将旧件拆解、清洗、检测、修复或更换磨损件后重新装配并测试到约定性能的工业化过程。",
+      "definition_en": "An industrial process that strips, cleans, inspects, repairs or replaces worn parts, then reassembles and tests a used core to an agreed performance.",
+      "aliases": [
+        "再制造"
+      ],
+      "search_keywords": [
+        "再制造",
+        "remanufacturing",
+        "Remanufacturing",
+        "remanufacturation",
+        "remanufactura",
+        "リマニュファクチャリング"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-014",
+      "category": "supply_chain",
+      "zh": "合同制造",
+      "en": "Contract manufacturing",
+      "de": "Auftragsfertigung",
+      "fr": "fabrication sous contrat",
+      "es": "fabricación por contrato",
+      "ja": "受託製造",
+      "definition_zh": "一方按另一方提供的设计、规范或品牌进行生产，通常不拥有终端品牌。",
+      "definition_en": "Production by one party to another party's design, specification or brand, usually without owning the end brand.",
+      "aliases": [
+        "代工",
+        "贴牌生产"
+      ],
+      "search_keywords": [
+        "合同制造",
+        "代工",
+        "contract manufacturing",
+        "Auftragsfertigung",
+        "fabrication sous contrat",
+        "fabricación por contrato",
+        "受託製造"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-015",
+      "category": "supply_chain",
+      "zh": "纵向整合",
+      "en": "Vertical integration",
+      "de": "vertikale Integration",
+      "fr": "intégration verticale",
+      "es": "integración vertical",
+      "ja": "垂直統合",
+      "definition_zh": "企业通过自建或并购进入上游供应或下游分销环节，以控制关键能力、成本或供应安全。",
+      "definition_en": "A firm's expansion into upstream supply or downstream distribution through build-or-buy, to control critical capability, cost or supply security.",
+      "aliases": [
+        "垂直整合"
+      ],
+      "search_keywords": [
+        "纵向整合",
+        "垂直整合",
+        "vertical integration",
+        "vertikale Integration",
+        "intégration verticale",
+        "integración vertical",
+        "垂直統合"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-SC-016",
+      "category": "supply_chain",
+      "zh": "供应商大会",
+      "en": "Supplier day",
+      "de": "Lieferantentag",
+      "fr": "journée fournisseurs",
+      "es": "día del proveedor",
+      "ja": "サプライヤーデー",
+      "definition_zh": "OEM 或一级供应商面向现有/潜在供应商举办的信息发布、技术交流、配对和招募活动。",
+      "definition_en": "An OEM or Tier 1 event for current/potential suppliers combining briefings, technical exchange, matchmaking and recruitment.",
+      "aliases": [
+        "供应商日",
+        "采购对接会"
+      ],
+      "search_keywords": [
+        "供应商大会",
+        "供应商日",
+        "supplier day",
+        "Lieferantentag",
+        "journée fournisseurs",
+        "día del proveedor",
+        "サプライヤーデー"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-001",
+      "category": "quality",
+      "zh": "质量管理体系",
+      "en": "Quality Management System (QMS)",
+      "de": "Qualitätsmanagementsystem (QMS)",
+      "fr": "système de management de la qualité (SMQ)",
+      "es": "sistema de gestión de la calidad (SGC)",
+      "ja": "品質マネジメントシステム（QMS）",
+      "definition_zh": "组织为持续满足客户和法规要求而建立的质量方针、过程、职责、资源和改进机制。",
+      "definition_en": "The organization's system of quality policy, processes, responsibilities, resources and improvement to consistently meet customer and regulatory requirements.",
+      "aliases": [
+        "QMS",
+        "质量体系"
+      ],
+      "search_keywords": [
+        "质量管理体系",
+        "QMS",
+        "quality management system",
+        "Qualitätsmanagementsystem",
+        "système de management de la qualité",
+        "sistema de gestión de la calidad",
+        "品質マネジメントシステム"
+      ],
+      "source_ids": [
+        "SRC-ISO9001-2026",
+        "SRC-IATF"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-002",
+      "category": "quality",
+      "zh": "认证",
+      "en": "Certification",
+      "de": "Zertifizierung",
+      "fr": "certification",
+      "es": "certificación",
+      "ja": "認証",
+      "definition_zh": "由独立第三方依据标准对组织管理体系、产品或人员进行的合格评定并颁发证书。",
+      "definition_en": "Independent third-party conformity assessment of a management system, product or person, resulting in a certificate.",
+      "aliases": [
+        "认证",
+        "证书"
+      ],
+      "search_keywords": [
+        "认证",
+        "certification",
+        "Zertifizierung",
+        "certification",
+        "certificación",
+        "認証"
+      ],
+      "source_ids": [
+        "SRC-IAF-CERTSEARCH"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-003",
+      "category": "quality",
+      "zh": "审核",
+      "en": "Audit",
+      "de": "Audit",
+      "fr": "audit",
+      "es": "auditoría",
+      "ja": "監査",
+      "definition_zh": "为获得客观证据并对其进行客观评价，以确定满足审核准则程度的系统性、独立性过程。",
+      "definition_en": "A systematic, independent process of obtaining and evaluating objective evidence to determine the extent to which audit criteria are fulfilled.",
+      "aliases": [
+        "审核",
+        "稽核"
+      ],
+      "search_keywords": [
+        "审核",
+        "audit",
+        "Audit",
+        "audit",
+        "auditoría",
+        "監査"
+      ],
+      "source_ids": [
+        "SRC-IATF",
+        "SRC-VDA-QMC"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-004",
+      "category": "quality",
+      "zh": "过程审核",
+      "en": "Process audit",
+      "de": "Prozessaudit",
+      "fr": "audit de processus",
+      "es": "auditoría de proceso",
+      "ja": "プロセス監査",
+      "definition_zh": "对产品实现过程的能力、受控程度和风险进行系统检查，VDA 6.3 是汽车行业常用方法。",
+      "definition_en": "A systematic review of the capability, control and risk of product-realization processes; VDA 6.3 is a common automotive method.",
+      "aliases": [
+        "过程审核",
+        "VDA 6.3"
+      ],
+      "search_keywords": [
+        "过程审核",
+        "process audit",
+        "VDA 6.3",
+        "Prozessaudit",
+        "audit de processus",
+        "auditoría de proceso",
+        "プロセス監査"
+      ],
+      "source_ids": [
+        "SRC-VDA63"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-005",
+      "category": "quality",
+      "zh": "产品审核",
+      "en": "Product audit",
+      "de": "Produktaudit",
+      "fr": "audit produit",
+      "es": "auditoría de producto",
+      "ja": "製品監査",
+      "definition_zh": "对成品或零件的特性、标识、包装和顾客感知进行抽查，以验证产品符合规定要求。",
+      "definition_en": "Sampling finished products or parts for characteristics, identification, packaging and customer perception to verify conformity.",
+      "aliases": [
+        "产品审核"
+      ],
+      "search_keywords": [
+        "产品审核",
+        "product audit",
+        "Produktaudit",
+        "audit produit",
+        "auditoría de producto",
+        "製品監査"
+      ],
+      "source_ids": [
+        "SRC-VDA-QMC"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-006",
+      "category": "quality",
+      "zh": "纠正措施",
+      "en": "Corrective action",
+      "de": "Korrekturmaßnahme",
+      "fr": "action corrective",
+      "es": "acción correctiva",
+      "ja": "是正措置",
+      "definition_zh": "为消除已发现不合格的原因、防止再发生而采取的措施，需验证有效性。",
+      "definition_en": "Action to eliminate the cause of a detected nonconformity and prevent recurrence, with effectiveness verification.",
+      "aliases": [
+        "纠正措施",
+        " corrective action"
+      ],
+      "search_keywords": [
+        "纠正措施",
+        "corrective action",
+        "Korrekturmaßnahme",
+        "action corrective",
+        "acción correctiva",
+        "是正措置"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-007",
+      "category": "quality",
+      "zh": "8D 报告",
+      "en": "8D report",
+      "de": "8D-Bericht",
+      "fr": "rapport 8D",
+      "es": "informe 8D",
+      "ja": "8Dレポート",
+      "definition_zh": "八步法团队问题解决报告，包含成立团队、描述问题、临时遏制、根因分析、永久措施、验证、预防和表彰。",
+      "definition_en": "An eight-discipline team problem-solving report covering team, problem description, containment, root cause, permanent corrective action, verification, prevention and recognition.",
+      "aliases": [
+        "8D",
+        "八步法"
+      ],
+      "search_keywords": [
+        "8D报告",
+        "8D",
+        "8D report",
+        "8D-Bericht",
+        "rapport 8D",
+        "informe 8D",
+        "8Dレポート"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-008",
+      "category": "quality",
+      "zh": "生产件批准程序",
+      "en": "Production Part Approval Process (PPAP)",
+      "de": "Produktionsteil-Freigabeverfahren (PPAP)",
+      "fr": "processus d'approbation des pièces de production (PPAP)",
+      "es": "proceso de aprobación de piezas de producción (PPAP)",
+      "ja": "生産部品承認プロセス（PPAP）",
+      "definition_zh": "供应商在量产前向客户提交样件、尺寸、材料、性能、过程能力和控制计划等证据并获得批准的过程。",
+      "definition_en": "The supplier's pre-production submission of samples, dimensional/material/performance results, process capability and control plans for customer approval.",
+      "aliases": [
+        "PPAP",
+        "生产件批准"
+      ],
+      "search_keywords": [
+        "PPAP",
+        "生产件批准程序",
+        "Production Part Approval Process",
+        "Produktionsteil-Freigabeverfahren",
+        "processus d'approbation des pièces de production",
+        "proceso de aprobación de piezas de producción",
+        "生産部品承認プロセス"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-009",
+      "category": "quality",
+      "zh": "先期产品质量策划",
+      "en": "Advanced Product Quality Planning (APQP)",
+      "de": "Produktqualitätsvorausplanung (APQP)",
+      "fr": "planification avancée de la qualité produit (APQP)",
+      "es": "planificación avanzada de la calidad del producto (APQP)",
+      "ja": "先行製品品質計画（APQP）",
+      "definition_zh": "从概念到量产的系统化产品质量策划方法，强调跨职能团队、阶段评审、风险和防错。",
+      "definition_en": "A structured product-quality planning method from concept to launch, emphasizing cross-functional teams, phase reviews, risk and error-proofing.",
+      "aliases": [
+        "APQP",
+        "产品质量先期策划"
+      ],
+      "search_keywords": [
+        "APQP",
+        "先期产品质量策划",
+        "Advanced Product Quality Planning",
+        "Produktqualitätsvorausplanung",
+        "planification avancée de la qualité produit",
+        "planificación avanzada de la calidad del producto",
+        "先行製品品質計画"
+      ],
+      "source_ids": [
+        "SRC-AIAG-APQP"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-010",
+      "category": "quality",
+      "zh": "失效模式与影响分析",
+      "en": "Failure Mode and Effects Analysis (FMEA)",
+      "de": "Fehlermöglichkeits- und Einflussanalyse (FMEA)",
+      "fr": "analyse des modes de défaillance et de leurs effets (AMDEC)",
+      "es": "análisis de modos de falla y efectos (AMEF)",
+      "ja": "故障モード影響解析（FMEA）",
+      "definition_zh": "系统识别潜在失效模式、原因、后果和现有控制，并据此确定风险优先级的工程方法。",
+      "definition_en": "An engineering method to identify potential failure modes, causes, effects and current controls, and to prioritize risk.",
+      "aliases": [
+        "FMEA",
+        "DFMEA",
+        "PFMEA"
+      ],
+      "search_keywords": [
+        "FMEA",
+        "DFMEA",
+        "PFMEA",
+        "failure mode and effects analysis",
+        "Fehlermöglichkeits- und Einflussanalyse",
+        "AMDEC",
+        "AMEF",
+        "故障モード影響解析"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-011",
+      "category": "quality",
+      "zh": "测量系统分析",
+      "en": "Measurement System Analysis (MSA)",
+      "de": "Messsystemanalyse (MSA)",
+      "fr": "analyse des systèmes de mesure (MSA)",
+      "es": "análisis del sistema de medición (MSA)",
+      "ja": "測定システム解析（MSA）",
+      "definition_zh": "通过偏倚、线性、稳定性、重复性和再现性等研究评估测量系统变差是否可接受。",
+      "definition_en": "Evaluating measurement-system variation through bias, linearity, stability, repeatability and reproducibility studies.",
+      "aliases": [
+        "MSA",
+        "GR&R"
+      ],
+      "search_keywords": [
+        "MSA",
+        "GR&R",
+        "测量系统分析",
+        "Measurement System Analysis",
+        "Messsystemanalyse",
+        "analyse des systèmes de mesure",
+        "análisis del sistema de medición",
+        "測定システム解析"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-012",
+      "category": "quality",
+      "zh": "统计过程控制",
+      "en": "Statistical Process Control (SPC)",
+      "de": "Statistische Prozessregelung (SPC)",
+      "fr": "maîtrise statistique des procédés (MSP/SPC)",
+      "es": "control estadístico de procesos (SPC)",
+      "ja": "統計的工程管理（SPC）",
+      "definition_zh": "利用控制图、过程能力和变异分析对生产过程进行实时监控和持续改进。",
+      "definition_en": "Using control charts, capability and variation analysis to monitor and improve a production process in real time.",
+      "aliases": [
+        "SPC",
+        "控制图",
+        "Cpk"
+      ],
+      "search_keywords": [
+        "SPC",
+        "统计过程控制",
+        "control chart",
+        "Cpk",
+        "Statistische Prozessregelung",
+        "maîtrise statistique des procédés",
+        "control estadístico de procesos",
+        "統計的工程管理"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-013",
+      "category": "quality",
+      "zh": "控制计划",
+      "en": "Control plan",
+      "de": "Kontrollplan",
+      "fr": "plan de contrôle",
+      "es": "plan de control",
+      "ja": "コントロールプラン",
+      "definition_zh": "描述产品或过程特性、控制方法、样本量、频次、记录和反应计划的受控文件。",
+      "definition_en": "A controlled document describing product/process characteristics, control methods, sample size, frequency, records and reaction plans.",
+      "aliases": [
+        "控制计划",
+        "CP"
+      ],
+      "search_keywords": [
+        "控制计划",
+        "control plan",
+        "Kontrollplan",
+        "plan de contrôle",
+        "plan de control",
+        "コントロールプラン"
+      ],
+      "source_ids": [
+        "SRC-AIAG-APQP"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-014",
+      "category": "quality",
+      "zh": "可追溯性",
+      "en": "Traceability",
+      "de": "Rückverfolgbarkeit",
+      "fr": "traçabilité",
+      "es": "trazabilidad",
+      "ja": "トレーサビリティ",
+      "definition_zh": "通过记录和标识追踪产品、材料、批次、工艺参数和检验状态的历史、应用或位置的能力。",
+      "definition_en": "The ability to trace the history, application or location of a product, material, lot, process parameter or inspection status through records and identification.",
+      "aliases": [
+        "追溯",
+        "批次追溯"
+      ],
+      "search_keywords": [
+        "可追溯性",
+        "追溯",
+        "traceability",
+        "Rückverfolgbarkeit",
+        "traçabilité",
+        "trazabilidad",
+        "トレーサビリティ"
+      ],
+      "source_ids": [
+        "SRC-IATF"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-015",
+      "category": "quality",
+      "zh": "校准",
+      "en": "Calibration",
+      "de": "Kalibrierung",
+      "fr": "étalonnage",
+      "es": "calibración",
+      "ja": "校正",
+      "definition_zh": "在规定条件下将测量设备示值与参考标准比较，确定其偏差并必要时调整的活动。",
+      "definition_en": "Comparing a measuring device's indication with a reference standard under specified conditions, determining deviation and adjusting if needed.",
+      "aliases": [
+        "校准",
+        "标定"
+      ],
+      "search_keywords": [
+        "校准",
+        "标定",
+        "calibration",
+        "Kalibrierung",
+        "étalonnage",
+        "calibración",
+        "校正"
+      ],
+      "source_ids": [
+        "SRC-ISO1101"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-QU-016",
+      "category": "quality",
+      "zh": "不合格品",
+      "en": "Nonconforming product",
+      "de": "fehlerhaftes Produkt",
+      "fr": "produit non conforme",
+      "es": "producto no conforme",
+      "ja": "不適合品",
+      "definition_zh": "不满足规定要求的产品或材料，需标识、隔离、评审和处置，防止非预期使用。",
+      "definition_en": "Product or material that does not meet specified requirements and must be identified, segregated, reviewed and dispositioned to prevent unintended use.",
+      "aliases": [
+        "不合格品",
+        "不良品"
+      ],
+      "search_keywords": [
+        "不合格品",
+        "不良品",
+        "nonconforming product",
+        "fehlerhaftes Produkt",
+        "produit non conforme",
+        "producto no conforme",
+        "不適合品"
+      ],
+      "source_ids": [
+        "SRC-IATF"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-001",
+      "category": "process",
+      "zh": "冲压",
+      "en": "Stamping",
+      "de": "Stanzen",
+      "fr": "emboutissage",
+      "es": "estampado",
+      "ja": "プレス加工",
+      "definition_zh": "利用压力机和模具对金属板料进行落料、拉延、修边、冲孔、弯曲和成形，获得所需形状和尺寸。",
+      "definition_en": "Using a press and die to blank, draw, trim, pierce, bend and form sheet metal into a required shape and size.",
+      "aliases": [
+        "冲压",
+        " press"
+      ],
+      "search_keywords": [
+        "冲压",
+        "stamping",
+        "press",
+        "Stanzen",
+        "emboutissage",
+        "estampado",
+        "プレス加工"
+      ],
+      "source_ids": [
+        "SRC-SME-STAMPING"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-002",
+      "category": "process",
+      "zh": "级进模",
+      "en": "Progressive die",
+      "de": "Folgeverbundwerkzeug",
+      "fr": "outil à progression",
+      "es": "troquel progresivo",
+      "ja": "順送金型",
+      "definition_zh": "在一套模具内沿送料方向设置多个工位，依次完成冲裁、成形、冲孔等工序的冲压模具。",
+      "definition_en": "A stamping die with multiple stations along the feed direction performing blanking, forming and piercing in sequence.",
+      "aliases": [
+        "级进模",
+        "连续模"
+      ],
+      "search_keywords": [
+        "级进模",
+        "连续模",
+        "progressive die",
+        "Folgeverbundwerkzeug",
+        "outil à progression",
+        "troquel progresivo",
+        "順送金型"
+      ],
+      "source_ids": [
+        "SRC-SME-STAMPING"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-003",
+      "category": "process",
+      "zh": "拉延",
+      "en": "Drawing",
+      "de": "Tiefziehen",
+      "fr": "emboutissage profond",
+      "es": "embutición",
+      "ja": "絞り加工",
+      "definition_zh": "通过凸模将板料压入凹模，使材料产生塑性流动形成开口空心件的成形工艺。",
+      "definition_en": "A forming process in which a punch pushes sheet metal into a die, causing plastic flow into an open hollow shape.",
+      "aliases": [
+        "拉延",
+        "深拉延"
+      ],
+      "search_keywords": [
+        "拉延",
+        "深拉延",
+        "drawing",
+        "deep drawing",
+        "Tiefziehen",
+        "emboutissage profond",
+        "embutición",
+        "絞り加工"
+      ],
+      "source_ids": [
+        "SRC-SME-STAMPING"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-004",
+      "category": "process",
+      "zh": "修边",
+      "en": "Trimming",
+      "de": "Beschneiden",
+      "fr": "détourage",
+      "es": "recorte",
+      "ja": "トリミング",
+      "definition_zh": "切除冲压件边缘多余材料，以获得精确轮廓和后续装配尺寸。",
+      "definition_en": "Cutting excess material from the edge of a stamped part to obtain the precise contour and assembly dimensions.",
+      "aliases": [
+        "修边",
+        "切边"
+      ],
+      "search_keywords": [
+        "修边",
+        "切边",
+        "trimming",
+        "Beschneiden",
+        "détourage",
+        "recorte",
+        "トリミング"
+      ],
+      "source_ids": [
+        "SRC-SME-STAMPING"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-005",
+      "category": "process",
+      "zh": "冲孔",
+      "en": "Piercing",
+      "de": "Lochen",
+      "fr": "poinçonnage",
+      "es": "punzonado",
+      "ja": "穴抜き",
+      "definition_zh": "用冲头和凹模在板料上冲出孔或特定形状的分离工序。",
+      "definition_en": "A shearing process that punches holes or specific shapes in sheet metal using a punch and die.",
+      "aliases": [
+        "冲孔",
+        "打孔"
+      ],
+      "search_keywords": [
+        "冲孔",
+        "打孔",
+        "piercing",
+        "Lochen",
+        "poinçonnage",
+        "punzonado",
+        "穴抜き"
+      ],
+      "source_ids": [
+        "SRC-SME-STAMPING"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-006",
+      "category": "process",
+      "zh": "焊接",
+      "en": "Welding",
+      "de": "Schweißen",
+      "fr": "soudage",
+      "es": "soldadura",
+      "ja": "溶接",
+      "definition_zh": "通过加热、加压或两者并用使材料原子间结合，形成永久连接的工艺。",
+      "definition_en": "A process that joins materials by heating, pressure or both, causing atomic-level bonding.",
+      "aliases": [
+        "焊接"
+      ],
+      "search_keywords": [
+        "焊接",
+        "welding",
+        "Schweißen",
+        "soudage",
+        "soldadura",
+        "溶接"
+      ],
+      "source_ids": [
+        "SRC-OSHA-WELDING"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-007",
+      "category": "process",
+      "zh": "点焊",
+      "en": "Spot welding",
+      "de": "Widerstandspunktschweißen",
+      "fr": "soudage par points",
+      "es": "soldadura por puntos",
+      "ja": "スポット溶接",
+      "definition_zh": "利用电阻热在重叠板件接触点形成焊点的电阻焊，广泛用于白车身。",
+      "definition_en": "Resistance welding that forms a nugget at the contact point of overlapping sheets, widely used in body-in-white.",
+      "aliases": [
+        "点焊",
+        "电阻点焊"
+      ],
+      "search_keywords": [
+        "点焊",
+        "电阻点焊",
+        "spot welding",
+        "resistance spot welding",
+        "Widerstandspunktschweißen",
+        "soudage par points",
+        "soldadura por puntos",
+        "スポット溶接"
+      ],
+      "source_ids": [
+        "SRC-OSHA-WELDING"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-008",
+      "category": "process",
+      "zh": "激光焊",
+      "en": "Laser welding",
+      "de": "Laserschweißen",
+      "fr": "soudage laser",
+      "es": "soldadura láser",
+      "ja": "レーザー溶接",
+      "definition_zh": "利用高能量密度激光束熔化材料形成焊缝，热影响区小、速度快、变形小。",
+      "definition_en": "Welding with a high-energy-density laser beam, giving a small heat-affected zone, high speed and low distortion.",
+      "aliases": [
+        "激光焊"
+      ],
+      "search_keywords": [
+        "激光焊",
+        "laser welding",
+        "Laserschweißen",
+        "soudage laser",
+        "soldadura láser",
+        "レーザー溶接"
+      ],
+      "source_ids": [
+        "SRC-OSHA-WELDING"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-009",
+      "category": "process",
+      "zh": "注塑",
+      "en": "Injection molding",
+      "de": "Spritzgießen",
+      "fr": "moulage par injection",
+      "es": "moldeo por inyección",
+      "ja": "射出成形",
+      "definition_zh": "将熔融塑料在压力下注入闭合模具，经冷却固化得到塑料件的成形工艺。",
+      "definition_en": "Injecting molten plastic under pressure into a closed mold, then cooling and solidifying it into a plastic part.",
+      "aliases": [
+        "注塑",
+        "注射成型"
+      ],
+      "search_keywords": [
+        "注塑",
+        "注射成型",
+        "injection molding",
+        "Spritzgießen",
+        "moulage par injection",
+        "moldeo por inyección",
+        "射出成形"
+      ],
+      "source_ids": [
+        "SRC-ISO20457"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-010",
+      "category": "process",
+      "zh": "铸造",
+      "en": "Casting",
+      "de": "Gießen",
+      "fr": "fonderie",
+      "es": "fundición",
+      "ja": "鋳造",
+      "definition_zh": "将熔融金属浇入铸型，冷却凝固后获得一定形状和性能毛坯的工艺。",
+      "definition_en": "Pouring molten metal into a mold and allowing it to solidify into a shaped, near-net part.",
+      "aliases": [
+        "铸造"
+      ],
+      "search_keywords": [
+        "铸造",
+        "casting",
+        "Gießen",
+        "fonderie",
+        "fundición",
+        "鋳造"
+      ],
+      "source_ids": [
+        "SRC-EPA-FOUNDRY"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-011",
+      "category": "process",
+      "zh": "压铸",
+      "en": "Die casting",
+      "de": "Druckguss",
+      "fr": "moulage sous pression",
+      "es": "fundición a presión",
+      "ja": "ダイカスト",
+      "definition_zh": "将熔融金属高速高压压入金属模具型腔并快速凝固，适合铝/镁/锌合金大批量生产。",
+      "definition_en": "Forcing molten metal at high speed and pressure into a metal die and solidifying rapidly, suited to high-volume aluminium/magnesium/zinc parts.",
+      "aliases": [
+        "压铸"
+      ],
+      "search_keywords": [
+        "压铸",
+        "die casting",
+        "Druckguss",
+        "moulage sous pression",
+        "fundición a presión",
+        "ダイカスト"
+      ],
+      "source_ids": [
+        "SRC-EPA-FOUNDRY"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-012",
+      "category": "process",
+      "zh": "机加工",
+      "en": "Machining",
+      "de": "Zerspanung",
+      "fr": "usinage",
+      "es": "mecanizado",
+      "ja": "機械加工",
+      "definition_zh": "通过刀具切除材料获得尺寸、形状和表面质量的加工方法，包括车、铣、钻、磨等。",
+      "definition_en": "Removing material with cutting tools to obtain dimensions, shape and surface quality, including turning, milling, drilling and grinding.",
+      "aliases": [
+        "机加工",
+        "切削加工"
+      ],
+      "search_keywords": [
+        "机加工",
+        "切削加工",
+        "machining",
+        "Zerspanung",
+        "usinage",
+        "mecanizado",
+        "機械加工"
+      ],
+      "source_ids": [
+        "SRC-NIST-MANUFACTURING"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-013",
+      "category": "process",
+      "zh": "CNC 加工",
+      "en": "CNC machining",
+      "de": "CNC-Bearbeitung",
+      "fr": "usinage CNC",
+      "es": "mecanizado CNC",
+      "ja": "CNC加工",
+      "definition_zh": "由计算机数控系统控制机床运动，按程序自动完成切削加工的方式。",
+      "definition_en": "Machining in which a computer numerical control system moves the machine tools according to a program.",
+      "aliases": [
+        "CNC",
+        "数控加工"
+      ],
+      "search_keywords": [
+        "CNC加工",
+        "数控加工",
+        "CNC machining",
+        "CNC-Bearbeitung",
+        "usinage CNC",
+        "mecanizado CNC",
+        "CNC加工"
+      ],
+      "source_ids": [
+        "SRC-NIST-MANUFACTURING"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-014",
+      "category": "process",
+      "zh": "装配",
+      "en": "Assembly",
+      "de": "Montage",
+      "fr": "assemblage",
+      "es": "ensamblaje",
+      "ja": "組立",
+      "definition_zh": "将零件、子总成按工艺要求连接、调整、检验，形成具有规定功能的产品的过程。",
+      "definition_en": "Connecting, adjusting and inspecting parts and subassemblies to form a product with the specified function.",
+      "aliases": [
+        "装配",
+        "总装"
+      ],
+      "search_keywords": [
+        "装配",
+        "总装",
+        "assembly",
+        "Montage",
+        "assemblage",
+        "ensamblaje",
+        "組立"
+      ],
+      "source_ids": [
+        "SRC-IATF"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-015",
+      "category": "process",
+      "zh": "热处理",
+      "en": "Heat treatment",
+      "de": "Wärmebehandlung",
+      "fr": "traitement thermique",
+      "es": "tratamiento térmico",
+      "ja": "熱処理",
+      "definition_zh": "通过加热、保温和冷却改变金属内部组织，从而调整硬度、强度、韧性和残余应力。",
+      "definition_en": "Heating, holding and cooling metal to change its microstructure and adjust hardness, strength, toughness and residual stress.",
+      "aliases": [
+        "热处理",
+        "淬火",
+        "回火"
+      ],
+      "search_keywords": [
+        "热处理",
+        "淬火",
+        "回火",
+        "heat treatment",
+        "Wärmebehandlung",
+        "traitement thermique",
+        "tratamiento térmico",
+        "熱処理"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PR-016",
+      "category": "process",
+      "zh": "表面处理",
+      "en": "Surface treatment",
+      "de": "Oberflächenbehandlung",
+      "fr": "traitement de surface",
+      "es": "tratamiento superficial",
+      "ja": "表面処理",
+      "definition_zh": "通过涂装、电镀、磷化、阳极氧化、喷丸等改善耐蚀、耐磨、外观或附着力。",
+      "definition_en": "Improving corrosion resistance, wear, appearance or adhesion through painting, plating, phosphating, anodizing or shot peening.",
+      "aliases": [
+        "表面处理",
+        "涂装",
+        "电镀"
+      ],
+      "search_keywords": [
+        "表面处理",
+        "涂装",
+        "电镀",
+        "surface treatment",
+        "Oberflächenbehandlung",
+        "traitement de surface",
+        "tratamiento superficial",
+        "表面処理"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-TR-001",
+      "category": "trade",
+      "zh": "HS 编码",
+      "en": "HS code",
+      "de": "Zolltarifnummer",
+      "fr": "code SH",
+      "es": "código SA",
+      "ja": "HSコード",
+      "definition_zh": "世界海关组织《商品名称及编码协调制度》下的商品分类编码，前六位国际统一，后续位数由各国细化。",
+      "definition_en": "A product classification code under the WCO Harmonized System; the first six digits are international, later digits are national.",
+      "aliases": [
+        "HS",
+        "海关编码",
+        "税号"
+      ],
+      "search_keywords": [
+        "HS编码",
+        "海关编码",
+        "HS code",
+        "Zolltarifnummer",
+        "code SH",
+        "código SA",
+        "HSコード"
+      ],
+      "source_ids": [
+        "SRC-WCO-HS2022"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-TR-002",
+      "category": "trade",
+      "zh": "关税",
+      "en": "Customs duty",
+      "de": "Zoll",
+      "fr": "droits de douane",
+      "es": "arancel",
+      "ja": "関税",
+      "definition_zh": "进口国海关按税则对进口货物征收的税，税率取决于商品编码、原产地和适用贸易措施。",
+      "definition_en": "A tax levied by the importing customs authority, with the rate depending on classification, origin and applicable trade measures.",
+      "aliases": [
+        "关税",
+        "进口税"
+      ],
+      "search_keywords": [
+        "关税",
+        "进口税",
+        "customs duty",
+        "duty",
+        "Zoll",
+        "droits de douane",
+        "arancel",
+        "関税"
+      ],
+      "source_ids": [
+        "SRC-WTO-TARIFF"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-TR-003",
+      "category": "trade",
+      "zh": "原产地",
+      "en": "Origin",
+      "de": "Ursprung",
+      "fr": "origine",
+      "es": "origen",
+      "ja": "原産地",
+      "definition_zh": "货物完全获得或经过实质性改变的国家/地区，决定是否适用最惠国、FTA 或贸易救济措施。",
+      "definition_en": "The country/region where goods are wholly obtained or substantially transformed, determining MFN, FTA or trade-remedy treatment.",
+      "aliases": [
+        "原产地"
+      ],
+      "search_keywords": [
+        "原产地",
+        "origin",
+        "Ursprung",
+        "origine",
+        "origen",
+        "原産地"
+      ],
+      "source_ids": [
+        "SRC-WTO-ROO"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-TR-004",
+      "category": "trade",
+      "zh": "报关",
+      "en": "Customs declaration",
+      "de": "Zollanmeldung",
+      "fr": "déclaration en douane",
+      "es": "declaración aduanera",
+      "ja": "通関申告",
+      "definition_zh": "进出口商或其代理向海关申报货物信息、价值、原产地和监管条件并办理通关手续。",
+      "definition_en": "The importer/exporter or agent declares goods information, value, origin and regulatory status to customs for clearance.",
+      "aliases": [
+        "报关",
+        "清关"
+      ],
+      "search_keywords": [
+        "报关",
+        "清关",
+        "customs declaration",
+        "Zollanmeldung",
+        "déclaration en douane",
+        "declaración aduanera",
+        "通関申告"
+      ],
+      "source_ids": [
+        "SRC-WCO-HS2022"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-TR-005",
+      "category": "trade",
+      "zh": "约束性关税分类信息",
+      "en": "Binding Tariff Information (BTI)",
+      "de": "verbindliche Zolltarifauskunft (vZTA)",
+      "fr": "renseignement tarifaire contraignant (RTC)",
+      "es": "información arancelaria vinculante (ITV)",
+      "ja": "拘束的関税分類情報（BTI）",
+      "definition_zh": "海关应申请人请求就特定货物作出的、在有效期内对海关具有约束力的归类决定（欧盟等法域）。",
+      "definition_en": "A customs classification decision issued on request that is binding on customs for a defined period in jurisdictions such as the EU.",
+      "aliases": [
+        "BTI",
+        "预归类"
+      ],
+      "search_keywords": [
+        "BTI",
+        "预归类",
+        "binding tariff information",
+        "vZTA",
+        "RTC",
+        "ITV",
+        "拘束的関税分類情報"
+      ],
+      "source_ids": [
+        "SRC-EU-BTI"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-TR-006",
+      "category": "trade",
+      "zh": "国际贸易术语",
+      "en": "Incoterms",
+      "de": "Incoterms",
+      "fr": "Incoterms",
+      "es": "Incoterms",
+      "ja": "インコタームズ",
+      "definition_zh": "国际商会发布的贸易术语规则，规定交货、风险、费用和责任划分，不规定所有权和付款。",
+      "definition_en": "ICC rules defining delivery, risk, cost and responsibility allocation; they do not govern title or payment.",
+      "aliases": [
+        "Incoterms",
+        "贸易术语"
+      ],
+      "search_keywords": [
+        "Incoterms",
+        "贸易术语",
+        "Incoterms",
+        "Incoterms",
+        "Incoterms",
+        "インコタームズ"
+      ],
+      "source_ids": [
+        "SRC-ICC-INCOTERMS"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-TR-007",
+      "category": "trade",
+      "zh": "提单",
+      "en": "Bill of lading",
+      "de": "Konnossement",
+      "fr": "connaissement",
+      "es": "conocimiento de embarque",
+      "ja": "船荷証券",
+      "definition_zh": "承运人签发的货物收据、运输合同证明和物权凭证，是海运和信用证结算的关键单据。",
+      "definition_en": "A carrier-issued receipt, evidence of the contract of carriage and document of title, key to ocean shipping and letter-of-credit transactions.",
+      "aliases": [
+        "B/L",
+        "海运提单"
+      ],
+      "search_keywords": [
+        "提单",
+        "B/L",
+        "bill of lading",
+        "Konnossement",
+        "connaissement",
+        "conocimiento de embarque",
+        "船荷証券"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-TR-008",
+      "category": "trade",
+      "zh": "商业发票",
+      "en": "Commercial invoice",
+      "de": "Handelsrechnung",
+      "fr": "facture commerciale",
+      "es": "factura comercial",
+      "ja": "商業送り状",
+      "definition_zh": "卖方向买方开具的货物、数量、价格、贸易术语和付款条件的商业单据，也是报关估价的重要依据。",
+      "definition_en": "The seller's commercial document stating goods, quantity, price, trade terms and payment conditions; also key evidence for customs valuation.",
+      "aliases": [
+        "发票",
+        "CI"
+      ],
+      "search_keywords": [
+        "商业发票",
+        "invoice",
+        "commercial invoice",
+        "Handelsrechnung",
+        "facture commerciale",
+        "factura comercial",
+        "商業送り状"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-TR-009",
+      "category": "trade",
+      "zh": "自由贸易协定",
+      "en": "Free Trade Agreement (FTA)",
+      "de": "Freihandelsabkommen",
+      "fr": "accord de libre-échange",
+      "es": "acuerdo de libre comercio",
+      "ja": "自由貿易協定",
+      "definition_zh": "两个或多个经济体之间相互降低或取消关税并规定原产地规则的协定。",
+      "definition_en": "An agreement between economies to reduce or eliminate tariffs and set rules of origin.",
+      "aliases": [
+        "FTA",
+        "自贸协定"
+      ],
+      "search_keywords": [
+        "自由贸易协定",
+        "FTA",
+        "free trade agreement",
+        "Freihandelsabkommen",
+        "accord de libre-échange",
+        "acuerdo de libre comercio",
+        "自由貿易協定"
+      ],
+      "source_ids": [
+        "SRC-WTO-ROO"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-TR-010",
+      "category": "trade",
+      "zh": "反倾销",
+      "en": "Anti-dumping",
+      "de": "Antidumping",
+      "fr": "antidumping",
+      "es": "antidumping",
+      "ja": "アンチダンピング",
+      "definition_zh": "进口国对以低于正常价值出口并造成产业损害的货物采取的贸易救济措施，通常加征反倾销税。",
+      "definition_en": "A trade-remedy measure against goods exported below normal value that cause injury to the domestic industry, usually an additional duty.",
+      "aliases": [
+        "反倾销",
+        "AD"
+      ],
+      "search_keywords": [
+        "反倾销",
+        "anti-dumping",
+        "Antidumping",
+        "antidumping",
+        "antidumping",
+        "アンチダンピング"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-001",
+      "category": "product",
+      "zh": "气缸体",
+      "en": "Cylinder block",
+      "de": "Zylinderblock",
+      "fr": "bloc-cylindres",
+      "es": "bloque de cilindros",
+      "ja": "シリンダーブロック",
+      "definition_zh": "发动机的基础结构件，承载曲轴、缸套、冷却水道和油道。",
+      "definition_en": "The engine's structural body carrying the crankshaft, liners, coolant and oil passages.",
+      "aliases": [
+        "发动机缸体",
+        "engine block"
+      ],
+      "search_keywords": [
+        "气缸体",
+        "发动机缸体",
+        "cylinder block",
+        "engine block",
+        "Zylinderblock",
+        "bloc-cylindres",
+        "bloque de cilindros",
+        "シリンダーブロック"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-002",
+      "category": "product",
+      "zh": "气缸盖",
+      "en": "Cylinder head",
+      "de": "Zylinderkopf",
+      "fr": "culasse",
+      "es": "culata",
+      "ja": "シリンダーヘッド",
+      "definition_zh": "封闭气缸上部并形成燃烧室，集成进排气道、气门机构和凸轮轴孔。",
+      "definition_en": "The component closing the top of the cylinders, forming combustion chambers and integrating ports, valvetrain and camshaft bores.",
+      "aliases": [
+        "缸盖"
+      ],
+      "search_keywords": [
+        "气缸盖",
+        "缸盖",
+        "cylinder head",
+        "Zylinderkopf",
+        "culasse",
+        "culata",
+        "シリンダーヘッド"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-003",
+      "category": "product",
+      "zh": "曲轴",
+      "en": "Crankshaft",
+      "de": "Kurbelwelle",
+      "fr": "vilebrequin",
+      "es": "cigüeñal",
+      "ja": "クランクシャフト",
+      "definition_zh": "将活塞往复运动转化为旋转运动，承受交变弯曲和扭转载荷。",
+      "definition_en": "Converts reciprocating piston motion into rotation and carries alternating bending and torsional loads.",
+      "aliases": [
+        "曲轴"
+      ],
+      "search_keywords": [
+        "曲轴",
+        "crankshaft",
+        "Kurbelwelle",
+        "vilebrequin",
+        "cigüeñal",
+        "クランクシャフト"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-005",
+      "category": "product",
+      "zh": "活塞",
+      "en": "Piston",
+      "de": "Kolben",
+      "fr": "piston",
+      "es": "pistón",
+      "ja": "ピストン",
+      "definition_zh": "在气缸内承受燃烧压力并导向，包含顶部、环槽、裙部和销孔。",
+      "definition_en": "The moving component that receives combustion pressure and is guided in the cylinder, with crown, ring grooves, skirt and pin bore.",
+      "aliases": [
+        "活塞"
+      ],
+      "search_keywords": [
+        "活塞",
+        "piston",
+        "Kolben",
+        "piston",
+        "pistón",
+        "ピストン"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-006",
+      "category": "product",
+      "zh": "涡轮增压器",
+      "en": "Turbocharger",
+      "de": "Turbolader",
+      "fr": "turbocompresseur",
+      "es": "turbocargador",
+      "ja": "ターボチャージャー",
+      "definition_zh": "利用排气能量驱动压气机提高进气密度，包含涡轮、压气机、轴承壳和执行器。",
+      "definition_en": "Uses exhaust energy to drive a compressor and increase intake air density, comprising turbine, compressor, bearing housing and actuator.",
+      "aliases": [
+        "涡轮",
+        "turbo"
+      ],
+      "search_keywords": [
+        "涡轮增压器",
+        "涡轮",
+        "turbocharger",
+        "turbo",
+        "Turbolader",
+        "turbocompresseur",
+        "turbocargador",
+        "ターボチャージャー"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-008",
+      "category": "product",
+      "zh": "变速器壳体",
+      "en": "Transmission housing",
+      "de": "Getriebegehäuse",
+      "fr": "carter de boîte de vitesses",
+      "es": "carcasa de transmisión",
+      "ja": "トランスミッションケース",
+      "definition_zh": "承载变速器轴系、轴承和换挡机构，提供密封、刚度和 NVH 约束。",
+      "definition_en": "Carries the transmission shafts, bearings and shift mechanism and provides sealing, stiffness and NVH control.",
+      "aliases": [
+        "变速箱壳体"
+      ],
+      "search_keywords": [
+        "变速器壳体",
+        "变速箱壳体",
+        "transmission housing",
+        "gearbox housing",
+        "Getriebegehäuse",
+        "carter de boîte de vitesses",
+        "carcasa de transmisión",
+        "トランスミッションケース"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-010",
+      "category": "product",
+      "zh": "传动轴",
+      "en": "Driveshaft",
+      "de": "Gelenkwelle",
+      "fr": "arbre de transmission",
+      "es": "árbol de transmisión",
+      "ja": "ドライブシャフト",
+      "definition_zh": "在变速器/分动器与车桥之间传递扭矩，需控制动平衡和临界转速。",
+      "definition_en": "Transmits torque between the transmission/transfer case and the axle, requiring balance and critical-speed control.",
+      "aliases": [
+        "prop shaft"
+      ],
+      "search_keywords": [
+        "传动轴",
+        "driveshaft",
+        "prop shaft",
+        "Gelenkwelle",
+        "arbre de transmission",
+        "árbol de transmisión",
+        "ドライブシャフト"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-011",
+      "category": "product",
+      "zh": "等速万向节",
+      "en": "CV joint",
+      "de": "Gleichlaufgelenk",
+      "fr": "joint homocinétique",
+      "es": "junta homocinética",
+      "ja": "等速ジョイント",
+      "definition_zh": "在转向和悬架跳动时保持等速传递，包含球笼、三球销、钟形壳和防尘罩。",
+      "definition_en": "Maintains constant-velocity transmission during steering and suspension travel, comprising ball cage, tripod, bell housing and boot.",
+      "aliases": [
+        "球笼",
+        "constant velocity joint"
+      ],
+      "search_keywords": [
+        "等速万向节",
+        "球笼",
+        "CV joint",
+        "constant velocity joint",
+        "Gleichlaufgelenk",
+        "joint homocinétique",
+        "junta homocinética",
+        "等速ジョイント"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-012",
+      "category": "product",
+      "zh": "驱动电机",
+      "en": "Traction motor",
+      "de": "Traktionsmotor",
+      "fr": "moteur de traction",
+      "es": "motor de tracción",
+      "ja": "駆動モーター",
+      "definition_zh": "将电能转化为机械驱动力的电机，与逆变器、减速器和热管理协同工作。",
+      "definition_en": "An electric motor converting electrical energy into traction, working with the inverter, reducer and thermal management.",
+      "aliases": [
+        "EV motor",
+        "电机"
+      ],
+      "search_keywords": [
+        "驱动电机",
+        "电机",
+        "traction motor",
+        "EV motor",
+        "Traktionsmotor",
+        "moteur de traction",
+        "motor de tracción",
+        "駆動モーター"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-013",
+      "category": "product",
+      "zh": "电芯",
+      "en": "Battery cell",
+      "de": "Batteriezelle",
+      "fr": "cellule de batterie",
+      "es": "celda de batería",
+      "ja": "電池セル",
+      "definition_zh": "锂离子电池的最小电化学单元，形态包括圆柱、方形和软包。",
+      "definition_en": "The smallest electrochemical unit of a lithium-ion battery, in cylindrical, prismatic or pouch format.",
+      "aliases": [
+        "锂离子电芯",
+        "Li-ion cell"
+      ],
+      "search_keywords": [
+        "电芯",
+        "锂离子电芯",
+        "battery cell",
+        "Li-ion cell",
+        "Batteriezelle",
+        "cellule de batterie",
+        "celda de batería",
+        "電池セル"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-014",
+      "category": "product",
+      "zh": "电池包壳体",
+      "en": "Battery pack enclosure",
+      "de": "Batteriegehäuse",
+      "fr": "carter de batterie",
+      "es": "carcasa del paquete de baterías",
+      "ja": "バッテリーパック筐体",
+      "definition_zh": "承载电芯/模组并提供密封、碰撞、防火和热管理接口。",
+      "definition_en": "Carries cells/modules and provides sealing, crash, fire and thermal-management interfaces.",
+      "aliases": [
+        "电池箱体",
+        "battery housing"
+      ],
+      "search_keywords": [
+        "电池包壳体",
+        "电池箱体",
+        "battery pack enclosure",
+        "battery housing",
+        "Batteriegehäuse",
+        "carter de batterie",
+        "carcasa del paquete de baterías",
+        "バッテリーパック筐体"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-015",
+      "category": "product",
+      "zh": "制动盘",
+      "en": "Brake disc",
+      "de": "Bremsscheibe",
+      "fr": "disque de frein",
+      "es": "disco de freno",
+      "ja": "ブレーキディスク",
+      "definition_zh": "与制动片摩擦产生制动力，关注热容量、热变形、抖动和磨损。",
+      "definition_en": "Generates braking force by friction with the pad, with attention to heat capacity, thermal distortion, judder and wear.",
+      "aliases": [
+        "刹车盘",
+        "brake rotor"
+      ],
+      "search_keywords": [
+        "制动盘",
+        "刹车盘",
+        "brake disc",
+        "brake rotor",
+        "Bremsscheibe",
+        "disque de frein",
+        "disco de freno",
+        "ブレーキディスク"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-016",
+      "category": "product",
+      "zh": "制动片",
+      "en": "Brake pad",
+      "de": "Bremsbelag",
+      "fr": "plaquette de frein",
+      "es": "pastilla de freno",
+      "ja": "ブレーキパッド",
+      "definition_zh": "摩擦材料与背板组成的制动摩擦副，关注摩擦系数稳定性、噪声和磨损。",
+      "definition_en": "A friction pair of lining material and backing plate, with attention to friction stability, noise and wear.",
+      "aliases": [
+        "刹车片",
+        "brake lining"
+      ],
+      "search_keywords": [
+        "制动片",
+        "刹车片",
+        "brake pad",
+        "brake lining",
+        "Bremsbelag",
+        "plaquette de frein",
+        "pastilla de freno",
+        "ブレーキパッド"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-017",
+      "category": "product",
+      "zh": "制动钳",
+      "en": "Brake caliper",
+      "de": "Bremssattel",
+      "fr": "étrier de frein",
+      "es": "pinza de freno",
+      "ja": "ブレーキキャリパー",
+      "definition_zh": "将液压转为夹紧力，包含钳体、活塞、密封件和导向销。",
+      "definition_en": "Converts hydraulic pressure into clamping force, comprising housing, piston, seals and guide pins.",
+      "aliases": [
+        "刹车卡钳",
+        "caliper"
+      ],
+      "search_keywords": [
+        "制动钳",
+        "刹车卡钳",
+        "brake caliper",
+        "caliper",
+        "Bremssattel",
+        "étrier de frein",
+        "pinza de freno",
+        "ブレーキキャリパー"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-019",
+      "category": "product",
+      "zh": "转向机",
+      "en": "Steering gear",
+      "de": "Lenkgetriebe",
+      "fr": "boîtier de direction",
+      "es": "caja de dirección",
+      "ja": "ステアリングギア",
+      "definition_zh": "将方向盘转动转换为车轮转向，包含齿轮齿条、助力机构和壳体。",
+      "definition_en": "Converts steering-wheel rotation into wheel steer angle, comprising rack-and-pinion, assistance and housing.",
+      "aliases": [
+        "转向器",
+        "steering rack"
+      ],
+      "search_keywords": [
+        "转向机",
+        "转向器",
+        "steering gear",
+        "steering rack",
+        "Lenkgetriebe",
+        "boîtier de direction",
+        "caja de dirección",
+        "ステアリングギア"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-021",
+      "category": "product",
+      "zh": "控制臂",
+      "en": "Control arm",
+      "de": "Querlenker",
+      "fr": "triangle de suspension",
+      "es": "brazo de suspensión",
+      "ja": "サスペンションアーム",
+      "definition_zh": "连接车身与轮毂并控制车轮定位参数，包含臂体、衬套和球头。",
+      "definition_en": "Connects the body to the wheel carrier and controls wheel alignment, comprising arm, bushings and ball joint.",
+      "aliases": [
+        "摆臂",
+        "wishbone"
+      ],
+      "search_keywords": [
+        "控制臂",
+        "摆臂",
+        "control arm",
+        "wishbone",
+        "Querlenker",
+        "triangle de suspension",
+        "brazo de suspensión",
+        "サスペンションアーム"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-022",
+      "category": "product",
+      "zh": "减震器",
+      "en": "Shock absorber",
+      "de": "Stoßdämpfer",
+      "fr": "amortisseur",
+      "es": "amortiguador",
+      "ja": "ショックアブソーバー",
+      "definition_zh": "通过液压/气室阻尼控制车身和车轮运动，关注阻尼曲线、泄漏和耐久。",
+      "definition_en": "Controls body and wheel motion through hydraulic/gas damping, with attention to damping curve, leakage and durability.",
+      "aliases": [
+        "避震器",
+        "damper"
+      ],
+      "search_keywords": [
+        "减震器",
+        "避震器",
+        "shock absorber",
+        "damper",
+        "Stoßdämpfer",
+        "amortisseur",
+        "amortiguador",
+        "ショックアブソーバー"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-024",
+      "category": "product",
+      "zh": "轮毂轴承单元",
+      "en": "Wheel hub bearing",
+      "de": "Radlagereinheit",
+      "fr": "moyeu de roue",
+      "es": "buje de rueda",
+      "ja": "ハブベアリングユニット",
+      "definition_zh": "集成轴承、法兰和传感器接口，承受径向/轴向载荷。",
+      "definition_en": "An integrated bearing, flange and sensor interface carrying radial and axial loads.",
+      "aliases": [
+        "轮毂单元",
+        "hub unit"
+      ],
+      "search_keywords": [
+        "轮毂轴承",
+        "轮毂单元",
+        "wheel hub bearing",
+        "hub unit",
+        "Radlagereinheit",
+        "moyeu de roue",
+        "buje de rueda",
+        "ハブベアリングユニット"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-025",
+      "category": "product",
+      "zh": "铝合金轮毂",
+      "en": "Alloy wheel",
+      "de": "Alufelge",
+      "fr": "jante en alliage",
+      "es": "llanta de aleación",
+      "ja": "アルミホイール",
+      "definition_zh": "承载轮胎并传递载荷，关注造型、工艺、动平衡、强度和涂装。",
+      "definition_en": "Carries the tyre and transmits loads, with attention to design, process, balance, strength and coating.",
+      "aliases": [
+        "轮毂",
+        "wheel rim"
+      ],
+      "search_keywords": [
+        "铝合金轮毂",
+        "轮毂",
+        "alloy wheel",
+        "wheel rim",
+        "Alufelge",
+        "jante en alliage",
+        "llanta de aleación",
+        "アルミホイール"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-026",
+      "category": "product",
+      "zh": "汽车轮胎",
+      "en": "Tyre",
+      "de": "Reifen",
+      "fr": "pneu",
+      "es": "neumático",
+      "ja": "タイヤ",
+      "definition_zh": "与地面接触传递驱动力、制动力和转向力，关注滚动阻力、抓地、噪声和耐久。",
+      "definition_en": "The ground-contact component transmitting drive, braking and steering forces, with attention to rolling resistance, grip, noise and durability.",
+      "aliases": [
+        "轮胎",
+        "tire"
+      ],
+      "search_keywords": [
+        "轮胎",
+        "汽车轮胎",
+        "tyre",
+        "tire",
+        "Reifen",
+        "pneu",
+        "neumático",
+        "タイヤ"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-027",
+      "category": "product",
+      "zh": "车身冲压件",
+      "en": "Body stamping",
+      "de": "Karosseriestanzteil",
+      "fr": "pièce emboutie de carrosserie",
+      "es": "pieza estampada de carrocería",
+      "ja": "ボディプレス部品",
+      "definition_zh": "由钢板/铝板经落料、拉延、修边、冲孔和成形得到的车身结构件或覆盖件。",
+      "definition_en": "A body structural or skin part formed from steel/aluminium sheet by blanking, drawing, trimming, piercing and forming.",
+      "aliases": [
+        "冲压件",
+        "BIW stamping"
+      ],
+      "search_keywords": [
+        "车身冲压件",
+        "冲压件",
+        "body stamping",
+        "BIW stamping",
+        "Karosseriestanzteil",
+        "pièce emboutie de carrosserie",
+        "pieza estampada de carrocería",
+        "ボディプレス部品"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-028",
+      "category": "product",
+      "zh": "保险杠横梁",
+      "en": "Bumper beam",
+      "de": "Stoßfängerträger",
+      "fr": "poutre de pare-chocs",
+      "es": "viga del parachoques",
+      "ja": "バンパービーム",
+      "definition_zh": "保险杠内部的承载/吸能结构，常见高强钢辊压件、铝合金挤压件或复合材料。",
+      "definition_en": "The load-bearing/energy-absorbing structure inside a bumper, often high-strength steel roll-formed, aluminium extruded or composite.",
+      "aliases": [
+        "防撞梁",
+        "bumper reinforcement"
+      ],
+      "search_keywords": [
+        "保险杠横梁",
+        "防撞梁",
+        "bumper beam",
+        "bumper reinforcement",
+        "Stoßfängerträger",
+        "poutre de pare-chocs",
+        "viga del parachoques",
+        "バンパービーム"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-033",
+      "category": "product",
+      "zh": "保险杠外罩",
+      "en": "Bumper fascia",
+      "de": "Stoßfängerverkleidung",
+      "fr": "habillage de pare-chocs",
+      "es": "cubierta del parachoques",
+      "ja": "バンパーフェイシア",
+      "definition_zh": "外观和空气动力学件，通常注塑成型并涂装，需控制缩痕、变形和色差。",
+      "definition_en": "An exterior and aerodynamic part, usually injection molded and painted, requiring control of sink marks, distortion and colour match.",
+      "aliases": [
+        "保险杠",
+        "bumper cover"
+      ],
+      "search_keywords": [
+        "保险杠外罩",
+        "保险杠",
+        "bumper fascia",
+        "bumper cover",
+        "Stoßfängerverkleidung",
+        "habillage de pare-chocs",
+        "cubierta del parachoques",
+        "バンパーフェイシア"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-035",
+      "category": "product",
+      "zh": "挡风玻璃",
+      "en": "Windshield",
+      "de": "Windschutzscheibe",
+      "fr": "pare-brise",
+      "es": "parabrisas",
+      "ja": "フロントガラス",
+      "definition_zh": "夹层安全玻璃，承担视野、结构、行人保护和 ADAS 摄像头支架集成。",
+      "definition_en": "Laminated safety glass providing visibility, structure, pedestrian protection and ADAS camera bracket integration.",
+      "aliases": [
+        "前挡玻璃",
+        "windscreen"
+      ],
+      "search_keywords": [
+        "挡风玻璃",
+        "前挡玻璃",
+        "windshield",
+        "windscreen",
+        "Windschutzscheibe",
+        "pare-brise",
+        "parabrisas",
+        "フロントガラス"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-036",
+      "category": "product",
+      "zh": "前大灯",
+      "en": "Headlamp",
+      "de": "Scheinwerfer",
+      "fr": "phare avant",
+      "es": "faro delantero",
+      "ja": "ヘッドランプ",
+      "definition_zh": "集成光源、反射/投影、配光镜、电子驱动和散热，关注配光、法规和密封。",
+      "definition_en": "Integrates light source, reflector/projector, lens, electronics and heat dissipation, with attention to beam pattern, regulation and sealing.",
+      "aliases": [
+        "大灯",
+        "headlight"
+      ],
+      "search_keywords": [
+        "前大灯",
+        "大灯",
+        "headlamp",
+        "headlight",
+        "Scheinwerfer",
+        "phare avant",
+        "faro delantero",
+        "ヘッドランプ"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-040",
+      "category": "product",
+      "zh": "座椅总成",
+      "en": "Seat assembly",
+      "de": "Sitzmodul",
+      "fr": "ensemble de siège",
+      "es": "conjunto de asiento",
+      "ja": "シートアッセンブリ",
+      "definition_zh": "完整座椅模块，集成骨架、发泡、面套、滑轨、调角器、头枕和电子功能。",
+      "definition_en": "A complete seat module integrating frame, foam, trim, rails, recliner, headrest and electronic functions.",
+      "aliases": [
+        "汽车座椅",
+        "complete seat"
+      ],
+      "search_keywords": [
+        "座椅总成",
+        "汽车座椅",
+        "seat assembly",
+        "complete seat",
+        "Sitzmodul",
+        "ensemble de siège",
+        "conjunto de asiento",
+        "シートアッセンブリ"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-041",
+      "category": "product",
+      "zh": "安全带",
+      "en": "Seat belt",
+      "de": "Sicherheitsgurt",
+      "fr": "ceinture de sécurité",
+      "es": "cinturón de seguridad",
+      "ja": "シートベルト",
+      "definition_zh": "由织带、卷收器、锁扣、预紧器和限力器组成，属于强法规和碰撞安全件。",
+      "definition_en": "Comprising webbing, retractor, buckle, pretensioner and load limiter; a highly regulated crash-safety part.",
+      "aliases": [
+        "safety belt"
+      ],
+      "search_keywords": [
+        "安全带",
+        "seat belt",
+        "safety belt",
+        "Sicherheitsgurt",
+        "ceinture de sécurité",
+        "cinturón de seguridad",
+        "シートベルト"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-042",
+      "category": "product",
+      "zh": "安全气囊模块",
+      "en": "Airbag module",
+      "de": "Airbagmodul",
+      "fr": "module d'airbag",
+      "es": "módulo de airbag",
+      "ja": "エアバッグモジュール",
+      "definition_zh": "由气体发生器、气囊袋、壳体和线束组成，需与整车碰撞标定和 ECU 匹配。",
+      "definition_en": "Comprising inflator, cushion, housing and harness; must match vehicle crash calibration and the ECU.",
+      "aliases": [
+        "气囊",
+        "airbag"
+      ],
+      "search_keywords": [
+        "安全气囊",
+        "气囊模块",
+        "airbag",
+        "airbag module",
+        "Airbagmodul",
+        "module d'airbag",
+        "módulo de airbag",
+        "エアバッグモジュール"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-046",
+      "category": "product",
+      "zh": "线束",
+      "en": "Wiring harness",
+      "de": "Kabelbaum",
+      "fr": "faisceau de câblage",
+      "es": "mazo de cables",
+      "ja": "ワイヤーハーネス",
+      "definition_zh": "由导线、端子、连接器、护套和固定件组成的整车/系统电气网络。",
+      "definition_en": "A vehicle/system electrical network of wires, terminals, connectors, sleeves and fixings.",
+      "aliases": [
+        "汽车线束",
+        "cable harness"
+      ],
+      "search_keywords": [
+        "线束",
+        "汽车线束",
+        "wiring harness",
+        "cable harness",
+        "Kabelbaum",
+        "faisceau de câblage",
+        "mazo de cables",
+        "ワイヤーハーネス"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-047",
+      "category": "product",
+      "zh": "连接器",
+      "en": "Connector",
+      "de": "Steckverbinder",
+      "fr": "connecteur",
+      "es": "conector",
+      "ja": "コネクタ",
+      "definition_zh": "实现线束与 ECU/传感器/执行器之间的电气和机械连接。",
+      "definition_en": "Provides electrical and mechanical connection between harnesses and ECUs/sensors/actuators.",
+      "aliases": [
+        "插接件",
+        "automotive connector"
+      ],
+      "search_keywords": [
+        "连接器",
+        "插接件",
+        "connector",
+        "automotive connector",
+        "Steckverbinder",
+        "connecteur",
+        "conector",
+        "コネクタ"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-048",
+      "category": "product",
+      "zh": "传感器",
+      "en": "Sensor",
+      "de": "Sensor",
+      "fr": "capteur",
+      "es": "sensor",
+      "ja": "センサー",
+      "definition_zh": "将温度、压力、位置、速度、电流等物理量转为电信号。",
+      "definition_en": "Converts physical quantities such as temperature, pressure, position, speed or current into electrical signals.",
+      "aliases": [
+        "汽车传感器"
+      ],
+      "search_keywords": [
+        "传感器",
+        "sensor",
+        "Sensor",
+        "capteur",
+        "sensor",
+        "センサー"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-049",
+      "category": "product",
+      "zh": "电子控制单元",
+      "en": "Electronic control unit (ECU)",
+      "de": "Steuergerät",
+      "fr": "calculateur électronique",
+      "es": "unidad de control electrónica",
+      "ja": "電子制御ユニット（ECU）",
+      "definition_zh": "包含 PCB、MCU、电源、驱动和通信接口的控制器，关注功能安全和网络安全。",
+      "definition_en": "A controller with PCB, MCU, power supply, drivers and communication interfaces, with attention to functional safety and cybersecurity.",
+      "aliases": [
+        "ECU",
+        "控制器"
+      ],
+      "search_keywords": [
+        "电子控制单元",
+        "控制器",
+        "ECU",
+        "electronic control unit",
+        "Steuergerät",
+        "calculateur électronique",
+        "unidad de control electrónica",
+        "電子制御ユニット"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-053",
+      "category": "product",
+      "zh": "散热器",
+      "en": "Radiator",
+      "de": "Kühler",
+      "fr": "radiateur",
+      "es": "radiador",
+      "ja": "ラジエーター",
+      "definition_zh": "通过冷却液与空气换热控制发动机/电机温度。",
+      "definition_en": "Controls engine/motor temperature through heat exchange between coolant and air.",
+      "aliases": [
+        "水箱"
+      ],
+      "search_keywords": [
+        "散热器",
+        "水箱",
+        "radiator",
+        "Kühler",
+        "radiateur",
+        "radiador",
+        "ラジエーター"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-054",
+      "category": "product",
+      "zh": "空调总成",
+      "en": "HVAC module",
+      "de": "Klimaanlage",
+      "fr": "module de climatisation",
+      "es": "módulo de climatización",
+      "ja": "HVACモジュール",
+      "definition_zh": "集成蒸发器、加热器、鼓风机、风门和执行器，控制座舱温度、除霜和空气分配。",
+      "definition_en": "Integrates evaporator, heater, blower, doors and actuators to control cabin temperature, defrost and air distribution.",
+      "aliases": [
+        "HVAC",
+        "暖通空调"
+      ],
+      "search_keywords": [
+        "空调总成",
+        "暖通空调",
+        "HVAC module",
+        "HVAC",
+        "Klimaanlage",
+        "module de climatisation",
+        "módulo de climatización",
+        "HVACモジュール"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-058",
+      "category": "product",
+      "zh": "燃油箱",
+      "en": "Fuel tank",
+      "de": "Kraftstofftank",
+      "fr": "réservoir de carburant",
+      "es": "depósito de combustible",
+      "ja": "燃料タンク",
+      "definition_zh": "储存燃油并满足蒸发排放、碰撞安全、加注和液位测量要求。",
+      "definition_en": "Stores fuel and meets evaporative-emission, crash-safety, refuelling and level-measurement requirements.",
+      "aliases": [
+        "油箱"
+      ],
+      "search_keywords": [
+        "燃油箱",
+        "油箱",
+        "fuel tank",
+        "Kraftstofftank",
+        "réservoir de carburant",
+        "depósito de combustible",
+        "燃料タンク"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-060",
+      "category": "product",
+      "zh": "空气滤清器",
+      "en": "Air filter",
+      "de": "Luftfilter",
+      "fr": "filtre à air",
+      "es": "filtro de aire",
+      "ja": "エアフィルター",
+      "definition_zh": "过滤发动机进气中的颗粒，关注过滤效率、压降、容尘量和密封。",
+      "definition_en": "Filters particles from engine intake air, with attention to efficiency, pressure drop, dust capacity and sealing.",
+      "aliases": [
+        "空滤"
+      ],
+      "search_keywords": [
+        "空气滤清器",
+        "空滤",
+        "air filter",
+        "Luftfilter",
+        "filtre à air",
+        "filtro de aire",
+        "エアフィルター"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-062",
+      "category": "product",
+      "zh": "排气歧管",
+      "en": "Exhaust manifold",
+      "de": "Abgaskrümmer",
+      "fr": "collecteur d'échappement",
+      "es": "colector de escape",
+      "ja": "エキゾーストマニホールド",
+      "definition_zh": "汇集各缸排气并导入涡轮/催化器，承受高温热疲劳。",
+      "definition_en": "Collects exhaust from the cylinders and routes it to the turbocharger/catalyst, withstanding high-temperature thermal fatigue.",
+      "aliases": [
+        "排气歧管"
+      ],
+      "search_keywords": [
+        "排气歧管",
+        "exhaust manifold",
+        "Abgaskrümmer",
+        "collecteur d'échappement",
+        "colector de escape",
+        "エキゾーストマニホールド"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-063",
+      "category": "product",
+      "zh": "催化转化器",
+      "en": "Catalytic converter",
+      "de": "Katalysator",
+      "fr": "pot catalytique",
+      "es": "catalizador",
+      "ja": "触媒コンバーター",
+      "definition_zh": "通过贵金属涂层催化转化 CO/HC/NOx，关注背压、转化效率、耐热和封装。",
+      "definition_en": "Catalytically converts CO/HC/NOx using precious-metal coatings, with attention to backpressure, conversion efficiency, heat resistance and packaging.",
+      "aliases": [
+        "三元催化",
+        "catalyst"
+      ],
+      "search_keywords": [
+        "催化转化器",
+        "三元催化",
+        "catalytic converter",
+        "catalyst",
+        "Katalysator",
+        "pot catalytique",
+        "catalizador",
+        "触媒コンバーター"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-068",
+      "category": "product",
+      "zh": "紧固件",
+      "en": "Fastener",
+      "de": "Befestigungselement",
+      "fr": "élément de fixation",
+      "es": "sujetador",
+      "ja": "締結部品",
+      "definition_zh": "螺栓、螺母、螺钉、卡扣等连接件，关注强度等级、摩擦系数、防松和防腐。",
+      "definition_en": "Connecting elements such as bolts, nuts, screws and clips, with attention to strength grade, friction coefficient, locking and corrosion protection.",
+      "aliases": [
+        "螺栓",
+        "螺母",
+        "bolt"
+      ],
+      "search_keywords": [
+        "紧固件",
+        "螺栓",
+        "螺母",
+        "fastener",
+        "bolt",
+        "nut",
+        "Befestigungselement",
+        "élément de fixation",
+        "sujetador",
+        "締結部品"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-069",
+      "category": "product",
+      "zh": "轴承",
+      "en": "Bearing",
+      "de": "Wälzlager",
+      "fr": "roulement",
+      "es": "rodamiento",
+      "ja": "軸受",
+      "definition_zh": "支撑旋转轴并降低摩擦，包含球轴承、滚子轴承、轴承单元和保持架。",
+      "definition_en": "Supports rotating shafts and reduces friction, including ball bearings, roller bearings, units and cages.",
+      "aliases": [
+        "滚珠轴承",
+        "ball bearing"
+      ],
+      "search_keywords": [
+        "轴承",
+        "滚珠轴承",
+        "bearing",
+        "ball bearing",
+        "Wälzlager",
+        "roulement",
+        "rodamiento",
+        "軸受"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-070",
+      "category": "product",
+      "zh": "铸件",
+      "en": "Casting",
+      "de": "Gussteil",
+      "fr": "pièce moulée",
+      "es": "pieza fundida",
+      "ja": "鋳造品",
+      "definition_zh": "通过砂型、压铸、重力或低压铸造获得的近净成形件。",
+      "definition_en": "A near-net-shape part obtained by sand casting, die casting, gravity casting or low-pressure casting.",
+      "aliases": [
+        "压铸件",
+        "cast part"
+      ],
+      "search_keywords": [
+        "铸件",
+        "压铸件",
+        "casting",
+        "cast part",
+        "Gussteil",
+        "pièce moulée",
+        "pieza fundida",
+        "鋳造品"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-071",
+      "category": "product",
+      "zh": "锻件",
+      "en": "Forging",
+      "de": "Schmiedeteil",
+      "fr": "pièce forgée",
+      "es": "pieza forjada",
+      "ja": "鍛造品",
+      "definition_zh": "通过模锻/自由锻获得的高强度近净成形件，关注流线、折叠和热处理。",
+      "definition_en": "A high-strength near-net-shape part made by closed-die or open-die forging, with attention to grain flow, laps and heat treatment.",
+      "aliases": [
+        "模锻件",
+        "forged part"
+      ],
+      "search_keywords": [
+        "锻件",
+        "模锻件",
+        "forging",
+        "forged part",
+        "Schmiedeteil",
+        "pièce forgée",
+        "pieza forjada",
+        "鍛造品"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-072",
+      "category": "product",
+      "zh": "机加工件",
+      "en": "Machined part",
+      "de": "Zerspanungsteil",
+      "fr": "pièce usinée",
+      "es": "pieza mecanizada",
+      "ja": "機械加工部品",
+      "definition_zh": "按图进行车、铣、钻、磨、珩磨等切削加工，关注尺寸和形位公差。",
+      "definition_en": "A part cut to drawing by turning, milling, drilling, grinding or honing, with attention to dimensional and geometric tolerances.",
+      "aliases": [
+        "CNC件",
+        "CNC part"
+      ],
+      "search_keywords": [
+        "机加工件",
+        "CNC加工",
+        "machined part",
+        "CNC part",
+        "Zerspanungsteil",
+        "pièce usinée",
+        "pieza mecanizada",
+        "機械加工部品"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-074",
+      "category": "product",
+      "zh": "注塑件",
+      "en": "Plastic molding",
+      "de": "Spritzgussteil",
+      "fr": "pièce moulée par injection",
+      "es": "pieza de plástico inyectado",
+      "ja": "射出成形品",
+      "definition_zh": "通过注塑成形的塑料件，关注收缩、翘曲、熔接线、缩痕和尺寸。",
+      "definition_en": "A plastic part formed by injection molding, with attention to shrinkage, warpage, weld lines, sink marks and dimensions.",
+      "aliases": [
+        "塑料件",
+        "injection molded part"
+      ],
+      "search_keywords": [
+        "注塑件",
+        "塑料件",
+        "plastic molding",
+        "injection molded part",
+        "Spritzgussteil",
+        "pièce moulée par injection",
+        "pieza de plástico inyectado",
+        "射出成形品"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-076",
+      "category": "product",
+      "zh": "售后制动套件",
+      "en": "Aftermarket brake kit",
+      "de": "Bremsen-Kit",
+      "fr": "kit de freins",
+      "es": "kit de frenos",
+      "ja": "アフターマーケットブレーキキット",
+      "definition_zh": "面向独立售后市场的制动盘+片+附件组合，关注车型覆盖和品质分级。",
+      "definition_en": "A disc + pad + accessory combination for the independent aftermarket, with attention to vehicle coverage and quality tier.",
+      "aliases": [
+        "刹车套件",
+        "brake kit"
+      ],
+      "search_keywords": [
+        "售后制动套件",
+        "刹车套件",
+        "aftermarket brake kit",
+        "brake kit",
+        "Bremsen-Kit",
+        "kit de freins",
+        "kit de frenos",
+        "アフターマーケットブレーキキット"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    },
+    {
+      "id": "TRM-PD-078",
+      "category": "product",
+      "zh": "再制造件",
+      "en": "Remanufactured part",
+      "de": "wiederaufbereitetes Teil",
+      "fr": "pièce remanufacturée",
+      "es": "pieza remanufacturada",
+      "ja": "リマニュファクチャリング部品",
+      "definition_zh": "对旧件拆解、清洗、检测、更换易损件、再装配和测试到约定性能。",
+      "definition_en": "A used core that is stripped, cleaned, inspected, rebuilt with wear parts and tested to agreed performance.",
+      "aliases": [
+        "再制造",
+        "reman part"
+      ],
+      "search_keywords": [
+        "再制造件",
+        "再制造",
+        "remanufactured part",
+        "reman part",
+        "wiederaufbereitetes Teil",
+        "pièce remanufacturée",
+        "pieza remanufacturada",
+        "リマニュファクチャリング部品"
+      ],
+      "source_ids": [
+        "SRC-IATE"
+      ],
+      "usage_note": "Working terminology; verify against customer drawings and national standards before contractual use."
+    }
+  ],
+  "stats": {
+    "terms": 104
+  }
+}

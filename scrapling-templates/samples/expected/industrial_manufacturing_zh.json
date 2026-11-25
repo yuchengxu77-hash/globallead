@@ -1,0 +1,22 @@
+{
+  "company.legal_name": "元禾电子制造（深圳）有限公司",
+  "company.website": "https://www.yuanhe-em.example",
+  "company.founded_year": 2010,
+  "company.employee_count": 1800,
+  "company.address.city": "深圳市",
+  "company.address.country": "CN",
+  "company.business.industries_served": [
+    "消费电子",
+    "汽车电子",
+    "医疗设备"
+  ],
+  "company.business.manufacturing_processes": [
+    "SMT 贴装",
+    "注塑",
+    "组装"
+  ],
+  "company.certifications": [
+    "ISO 9001:2015",
+    "ISO 13485:2016"
+  ]
+}

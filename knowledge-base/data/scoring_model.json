@@ -1,0 +1,522 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "dimensions": [
+    {
+      "id": "DIM-FIT",
+      "name_zh": "产品与能力匹配",
+      "name_en": "Product & capability fit",
+      "weight": 30,
+      "why": "没有真实产品/工艺匹配，后续意向和关系都不可靠。",
+      "subcriteria": [
+        {
+          "id": "FIT-PRODUCT",
+          "name": "产品匹配",
+          "weight": 12,
+          "anchors": {
+            "0": "无重叠",
+            "4": "相邻品类/可延伸",
+            "7": "部分重叠，需开发",
+            "10": "直接对应其量产件"
+          },
+          "evidence": [
+            "产品目录",
+            "图纸/规格",
+            "采购品类",
+            "车型/平台"
+          ]
+        },
+        {
+          "id": "FIT-PROCESS",
+          "name": "工艺匹配",
+          "weight": 8,
+          "anchors": {
+            "0": "无相关工艺",
+            "4": "部分外协/可学习",
+            "7": "主要工艺具备",
+            "10": "核心工艺与认证齐全"
+          },
+          "evidence": [
+            "设备清单",
+            "工艺路线",
+            "CQI/审核",
+            "样件"
+          ]
+        },
+        {
+          "id": "FIT-BUYER",
+          "name": "买家/渠道匹配",
+          "weight": 6,
+          "anchors": {
+            "0": "非目标买家",
+            "4": "相邻渠道",
+            "7": "目标 buyer archetype",
+            "10": "直接决策的 target buyer"
+          },
+          "evidence": [
+            "采购组织",
+            "供应商门户",
+            "渠道",
+            "采购品类"
+          ]
+        },
+        {
+          "id": "FIT-GEO",
+          "name": "地理/交付匹配",
+          "weight": 4,
+          "anchors": {
+            "0": "无法交付",
+            "4": "需新物流/关税不利",
+            "7": "可交付但需优化",
+            "10": "本地产能/物流理想"
+          },
+          "evidence": [
+            "工厂位置",
+            "关税/原产地",
+            "交期",
+            "物流"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIM-INTENT",
+      "name_zh": "采购意向与时机",
+      "name_en": "Intent & timing",
+      "weight": 30,
+      "why": "有匹配但无采购窗口，只是低优先级线索。",
+      "subcriteria": [
+        {
+          "id": "INTENT-SOURCING",
+          "name": "主动寻源",
+          "weight": 12,
+          "anchors": {
+            "0": "无信号",
+            "3": "泛泛接触",
+            "6": "供应商注册/大会",
+            "8": "明确 RFQ/RFI",
+            "10": "已询价/验厂/定点流程"
+          },
+          "evidence": [
+            "RFQ",
+            "供应商注册",
+            "验厂",
+            "采购邮件"
+          ]
+        },
+        {
+          "id": "INTENT-EXPANSION",
+          "name": "扩张/投资",
+          "weight": 8,
+          "anchors": {
+            "0": "无",
+            "3": "传闻",
+            "6": "官方宣布",
+            "8": "已开工/设备采购",
+            "10": "投产前 6-12 个月"
+          },
+          "evidence": [
+            "新工厂",
+            "环评",
+            "设备招标",
+            "招聘"
+          ]
+        },
+        {
+          "id": "INTENT-DEMAND",
+          "name": "需求变化",
+          "weight": 6,
+          "anchors": {
+            "0": "无",
+            "3": "行业增长",
+            "6": "新车型/新订单",
+            "8": "量产爬坡",
+            "10": "紧急替换/召回/断供"
+          },
+          "evidence": [
+            "新车型",
+            "定点",
+            "产量",
+            "召回"
+          ]
+        },
+        {
+          "id": "INTENT-TRIGGER",
+          "name": "可行动触发",
+          "weight": 4,
+          "anchors": {
+            "0": "无",
+            "3": "展会/招聘",
+            "6": "供应商日/对接会",
+            "8": "主动来访/样品请求",
+            "10": "明确采购时间表"
+          },
+          "evidence": [
+            "活动",
+            "来访",
+            "样品",
+            "会议"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIM-CAPABILITY",
+      "name_zh": "客户能力与信用",
+      "name_en": "Buyer capability & credit",
+      "weight": 20,
+      "why": "客户是否有能力消化订单、通过验证并按时付款。",
+      "subcriteria": [
+        {
+          "id": "CAP-QUALITY",
+          "name": "质量体系",
+          "weight": 7,
+          "anchors": {
+            "0": "无",
+            "3": "ISO 9001",
+            "6": "IATF 16949",
+            "8": "IATF + 客户批准",
+            "10": "IATF + 优秀绩效/奖"
+          },
+          "evidence": [
+            "证书",
+            "IAF/IATF 查询",
+            "PPAP",
+            "客户奖"
+          ]
+        },
+        {
+          "id": "CAP-TECH",
+          "name": "技术与工艺",
+          "weight": 6,
+          "anchors": {
+            "0": "无相关能力",
+            "4": "基础能力",
+            "7": "成熟量产",
+            "10": "技术领先/专利"
+          },
+          "evidence": [
+            "设备",
+            "专利",
+            "案例",
+            "研发"
+          ]
+        },
+        {
+          "id": "CAP-CAPACITY",
+          "name": "产能与交付",
+          "weight": 4,
+          "anchors": {
+            "0": "未知/不足",
+            "4": "可满足部分",
+            "7": "可满足目标",
+            "10": "有余量/全球布局"
+          },
+          "evidence": [
+            "产能",
+            "工厂",
+            "交期",
+            "客户"
+          ]
+        },
+        {
+          "id": "CAP-FINANCE",
+          "name": "财务/付款",
+          "weight": 3,
+          "anchors": {
+            "0": "高风险",
+            "4": "一般",
+            "7": "稳定",
+            "10": "强信用/上市公司"
+          },
+          "evidence": [
+            "年报",
+            "信用报告",
+            "付款记录",
+            "融资"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIM-ACCESS",
+      "name_zh": "触达与关系",
+      "name_en": "Accessibility & relationship",
+      "weight": 10,
+      "why": "再好的匹配，无法触达决策人也无法转化。",
+      "subcriteria": [
+        {
+          "id": "ACCESS-CONTACT",
+          "name": "联系人质量",
+          "weight": 4,
+          "anchors": {
+            "0": "无联系人",
+            "3": "公开总机",
+            "6": "采购/工程邮箱",
+            "8": "决策人直联",
+            "10": "双向互动/会议"
+          },
+          "evidence": [
+            "官网",
+            "展会",
+            "邮件",
+            "会议"
+          ]
+        },
+        {
+          "id": "ACCESS-LANG",
+          "name": "语言/沟通",
+          "weight": 2,
+          "anchors": {
+            "0": "无法沟通",
+            "4": "需翻译",
+            "7": "可用英语",
+            "10": "本地语言/文化熟悉"
+          },
+          "evidence": [
+            "语言",
+            "时区",
+            "沟通记录"
+          ]
+        },
+        {
+          "id": "ACCESS-REL",
+          "name": "现有关系",
+          "weight": 2,
+          "anchors": {
+            "0": "无",
+            "4": "间接关系",
+            "7": "已有联系",
+            "10": "现有客户/推荐"
+          },
+          "evidence": [
+            "CRM",
+            "共同联系人",
+            "历史订单"
+          ]
+        },
+        {
+          "id": "ACCESS-PATH",
+          "name": "采购路径",
+          "weight": 2,
+          "anchors": {
+            "0": "无路径",
+            "4": "需注册",
+            "7": "有供应商门户",
+            "10": "已注册/在候选池"
+          },
+          "evidence": [
+            "门户",
+            "供应商代码",
+            "采购流程"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIM-RISK",
+      "name_zh": "风险与合规",
+      "name_en": "Risk & compliance",
+      "weight": 10,
+      "why": "风险维度按“越高越安全”计分，避免高风险客户被高分误导。",
+      "subcriteria": [
+        {
+          "id": "RISK-COMPLIANCE",
+          "name": "合规",
+          "weight": 4,
+          "anchors": {
+            "0": "制裁/实体清单/强迫劳动",
+            "3": "高风险司法辖区",
+            "7": "常规尽调无异常",
+            "10": "强合规体系/可验证"
+          },
+          "evidence": [
+            "OFAC/EU/UN/BIS",
+            "UFLPA",
+            "制裁地图",
+            "合规声明"
+          ]
+        },
+        {
+          "id": "RISK-FINANCE",
+          "name": "财务/付款",
+          "weight": 3,
+          "anchors": {
+            "0": "破产/违约",
+            "3": "现金流紧张",
+            "7": "稳定",
+            "10": "强信用/预付款"
+          },
+          "evidence": [
+            "信用报告",
+            "付款记录",
+            "年报"
+          ]
+        },
+        {
+          "id": "RISK-SUPPLY",
+          "name": "供应/质量风险",
+          "weight": 2,
+          "anchors": {
+            "0": "重大召回/断供",
+            "4": "偶发问题",
+            "7": "稳定",
+            "10": "优秀绩效"
+          },
+          "evidence": [
+            "召回",
+            "客户绩效",
+            "审核"
+          ]
+        },
+        {
+          "id": "RISK-REPUTATION",
+          "name": "声誉",
+          "weight": 1,
+          "anchors": {
+            "0": "严重负面",
+            "4": "局部负面",
+            "7": "正常",
+            "10": "行业标杆"
+          },
+          "evidence": [
+            "新闻",
+            "NGO",
+            "监管"
+          ]
+        }
+      ]
+    }
+  ],
+  "weights": {
+    "DIM-FIT": 30,
+    "DIM-INTENT": 30,
+    "DIM-CAPABILITY": 20,
+    "DIM-ACCESS": 10,
+    "DIM-RISK": 10
+  },
+  "tiers": [
+    {
+      "tier": "A",
+      "min": 80,
+      "label": "优先跟进",
+      "action": "48 小时内个性化触达；准备样品/报价/会议；销售负责人参与。",
+      "conditions": "无合规红线，至少 2 个独立正向信号。"
+    },
+    {
+      "tier": "B",
+      "min": 65,
+      "label": "培育",
+      "action": "7 天内触达；补充联系人和采购窗口；内容培育。",
+      "conditions": "匹配良好但意向/触达不足。"
+    },
+    {
+      "tier": "C",
+      "min": 50,
+      "label": "观察",
+      "action": "月度触达/行业内容；低成本验证需求。",
+      "conditions": "匹配一般或证据不足。"
+    },
+    {
+      "tier": "D",
+      "min": 0,
+      "label": "低优先级/放弃",
+      "action": "不主动投入；保留在数据库；定期复核。",
+      "conditions": "无匹配、无意向、风险高或竞争者。"
+    }
+  ],
+  "disqualifiers": [
+    {
+      "id": "DQ-01",
+      "rule": "制裁/实体清单/强迫劳动/出口管制红线",
+      "action": "合规冻结，停止报价/发货/技术交流。"
+    },
+    {
+      "id": "DQ-02",
+      "rule": "明确为直接竞争者且无采购需求",
+      "action": "不进入销售漏斗；仅做市场情报。"
+    },
+    {
+      "id": "DQ-03",
+      "rule": "产品/工艺完全不匹配且无投资计划",
+      "action": "D 级；不做定制开发。"
+    },
+    {
+      "id": "DQ-04",
+      "rule": "破产/严重付款违约/欺诈记录",
+      "action": "停止赊销；仅预付款或信用保险。"
+    },
+    {
+      "id": "DQ-05",
+      "rule": "仅中间商且无法确认终端需求/预算",
+      "action": "先验证终端客户和项目，不投入样品。"
+    },
+    {
+      "id": "DQ-06",
+      "rule": "要求贿赂/回扣/虚假原产地/规避关税",
+      "action": "拒绝并记录；涉及违法时咨询法律。"
+    }
+  ],
+  "confidence_rules": [
+    {
+      "level": "high",
+      "rule": "3+ 独立来源，含至少 1 个 primary source；关键字段（产品、采购组织、工厂、联系人）可验证；信息 <6 个月。"
+    },
+    {
+      "level": "medium",
+      "rule": "2 个来源，含 1 个 primary source；部分字段需推断；信息 <12 个月。"
+    },
+    {
+      "level": "low",
+      "rule": "仅 secondary/二手来源，或关键字段缺失，或信息 >12 个月，或来源冲突。"
+    }
+  ],
+  "formula": {
+    "dimension_score": "sum(subcriterion_score_0_to_10 * subcriterion_weight) / sum(subcriterion_weights) * 10",
+    "total_score": "sum(dimension_score * dimension_weight) / 100",
+    "example": "Fit 8.2*0.30 + Intent 7.0*0.30 + Capability 6.5*0.20 + Access 5.0*0.10 + Risk 8.0*0.10 = 7.26 -> 72.6 (B)",
+    "note": "The total is a prioritization score, not a probability of purchase. Report confidence separately."
+  },
+  "evidence_rules": [
+    "每个分数必须绑定 evidence（来源 URL/文件/日期）；无证据的维度按 0 分或标记 unknown，不得凭感觉打分。",
+    "缺失信息降低 confidence，不等于自动 0 分；但关键 disqualifier 可直接淘汰。",
+    "同一来源重复引用不算多个证据。",
+    "过期信息（>12 个月）需标注，并降低 confidence。",
+    "不得把个人隐私、敏感个人信息或未经授权的数据纳入评分。"
+  ],
+  "output_contract": {
+    "required_fields": [
+      "entity_id",
+      "legal_name",
+      "as_of",
+      "total_score",
+      "tier",
+      "confidence",
+      "dimension_scores",
+      "subscores",
+      "evidence",
+      "gaps",
+      "disqualifiers",
+      "recommended_action",
+      "next_step"
+    ],
+    "score_range": "0-100",
+    "tier_range": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "confidence_range": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "no_score_without_evidence": true
+  },
+  "stats": {
+    "dimensions": 5,
+    "subcriteria": 20,
+    "total_weight": 100
+  }
+}

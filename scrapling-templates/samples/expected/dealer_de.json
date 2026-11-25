@@ -1,0 +1,21 @@
+{
+  "company.legal_name": "AutoHaus Müller KG",
+  "company.website": "https://www.autohaus-mueller.example",
+  "company.founded_year": 1979,
+  "company.address.city": "Stuttgart",
+  "company.address.country": "DE",
+  "company.brand_names": [
+    "BMW",
+    "Mini"
+  ],
+  "company.contacts.general_phone": "+49 711 253 800",
+  "company.contacts.sales_email": "verkauf@autohaus-mueller.example",
+  "company.business.channel_types": [
+    "car dealer"
+  ],
+  "company.business.service_regions": [
+    "Stuttgart",
+    "Esslingen",
+    "Böblingen"
+  ]
+}

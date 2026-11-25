@@ -1,0 +1,32 @@
+{
+  "company.legal_name": "Kessler Powertrain Systems GmbH",
+  "company.website": "https://www.kessler-powertrain.example",
+  "company.founded_year": 1958,
+  "company.employee_count": 12600,
+  "company.address.city": "Stuttgart",
+  "company.address.country": "DE",
+  "company.tier_level": 1,
+  "company.business.parts_categories": [
+    "Transmissions",
+    "Axles",
+    "Thermal modules"
+  ],
+  "company.business.oem_customers": [
+    "Mercedes-Benz",
+    "BMW",
+    "Volkswagen"
+  ],
+  "company.business.materials": [
+    "Aluminium",
+    "Steel"
+  ],
+  "company.business.manufacturing_processes": [
+    "Die casting",
+    "Machining",
+    "Assembly"
+  ],
+  "company.certifications": [
+    "IATF 16949:2016",
+    "ISO 14001:2015"
+  ]
+}

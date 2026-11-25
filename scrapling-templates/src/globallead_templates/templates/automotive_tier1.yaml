@@ -1,0 +1,157 @@
+api_version: globallead.templates/v1
+extends: _base_company.yaml
+
+template:
+  id: automotive_tier1_v1
+  version: 1.0.0
+  kind: tier1
+  title: 汽车零部件 Tier 1 供应商
+  title_en: Automotive Tier 1 supplier
+  status: stable
+  locales: [en, zh, de, ja, fr, es, pt]
+  updated_at: "2026-11-24"
+  description: >
+    Tier 1 suppliers sell systems to OEMs. Their pages state component
+    categories, the OEM customers they name, the processes they run and the
+    materials they work in — the fields a sourcing analysis needs.
+  changelog:
+    - "1.0.0: first release"
+  sources: [synthetic]
+
+match:
+  any_of:
+    - { source: text_contains, value: "tier 1" }
+    - { source: text_contains, value: "tier-1" }
+    - { source: text_contains, value: "一级供应商" }
+    - { source: text_contains, value: "automotive supplier" }
+  min_score: 0.2
+
+output:
+  mode: single
+
+fields:
+  - key: company.tier_level
+    label: 供应层级
+    type: integer
+    weight: 1.0
+    strategies:
+      - source: literal
+        literal: 1
+        confidence: 1.0
+
+  - key: company.business.parts_categories
+    label: 零部件类别
+    type: list[string]
+    weight: 2.2
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Product groups, Components, Component groups, Product portfolio, Systems]
+          zh: [产品类别, 零部件类别, 产品系列, 主营产品, 产品线]
+          de: [Produktgruppen, Komponenten, Systeme]
+          ja: [製品群, 部品]
+          fr: [Familles de produits, Composants]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='product-group'] li, [class*='component'] li, [class*='portfolio'] li"
+        all: true
+        confidence: 0.7
+
+  - key: company.business.oem_customers
+    label: 主机厂客户
+    type: list[string]
+    weight: 2.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [OEM customers, Customers, Key customers, OEMs served, Clients]
+          zh: [主机厂客户, 主要客户, 客户, 配套主机厂]
+          de: [OEM-Kunden, Kunden, Abnehmer]
+          ja: [顧客, OEM顧客]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='customer'] img, [class*='oem'] img"
+        extract: attr
+        attribute: alt
+        all: true
+        confidence: 0.7
+
+  - key: company.business.materials
+    label: 材料
+    type: list[string]
+    weight: 1.4
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Materials, Materials processed, Material competence]
+          zh: [材料, 加工材料, 材料工艺]
+          de: [Werkstoffe, Materialien]
+        confidence: 0.85
+      - source: regex_text
+        pattern: "(aluminium|aluminum|steel|stainless steel|cast iron|magnesium|titanium|plastics|polymers|composites|carbon fibre|copper|rubber|aluminium|铝合金|钢材|铸铁|镁合金|塑料|复合材料)"
+        all: true
+        confidence: 0.55
+
+  - key: company.business.manufacturing_processes
+    label: 制造工艺
+    type: list[string]
+    weight: 1.4
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Processes, Manufacturing processes, Technologies, Capabilities]
+          zh: [工艺, 制造工艺, 加工工艺, 核心工艺]
+          de: [Verfahren, Fertigungsverfahren, Technologien]
+        confidence: 0.85
+      - source: regex_text
+        pattern: "(stamping|forging|die casting|injection moulding|injection molding|machining|welding|heat treatment|surface treatment|assembly|sintering|extrusion|冲压|锻造|压铸|注塑|机加工|焊接|热处理|表面处理|装配)"
+        all: true
+        confidence: 0.55
+
+  - key: company.business.products
+    label: 产品
+    type: list[string]
+    weight: 1.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Products, Product range, Portfolio]
+          zh: [产品, 产品系列]
+          de: [Produkte, Produktportfolio]
+        confidence: 0.8
+
+  - key: company.contacts.procurement_email
+    label: 采购邮箱
+    type: email
+    weight: 1.0
+    normalize: [email_clean]
+    strategies:
+      - source: css
+        selector: "a[href^='mailto:'][href*='purchas'], a[href^='mailto:'][href*='procure'], a[href^='mailto:'][href*='einkauf']"
+        extract: attr
+        attribute: href
+        confidence: 0.85
+      - source: table
+        labels:
+          default: [Purchasing, Procurement, Supplier contact, Purchasing department]
+          zh: [采购, 采购部, 供应商联系]
+          de: [Einkauf, Beschaffung]
+        confidence: 0.8
+
+  - key: company.certifications
+    label: 体系认证
+    type: list[string]
+    weight: 1.5
+    normalize: [dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Certifications, IATF, Quality management, Approvals]
+          zh: [体系认证, 认证证书, 资质证书]
+          de: [Zertifizierungen, Qualitätsmanagement]
+        confidence: 0.9

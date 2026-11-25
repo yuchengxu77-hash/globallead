@@ -1,0 +1,78 @@
+{
+  "as_of": "2026-11-24",
+  "note": "Fictional example for prompt testing only. All company details are invented.",
+  "company_profile_json": {
+    "as_of": "2026-11-24",
+    "entity": {
+      "entity_id": "EX-001",
+      "legal_name": "Nordlicht Getriebe GmbH",
+      "aliases": ["Nordlicht"],
+      "website": "https://example.invalid/nordlicht",
+      "country": "DE",
+      "headquarters": "Hamburg, Germany",
+      "legal_form": "GmbH",
+      "founded_year": 1998,
+      "employees": 620,
+      "revenue": {"value": 185000000, "currency": "EUR", "year": 2025},
+      "ownership": "Family-owned",
+      "plants": [
+        {"location": "Hamburg, DE", "products": ["commercial-vehicle transmissions"], "evidence_ids": ["E1"]}
+      ]
+    },
+    "business": {
+      "summary": "Fictional Tier 1 assembler of commercial-vehicle transmissions that buys gears, shafts and housings from Tier 2 suppliers.",
+      "products": [
+        {"name": "Commercial-vehicle transmission assembly", "taxonomy_id": "P-008", "taxonomy_status": "adjacent", "evidence_ids": ["E1"]}
+      ],
+      "processes": [
+        {"name": "Assembly", "process_id": "PROC-ASSY", "evidence_ids": ["E1"]},
+        {"name": "Machining", "process_id": "PROC-MACH", "evidence_ids": ["E1"]}
+      ],
+      "materials": ["alloy steel", "aluminium"],
+      "buyer_types": [
+        {"name": "Commercial-vehicle OEM", "buyer_id": "B02", "evidence_ids": ["E1"]}
+      ],
+      "channels": ["OEM", "export"],
+      "certifications": [
+        {"name": "IATF 16949", "version": "2016", "status": "claimed", "evidence_ids": ["E2"]}
+      ]
+    },
+    "signals": [
+      {"signal_id": "SIG-EXP-02", "summary": "Announced expansion of transmission assembly capacity in 2027.", "date": "2026-10-15", "evidence_ids": ["E2"]}
+    ],
+    "evidence": [
+      {"id": "E1", "url": null, "quote": "Fictional product page: commercial-vehicle transmission assemblies for OEMs.", "source_type": "user_input", "retrieved_at": "2026-11-24"},
+      {"id": "E2", "url": null, "quote": "Fictional press release: capacity expansion and IATF 16949 certification.", "source_type": "user_input", "retrieved_at": "2026-11-24"}
+    ],
+    "unknowns": ["Current gear supplier list", "PPAP approval status", "Annual gear volume"],
+    "confidence": "medium",
+    "review_required": true
+  },
+  "classification_json": {
+    "as_of": "2026-11-24",
+    "entity_id": "EX-001",
+    "legal_name": "Nordlicht Getriebe GmbH",
+    "classifications": [
+      {
+        "product_line": "Commercial-vehicle transmission gears and shafts",
+        "taxonomy_id": "P-009",
+        "classification": "prospect",
+        "confidence": "medium",
+        "scores": {"product_overlap": 1, "buyer_overlap": 2, "channel_overlap": 2, "customer_evidence": 1, "competitor_evidence": 0, "compliance_flag": 0},
+        "reason_codes": ["PRODUCT_OVERLAP", "PROCUREMENT_NEED", "INSUFFICIENT_EVIDENCE"],
+        "evidence": [{"id": "E1", "url": null, "quote": "Fictional product page: transmission assemblies; gears/shafts are bought in."}],
+        "counter_evidence": ["No verified RFQ or PO yet."],
+        "review_required": false,
+        "recommended_action": "Verify supplier registration and current gear sourcing."
+      }
+    ],
+    "group_level_note": "Fictional single legal entity.",
+    "next_evidence_to_collect": ["Supplier portal registration", "Recent RFQ or sourcing event"]
+  },
+  "signals_json": {
+    "signals": [
+      {"signal_id": "SIG-EXP-02", "category": "expansion", "strength": 4, "decay_days": 270, "confidence": "medium", "date": "2026-10-15"}
+    ]
+  },
+  "seller_offering": "Precision-machined gears and heat-treated shafts for commercial-vehicle transmissions, with IATF 16949 and CQI-9 capability."
+}

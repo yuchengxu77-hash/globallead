@@ -1,0 +1,243 @@
+api_version: globallead.templates/v1
+extends: _base_company.yaml
+
+template:
+  id: exhibitor_directory_v1
+  version: 1.0.0
+  kind: exhibitor_directory
+  title: 展会参展商目录
+  title_en: Trade fair exhibitor directory
+  status: stable
+  locales: [en, zh, de, fr, es, it]
+  updated_at: "2026-11-24"
+  description: >
+    One directory page yields many exhibitors. The show block is read once at
+    document level; every exhibitor card is then read with the card as scope, so
+    booth, hall, country and product groups stay attached to the right company.
+  changelog:
+    - "1.0.0: first release"
+  sources: [synthetic]
+
+match:
+  any_of:
+    - { source: css_present, value: "[class*='exhibitor'], [data-exhibitor]" }
+    - { source: text_contains, value: "参展商名录" }
+    - { source: text_contains, value: "exhibitor list" }
+    - { source: text_contains, value: "exhibitors" }
+  min_score: 0.2
+
+output:
+  mode: list
+  base_selector: "article.exhibitor, li.exhibitor-item, article.exhibitor-card, div.exhibitor-card, tr.exhibitor-row, [data-exhibitor]"
+  item_label: exhibitor
+  max_items: 200
+
+fields:
+  # --- directory-level facts, read once -------------------------------
+  - key: show.name
+    label: 展会名称
+    type: string
+    scope: document
+    weight: 1.5
+    validate: { min_length: 3, max_length: 200 }
+    strategies:
+      - source: css
+        selector: "h1"
+        confidence: 0.9
+      - source: meta
+        meta_key: og:title
+        confidence: 0.7
+      - source: table
+        labels:
+          default: [Trade fair, Show, Exhibition]
+          zh: [展会名称, 展览会名称]
+          de: [Messe, Messe名称]
+        confidence: 0.85
+
+  - key: show.dates
+    label: 展会日期
+    type: string
+    scope: document
+    weight: 1.2
+    validate: { min_length: 4, max_length: 120 }
+    strategies:
+      - source: table
+        labels:
+          default: [Dates, Date, Duration, Opening hours, When]
+          zh: [展会时间, 展览日期, 日期, 时间]
+          de: [Laufzeit, Termin, Datum]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='date'], [class*='when'], time"
+        confidence: 0.7
+
+  - key: show.venue
+    label: 展馆
+    type: string
+    scope: document
+    weight: 1.2
+    validate: { min_length: 2, max_length: 200 }
+    strategies:
+      - source: table
+        labels:
+          default: [Venue, Location, Fairground, Exhibition centre]
+          zh: [展馆, 举办地点, 地点, 场馆]
+          de: [Veranstaltungsort, Messe, Ort]
+        confidence: 0.9
+
+  - key: show.organizer
+    label: 主办方
+    type: string
+    scope: document
+    weight: 0.9
+    validate: { min_length: 2, max_length: 200 }
+    strategies:
+      - source: table
+        labels:
+          default: [Organiser, Organizer, Host]
+          zh: [主办方, 主办单位, 承办单位]
+          de: [Veranstalter]
+        confidence: 0.9
+
+  - key: show.website
+    label: 展会官网
+    type: url
+    scope: document
+    weight: 0.9
+    normalize: [url_absolutize, url_clean, url_origin]
+    strategies:
+      - source: css
+        selector: "link[rel='canonical']"
+        extract: attr
+        attribute: href
+        confidence: 0.8
+      - source: url
+        url_field: origin
+        confidence: 0.6
+
+  # --- per-exhibitor facts --------------------------------------------
+  - key: company.legal_name
+    label: 展商名称
+    type: string
+    required: true
+    weight: 3.0
+    validate:
+      min_length: 2
+      max_length: 160
+      reject_patterns: ["(?i)^(exhibitor|exhibitors|all|home|next|previous)$"]
+    strategies:
+      - source: css
+        selector: "h2, h3, h4, [itemprop='name'], [class*='exhibitor-name'], [class*='company-name']"
+        confidence: 0.92
+      - source: table
+        labels:
+          default: [Exhibitor, Company, Exhibitor name]
+          zh: [展商名称, 参展商, 公司名称]
+          de: [Aussteller, Firmenname]
+        confidence: 0.9
+
+  - key: exhibitor.booth
+    label: 展位
+    type: string
+    weight: 2.2
+    validate: { min_length: 1, max_length: 40 }
+    strategies:
+      - source: css
+        selector: "[class*='booth'], [class*='stand'], [data-booth]"
+        confidence: 0.9
+      - source: table
+        labels:
+          default: [Booth, Stand, Stand number, Booth no.]
+          zh: [展位, 展位号, 摊位号]
+          de: [Stand, Standnummer]
+        confidence: 0.92
+      - source: regex_text
+        pattern: "(?:booth|stand|展位)\\s*[:：]?\\s*([A-Z]{0,2}\\s?\\d[\\w.-]{0,8})"
+        confidence: 0.65
+
+  - key: exhibitor.hall
+    label: 展馆号
+    type: string
+    weight: 1.4
+    validate: { min_length: 1, max_length: 30 }
+    strategies:
+      - source: css
+        selector: "[class*='hall'], [data-hall]"
+        confidence: 0.88
+      - source: table
+        labels:
+          default: [Hall, Pavilion]
+          zh: [展馆, 馆号]
+          de: [Halle]
+        confidence: 0.92
+      - source: regex_text
+        pattern: "(?:hall|halle|展馆)\\s*[:：]?\\s*([A-Z]?\\d{1,2})"
+        confidence: 0.6
+
+  - key: exhibitor.country
+    label: 国家/地区
+    type: string
+    weight: 1.2
+    normalize: [country_code]
+    validate: { min_length: 2, max_length: 2 }
+    strategies:
+      - source: table
+        labels:
+          default: [Country, Country of origin, Origin]
+          zh: [国家, 国家地区, 来源国]
+          de: [Land, Herkunftsland]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='country']"
+        confidence: 0.75
+
+  - key: exhibitor.product_categories
+    label: 产品类别
+    type: list[string]
+    weight: 2.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Products, Product groups, Categories, Product categories]
+          zh: [产品类别, 展品范围, 产品, 展品]
+          de: [Produktgruppen, Produkte, Warengruppen]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='categor'] li, [class*='product'] li, [class*='tag']"
+        all: true
+        confidence: 0.75
+
+  - key: exhibitor.brands
+    label: 品牌
+    type: list[string]
+    weight: 1.2
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Brands, Brands represented, Marques]
+          zh: [品牌, 代理品牌]
+          de: [Marken]
+        confidence: 0.9
+
+  - key: company.website
+    label: 展商官网
+    type: url
+    weight: 1.8
+    normalize: [url_absolutize, url_clean, url_origin]
+    validate:
+      url_schemes: [http, https]
+      max_length: 300
+    strategies:
+      - source: css
+        selector: "a[itemprop='url'], a[class*='website'], a[class*='web'], a[href^='http']"
+        extract: attr
+        attribute: href
+        confidence: 0.75
+      - source: table
+        labels:
+          default: [Website, Web, Homepage, URL]
+          zh: [官网, 网站, 网址]
+          de: [Website, Internet]
+        confidence: 0.85

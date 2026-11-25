@@ -1,0 +1,25 @@
+{
+  "company.legal_name": "Northwind Industrial Group Ltd.",
+  "company.website": "https://www.northwind-industrial.example",
+  "company.founded_year": 1987,
+  "company.employee_count": 2400,
+  "company.address.city": "Leeds",
+  "company.address.country": "GB",
+  "company.contacts.general_email": "info@northwind-industrial.example",
+  "company.brand_names": [
+    "Northwind",
+    "AireTech"
+  ],
+  "company.certifications": [
+    "ISO 9001:2015",
+    "ISO 14001:2015"
+  ],
+  "company.business.segments": [
+    "Industrial Services",
+    "Flow Control"
+  ],
+  "company.business.products": [
+    "Centrifugal pumps",
+    "Butterfly valves"
+  ]
+}

@@ -1,0 +1,150 @@
+api_version: globallead.templates/v1
+extends: _base_company.yaml
+
+template:
+  id: automotive_oem_v1
+  version: 1.0.0
+  kind: oem
+  title: 汽车整车厂 OEM 官网
+  title_en: Automotive OEM website
+  status: stable
+  locales: [en, zh, de, ja, fr, es]
+  updated_at: "2026-11-24"
+  description: >
+    Vehicle manufacturers publish brands, vehicle categories, production
+    segments and investor identifiers. Adds those on top of the shared company
+    facts, and prefers the investor-relations vocabulary OEM sites use.
+  changelog:
+    - "1.0.0: first release"
+  sources: [synthetic]
+
+match:
+  any_of:
+    - { source: text_contains, value: "vehicle manufacturer" }
+    - { source: text_contains, value: "fahrzeughersteller" }
+    - { source: text_contains, value: "整车制造" }
+    - { source: text_contains, value: "automotive oem" }
+  min_score: 0.2
+
+output:
+  mode: single
+
+fields:
+  - key: company.legal_name
+    label: 法定名称
+    strategies:
+      - source: table
+        labels:
+          default: [Company name, Legal name, Manufacturer, Registered name]
+          zh: [公司名称, 企业名称, 制造商, 整车厂]
+          de: [Firmenname, Hersteller]
+          ja: [会社名, 製造会社]
+        confidence: 0.9
+
+  - key: company.business.vehicle_types
+    label: 车型类别
+    type: list[string]
+    weight: 2.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Vehicle types, Vehicles, Vehicle segments, Model range, Product range]
+          zh: [车型, 车辆类型, 产品系列, 车型系列]
+          de: [Fahrzeugtypen, Modellreihen, Fahrzeuge]
+          ja: [車種, 車両タイプ]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='vehicle-type'] li, [class*='model-range'] li, [data-vehicle-type]"
+        all: true
+        confidence: 0.75
+      - source: regex_text
+        pattern: "(passenger cars|commercial vehicles|electric vehicles|battery electric vehicles|plug-in hybrids|SUVs|light trucks|heavy trucks|buses|coaches|乘用车|商用车|新能源汽车|纯电动车|SUV)"
+        all: true
+        confidence: 0.6
+        extract: text
+
+  - key: company.business.segments
+    label: 业务板块
+    type: list[string]
+    weight: 1.5
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Segments, Business segments, Divisions, Brands and segments]
+          zh: [业务板块, 品牌与业务, 事业部]
+          de: [Geschäftsbereiche, Segmente]
+        confidence: 0.85
+
+  - key: company.business.products
+    label: 产品/车型
+    type: list[string]
+    weight: 1.2
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Models, Model range, Vehicles, Product portfolio, Products]
+          zh: [车型, 在售车型, 产品, 产品系列]
+          de: [Modelle, Modellpalette, Produkte, Fahrzeuge]
+        confidence: 0.85
+      - source: css
+        selector: "[class*='model-card'] h3, [class*='model'] [itemprop='name']"
+        all: true
+        confidence: 0.7
+
+  - key: company.business.service_regions
+    label: 销售区域
+    type: list[string]
+    weight: 0.8
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Markets, Regions, Sales regions, Presence]
+          zh: [市场, 销售区域, 业务区域]
+          de: [Märkte, Regionen]
+        confidence: 0.8
+
+  - key: company.identifiers.ticker
+    label: 股票代码
+    type: string
+    weight: 1.2
+    normalize: [upper]
+    validate: { min_length: 1, max_length: 20, pattern: "^[A-Z0-9.:-]{1,20}$" }
+    strategies:
+      - source: table
+        labels:
+          default: [Ticker, Ticker symbol, Stock symbol, WKN, ISIN]
+          zh: [股票代码, 证券代码, 股票简称]
+          de: [Börsenkürzel, WKN, ISIN]
+        confidence: 0.85
+      - source: css
+        selector: "[class*='ticker'], [class*='stock-symbol']"
+        confidence: 0.7
+
+  - key: company.identifiers.stock_exchange
+    label: 上市交易所
+    type: string
+    weight: 0.8
+    validate: { min_length: 2, max_length: 80 }
+    strategies:
+      - source: table
+        labels:
+          default: [Stock exchange, Listed on, Exchange, Listing]
+          zh: [上市地点, 交易所, 上市交易所]
+          de: [Börse, Handelsplatz]
+        confidence: 0.85
+
+  - key: company.events
+    label: 参展车展
+    type: list[string]
+    weight: 0.6
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Motor shows, Auto shows, Trade fairs]
+          zh: [车展, 展会]
+        confidence: 0.8

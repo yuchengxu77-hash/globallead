@@ -1,0 +1,424 @@
+# Shared company facts for every industry template.
+#
+# Inheritance rule (see docs/02-template-grammar.md):
+#   * child `strategies` are PREPENDED to the base strategy list,
+#   * child `normalize` ops are APPENDED to the base chain,
+#   * every other key (type, required, weight, validate, ...) is replaced.
+#
+# This file is not a runnable template: it starts with "_" so the registry skips it.
+api_version: globallead.templates/v1
+
+template:
+  id: base_company
+  version: 1.0.0
+  kind: generic_corporate
+  title: 企业通用事实基类
+  title_en: Shared company facts
+  status: stable
+  requires_engine: ">=1.0.0,<2.0.0"
+  maintainer: GlobalLead AI
+  locales: [en, zh, de, fr, es, ja]
+  description: >
+    Organisation identity, address, contacts, brands and certifications.
+    Industry templates extend this file and add their own fields.
+
+fields:
+  - key: company.legal_name
+    label: 法定名称
+    type: string
+    required: true
+    weight: 3.0
+    normalize:
+      - collapse_ws
+      - strip
+      # Footer copyright lines carry the registered name: "© 2026 ACME Ltd. · All rights reserved."
+      # On any other value this pattern does not match, so the value passes through unchanged.
+      - op: regex_extract
+        args:
+          pattern: "^©\\s*(?:\\d{4}\\s*)?(.+?)\\s*(?:·|\\||All rights reserved\\.?|Alle Rechte|版权所有|$)"
+          group: 1
+    validate:
+      min_length: 2
+      max_length: 200
+      reject_patterns: ["(?i)^(home|homepage|welcome|index)$", "(?i)^untitled"]
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness,OnlineBusiness,NGO,EducationalOrganization
+        ld_path: legalName
+        confidence: 0.98
+      - source: table
+        labels:
+          default: [Legal name, Company name, Registered name, Company]
+          zh: [公司名称, 企业名称, 公司全称, 单位名称, 招标人]
+          de: [Firmenname, Unternehmen, Firma]
+          fr: [Raison sociale, Société]
+          es: [Razón social, Empresa]
+          ja: [会社名, 企業名]
+        confidence: 0.92
+      - source: itemprop
+        itemprop: name
+        confidence: 0.9
+      - source: css
+        selector: "h1[itemprop='name'], h1.org-name, h1.company-name, h1[class*='company-name'], h1[class*='org-name']"
+        confidence: 0.9
+      - source: css
+        selector: "footer, .site-footer, [class*='footer']"
+        extract: text
+        confidence: 0.72
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness,OnlineBusiness,NGO
+        ld_path: name
+        confidence: 0.85
+      - source: meta
+        meta_key: og:site_name
+        confidence: 0.7
+      - source: css
+        selector: "h1"
+        fallback_tag: h1
+        confidence: 0.65
+
+  - key: company.display_name
+    label: 展示名称
+    type: string
+    weight: 1.2
+    validate: { min_length: 2, max_length: 160 }
+    strategies:
+      - source: meta
+        meta_key: og:site_name
+        confidence: 0.85
+      - source: jsonld
+        ld_type: Organization,Corporation
+        ld_path: name
+        confidence: 0.8
+      - source: css
+        selector: "header h1, h1"
+        confidence: 0.65
+
+  - key: company.website
+    label: 官网
+    type: url
+    weight: 2.0
+    normalize: [url_absolutize, url_clean, url_origin]
+    validate:
+      url_schemes: [http, https]
+      max_length: 300
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness
+        ld_path: url
+        confidence: 0.95
+      - source: css
+        selector: "link[rel='canonical']"
+        extract: attr
+        attribute: href
+        confidence: 0.85
+      - source: css
+        selector: "a[itemprop='url'], a[rel='home']"
+        extract: attr
+        attribute: href
+        confidence: 0.8
+      - source: url
+        url_field: origin
+        confidence: 0.6
+
+  - key: company.description
+    label: 公司简介
+    type: string
+    weight: 1.0
+    validate: { min_length: 20, max_length: 2000 }
+    strategies:
+      - source: meta
+        meta_key: description
+        confidence: 0.8
+      - source: meta
+        meta_key: og:description
+        confidence: 0.75
+      - source: jsonld
+        ld_type: Organization,Corporation
+        ld_path: description
+        confidence: 0.9
+      - source: trafilatura
+        trafilatura_field: excerpt
+        confidence: 0.65
+
+  - key: company.founded_year
+    label: 成立年份
+    type: integer
+    weight: 1.2
+    normalize: [integer]
+    validate: { min_value: 1800, max_value: 2100 }
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness
+        ld_path: foundingDate
+        confidence: 0.95
+      - source: table
+        labels:
+          default: [Founded, Year founded, Established, Foundation year, Since]
+          zh: [成立时间, 成立年份, 成立, 创立时间, 注册时间]
+          de: [Gegründet, Gründungsjahr]
+          fr: [Fondée, Année de fondation]
+          es: [Fundada, Año de fundación]
+          ja: [設立, 創業]
+        confidence: 0.9
+      - source: regex_text
+        pattern: "(?:founded|established|since|gegründet|fondée|fundada|成立(?:于|時間|时间)?)[^0-9]{0,24}((?:18|19|20)\\d{2})"
+        confidence: 0.7
+
+  - key: company.employee_count
+    label: 员工人数
+    type: integer
+    weight: 1.0
+    normalize: [number_normalize, integer]
+    validate: { min_value: 1, max_value: 5000000 }
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation
+        ld_path: numberOfEmployees.value
+        confidence: 0.9
+      - source: jsonld
+        ld_type: Organization,Corporation
+        ld_path: numberOfEmployees
+        confidence: 0.85
+      - source: table
+        labels:
+          default: [Employees, Employee count, Headcount, Staff, Workforce]
+          zh: [员工人数, 员工数, 员工, 在职员工, 职工人数]
+          de: [Mitarbeiter, Beschäftigte]
+          fr: [Effectif, Employés]
+          es: [Empleados]
+          ja: [従業員数, 社員数]
+        confidence: 0.9
+
+  - key: company.address.country
+    label: 国家
+    type: string
+    weight: 1.5
+    normalize: [country_code]
+    validate: { min_length: 2, max_length: 2 }
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness
+        ld_path: address.addressCountry
+        confidence: 0.95
+      - source: itemprop
+        itemprop: addressCountry
+        confidence: 0.85
+      - source: table
+        labels:
+          default: [Country, Headquarters, Head office, Location, Registered office]
+          zh: [国家, 国别, 总部, 所在地, 注册地, 公司地址]
+          de: [Land, Sitz, Hauptsitz]
+          fr: [Pays, Siège]
+          es: [País, Sede]
+          ja: [国, 本社]
+        confidence: 0.8
+
+  - key: company.address.city
+    label: 城市
+    type: string
+    weight: 1.5
+    normalize: [{ op: take_part, args: { pattern: "[,，]", index: 0 } }]
+    validate: { min_length: 2, max_length: 120 }
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness
+        ld_path: address.addressLocality
+        confidence: 0.95
+      - source: itemprop
+        itemprop: addressLocality
+        confidence: 0.85
+      - source: table
+        labels:
+          default: [City, Headquarters, Head office, Location, Address]
+          zh: [城市, 总部, 所在地, 地址, 公司地址]
+          de: [Stadt, Sitz, Hauptsitz, Adresse]
+          fr: [Ville, Siège]
+          es: [Ciudad, Sede]
+          ja: [都市, 所在地, 本社]
+        confidence: 0.85
+
+  - key: company.address.street
+    label: 街道地址
+    type: string
+    weight: 1.0
+    validate: { min_length: 4, max_length: 240 }
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness
+        ld_path: address.streetAddress
+        confidence: 0.95
+      - source: itemprop
+        itemprop: streetAddress
+        confidence: 0.85
+      - source: table
+        labels:
+          default: [Street, Address, Street address, Visiting address]
+          zh: [地址, 街道地址, 详细地址, 通讯地址]
+          de: [Straße, Adresse, Anschrift]
+          fr: [Adresse, Rue]
+          es: [Dirección, Calle]
+          ja: [住所, 所在地]
+        confidence: 0.85
+
+  - key: company.address.region
+    label: 省/州
+    type: string
+    weight: 0.8
+    validate: { min_length: 2, max_length: 120 }
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness
+        ld_path: address.addressRegion
+        confidence: 0.95
+      - source: itemprop
+        itemprop: addressRegion
+        confidence: 0.85
+      - source: table
+        labels:
+          default: [Region, State, Province, County]
+          zh: [省份, 省, 州, 地区]
+          de: [Bundesland, Region]
+          fr: [Région]
+          es: [Provincia, Región]
+        confidence: 0.8
+
+  - key: company.address.postal_code
+    label: 邮编
+    type: string
+    weight: 0.8
+    validate: { min_length: 3, max_length: 20 }
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness
+        ld_path: address.postalCode
+        confidence: 0.95
+      - source: itemprop
+        itemprop: postalCode
+        confidence: 0.85
+      - source: table
+        labels:
+          default: [Postal code, Postcode, ZIP, ZIP code, P.O. box]
+          zh: [邮编, 邮政编码]
+          de: [Postleitzahl, PLZ]
+          fr: [Code postal]
+          es: [Código postal]
+          ja: [郵便番号]
+        confidence: 0.85
+
+  - key: company.contacts.general_email
+    label: 通用邮箱
+    type: email
+    weight: 2.0
+    normalize: [email_clean]
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness
+        ld_path: email
+        confidence: 0.95
+      - source: css
+        selector: "a[href^='mailto:']"
+        extract: attr
+        attribute: href
+        confidence: 0.85
+      - source: table
+        labels:
+          default: [Email, E-mail, Email address, Contact email, Mail]
+          zh: [邮箱, 电子邮箱, 邮件, 联系邮箱, 电子邮件]
+          de: [E-Mail, Mail]
+          fr: [Courriel, E-mail]
+          es: [Correo, Email]
+          ja: [メール, メールアドレス]
+        confidence: 0.85
+
+  - key: company.contacts.general_phone
+    label: 通用电话
+    type: phone
+    weight: 1.8
+    normalize: [phone_normalize]
+    validate: { min_length: 6, max_length: 40 }
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation,LocalBusiness
+        ld_path: telephone
+        confidence: 0.95
+      - source: css
+        selector: "a[href^='tel:']"
+        extract: attr
+        attribute: href
+        confidence: 0.85
+      - source: table
+        labels:
+          default: [Phone, Telephone, Tel, Phone number, Call]
+          zh: [电话, 联系电话, 电话号码, 联系方式]
+          de: [Telefon, Telefonnummer]
+          fr: [Téléphone, Tél]
+          es: [Teléfono]
+          ja: [電話, 電話番号]
+        confidence: 0.85
+
+  - key: company.contacts.sales_email
+    label: 销售邮箱
+    type: email
+    weight: 1.0
+    normalize: [email_clean]
+    strategies:
+      - source: css
+        selector: "a[href^='mailto:'][href*='sales'], a[href^='mailto:'][href*='vertrieb']"
+        extract: attr
+        attribute: href
+        confidence: 0.8
+      - source: table
+        labels:
+          default: [Sales, Sales email, Sales contact, Sales department]
+          zh: [销售, 销售邮箱, 销售部, 业务联系]
+          de: [Vertrieb, Verkauf]
+          fr: [Ventes, Commercial]
+        confidence: 0.75
+
+  - key: company.brand_names
+    label: 品牌
+    type: list[string]
+    weight: 1.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: jsonld
+        ld_type: Organization,Corporation
+        ld_path: brand.name
+        all: true
+        confidence: 0.9
+      - source: table
+        labels:
+          default: [Brands, Brand, Brands sold, Marques]
+          zh: [品牌, 旗下品牌, 代理品牌, 经营品牌]
+          de: [Marken]
+          fr: [Marques]
+          es: [Marcas]
+        confidence: 0.8
+      - source: css
+        selector: "[itemprop='brand'] [itemprop='name'], [itemprop='brand']"
+        all: true
+        confidence: 0.7
+
+  - key: company.certifications
+    label: 认证
+    type: list[string]
+    weight: 1.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Certifications, Certificates, Quality certifications, Approvals]
+          zh: [认证, 资质, 体系认证, 荣誉资质]
+          de: [Zertifizierungen, Zertifikate]
+          fr: [Certifications]
+          es: [Certificaciones]
+        confidence: 0.85
+      - source: css
+        selector: ".certifications li, .certificates li, [class*='certification'] li"
+        all: true
+        confidence: 0.7
+      - source: regex_text
+        pattern: "(IATF\\s*16949(?::\\d{4})?|ISO\\s*(?:9001|14001|45001|50001|27001)(?::\\d{4})?|VDA\\s*6\\.\\d|AS9100(?:\\s*Rev\\.?\\s*[A-Z])?|ISO/TS\\s*16949)"
+        all: true
+        confidence: 0.65

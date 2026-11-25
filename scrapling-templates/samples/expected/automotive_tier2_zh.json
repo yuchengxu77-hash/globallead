@@ -1,0 +1,26 @@
+{
+  "company.legal_name": "江苏瑞达精密紧固件有限公司",
+  "company.website": "https://www.ruida-fastener.example",
+  "company.founded_year": 1998,
+  "company.employee_count": 860,
+  "company.address.city": "苏州市",
+  "company.address.country": "CN",
+  "company.tier_level": 2,
+  "company.business.parts_categories": [
+    "紧固件",
+    "冲压件"
+  ],
+  "company.business.materials": [
+    "钢材",
+    "不锈钢",
+    "铝合金"
+  ],
+  "company.business.manufacturing_processes": [
+    "冷镦",
+    "热处理",
+    "电镀"
+  ],
+  "company.certifications": [
+    "IATF 16949:2016"
+  ]
+}

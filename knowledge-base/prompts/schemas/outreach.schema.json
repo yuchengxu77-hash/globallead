@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://globallead.ai/schemas/outreach.schema.json",
+  "title": "GlobalLead AI Outreach",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["as_of", "entity_id", "language", "persona", "do_not_contact", "reason_if_blocked", "subject_lines", "emails", "follow_ups", "compliance_notes", "review_required"],
+  "properties": {
+    "as_of": {"type": "string", "format": "date"},
+    "entity_id": {"type": "string"},
+    "language": {"type": "string", "enum": ["zh", "en", "de", "fr", "es", "ja"]},
+    "persona": {"type": "string", "enum": ["procurement", "engineering", "quality", "general_manager", "unknown"]},
+    "do_not_contact": {"type": "boolean"},
+    "reason_if_blocked": {"type": ["string", "null"]},
+    "subject_lines": {"type": "array", "maxItems": 5, "items": {"type": "string"}},
+    "emails": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variant", "subject", "body", "cta", "proof_points", "personalisation_evidence", "word_count"],
+        "properties": {
+          "variant": {"type": "string", "enum": ["direct", "technical", "localisation"]},
+          "subject": {"type": "string"},
+          "body": {"type": "string"},
+          "cta": {"type": "string"},
+          "proof_points": {"type": "array", "items": {"type": "string"}},
+          "personalisation_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "url", "quote"],
+              "properties": {
+                "id": {"type": "string"},
+                "url": {"type": ["string", "null"]},
+                "quote": {"type": "string"}
+              }
+            }
+          },
+          "word_count": {"type": "integer", "minimum": 20, "maximum": 250}
+        }
+      }
+    },
+    "follow_ups": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["day", "subject", "body"],
+        "properties": {
+          "day": {"type": "integer", "minimum": 1},
+          "subject": {"type": "string"},
+          "body": {"type": "string"}
+        }
+      }
+    },
+    "compliance_notes": {"type": "array", "items": {"type": "string"}},
+    "review_required": {"type": "boolean"}
+  }
+}

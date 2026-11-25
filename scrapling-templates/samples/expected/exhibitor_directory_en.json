@@ -1,0 +1,17 @@
+{
+  "show.name": "Automechanika Frankfurt 2026",
+  "show.dates": "8–12 September 2026",
+  "show.venue": "Messe Frankfurt",
+  "show.organizer": "Messe Frankfurt GmbH",
+  "items[0].company.legal_name": "Brembo S.p.A.",
+  "items[0].exhibitor.booth": "A12",
+  "items[0].exhibitor.hall": "3",
+  "items[0].exhibitor.country": "IT",
+  "items[0].exhibitor.product_categories": [
+    "Brake systems",
+    "Racing brakes"
+  ],
+  "items[1].company.legal_name": "Hella GmbH & Co. KGaA",
+  "items[2].company.legal_name": "Valeo Service",
+  "items[3].company.legal_name": "Denso Corporation"
+}

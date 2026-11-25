@@ -1,0 +1,131 @@
+api_version: globallead.templates/v1
+extends: _base_company.yaml
+
+template:
+  id: automotive_tier2_v1
+  version: 1.0.0
+  kind: tier2
+  title: 汽车零部件 Tier 2 供应商
+  title_en: Automotive Tier 2 supplier
+  status: stable
+  locales: [en, zh, de, ja, fr, es, pt, it]
+  updated_at: "2026-11-24"
+  description: >
+    Tier 2 suppliers are process and material specialists. Their pages talk
+    about materials, machining capabilities and the Tier 1 customers they feed,
+    so this template weights materials and processes above product marketing.
+  changelog:
+    - "1.0.0: first release"
+  sources: [synthetic]
+
+match:
+  any_of:
+    - { source: text_contains, value: "tier 2" }
+    - { source: text_contains, value: "tier-2" }
+    - { source: text_contains, value: "二级供应商" }
+    - { source: text_contains, value: "precision parts" }
+  min_score: 0.2
+
+output:
+  mode: single
+
+fields:
+  - key: company.tier_level
+    label: 供应层级
+    type: integer
+    weight: 1.0
+    strategies:
+      - source: literal
+        literal: 2
+        confidence: 1.0
+
+  - key: company.business.parts_categories
+    label: 零部件类别
+    type: list[string]
+    weight: 1.8
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Product groups, Components, Parts, Product range]
+          zh: [产品类别, 零部件, 产品, 加工范围]
+          de: [Produktgruppen, Bauteile, Teile]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='product'] li, [class*='part'] li"
+        all: true
+        confidence: 0.7
+
+  - key: company.business.materials
+    label: 加工材料
+    type: list[string]
+    weight: 2.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Materials, Materials processed, Material, Raw materials]
+          zh: [材料, 加工材料, 材质, 原材料]
+          de: [Werkstoffe, Materialien, Rohstoffe]
+          it: [Materiali]
+        confidence: 0.9
+      - source: regex_text
+        pattern: "(aluminium|aluminum|steel|stainless steel|cast iron|magnesium|titanium|brass|copper|engineering plastics|polymers|composites|rubber|silicone|铝合金|钢材|不锈钢|铸铁|镁合金|钛合金|黄铜|铜|工程塑料|复合材料|橡胶|硅胶)"
+        all: true
+        confidence: 0.6
+
+  - key: company.business.manufacturing_processes
+    label: 制造工艺
+    type: list[string]
+    weight: 2.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Processes, Manufacturing processes, Capabilities, Technologies, Services]
+          zh: [工艺, 加工工艺, 制造工艺, 生产能力, 服务范围]
+          de: [Verfahren, Fertigung, Technologien]
+        confidence: 0.9
+      - source: regex_text
+        pattern: "(CNC machining|turning|milling|stamping|deep drawing|forging|die casting|investment casting|injection moulding|injection molding|sintering|heat treatment|surface finishing|plating|welding|assembly|CNC加工|车削|铣削|冲压|深拉伸|锻造|压铸|精铸|注塑|烧结|热处理|表面处理|电镀|焊接|装配)"
+        all: true
+        confidence: 0.65
+
+  - key: company.business.oem_customers
+    label: 客户（Tier 1 / OEM）
+    type: list[string]
+    weight: 1.4
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Customers, Key customers, Clients, Tier 1 customers, OEM customers]
+          zh: [客户, 主要客户, 配套客户]
+          de: [Kunden, Abnehmer]
+        confidence: 0.85
+
+  - key: company.business.industries_served
+    label: 服务行业
+    type: list[string]
+    weight: 0.8
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Industries, Industries served, Sectors]
+          zh: [应用行业, 服务行业]
+          de: [Branchen]
+        confidence: 0.8
+
+  - key: company.certifications
+    label: 体系认证
+    type: list[string]
+    weight: 1.8
+    normalize: [dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Certifications, Certificates, Quality, Approvals]
+          zh: [认证, 证书, 资质]
+          de: [Zertifizierungen, Zertifikate]
+        confidence: 0.9

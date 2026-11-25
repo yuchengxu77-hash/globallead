@@ -1,0 +1,131 @@
+{
+  "prompt_pack_version": "1.0.0",
+  "kb_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "generated_at_utc": "2026-11-24T15:28:09+00:00",
+  "stable_prefix": {
+    "files": [
+      {
+        "path": "prompts/00_system_prefix.md",
+        "bytes": 7379,
+        "sha256": "b209d46a7ac716073b7fbd2c1d2d1f4548aae5f05a63a92ae4c8de66650ffe71",
+        "estimated_tokens": 1846
+      },
+      {
+        "path": "prompts/01_kb_context.md",
+        "bytes": 10732,
+        "sha256": "f38688f7b91f81e61edea0422a131db4573d74e6880f5d60c010c475d6437ba1",
+        "estimated_tokens": 2669
+      }
+    ],
+    "cache_key_hint": "68302832179d7ffb9d221d22",
+    "estimated_tokens": 4515,
+    "rule": "Send these two files first, byte-identical, before any dynamic content. Bump the version if either changes."
+  },
+  "task_prompts": [
+    {
+      "path": "prompts/10_extract_company.md",
+      "bytes": 2804,
+      "sha256": "cb30b74a7c1246440ed83ab101d59423f8a47ad3d3fdd433837bf98ca5fd8d90",
+      "estimated_tokens": 701
+    },
+    {
+      "path": "prompts/20_classify_entity.md",
+      "bytes": 2496,
+      "sha256": "14ba099cab574fdf1f9966c15cad1383f50164e73e4fb702a8a418a31a15ef31",
+      "estimated_tokens": 622
+    },
+    {
+      "path": "prompts/30_match_products.md",
+      "bytes": 2081,
+      "sha256": "1f1975deb3613bbf576fc1129f81db6471adc5160eb917572fb284350162a8b9",
+      "estimated_tokens": 520
+    },
+    {
+      "path": "prompts/40_score_lead.md",
+      "bytes": 2683,
+      "sha256": "afaf54cbec4c448b6b8bc75fe4e4a0ef327745dcdc72f9171ab8584becffce42",
+      "estimated_tokens": 669
+    },
+    {
+      "path": "prompts/50_generate_outreach.md",
+      "bytes": 2559,
+      "sha256": "34b21afe6504cd4e1211de41c8aef53d9ce337a65ec566bf859fb8be7cbaa562",
+      "estimated_tokens": 639
+    },
+    {
+      "path": "prompts/60_hs_candidate.md",
+      "bytes": 2745,
+      "sha256": "77e5a1eecb5590ae7c593424c7ef3caf9de875bcb845c5283f39c1368aafa56d",
+      "estimated_tokens": 686
+    }
+  ],
+  "schemas": [
+    {
+      "path": "prompts/schemas/company_profile.schema.json",
+      "bytes": 5627,
+      "sha256": "4267e3ffba5d31cb769a51146f057e8f9cc5582662dddec0080ccfbce00ce75a",
+      "estimated_tokens": 1406
+    },
+    {
+      "path": "prompts/schemas/entity_classification.schema.json",
+      "bytes": 3126,
+      "sha256": "eb1aa237a34e9e6a31fcb89ea27702f0f401d549346a2b4691f2c3dd00326d03",
+      "estimated_tokens": 781
+    },
+    {
+      "path": "prompts/schemas/hs_candidate.schema.json",
+      "bytes": 1843,
+      "sha256": "7ca024bf109e32c5f3848ced52b1e29d4db6cf611baa6e4e8fa4ea82b2e76d6a",
+      "estimated_tokens": 460
+    },
+    {
+      "path": "prompts/schemas/lead_score.schema.json",
+      "bytes": 3057,
+      "sha256": "50e9a139ed3e2e63b159ea5f95901b032e0356dd24fe3efe2024ef39a93ee133",
+      "estimated_tokens": 764
+    },
+    {
+      "path": "prompts/schemas/outreach.schema.json",
+      "bytes": 2470,
+      "sha256": "2fa22c72d2cae54f6036c3a3f904395509683169c56c0e1b836624deab495fde",
+      "estimated_tokens": 617
+    }
+  ],
+  "examples": [
+    {
+      "path": "prompts/examples/example_company_input.json",
+      "bytes": 3741,
+      "sha256": "3408d52cb93cc871373d1d6cf5eb2e49d5de04d22eadc6bc2c929ee0d6f399c1",
+      "estimated_tokens": 935
+    },
+    {
+      "path": "prompts/examples/example_outreach_output.json",
+      "bytes": 4709,
+      "sha256": "995652ba00f9e5a0ec5d47a3c441692e0bcd5a8083af0c0115a07b476beeb730",
+      "estimated_tokens": 1175
+    },
+    {
+      "path": "prompts/examples/example_score_output.json",
+      "bytes": 5601,
+      "sha256": "ea91ec13ad42b559cd1ab2e09eb0ec415971709dc8e14d050c445d7cefb80198",
+      "estimated_tokens": 1400
+    }
+  ],
+  "assembly_order": [
+    "prompts/00_system_prefix.md",
+    "prompts/01_kb_context.md",
+    "<task prompt>.md",
+    "--- DYNAMIC INPUT ---",
+    "<company/profile/signals>"
+  ],
+  "cache_notes": [
+    "DeepSeek context caching works on repeated identical prefixes; keep the prefix at the start and unchanged.",
+    "Do not insert dynamic company data, timestamps or session IDs before the prefix.",
+    "Changing the prefix invalidates cache hits; update the version and re-warm.",
+    "Cache TTL, minimum length and billing follow the provider's current documentation."
+  ],
+  "sources": {
+    "deepseek_context_caching": "https://api-docs.deepseek.com/guides/kv_cache/"
+  }
+}

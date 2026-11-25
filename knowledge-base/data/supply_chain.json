@@ -1,0 +1,379 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "tiers": [
+    {
+      "id": "TIER-OEM",
+      "name_zh": "整车制造商（OEM）",
+      "name_en": "Vehicle manufacturer (OEM)",
+      "definition_zh": "拥有车型品牌，负责整车定义、设计集成、法规认证、总装和销售，并通过采购体系向供应商定点。",
+      "typical_buyers": [
+        "采购",
+        "先期采购",
+        "平台/项目采购",
+        "供应商质量（SQA）",
+        "研发/工程"
+      ],
+      "supplies_to": [
+        "终端市场"
+      ],
+      "buys_from": [
+        "TIER-1",
+        "TIER-0.5"
+      ],
+      "design_responsibility": "整车架构、系统边界、接口和法规性能；具体零件设计可与 Tier 1 联合开发。",
+      "evidence": [
+        "车型品牌和总装厂",
+        "官方采购/供应商门户",
+        "招标或 RFQ",
+        "IATF 16949 证书（整车厂通常不强制自身认证，但要求供应链认证）"
+      ],
+      "sales_implication": "进入周期长、门槛高、批量大；需要系统级能力、项目管理、同步开发和全球供货能力。"
+    },
+    {
+      "id": "TIER-0.5",
+      "name_zh": "系统集成商/0.5 级供应商",
+      "name_en": "System integrator / Tier 0.5",
+      "definition_zh": "介于 OEM 与 Tier 1 之间、承担大型系统或模块集成并直接对 OEM 负责的角色；不是所有主机厂都正式使用该称谓。",
+      "typical_buyers": [
+        "项目采购",
+        "系统采购",
+        "工程"
+      ],
+      "supplies_to": [
+        "TIER-OEM"
+      ],
+      "buys_from": [
+        "TIER-1",
+        "TIER-2"
+      ],
+      "design_responsibility": "系统架构、模块集成、软件/硬件接口和部分整车验证。",
+      "evidence": [
+        "直接向 OEM 交付系统/模块",
+        "承担系统级设计责任",
+        "OEM 定点函/合同",
+        "系统级 PPAP"
+      ],
+      "sales_implication": "需要系统集成和跨领域能力；对二级供应商而言是重要的一级客户。"
+    },
+    {
+      "id": "TIER-1",
+      "name_zh": "一级供应商",
+      "name_en": "Tier 1 supplier",
+      "definition_zh": "直接向 OEM 供货，通常交付系统、子系统或模块，承担设计集成、项目管理、质量保证和供货责任。",
+      "typical_buyers": [
+        "商品采购",
+        "项目采购",
+        "供应商质量",
+        "研发"
+      ],
+      "supplies_to": [
+        "TIER-OEM",
+        "TIER-0.5"
+      ],
+      "buys_from": [
+        "TIER-2",
+        "TIER-3"
+      ],
+      "design_responsibility": "系统/子系统的设计、验证和量产一致性；在“黑盒”模式下承担较多设计责任。",
+      "evidence": [
+        "OEM 供应商门户/合同",
+        "直接向 OEM 开票",
+        "PPAP 提交给 OEM",
+        "系统/模块产品目录"
+      ],
+      "sales_implication": "典型的零部件企业客户；重视 IATF、PPAP、Cpk、成本和全球布局。"
+    },
+    {
+      "id": "TIER-2",
+      "name_zh": "二级供应商",
+      "name_en": "Tier 2 supplier",
+      "definition_zh": "向 Tier 1 或系统集成商提供零部件、材料、工艺或服务，通常不直接向 OEM 开票。",
+      "typical_buyers": [
+        "采购",
+        "供应商质量",
+        "工程"
+      ],
+      "supplies_to": [
+        "TIER-1",
+        "TIER-0.5"
+      ],
+      "buys_from": [
+        "TIER-3"
+      ],
+      "design_responsibility": "按图加工或承担部分零件级设计；客户通常提供详细规范。",
+      "evidence": [
+        "Tier 1 采购合同/订单",
+        "零件级 PPAP",
+        "客户图纸/规范",
+        "不为 OEM 直接供货"
+      ],
+      "sales_implication": "数量多、决策链短、价格压力大；适合专精工艺和快速响应。"
+    },
+    {
+      "id": "TIER-3",
+      "name_zh": "三级供应商",
+      "name_en": "Tier 3 supplier",
+      "definition_zh": "提供原材料、标准件、基础工艺、模具、物流或服务，位于供应链更上游。",
+      "typical_buyers": [
+        "采购",
+        "生产/工艺"
+      ],
+      "supplies_to": [
+        "TIER-2",
+        "TIER-1"
+      ],
+      "buys_from": [
+        "原材料/设备市场"
+      ],
+      "design_responsibility": "材料/标准件规范或工艺服务；通常不参与整车设计。",
+      "evidence": [
+        "材料/标准件目录",
+        "工艺服务合同",
+        "供应链上游位置"
+      ],
+      "sales_implication": "单价低、标准化程度高；可通过材料认证、工艺专长和交付稳定性建立壁垒。"
+    }
+  ],
+  "adjacent_roles": [
+    {
+      "id": "ROLE-AFTERMARKET-DISTRIBUTOR",
+      "name_zh": "售后经销商",
+      "name_en": "Aftermarket distributor",
+      "definition_zh": "采购品牌件/白牌件并分销给维修厂、连锁店或电商的渠道商。",
+      "buys_from": [
+        "TIER-1",
+        "TIER-2",
+        "BRAND-OWNER"
+      ],
+      "sales_implication": "关注车型覆盖、库存周转、包装、目录、质保和价格带。"
+    },
+    {
+      "id": "ROLE-AFTERMARKET-BRAND",
+      "name_zh": "售后品牌商",
+      "name_en": "Aftermarket brand owner",
+      "definition_zh": "拥有售后品牌、产品定义和渠道，生产可自製或外包。",
+      "buys_from": [
+        "TIER-2",
+        "CONTRACT-MANUFACTURER"
+      ],
+      "sales_implication": "可作为客户（代工）也可能是竞争者（自有品牌）；需按产品线和渠道判断。"
+    },
+    {
+      "id": "ROLE-REMAN",
+      "name_zh": "再制造商",
+      "name_en": "Remanufacturer",
+      "definition_zh": "回收核心件，拆解、清洗、修复/更换磨损件并测试到约定性能。",
+      "buys_from": [
+        "TIER-2",
+        "TIER-3"
+      ],
+      "sales_implication": "需要核心件供应、易损件、清洗/检测/再装配能力和质保体系。"
+    },
+    {
+      "id": "ROLE-CONTRACT-MANUFACTURER",
+      "name_zh": "合同制造商/EMS",
+      "name_en": "Contract manufacturer / EMS",
+      "definition_zh": "按客户设计/品牌生产，可能覆盖电子、塑料、金属或模块装配。",
+      "buys_from": [
+        "TIER-3"
+      ],
+      "sales_implication": "可作为产能补充或客户；需区分其自有品牌与代工业务。"
+    }
+  ],
+  "flow": [
+    {
+      "from": "TIER-3",
+      "to": "TIER-2",
+      "outputs": [
+        "原材料",
+        "标准件",
+        "基础工艺",
+        "模具/工装"
+      ]
+    },
+    {
+      "from": "TIER-2",
+      "to": "TIER-1",
+      "outputs": [
+        "零件",
+        "子总成",
+        "材料",
+        "工艺服务"
+      ]
+    },
+    {
+      "from": "TIER-1",
+      "to": "TIER-0.5/OEM",
+      "outputs": [
+        "系统",
+        "模块",
+        "子系统",
+        "零件"
+      ]
+    },
+    {
+      "from": "TIER-0.5",
+      "to": "TIER-OEM",
+      "outputs": [
+        "大型系统/模块"
+      ]
+    },
+    {
+      "from": "TIER-OEM",
+      "to": "MARKET",
+      "outputs": [
+        "整车",
+        "售后配件",
+        "服务"
+      ]
+    },
+    {
+      "from": "TIER-1/2",
+      "to": "AFTERMARKET",
+      "outputs": [
+        "OES 件",
+        "售后品牌件",
+        "白牌件"
+      ]
+    }
+  ],
+  "responsibility_matrix": {
+    "legend": {
+      "A": "批准/最终负责",
+      "R": "执行/负责",
+      "C": "被咨询",
+      "I": "被通知"
+    },
+    "rows": [
+      {
+        "area": "整车架构与法规",
+        "OEM": "A",
+        "TIER-0.5": "C",
+        "TIER-1": "C",
+        "TIER-2": "I",
+        "TIER-3": "I"
+      },
+      {
+        "area": "系统设计/集成",
+        "OEM": "A",
+        "TIER-0.5": "R",
+        "TIER-1": "R",
+        "TIER-2": "C",
+        "TIER-3": "I"
+      },
+      {
+        "area": "零件设计",
+        "OEM": "C",
+        "TIER-0.5": "C",
+        "TIER-1": "A/R",
+        "TIER-2": "R",
+        "TIER-3": "I"
+      },
+      {
+        "area": "过程开发/PPAP",
+        "OEM": "I",
+        "TIER-0.5": "C",
+        "TIER-1": "A/R",
+        "TIER-2": "R",
+        "TIER-3": "R"
+      },
+      {
+        "area": "量产质量",
+        "OEM": "I",
+        "TIER-0.5": "C",
+        "TIER-1": "A/R",
+        "TIER-2": "R",
+        "TIER-3": "R"
+      },
+      {
+        "area": "材料合规/IMDS",
+        "OEM": "A",
+        "TIER-0.5": "R",
+        "TIER-1": "R",
+        "TIER-2": "R",
+        "TIER-3": "R"
+      }
+    ]
+  },
+  "classification_rules": [
+    {
+      "id": "SC-R01",
+      "rule": "Tier 是关系，不是公司属性。同一公司在不同产品线/工厂可能是 Tier 1、Tier 2 或售后供应商。",
+      "test": "按“谁向谁开票、谁承担设计责任、谁向谁提交 PPAP”判断，而不是按公司规模或品牌知名度。",
+      "source_ids": [
+        "SRC-UNCTAD-EXPORT",
+        "SRC-UNDP-MSME"
+      ]
+    },
+    {
+      "id": "SC-R02",
+      "rule": "直接向 OEM 交付系统/模块并承担集成责任 → Tier 1 或系统集成商；仅提供零件/材料 → Tier 2/3。",
+      "test": "查看合同相对方、产品复杂度、设计责任和 OEM 供应商门户。",
+      "source_ids": [
+        "SRC-UNCTAD-EXPORT"
+      ]
+    },
+    {
+      "id": "SC-R03",
+      "rule": "售后经销商是渠道客户，不是 Tier 1；售后品牌商可能同时是客户和竞争者。",
+      "test": "看其是否拥有品牌、是否自製、是否只做分销。",
+      "source_ids": [
+        "SRC-MEMA"
+      ]
+    },
+    {
+      "id": "SC-R04",
+      "rule": "原材料/标准件/工艺服务商通常位于 Tier 3，但也可能直接卖给 OEM（如钢材、玻璃、轮胎）。",
+      "test": "看产品是否按整车规范定制、是否直接进入 OEM 采购体系。",
+      "source_ids": [
+        "SRC-UNCTAD-EXPORT"
+      ]
+    },
+    {
+      "id": "SC-R05",
+      "rule": "不要用“Tier 1”作为质量能力的同义词；Tier 1 也可能外包关键工序，Tier 2 也可能是细分领域技术领导者。",
+      "test": "用 IATF 范围、PPAP 记录、Cpk、客户列表和现场审核验证。",
+      "source_ids": [
+        "SRC-IATF"
+      ]
+    }
+  ],
+  "evidence_hierarchy": [
+    {
+      "level": 1,
+      "type": "合同/订单/PPAP 批准",
+      "strength": "high",
+      "note": "最能证明真实供货关系，但通常非公开。"
+    },
+    {
+      "level": 2,
+      "type": "OEM/供应商门户、官方供应商列表",
+      "strength": "high",
+      "note": "公开可核验，注意列表时效和范围。"
+    },
+    {
+      "level": 3,
+      "type": "公司官网产品页、年报、新闻稿",
+      "strength": "medium",
+      "note": "可证明能力和意图，不等于已定点。"
+    },
+    {
+      "level": 4,
+      "type": "展会、招聘、专利、认证证书",
+      "strength": "medium",
+      "note": "作为能力/扩张信号，需交叉验证。"
+    },
+    {
+      "level": 5,
+      "type": "第三方数据库、行业媒体、推测",
+      "strength": "low",
+      "note": "只能作为线索，不能单独作为客户/竞争者结论。"
+    }
+  ],
+  "notes": [
+    "Tier 0.5 is an industry descriptor, not a formal IATF category.",
+    "A company can be an OEM's Tier 1 for one commodity and a Tier 2 for another.",
+    "Aftermarket, OES and remanufacturing are channels/roles that cut across the tier model."
+  ]
+}

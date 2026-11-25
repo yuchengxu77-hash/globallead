@@ -1,0 +1,1198 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "categories": [
+    {
+      "id": "expansion",
+      "name_zh": "扩张/投资",
+      "name_en": "Expansion / investment"
+    },
+    {
+      "id": "supplier_recruitment",
+      "name_zh": "供应商招募",
+      "name_en": "Supplier recruitment"
+    },
+    {
+      "id": "procurement",
+      "name_zh": "采购公告/招标",
+      "name_en": "Procurement / tender"
+    },
+    {
+      "id": "demand",
+      "name_zh": "需求变化",
+      "name_en": "Demand change"
+    },
+    {
+      "id": "financial_org",
+      "name_zh": "财务/组织",
+      "name_en": "Financial / organizational"
+    },
+    {
+      "id": "compliance",
+      "name_zh": "认证/合规",
+      "name_en": "Certification / compliance"
+    },
+    {
+      "id": "negative",
+      "name_zh": "负面/风险",
+      "name_en": "Negative / risk"
+    }
+  ],
+  "query_templates": {
+    "expansion": {
+      "zh": [
+        "\"{company}\" 新工厂",
+        "\"{company}\" 扩产",
+        "\"{company}\" 投资 电池/零部件",
+        "\"{country}\" 汽车 零部件 工厂 开工"
+      ],
+      "en": [
+        "\"{company}\" new plant",
+        "\"{company}\" capacity expansion",
+        "\"{company}\" greenfield investment",
+        "\"{country}\" automotive parts plant investment"
+      ],
+      "de": [
+        "\"{company}\" neues Werk",
+        "\"{company}\" Kapazitätserweiterung",
+        "\"{company}\" Investition Werk",
+        "\"{country}\" Automobilzulieferer Werk Investition"
+      ],
+      "fr": [
+        "\"{company}\" nouvelle usine",
+        "\"{company}\" extension de capacité",
+        "\"{company}\" investissement usine",
+        "\"{country}\" équipementier automobile investissement"
+      ],
+      "es": [
+        "\"{company}\" nueva planta",
+        "\"{company}\" ampliación de capacidad",
+        "\"{company}\" inversión planta",
+        "\"{country}\" proveedor automotriz inversión"
+      ],
+      "ja": [
+        "\"{company}\" 新工場",
+        "\"{company}\" 増産",
+        "\"{company}\" 投資 工場",
+        "\"{country}\" 自動車部品 工場 投資"
+      ]
+    },
+    "supplier_recruitment": {
+      "zh": [
+        "\"{company}\" 供应商招募",
+        "\"{company}\" 供应商大会",
+        "\"{company}\" 供应商注册",
+        "\"{company}\" 采购 寻源"
+      ],
+      "en": [
+        "\"{company}\" supplier day",
+        "\"{company}\" supplier registration",
+        "\"{company}\" vendor registration",
+        "\"{company}\" sourcing new suppliers"
+      ],
+      "de": [
+        "\"{company}\" Lieferantentag",
+        "\"{company}\" Lieferantenregistrierung",
+        "\"{company}\" Lieferantensuche",
+        "\"{company}\" Einkauf Lieferanten"
+      ],
+      "fr": [
+        "\"{company}\" journée fournisseurs",
+        "\"{company}\" inscription fournisseur",
+        "\"{company}\" recherche fournisseurs",
+        "\"{company}\" achats fournisseurs"
+      ],
+      "es": [
+        "\"{company}\" día del proveedor",
+        "\"{company}\" registro de proveedores",
+        "\"{company}\" búsqueda de proveedores",
+        "\"{company}\" compras proveedores"
+      ],
+      "ja": [
+        "\"{company}\" サプライヤーデー",
+        "\"{company}\" サプライヤー登録",
+        "\"{company}\" 新規サプライヤー",
+        "\"{company}\" 調達 サプライヤー"
+      ]
+    },
+    "procurement": {
+      "zh": [
+        "\"{product}\" 招标 {country}",
+        "\"{product}\" 采购公告",
+        "\"{product}\" 询价",
+        "\"{company}\" 采购 招标"
+      ],
+      "en": [
+        "\"{product}\" tender {country}",
+        "\"{product}\" procurement notice",
+        "\"{product}\" RFQ",
+        "\"{company}\" procurement tender"
+      ],
+      "de": [
+        "\"{product}\" Ausschreibung {country}",
+        "\"{product}\" Vergabe",
+        "\"{product}\" Angebotsanfrage",
+        "\"{company}\" Ausschreibung Einkauf"
+      ],
+      "fr": [
+        "\"{product}\" appel d'offres {country}",
+        "\"{product}\" avis de marché",
+        "\"{product}\" demande de devis",
+        "\"{company}\" appel d'offres achats"
+      ],
+      "es": [
+        "\"{product}\" licitación {country}",
+        "\"{product}\" anuncio de contratación",
+        "\"{product}\" solicitud de cotización",
+        "\"{company}\" licitación compras"
+      ],
+      "ja": [
+        "\"{product}\" 入札 {country}",
+        "\"{product}\" 調達公告",
+        "\"{product}\" 見積依頼",
+        "\"{company}\" 調達 入札"
+      ]
+    },
+    "demand": {
+      "zh": [
+        "\"{company}\" 新车型",
+        "\"{company}\" 量产",
+        "\"{company}\" 改款",
+        "\"{company}\" 召回"
+      ],
+      "en": [
+        "\"{company}\" new model launch",
+        "\"{company}\" production ramp",
+        "\"{company}\" facelift",
+        "\"{company}\" recall"
+      ],
+      "de": [
+        "\"{company}\" neues Modell",
+        "\"{company}\" Produktionsanlauf",
+        "\"{company}\" Modellpflege",
+        "\"{company}\" Rückruf"
+      ],
+      "fr": [
+        "\"{company}\" nouveau modèle",
+        "\"{company}\" montée en cadence",
+        "\"{company}\" restylage",
+        "\"{company}\" rappel"
+      ],
+      "es": [
+        "\"{company}\" nuevo modelo",
+        "\"{company}\" aumento de producción",
+        "\"{company}\" reestilización",
+        "\"{company}\" retirada"
+      ],
+      "ja": [
+        "\"{company}\" 新型車",
+        "\"{company}\" 生産立ち上げ",
+        "\"{company}\" マイナーチェンジ",
+        "\"{company}\" リコール"
+      ]
+    },
+    "financial_org": {
+      "zh": [
+        "\"{company}\" 融资",
+        "\"{company}\" 投资",
+        "\"{company}\" 招聘 采购",
+        "\"{company}\" 招聘 质量"
+      ],
+      "en": [
+        "\"{company}\" funding",
+        "\"{company}\" investment",
+        "\"{company}\" hiring procurement",
+        "\"{company}\" hiring quality"
+      ],
+      "de": [
+        "\"{company}\" Finanzierung",
+        "\"{company}\" Investition",
+        "\"{company}\" Stellenangebot Einkauf",
+        "\"{company}\" Stellenangebot Qualität"
+      ],
+      "fr": [
+        "\"{company}\" financement",
+        "\"{company}\" investissement",
+        "\"{company}\" recrutement achats",
+        "\"{company}\" recrutement qualité"
+      ],
+      "es": [
+        "\"{company}\" financiación",
+        "\"{company}\" inversión",
+        "\"{company}\" contratación compras",
+        "\"{company}\" contratación calidad"
+      ],
+      "ja": [
+        "\"{company}\" 資金調達",
+        "\"{company}\" 投資",
+        "\"{company}\" 採用 調達",
+        "\"{company}\" 採用 品質"
+      ]
+    },
+    "compliance": {
+      "zh": [
+        "\"{company}\" IATF 16949",
+        "\"{company}\" ISO 14001",
+        "\"{company}\" 召回",
+        "\"{company}\" 制裁"
+      ],
+      "en": [
+        "\"{company}\" IATF 16949",
+        "\"{company}\" ISO 14001",
+        "\"{company}\" recall",
+        "\"{company}\" sanctions"
+      ],
+      "de": [
+        "\"{company}\" IATF 16949",
+        "\"{company}\" ISO 14001",
+        "\"{company}\" Rückruf",
+        "\"{company}\" Sanktionen"
+      ],
+      "fr": [
+        "\"{company}\" IATF 16949",
+        "\"{company}\" ISO 14001",
+        "\"{company}\" rappel",
+        "\"{company}\" sanctions"
+      ],
+      "es": [
+        "\"{company}\" IATF 16949",
+        "\"{company}\" ISO 14001",
+        "\"{company}\" retirada",
+        "\"{company}\" sanciones"
+      ],
+      "ja": [
+        "\"{company}\" IATF 16949",
+        "\"{company}\" ISO 14001",
+        "\"{company}\" リコール",
+        "\"{company}\" 制裁"
+      ]
+    },
+    "negative": {
+      "zh": [
+        "\"{company}\" 工厂关闭",
+        "\"{company}\" 裁员",
+        "\"{company}\" 破产",
+        "\"{company}\" 召回"
+      ],
+      "en": [
+        "\"{company}\" plant closure",
+        "\"{company}\" layoffs",
+        "\"{company}\" bankruptcy",
+        "\"{company}\" recall"
+      ],
+      "de": [
+        "\"{company}\" Werksschließung",
+        "\"{company}\" Stellenabbau",
+        "\"{company}\" Insolvenz",
+        "\"{company}\" Rückruf"
+      ],
+      "fr": [
+        "\"{company}\" fermeture d'usine",
+        "\"{company}\" licenciements",
+        "\"{company}\" faillite",
+        "\"{company}\" rappel"
+      ],
+      "es": [
+        "\"{company}\" cierre de planta",
+        "\"{company}\" despidos",
+        "\"{company}\" quiebra",
+        "\"{company}\" retirada"
+      ],
+      "ja": [
+        "\"{company}\" 工場閉鎖",
+        "\"{company}\" 人員削減",
+        "\"{company}\" 破綻",
+        "\"{company}\" リコール"
+      ]
+    }
+  },
+  "signals": [
+    {
+      "id": "SIG-EXP-01",
+      "category": "expansion",
+      "name_zh": "新建工厂/绿地投资",
+      "name_en": "New plant / greenfield investment",
+      "definition_zh": "企业宣布新建整车、零部件、电池或材料工厂，通常伴随设备、工装、零部件和本地供应链需求。",
+      "why_it_matters": "新工厂在 SOP 前 12-36 个月形成采购窗口，是最强的早期商机之一。",
+      "direction": "positive",
+      "strength": 5,
+      "decay_days": 365,
+      "confidence": "high",
+      "evidence": [
+        "政府/企业新闻稿",
+        "投资协议",
+        "环评/规划公示",
+        "招聘信息"
+      ],
+      "recommended_action": "在项目早期接触采购/项目组，提供本地化供应和产能方案。",
+      "source_ids": [
+        "SRC-EC-AUTO",
+        "SRC-IEA-EV"
+      ],
+      "query_template_ids": [
+        "expansion"
+      ]
+    },
+    {
+      "id": "SIG-EXP-02",
+      "category": "expansion",
+      "name_zh": "产能扩建",
+      "name_en": "Capacity expansion",
+      "definition_zh": "现有工厂增加产线、设备或厂房，通常因新订单、出口增长或产品升级。",
+      "why_it_matters": "扩建往往意味着新增供应商或现有供应商份额提升。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 270,
+      "confidence": "high",
+      "evidence": [
+        "企业新闻",
+        "设备采购公告",
+        "招聘",
+        "地方政府公示"
+      ],
+      "recommended_action": "确认扩产品类和时间表，提供产能/交期匹配方案。",
+      "source_ids": [
+        "SRC-EC-AUTO"
+      ],
+      "query_template_ids": [
+        "expansion"
+      ]
+    },
+    {
+      "id": "SIG-EXP-03",
+      "category": "expansion",
+      "name_zh": "新产线/新工艺导入",
+      "name_en": "New production line / process",
+      "definition_zh": "企业新增冲压、焊接、涂装、注塑、铸造、机加工或装配线，可能带来工装、辅料、外协和零部件需求。",
+      "why_it_matters": "新工艺导入期对供应商的技术配合和快速打样需求最高。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 180,
+      "confidence": "medium",
+      "evidence": [
+        "设备招标",
+        "招聘",
+        "展会",
+        "企业新闻"
+      ],
+      "recommended_action": "围绕新工艺的设备/工装/外协需求提供配套。",
+      "source_ids": [
+        "SRC-HANNOVER"
+      ],
+      "query_template_ids": [
+        "expansion"
+      ]
+    },
+    {
+      "id": "SIG-EXP-04",
+      "category": "expansion",
+      "name_zh": "本地化计划",
+      "name_en": "Localization program",
+      "definition_zh": "OEM/Tier 1 宣布提高本地采购比例、国产化或区域化供应链。",
+      "why_it_matters": "本地化通常伴随供应商招募、RFQ 和现有供应商替换。",
+      "direction": "positive",
+      "strength": 5,
+      "decay_days": 300,
+      "confidence": "high",
+      "evidence": [
+        "供应商大会",
+        "政府/企业新闻",
+        "采购门户"
+      ],
+      "recommended_action": "直接对接本地化项目组，强调本地产能、成本和交付。",
+      "source_ids": [
+        "SRC-EC-AUTO",
+        "SRC-UNDP-MSME"
+      ],
+      "query_template_ids": [
+        "expansion"
+      ]
+    },
+    {
+      "id": "SIG-EXP-05",
+      "category": "expansion",
+      "name_zh": "近岸/回流",
+      "name_en": "Nearshoring / reshoring",
+      "definition_zh": "企业将生产或采购从远距离国家迁回/迁近目标市场，常由关税、韧性、地缘政治驱动。",
+      "why_it_matters": "供应链重组会创造新的供应商准入窗口。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 365,
+      "confidence": "medium",
+      "evidence": [
+        "企业公告",
+        "政府补贴",
+        "行业报告"
+      ],
+      "recommended_action": "跟踪目标市场的绿地投资和供应商招募。",
+      "source_ids": [
+        "SRC-EC-AUTO"
+      ],
+      "query_template_ids": [
+        "expansion"
+      ]
+    },
+    {
+      "id": "SIG-EXP-06",
+      "category": "expansion",
+      "name_zh": "新车型/新平台发布",
+      "name_en": "New model / platform launch",
+      "definition_zh": "OEM 发布新车型、平台或改款，通常提前 2-4 年定点，提前 1-2 年 PPAP。",
+      "why_it_matters": "新平台是零部件供应商进入的最佳时机之一。",
+      "direction": "positive",
+      "strength": 5,
+      "decay_days": 365,
+      "confidence": "high",
+      "evidence": [
+        "车展",
+        "发布会",
+        "工信部/EPA 申报",
+        "供应商新闻"
+      ],
+      "recommended_action": "在平台定点前接触，提供同步开发和目标成本方案。",
+      "source_ids": [
+        "SRC-OICA",
+        "SRC-ACEA"
+      ],
+      "query_template_ids": [
+        "expansion"
+      ]
+    },
+    {
+      "id": "SIG-EXP-07",
+      "category": "expansion",
+      "name_zh": "电池/EV 投资",
+      "name_en": "Battery / EV investment",
+      "definition_zh": "电池厂、电驱、热管理、充电设施等新能源投资，带来壳体、冷却板、连接器、线束、结构件需求。",
+      "why_it_matters": "新能源供应链仍在快速扩张，供应商窗口多。",
+      "direction": "positive",
+      "strength": 5,
+      "decay_days": 300,
+      "confidence": "high",
+      "evidence": [
+        "企业公告",
+        "政府公示",
+        "IEA/DOE 报告"
+      ],
+      "recommended_action": "按电池/电驱/热管理细分切入，准备安全/法规证据。",
+      "source_ids": [
+        "SRC-IEA-EV",
+        "SRC-DOE-VTO"
+      ],
+      "query_template_ids": [
+        "expansion"
+      ]
+    },
+    {
+      "id": "SIG-SUP-01",
+      "category": "supplier_recruitment",
+      "name_zh": "供应商大会/供应商日",
+      "name_en": "Supplier day",
+      "definition_zh": "OEM/Tier 1 举办供应商大会、技术日或采购对接会，发布需求、战略和准入流程。",
+      "why_it_matters": "这是最直接的供应商招募信号，通常有采购/工程负责人到场。",
+      "direction": "positive",
+      "strength": 5,
+      "decay_days": 90,
+      "confidence": "high",
+      "evidence": [
+        "企业官网/公众号",
+        "行业协会",
+        "展会日程"
+      ],
+      "recommended_action": "报名/参会，准备 1 页公司能力和目标产品匹配表。",
+      "source_ids": [
+        "SRC-ACEA",
+        "SRC-CLEPA"
+      ],
+      "query_template_ids": [
+        "supplier_recruitment"
+      ]
+    },
+    {
+      "id": "SIG-SUP-02",
+      "category": "supplier_recruitment",
+      "name_zh": "供应商注册门户开放",
+      "name_en": "Supplier registration open",
+      "definition_zh": "企业开放供应商注册/自荐门户，接受新供应商提交资料。",
+      "why_it_matters": "注册是进入采购系统的第一步，虽不等于订单但可建立档案。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 365,
+      "confidence": "high",
+      "evidence": [
+        "企业采购门户",
+        "供应商手册"
+      ],
+      "recommended_action": "完成注册，确保产品分类、证书、产能和联系人信息准确。",
+      "source_ids": [
+        "SRC-UNCTAD-EXPORT"
+      ],
+      "query_template_ids": [
+        "supplier_recruitment"
+      ]
+    },
+    {
+      "id": "SIG-SUP-03",
+      "category": "supplier_recruitment",
+      "name_zh": "新零件 RFQ/RFI",
+      "name_en": "RFQ/RFI for new part",
+      "definition_zh": "企业就新零件/国产化件/降本项目发出询价或信息请求。",
+      "why_it_matters": "明确的采购需求，转化率高于泛泛的品牌曝光。",
+      "direction": "positive",
+      "strength": 5,
+      "decay_days": 60,
+      "confidence": "high",
+      "evidence": [
+        "采购门户",
+        "供应商邮件",
+        "行业中介",
+        "招标平台"
+      ],
+      "recommended_action": "在截止前提交技术/成本方案，标注偏差和产能。",
+      "source_ids": [
+        "SRC-UNCTAD-EXPORT"
+      ],
+      "query_template_ids": [
+        "supplier_recruitment"
+      ]
+    },
+    {
+      "id": "SIG-SUP-04",
+      "category": "supplier_recruitment",
+      "name_zh": "本地含量/国产化项目",
+      "name_en": "Local content program",
+      "definition_zh": "为满足 FTA 原产地、政府采购或本地化政策，企业寻找本地供应商。",
+      "why_it_matters": "政策驱动型需求，时间窗口明确。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 180,
+      "confidence": "high",
+      "evidence": [
+        "政府政策",
+        "企业公告",
+        "招标文件"
+      ],
+      "recommended_action": "准备原产地/本地含量证明和本地产能。",
+      "source_ids": [
+        "SRC-WTO-ROO"
+      ],
+      "query_template_ids": [
+        "supplier_recruitment"
+      ]
+    },
+    {
+      "id": "SIG-SUP-05",
+      "category": "supplier_recruitment",
+      "name_zh": "新供应商审核/准入",
+      "name_en": "New supplier qualification",
+      "definition_zh": "企业发布供应商准入标准、现场审核计划或潜在供应商评估。",
+      "why_it_matters": "审核通过即进入候选池，是关系建立的关键节点。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 120,
+      "confidence": "medium",
+      "evidence": [
+        "供应商手册",
+        "审核计划",
+        "招聘"
+      ],
+      "recommended_action": "提前准备 IATF、PPAP、Cpk、IMDS 和审核 checklist。",
+      "source_ids": [
+        "SRC-IATF"
+      ],
+      "query_template_ids": [
+        "supplier_recruitment"
+      ]
+    },
+    {
+      "id": "SIG-SUP-06",
+      "category": "supplier_recruitment",
+      "name_zh": "采购对接会/展会",
+      "name_en": "Sourcing fair / matchmaking",
+      "definition_zh": "行业协会、展会、政府组织的 B2B 对接活动。",
+      "why_it_matters": "高密度接触采购决策人的机会。",
+      "direction": "positive",
+      "strength": 3,
+      "decay_days": 30,
+      "confidence": "medium",
+      "evidence": [
+        "展会日程",
+        "协会活动",
+        "政府经贸活动"
+      ],
+      "recommended_action": "预约目标客户，准备样品/目录/产能表。",
+      "source_ids": [
+        "SRC-AUTOMECHANIKA",
+        "SRC-HANNOVER"
+      ],
+      "query_template_ids": [
+        "supplier_recruitment"
+      ]
+    },
+    {
+      "id": "SIG-PRO-01",
+      "category": "procurement",
+      "name_zh": "公共招标",
+      "name_en": "Public tender",
+      "definition_zh": "政府/公共机构发布车辆、零部件、维修或车队采购招标。",
+      "why_it_matters": "规则透明、时间明确，适合有资质和成本优势的供应商。",
+      "direction": "positive",
+      "strength": 5,
+      "decay_days": 30,
+      "confidence": "high",
+      "evidence": [
+        "TED",
+        "SAM.gov",
+        "UNGM",
+        "国家招标平台"
+      ],
+      "recommended_action": "评估资格/技术规格，按招标文件准备投标。",
+      "source_ids": [
+        "SRC-TED",
+        "SRC-SAM",
+        "SRC-UNGM"
+      ],
+      "query_template_ids": [
+        "procurement"
+      ]
+    },
+    {
+      "id": "SIG-PRO-02",
+      "category": "procurement",
+      "name_zh": "框架协议/长期供货",
+      "name_en": "Framework agreement",
+      "definition_zh": "企业就未来 1-3 年的零部件/服务签订框架协议或长期供货合同。",
+      "why_it_matters": "锁定长期需求，适合产能规划和战略客户。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 180,
+      "confidence": "medium",
+      "evidence": [
+        "招标文件",
+        "企业公告",
+        "采购门户"
+      ],
+      "recommended_action": "关注续约/重新招标时间，提前布局。",
+      "source_ids": [
+        "SRC-TED"
+      ],
+      "query_template_ids": [
+        "procurement"
+      ]
+    },
+    {
+      "id": "SIG-PRO-03",
+      "category": "procurement",
+      "name_zh": "车队/公交/售后招标",
+      "name_en": "Fleet / bus / aftermarket tender",
+      "definition_zh": "公交、出租、物流、政府采购车队及售后配件招标。",
+      "why_it_matters": "商用车/售后件的重要渠道。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 60,
+      "confidence": "high",
+      "evidence": [
+        "TED",
+        "市政/公交官网",
+        "招标平台"
+      ],
+      "recommended_action": "按车型/里程/维保要求提供配件包。",
+      "source_ids": [
+        "SRC-TED"
+      ],
+      "query_template_ids": [
+        "procurement"
+      ]
+    },
+    {
+      "id": "SIG-PRO-04",
+      "category": "procurement",
+      "name_zh": "MRO/备件招标",
+      "name_en": "MRO / spare parts tender",
+      "definition_zh": "工厂维修、设备备件、工装和耗材采购。",
+      "why_it_matters": "相邻市场机会，可作为产能/现金流补充。",
+      "direction": "positive",
+      "strength": 2,
+      "decay_days": 30,
+      "confidence": "medium",
+      "evidence": [
+        "企业采购平台",
+        "招标平台"
+      ],
+      "recommended_action": "确认是否属于目标行业，避免偏离汽车主业。",
+      "source_ids": [
+        "SRC-TED"
+      ],
+      "query_template_ids": [
+        "procurement"
+      ]
+    },
+    {
+      "id": "SIG-PRO-05",
+      "category": "procurement",
+      "name_zh": "国防/安全车辆采购",
+      "name_en": "Defense / security vehicle procurement",
+      "definition_zh": "军用、警用、安保车辆及零部件采购。",
+      "why_it_matters": "高门槛、长周期，受出口管制和保密约束。",
+      "direction": "positive",
+      "strength": 3,
+      "decay_days": 180,
+      "confidence": "medium",
+      "evidence": [
+        "政府招标",
+        "国防采购平台"
+      ],
+      "recommended_action": "先做合规/资质筛查，避免敏感技术风险。",
+      "source_ids": [
+        "SRC-SAM",
+        "SRC-BIS-ENTITY"
+      ],
+      "query_template_ids": [
+        "procurement"
+      ]
+    },
+    {
+      "id": "SIG-DEM-01",
+      "category": "demand",
+      "name_zh": "量产爬坡",
+      "name_en": "Production ramp",
+      "definition_zh": "车型/工厂从试生产转入量产，产量快速提升。",
+      "why_it_matters": "供应商份额和交付压力上升，可能新增二供/三供。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 90,
+      "confidence": "high",
+      "evidence": [
+        "产量数据",
+        "招聘",
+        "企业新闻"
+      ],
+      "recommended_action": "确认客户产能和现有供应商风险，提供备选产能。",
+      "source_ids": [
+        "SRC-OICA"
+      ],
+      "query_template_ids": [
+        "demand"
+      ]
+    },
+    {
+      "id": "SIG-DEM-02",
+      "category": "demand",
+      "name_zh": "新 OEM 合同/定点",
+      "name_en": "New OEM contract / nomination",
+      "definition_zh": "Tier 1/2 获得新车型或新客户定点，需要扩大产能或外协。",
+      "why_it_matters": "定点会向上游传导采购需求。",
+      "direction": "positive",
+      "strength": 5,
+      "decay_days": 180,
+      "confidence": "high",
+      "evidence": [
+        "企业公告",
+        "新闻稿",
+        "供应商大会"
+      ],
+      "recommended_action": "沿供应链向上追踪，联系该项目的一级供应商。",
+      "source_ids": [
+        "SRC-UNCTAD-EXPORT"
+      ],
+      "query_template_ids": [
+        "demand"
+      ]
+    },
+    {
+      "id": "SIG-DEM-03",
+      "category": "demand",
+      "name_zh": "改款/换代",
+      "name_en": "Facelift / redesign",
+      "definition_zh": "车型中期改款或换代，带来零件变更、模具更新和重新定点。",
+      "why_it_matters": "改款是现有供应商替换和新供应商进入的窗口。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 120,
+      "confidence": "medium",
+      "evidence": [
+        "谍照/发布会",
+        "供应商新闻",
+        "专利"
+      ],
+      "recommended_action": "关注变更件（灯、保险杠、内饰、轮毂）和模具时间。",
+      "source_ids": [
+        "SRC-OICA"
+      ],
+      "query_template_ids": [
+        "demand"
+      ]
+    },
+    {
+      "id": "SIG-DEM-04",
+      "category": "demand",
+      "name_zh": "召回/替换需求",
+      "name_en": "Recall / replacement demand",
+      "definition_zh": "召回、质量事故或批量替换带来紧急零件需求。",
+      "why_it_matters": "短期需求强，但供应商需具备快速响应和质量追溯。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 30,
+      "confidence": "high",
+      "evidence": [
+        "NHTSA/欧盟 RAPEX/中国召回",
+        "企业公告"
+      ],
+      "recommended_action": "评估能否快速供货，避免承接无法保证质量的急单。",
+      "source_ids": [
+        "SRC-NHTSA",
+        "SRC-UNECE"
+      ],
+      "query_template_ids": [
+        "demand"
+      ]
+    },
+    {
+      "id": "SIG-DEM-05",
+      "category": "demand",
+      "name_zh": "售后需求增长",
+      "name_en": "Aftermarket demand growth",
+      "definition_zh": "车龄结构、保有量、维修旺季或品牌扩张带来售后件需求。",
+      "why_it_matters": "售后市场订单碎片化但毛利较高。",
+      "direction": "positive",
+      "strength": 3,
+      "decay_days": 180,
+      "confidence": "medium",
+      "evidence": [
+        "保有量数据",
+        "经销商库存",
+        "电商数据"
+      ],
+      "recommended_action": "按车型覆盖和库存周转设计供货方案。",
+      "source_ids": [
+        "SRC-MEMA"
+      ],
+      "query_template_ids": [
+        "demand"
+      ]
+    },
+    {
+      "id": "SIG-FIN-01",
+      "category": "financial_org",
+      "name_zh": "融资/投资",
+      "name_en": "Funding / investment",
+      "definition_zh": "企业获得融资、战略投资或政府补贴，可能用于扩产、研发或并购。",
+      "why_it_matters": "资金到位往往先于采购和设备投资。",
+      "direction": "positive",
+      "strength": 3,
+      "decay_days": 180,
+      "confidence": "medium",
+      "evidence": [
+        "融资公告",
+        "投资协议",
+        "政府补贴公示"
+      ],
+      "recommended_action": "跟踪资金用途，判断是否带来新项目。",
+      "source_ids": [
+        "SRC-EC-AUTO"
+      ],
+      "query_template_ids": [
+        "financial_org"
+      ]
+    },
+    {
+      "id": "SIG-FIN-02",
+      "category": "financial_org",
+      "name_zh": "IPO/并购/重组",
+      "name_en": "IPO / M&A / restructuring",
+      "definition_zh": "企业上市、被收购、合并或业务重组。",
+      "why_it_matters": "可能带来供应商体系整合、替换或新准入。",
+      "direction": "positive",
+      "strength": 3,
+      "decay_days": 365,
+      "confidence": "medium",
+      "evidence": [
+        "交易所公告",
+        "企业公告",
+        "监管文件"
+      ],
+      "recommended_action": "关注合并后的采购整合和供应商协同。",
+      "source_ids": [
+        "SRC-EC-AUTO"
+      ],
+      "query_template_ids": [
+        "financial_org"
+      ]
+    },
+    {
+      "id": "SIG-ORG-01",
+      "category": "financial_org",
+      "name_zh": "招聘采购/质量/工程",
+      "name_en": "Hiring procurement / quality / engineering",
+      "definition_zh": "企业招聘采购、SQA、工艺、项目经理等岗位。",
+      "why_it_matters": "招聘方向反映投资重点和项目阶段。",
+      "direction": "positive",
+      "strength": 3,
+      "decay_days": 60,
+      "confidence": "medium",
+      "evidence": [
+        "招聘网站",
+        "企业官网",
+        "LinkedIn"
+      ],
+      "recommended_action": "通过招聘信息判断项目时间表，联系对应部门。",
+      "source_ids": [],
+      "query_template_ids": [
+        "financial_org"
+      ]
+    },
+    {
+      "id": "SIG-ORG-02",
+      "category": "financial_org",
+      "name_zh": "新工厂/扩张岗位",
+      "name_en": "New plant / expansion roles",
+      "definition_zh": "招聘工厂经理、设备工程师、工艺工程师、质量经理等。",
+      "why_it_matters": "新工厂/新线启动的强信号。",
+      "direction": "positive",
+      "strength": 4,
+      "decay_days": 120,
+      "confidence": "medium",
+      "evidence": [
+        "招聘网站",
+        "企业官网"
+      ],
+      "recommended_action": "在新工厂投产前联系项目/采购团队。",
+      "source_ids": [],
+      "query_template_ids": [
+        "financial_org"
+      ]
+    },
+    {
+      "id": "SIG-CER-01",
+      "category": "compliance",
+      "name_zh": "IATF/ISO 认证",
+      "name_en": "IATF / ISO certification",
+      "definition_zh": "企业获得或扩展 IATF 16949、ISO 9001/14001/45001 认证。",
+      "why_it_matters": "认证是进入汽车供应链的门槛，也反映管理成熟度。",
+      "direction": "positive",
+      "strength": 2,
+      "decay_days": 365,
+      "confidence": "high",
+      "evidence": [
+        "IAF CertSearch",
+        "认证机构公告",
+        "企业新闻"
+      ],
+      "recommended_action": "核对证书范围/地址，作为供应商初筛依据。",
+      "source_ids": [
+        "SRC-IATF",
+        "SRC-IAF-CERTSEARCH"
+      ],
+      "query_template_ids": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "SIG-CER-02",
+      "category": "compliance",
+      "name_zh": "客户奖/质量奖",
+      "name_en": "Customer award / quality award",
+      "definition_zh": "企业获得 OEM 的 Q1、BIQS、年度供应商奖或质量奖。",
+      "why_it_matters": "证明其客户关系和交付质量，可能意味着更稳定的采购。",
+      "direction": "positive",
+      "strength": 3,
+      "decay_days": 365,
+      "confidence": "medium",
+      "evidence": [
+        "企业新闻",
+        "客户公告",
+        "协会"
+      ],
+      "recommended_action": "作为能力证据，但不要把它等同于新项目需求。",
+      "source_ids": [
+        "SRC-IATF"
+      ],
+      "query_template_ids": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "SIG-CER-03",
+      "category": "compliance",
+      "name_zh": "法规/标准变化",
+      "name_en": "Regulatory / standard change",
+      "definition_zh": "排放、安全、电池、材料或网络安全法规变化，导致零件升级或重新认证。",
+      "why_it_matters": "合规升级会创造替换/新增需求。",
+      "direction": "positive",
+      "strength": 3,
+      "decay_days": 365,
+      "confidence": "high",
+      "evidence": [
+        "UNECE",
+        "EU",
+        "NHTSA",
+        "标准机构"
+      ],
+      "recommended_action": "识别受影响产品，提前提供合规方案。",
+      "source_ids": [
+        "SRC-UNECE",
+        "SRC-NHTSA"
+      ],
+      "query_template_ids": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "SIG-NEG-01",
+      "category": "negative",
+      "name_zh": "工厂关闭/裁员",
+      "name_en": "Plant closure / layoffs",
+      "definition_zh": "企业关闭工厂、裁员或退出某产品线。",
+      "why_it_matters": "可能是供应风险，也可能是竞争对手退出带来的机会。",
+      "direction": "negative",
+      "strength": 4,
+      "decay_days": 180,
+      "confidence": "high",
+      "evidence": [
+        "企业公告",
+        "工会/政府",
+        "新闻"
+      ],
+      "recommended_action": "评估供应中断风险；若客户受影响，提供备选供应。",
+      "source_ids": [],
+      "query_template_ids": [
+        "negative"
+      ]
+    },
+    {
+      "id": "SIG-NEG-02",
+      "category": "negative",
+      "name_zh": "破产/付款违约",
+      "name_en": "Bankruptcy / payment default",
+      "definition_zh": "企业破产、重组、拖欠货款或信用评级下调。",
+      "why_it_matters": "直接关系收款风险和订单可持续性。",
+      "direction": "negative",
+      "strength": 5,
+      "decay_days": 365,
+      "confidence": "high",
+      "evidence": [
+        "法院/监管公告",
+        "信用报告",
+        "行业新闻"
+      ],
+      "recommended_action": "停止赊销，要求预付款/信用保险，评估替代客户。",
+      "source_ids": [],
+      "query_template_ids": [
+        "negative"
+      ]
+    },
+    {
+      "id": "SIG-NEG-03",
+      "category": "negative",
+      "name_zh": "召回/质量危机",
+      "name_en": "Recall / quality crisis",
+      "definition_zh": "企业发生大规模召回、质量事故或监管处罚。",
+      "why_it_matters": "短期可能有替换需求，但供应商也会被严查。",
+      "direction": "negative",
+      "strength": 4,
+      "decay_days": 90,
+      "confidence": "high",
+      "evidence": [
+        "NHTSA",
+        "欧盟 Safety Gate",
+        "中国召回",
+        "企业公告"
+      ],
+      "recommended_action": "评估是否与自身产品相关；不要利用危机做不当营销。",
+      "source_ids": [
+        "SRC-NHTSA",
+        "SRC-UNECE"
+      ],
+      "query_template_ids": [
+        "negative"
+      ]
+    },
+    {
+      "id": "SIG-NEG-04",
+      "category": "negative",
+      "name_zh": "制裁/出口管制/强迫劳动",
+      "name_en": "Sanctions / export control / forced labor",
+      "definition_zh": "企业或其关联方被制裁、列入实体清单、涉及强迫劳动或贸易救济。",
+      "why_it_matters": "合规红线，可能导致订单、付款、物流和技术合作全部中断。",
+      "direction": "negative",
+      "strength": 5,
+      "decay_days": 730,
+      "confidence": "high",
+      "evidence": [
+        "OFAC",
+        "EU Sanctions Map",
+        "UN",
+        "BIS",
+        "UFLPA"
+      ],
+      "recommended_action": "立即升级合规审查，暂停报价/发货，必要时退出。",
+      "source_ids": [
+        "SRC-OFAC",
+        "SRC-EU-SANCTIONS",
+        "SRC-UN-SANCTIONS",
+        "SRC-BIS-ENTITY"
+      ],
+      "query_template_ids": [
+        "negative"
+      ]
+    }
+  ],
+  "scoring": {
+    "formula": "signal_value = strength (1-5) x recency_factor x relevance_factor x confidence_factor",
+    "recency_factor": "1.0 for 0-30 days; 0.8 for 31-90; 0.6 for 91-180; 0.4 for 181-365; 0.2 after 365 (use decay_days for category-specific tuning).",
+    "relevance_factor": "1.0 if the signal matches the seller's product/capability; 0.5 if adjacent; 0 if unrelated.",
+    "confidence_factor": "1.0 primary source + corroboration; 0.7 single primary source; 0.4 secondary source only; 0.2 unverified.",
+    "rules": [
+      "A signal is not a customer. It only raises or lowers priority; the entity still needs product-fit and customer/competitor classification.",
+      "Negative signals override positive signals for outreach until cleared.",
+      "Use at least two independent sources for high-value actions (quote, sample, travel).",
+      "Record the evidence URL, publication date and retrieval date for every signal."
+    ]
+  },
+  "source_channels": [
+    {
+      "channel": "公司官网/新闻室/投资者关系",
+      "use": "新建工厂、投资、订单、认证、召回",
+      "reliability": "high"
+    },
+    {
+      "channel": "政府/园区/环评/规划公示",
+      "use": "绿地投资、扩产、土地/设备",
+      "reliability": "high"
+    },
+    {
+      "channel": "OEM/Tier 1 供应商门户",
+      "use": "供应商注册、RFQ、供应商大会",
+      "reliability": "high"
+    },
+    {
+      "channel": "公共采购平台",
+      "use": "TED、SAM.gov、UNGM、World Bank、国家平台",
+      "reliability": "high"
+    },
+    {
+      "channel": "招聘网站/LinkedIn",
+      "use": "新工厂、采购/质量招聘、项目阶段",
+      "reliability": "medium"
+    },
+    {
+      "channel": "展会/协会/行业媒体",
+      "use": "新项目、供应商日、技术路线",
+      "reliability": "medium"
+    },
+    {
+      "channel": "专利/标准/法规",
+      "use": "技术方向、合规变化",
+      "reliability": "medium-high"
+    },
+    {
+      "channel": "海关/贸易数据（付费）",
+      "use": "进出口量、供应国变化",
+      "reliability": "medium",
+      "note": "需注意数据覆盖和再出口，不可单独作为客户结论。"
+    }
+  ],
+  "stats": {
+    "signals": 34
+  }
+}

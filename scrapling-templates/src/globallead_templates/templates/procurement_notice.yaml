@@ -1,0 +1,302 @@
+api_version: globallead.templates/v1
+extends: _base_company.yaml
+
+template:
+  id: procurement_notice_v1
+  version: 1.0.0
+  kind: procurement_notice
+  title: 采购公告 / 招标公告
+  title_en: Procurement or tender notice
+  status: stable
+  locales: [zh, en, de, fr, es]
+  updated_at: "2026-11-24"
+  description: >
+    A notice is a buyer plus a set of deadline-bearing facts. The buyer becomes
+    the company block; the notice block carries reference number, publication
+    and submission deadlines, budget, contact and attachments.
+  changelog:
+    - "1.0.0: first release"
+  sources: [synthetic]
+
+match:
+  any_of:
+    - { source: text_contains, value: "招标公告" }
+    - { source: text_contains, value: "采购公告" }
+    - { source: text_contains, value: "tender notice" }
+    - { source: text_contains, value: "invitation to bid" }
+  min_score: 0.2
+
+output:
+  mode: single
+
+fields:
+  - key: company.legal_name
+    label: 采购单位
+    required: true
+    strategies:
+      - source: jsonld
+        ld_type: Organization
+        ld_path: name
+        confidence: 0.9
+      - source: table
+        labels:
+          default: [Buyer, Purchaser, Contracting authority, Tendering authority, Organisation]
+          zh: [招标人, 采购人, 采购单位, 招标单位, 建设单位, 联系人单位]
+          de: [Auftraggeber, Vergabestelle]
+          fr: [Acheteur, Pouvoir adjudicateur]
+        confidence: 0.95
+      - source: css
+        selector: "[class*='buyer'], [class*='tenderer'], [class*='purchaser']"
+        confidence: 0.75
+
+  - key: notice.tender_title
+    label: 项目名称
+    type: string
+    required: true
+    weight: 2.5
+    validate: { min_length: 4, max_length: 300 }
+    strategies:
+      - source: css
+        selector: "h1"
+        fallback_tag: h1
+        confidence: 0.9
+      - source: meta
+        meta_key: og:title
+        confidence: 0.7
+      - source: table
+        labels:
+          default: [Project name, Tender title, Title, Subject]
+          zh: [项目名称, 招标项目名称, 采购项目名称, 工程名称]
+        confidence: 0.9
+
+  - key: notice.buyer_name
+    label: 采购人名称
+    type: string
+    weight: 1.5
+    validate: { min_length: 2, max_length: 200 }
+    strategies:
+      - source: table
+        labels:
+          default: [Buyer, Purchaser, Contracting authority]
+          zh: [招标人, 采购人, 采购单位, 招标单位]
+        confidence: 0.92
+
+  - key: notice.reference_no
+    label: 招标编号
+    type: string
+    weight: 2.0
+    normalize: [upper]
+    validate: { min_length: 3, max_length: 60 }
+    strategies:
+      - source: table
+        labels:
+          default: [Reference, Reference number, Tender number, Bid number, Notice number]
+          zh: [招标编号, 项目编号, 采购编号, 公告编号, 标段编号]
+          de: [Vergabenummer, Aktenzeichen]
+        confidence: 0.95
+      - source: regex_text
+        pattern: "(?:招标编号|项目编号|采购编号|公告编号|tender no\\.?|reference no\\.?|bid no\\.?)\\s*[:：]?\\s*([A-Za-z0-9][A-Za-z0-9\\-_/.]{3,40})"
+        confidence: 0.75
+      - source: css
+        selector: "[class*='reference'], [class*='tender-no'], [class*='project-no']"
+        confidence: 0.7
+
+  - key: notice.published_at
+    label: 发布日期
+    type: date
+    weight: 1.5
+    normalize: [date_iso]
+    strategies:
+      - source: table
+        labels:
+          default: [Published, Publication date, Date of publication, Issued]
+          zh: [发布日期, 发布时间, 公告日期, 日期]
+          de: [Veröffentlicht, Bekanntmachung]
+        confidence: 0.92
+      - source: regex_text
+        pattern: "(?:发布(?:日期|时间)|公告日期|published on|publication date)\\s*[:：]?\\s*([0-9]{4}[-/.年][0-9]{1,2}[-/.月][0-9]{1,2}日?)"
+        confidence: 0.75
+
+  - key: notice.deadline_at
+    label: 投标截止时间
+    type: datetime
+    weight: 2.5
+    normalize: [datetime_iso]
+    validate: { min_length: 10, max_length: 30 }
+    strategies:
+      - source: table
+        labels:
+          default: [Deadline, Submission deadline, Closing date, Bid closing, Closing time]
+          zh: [投标截止时间, 递交截止时间, 截止时间, 响应文件递交截止时间, 报名截止时间]
+          de: [Frist, Abgabefrist, Angebotsfrist]
+        confidence: 0.95
+      - source: regex_text
+        pattern: "(?:投标截止时间|递交截止时间|截止时间|deadline|closing date)\\s*[:：]?\\s*([0-9]{4}[-/.年][0-9]{1,2}[-/.月][0-9]{1,2}日?\\s*[0-9]{1,2}\\s*[:：时][0-9]{2})"
+        confidence: 0.8
+
+  - key: notice.bid_open_at
+    label: 开标时间
+    type: datetime
+    weight: 1.2
+    normalize: [datetime_iso]
+    strategies:
+      - source: table
+        labels:
+          default: [Bid opening, Opening time, Tender opening]
+          zh: [开标时间, 开标日期, 开启时间]
+          de: [Eröffnung, Submissionstermin]
+        confidence: 0.9
+
+  - key: notice.category
+    label: 采购类别
+    type: string
+    weight: 1.0
+    validate: { min_length: 2, max_length: 120 }
+    strategies:
+      - source: table
+        labels:
+          default: [Category, Procurement category, Type, Sector]
+          zh: [采购类别, 项目类别, 采购品目, 公告类型, 招标类型]
+        confidence: 0.9
+
+  - key: notice.budget
+    label: 预算金额
+    type: string
+    weight: 1.8
+    normalize: [number_normalize]
+    validate: { min_length: 1, max_length: 40 }
+    strategies:
+      - source: table
+        labels:
+          default: [Budget, Estimated value, Contract value, Maximum price, Tender value]
+          zh: [预算金额, 最高限价, 采购预算, 项目预算, 招标控制价, 合同估算价]
+          de: [Budget, Auftragswert]
+        confidence: 0.92
+      - source: regex_text
+        pattern: "(?:预算金额|最高限价|采购预算|招标控制价|estimated value|budget)\\s*[:：]?\\s*([0-9][0-9,.]*\\s*(?:万元|亿元|万|亿|元|EUR|USD|CNY)?)"
+        confidence: 0.75
+
+  - key: notice.currency
+    label: 币种
+    type: string
+    weight: 0.8
+    normalize: [currency_code]
+    validate: { min_length: 3, max_length: 3 }
+    strategies:
+      - source: regex_text
+        pattern: "(?:预算金额|最高限价|采购预算|招标控制价|预算|budget|estimated value)[\\s\\S]{0,60}?([¥￥€$£]|人民币|CNY|EUR|USD|GBP|元)"
+        confidence: 0.7
+      - source: table
+        labels:
+          default: [Currency]
+          zh: [币种, 货币单位]
+        confidence: 0.9
+
+  - key: notice.delivery_place
+    label: 交付地点
+    type: string
+    weight: 1.0
+    validate: { min_length: 2, max_length: 200 }
+    strategies:
+      - source: table
+        labels:
+          default: [Delivery place, Delivery location, Performance location, Place of performance]
+          zh: [交付地点, 供货地点, 实施地点, 项目地点, 服务地点]
+          de: [Lieferort, Erfüllungsort]
+        confidence: 0.9
+
+  - key: notice.contact_name
+    label: 联系人
+    type: string
+    weight: 1.2
+    validate: { min_length: 2, max_length: 80 }
+    strategies:
+      - source: table
+        labels:
+          default: [Contact, Contact person, Contact name, Enquiries]
+          zh: [联系人, 项目联系人, 联系方式联系人]
+          de: [Ansprechpartner, Kontakt]
+        confidence: 0.9
+
+  - key: notice.contact_phone
+    label: 联系电话
+    type: phone
+    weight: 1.2
+    normalize: [phone_normalize]
+    strategies:
+      - source: table
+        labels:
+          default: [Phone, Telephone, Contact phone, Tel]
+          zh: [联系电话, 电话, 联系方式, 咨询电话]
+          de: [Telefon, Kontakt]
+        confidence: 0.92
+      - source: css
+        selector: "a[href^='tel:']"
+        extract: attr
+        attribute: href
+        confidence: 0.85
+
+  - key: notice.contact_email
+    label: 联系邮箱
+    type: email
+    weight: 1.2
+    normalize: [email_clean]
+    strategies:
+      - source: css
+        selector: "a[href^='mailto:']"
+        extract: attr
+        attribute: href
+        confidence: 0.9
+      - source: table
+        labels:
+          default: [Email, E-mail, Contact email]
+          zh: [邮箱, 电子邮箱, 联系邮箱]
+        confidence: 0.9
+
+  - key: notice.documents
+    label: 附件
+    type: list[url]
+    weight: 1.5
+    normalize: [url_absolutize, url_clean, dedupe_list, limit]
+    strategies:
+      - source: css
+        selector: "a[href$='.pdf'], a[href$='.doc'], a[href$='.docx'], a[href$='.xls'], a[href$='.xlsx'], a[href$='.zip']"
+        extract: attr
+        attribute: href
+        all: true
+        confidence: 0.9
+      - source: css
+        selector: "[class*='attachment'] a[href], [class*='download'] a[href]"
+        extract: attr
+        attribute: href
+        all: true
+        confidence: 0.75
+
+  - key: notice.qualification_requirements
+    label: 资格要求
+    type: list[string]
+    weight: 1.2
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Qualification, Requirements, Eligibility, Bidder requirements]
+          zh: [资格要求, 投标人资格要求, 供应商资格要求, 资质要求]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='requirement'] li, [class*='qualification'] li"
+        all: true
+        confidence: 0.75
+
+  - key: notice.summary
+    label: 公告摘要
+    type: string
+    weight: 0.8
+    normalize: [{ op: truncate, args: { max_length: 500 } }]
+    validate: { min_length: 40, max_length: 500 }
+    strategies:
+      # Deliberately excerpt-only: Trafilatura's full text would turn this field
+      # into a dump of the whole notice, which is not a summary.
+      - source: trafilatura
+        trafilatura_field: excerpt
+        confidence: 0.75

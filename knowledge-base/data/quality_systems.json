@@ -1,0 +1,1062 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "standards": [
+    {
+      "id": "QS-IATF16949",
+      "name": "IATF 16949",
+      "version": "2016",
+      "status": "current",
+      "status_note": "As of 2026-11-24, IATF 16949:2016 remains the published automotive QMS standard. A 2nd Edition is in development with a planned 2027 publication; do not claim it is current.",
+      "type": "automotive_qms",
+      "scope": "Automotive production and service-part organizations, including manufacturing sites and their support functions; eligibility and scope must be confirmed with a certification body.",
+      "mandatory_or_voluntary": "Voluntary certification, but effectively mandatory as a customer requirement in most OEM/Tier 1 supply chains.",
+      "relevance": "Core准入条件 for automotive parts suppliers; covers context, leadership, planning, support, operation, performance evaluation and improvement, plus automotive-specific requirements.",
+      "evidence": [
+        "IATF certificate with scope and site address",
+        "certification body and IATF number",
+        "surveillance audit status",
+        "customer-specific approvals"
+      ],
+      "source_ids": [
+        "SRC-IATF",
+        "SRC-IATF-PUBS"
+      ],
+      "notes": "IATF 16949 is not a product standard; it does not by itself prove a specific part meets drawing, performance or regulatory requirements."
+    },
+    {
+      "id": "QS-IATF-RULES6",
+      "name": "IATF Rules for Achieving and Maintaining IATF Recognition",
+      "version": "6th Edition, 2025",
+      "status": "current",
+      "status_note": "Rules 6th Edition, 2025; read with the latest IATF sanctioned interpretations and stakeholder communiqués.",
+      "type": "certification_scheme_rules",
+      "scope": "IATF recognition, certification body, audit and certificate lifecycle rules.",
+      "mandatory_or_voluntary": "Mandatory for IATF-recognized certification bodies and certified organizations.",
+      "relevance": "Explains audit days, certification cycle, transfer, suspension and withdrawal; useful for verifying a supplier's certificate status.",
+      "evidence": [
+        "IATF Rules 6th Edition",
+        "sanctioned interpretations",
+        "certificate lifecycle records"
+      ],
+      "source_ids": [
+        "SRC-IATF-RULES6",
+        "SRC-IATF-PUBS"
+      ],
+      "notes": "Rules editions are not the same as the IATF 16949 standard edition; keep both current."
+    },
+    {
+      "id": "QS-ISO9001",
+      "name": "ISO 9001",
+      "version": "2026",
+      "status": "current",
+      "status_note": "ISO 9001:2026 was published in September 2026. ISO 9001:2015 certificates remain subject to the transition arrangements set by IAF and accreditation bodies; confirm the exact end date with the certification body.",
+      "type": "generic_qms",
+      "scope": "All organizations, regardless of size or sector.",
+      "mandatory_or_voluntary": "Voluntary certification; often a baseline customer or tender requirement.",
+      "relevance": "Baseline quality management system; not automotive-specific. Useful for non-automotive adjacent buyers and as a stepping stone to IATF 16949.",
+      "evidence": [
+        "ISO 9001:2026 certificate",
+        "accredited certification body",
+        "scope/site address",
+        "transition plan from 2015"
+      ],
+      "source_ids": [
+        "SRC-ISO9001-2026",
+        "SRC-IAF-CERTSEARCH"
+      ],
+      "notes": "Do not assume ISO 9001:2026 is automatically equivalent to IATF 16949; automotive customers usually require IATF 16949 in addition."
+    },
+    {
+      "id": "QS-ISO14001",
+      "name": "ISO 14001",
+      "version": "2026",
+      "status": "current",
+      "status_note": "ISO 14001:2026 was published in April 2026; transition arrangements follow IAF/accreditation-body rules.",
+      "type": "environmental_management",
+      "scope": "Organizations managing environmental aspects, compliance obligations and lifecycle perspective.",
+      "mandatory_or_voluntary": "Voluntary certification; increasingly requested by OEMs and in tenders.",
+      "relevance": "Environmental permit/compliance, waste, energy, emissions and lifecycle expectations; supports ESG supplier screening.",
+      "evidence": [
+        "ISO 14001:2026 certificate",
+        "environmental permits",
+        "waste/emissions records",
+        "transition plan from 2015"
+      ],
+      "source_ids": [
+        "SRC-ISO14001-2026"
+      ],
+      "notes": "A certificate does not prove compliance with every local environmental permit; check permits and violations."
+    },
+    {
+      "id": "QS-ISO45001",
+      "name": "ISO 45001",
+      "version": "2018",
+      "status": "current_with_upcoming_revision",
+      "status_note": "ISO 45001:2018 remains current at the research cut-off; a revision is expected in 2027. Verify status before quoting.",
+      "type": "ohs_management",
+      "scope": "Occupational health and safety management systems.",
+      "mandatory_or_voluntary": "Voluntary certification; often required in supplier audits and tenders.",
+      "relevance": "Workplace safety, hazardous processes (welding, casting, painting, heat treatment), contractor and emergency management.",
+      "evidence": [
+        "ISO 45001:2018 certificate",
+        "safety permits",
+        "incident/ LTIFR records",
+        "audit reports"
+      ],
+      "source_ids": [
+        "SRC-ISO45001"
+      ],
+      "notes": "For high-hazard processes, verify permits and incident performance, not only the certificate."
+    },
+    {
+      "id": "QS-VDA63",
+      "name": "VDA 6.3 Process Audit",
+      "version": "4th revised edition, 2023",
+      "status": "current",
+      "status_note": "VDA 6.3 4th revised edition (2023); customer-specific requirements may add questions.",
+      "type": "process_audit",
+      "scope": "Process audit of product realization, from requirements to customer satisfaction, with maturity levels.",
+      "mandatory_or_voluntary": "Voluntary methodology, but commonly required by German OEMs and their suppliers.",
+      "relevance": "Evaluates process capability and risk; useful for supplier development and pre-award assessment.",
+      "evidence": [
+        "VDA 6.3 audit report",
+        "process elements ratings",
+        "action plan",
+        "auditor qualification"
+      ],
+      "source_ids": [
+        "SRC-VDA63",
+        "SRC-VDA-QMC"
+      ],
+      "notes": "A VDA 6.3 score is not a substitute for IATF certification or PPAP; it is a process-risk view."
+    },
+    {
+      "id": "QS-VDA65",
+      "name": "VDA 6.5 Product Audit",
+      "version": "current edition",
+      "status": "current",
+      "status_note": "VDA 6.5 product audit methodology; confirm the edition used by the customer.",
+      "type": "product_audit",
+      "scope": "Product audit of finished products/parts against customer and regulatory requirements.",
+      "mandatory_or_voluntary": "Voluntary methodology, often customer-required.",
+      "relevance": "Checks product characteristics, packaging, labelling and customer perception.",
+      "evidence": [
+        "product audit plan/report",
+        "defect catalogue",
+        "action plan"
+      ],
+      "source_ids": [
+        "SRC-VDA-QMC"
+      ],
+      "notes": "Product audit is not a dimensional layout or a PPAP submission."
+    },
+    {
+      "id": "QS-APQP",
+      "name": "AIAG APQP",
+      "version": "3rd Edition, 2024",
+      "status": "current",
+      "status_note": "APQP 3rd Edition (2024); PPAP remains 4th Edition (2006) unless the customer specifies otherwise.",
+      "type": "core_tool",
+      "scope": "Advanced product quality planning from concept to launch.",
+      "mandatory_or_voluntary": "Customer-required in most OEM/Tier 1 programs.",
+      "relevance": "Program management, phase reviews, risk, control plans, validation and launch readiness.",
+      "evidence": [
+        "APQP timing plan",
+        "phase review records",
+        "DFMEA/PFMEA",
+        "control plan",
+        "PPAP package"
+      ],
+      "source_ids": [
+        "SRC-AIAG-APQP",
+        "SRC-AIAG"
+      ],
+      "notes": "APQP is a planning discipline, not a one-time document set."
+    },
+    {
+      "id": "QS-PPAP",
+      "name": "AIAG PPAP",
+      "version": "4th Edition, 2006",
+      "status": "current",
+      "status_note": "PPAP 4th Edition remains widely used; some customers have their own submission requirements.",
+      "type": "core_tool",
+      "scope": "Production part approval before serial delivery.",
+      "mandatory_or_voluntary": "Customer-required for automotive production parts.",
+      "relevance": "Confirms design records, dimensional results, material/performance tests, process capability, control plan and sample approval.",
+      "evidence": [
+        "PSW signed/approved",
+        "dimensional layout",
+        "material/performance test reports",
+        "MSA/ Cpk",
+        "control plan",
+        "appearance approval"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "A submitted PPAP is not an approved PPAP; check the customer's disposition."
+    },
+    {
+      "id": "QS-FMEA",
+      "name": "AIAG-VDA FMEA",
+      "version": "1st Edition, 2019",
+      "status": "current",
+      "status_note": "AIAG-VDA FMEA Handbook (2019); some customers still reference earlier AIAG FMEA editions.",
+      "type": "core_tool",
+      "scope": "Design and process FMEA using action priority (AP) logic.",
+      "mandatory_or_voluntary": "Customer-required in most programs.",
+      "relevance": "Identifies failure modes, causes, effects and controls; links to control plan and special characteristics.",
+      "evidence": [
+        "DFMEA/PFMEA",
+        "action priority",
+        "special characteristics",
+        "link to control plan"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "FMEA quality is judged by technical depth and actions, not by a filled template."
+    },
+    {
+      "id": "QS-MSA",
+      "name": "AIAG MSA",
+      "version": "4th Edition, 2010",
+      "status": "current",
+      "status_note": "MSA 4th Edition remains the common reference; confirm customer-specific requirements.",
+      "type": "core_tool",
+      "scope": "Measurement system analysis: bias, linearity, stability, GR&R.",
+      "mandatory_or_voluntary": "Customer-required for critical measurements.",
+      "relevance": "Ensures measurement variation is acceptable before judging product conformity.",
+      "evidence": [
+        "GR&R studies",
+        "bias/linearity",
+        "calibration records",
+        "measurement uncertainty"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "A calibrated gauge is not automatically a capable measurement system."
+    },
+    {
+      "id": "QS-SPC",
+      "name": "AIAG SPC",
+      "version": "2nd Edition, 2005",
+      "status": "current",
+      "status_note": "SPC 2nd Edition remains the common reference; customers may specify Cpk/Ppk targets.",
+      "type": "core_tool",
+      "scope": "Statistical process control and process capability.",
+      "mandatory_or_voluntary": "Customer-required for special characteristics.",
+      "relevance": "Monitors process stability and capability; supports reaction plans and improvement.",
+      "evidence": [
+        "control charts",
+        "Cpk/Ppk",
+        "reaction plan",
+        "capability studies"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "Cpk without a stable process and adequate measurement system is not meaningful."
+    },
+    {
+      "id": "QS-CQI9",
+      "name": "CQI-9 Heat Treat System Assessment",
+      "version": "current edition",
+      "status": "current",
+      "status_note": "AIAG CQI-9 is periodically revised; confirm the edition required by the customer.",
+      "type": "special_process_assessment",
+      "scope": "Heat treatment system assessment (furnace, quench, temper, atmosphere, testing).",
+      "mandatory_or_voluntary": "Customer-required for heat-treated automotive parts.",
+      "relevance": "Special process where properties cannot be fully verified by downstream inspection.",
+      "evidence": [
+        "CQI-9 assessment",
+        "TUS/SAT",
+        "hardness/case depth",
+        "heat-treat lot traceability"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "Heat treatment is a special process; audit the process, not only the test report."
+    },
+    {
+      "id": "QS-CQI11",
+      "name": "CQI-11 Plating System Assessment",
+      "version": "current edition",
+      "status": "current",
+      "status_note": "AIAG CQI-11 is periodically revised; confirm the edition required by the customer.",
+      "type": "special_process_assessment",
+      "scope": "Plating system assessment (pre-treatment, bath, thickness, adhesion, hydrogen embrittlement).",
+      "mandatory_or_voluntary": "Customer-required for plated automotive parts.",
+      "relevance": "Corrosion, adhesion and hydrogen embrittlement risk for fasteners and safety parts.",
+      "evidence": [
+        "CQI-11 assessment",
+        "bath control",
+        "coating thickness",
+        "adhesion/salt spray",
+        "hydrogen relief"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "High-strength fasteners need hydrogen embrittlement controls and baking records."
+    },
+    {
+      "id": "QS-CQI12",
+      "name": "CQI-12 Coating System Assessment",
+      "version": "current edition",
+      "status": "current",
+      "status_note": "AIAG CQI-12 is periodically revised; confirm the edition required by the customer.",
+      "type": "special_process_assessment",
+      "scope": "Coating system assessment (pre-treatment, paint, cure, appearance, corrosion).",
+      "mandatory_or_voluntary": "Customer-required for painted/coated automotive parts.",
+      "relevance": "Appearance, adhesion, corrosion and VOC/emissions risk.",
+      "evidence": [
+        "CQI-12 assessment",
+        "film thickness",
+        "adhesion",
+        "salt spray",
+        "cure records"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "Paint appearance and corrosion are process-sensitive; verify line controls and限度样."
+    },
+    {
+      "id": "QS-CQI15",
+      "name": "CQI-15 Welding System Assessment",
+      "version": "current edition",
+      "status": "current",
+      "status_note": "AIAG CQI-15 is periodically revised; confirm the edition required by the customer.",
+      "type": "special_process_assessment",
+      "scope": "Welding system assessment (resistance, laser, arc, process controls, testing).",
+      "mandatory_or_voluntary": "Customer-required for welded automotive assemblies.",
+      "relevance": "Weld integrity affects crash, sealing, fatigue and battery safety.",
+      "evidence": [
+        "CQI-15 assessment",
+        "WPS/PQR",
+        "weld parameter records",
+        "destructive/non-destructive tests",
+        "electrode maintenance"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "Weld quality cannot be judged by appearance alone; use destructive/NDT evidence."
+    },
+    {
+      "id": "QS-CQI23",
+      "name": "CQI-23 Molding System Assessment",
+      "version": "current edition",
+      "status": "current",
+      "status_note": "AIAG CQI-23 is periodically revised; confirm the edition required by the customer.",
+      "type": "special_process_assessment",
+      "scope": "Molding system assessment (material handling, drying, process, tool, inspection).",
+      "mandatory_or_voluntary": "Customer-required for molded automotive parts.",
+      "relevance": "Dimensional, appearance and material-property risk in injection molding.",
+      "evidence": [
+        "CQI-23 assessment",
+        "process parameter records",
+        "material certificates",
+        "tool maintenance",
+        "Cpk"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "Molding is not only a machine capability; material drying and tool condition matter."
+    },
+    {
+      "id": "QS-CQI27",
+      "name": "CQI-27 Casting System Assessment",
+      "version": "current edition",
+      "status": "current",
+      "status_note": "AIAG CQI-27 is periodically revised; confirm the edition required by the customer.",
+      "type": "special_process_assessment",
+      "scope": "Casting system assessment (melting, molding, pouring, heat treat, inspection).",
+      "mandatory_or_voluntary": "Customer-required for cast automotive parts.",
+      "relevance": "Internal defects, material properties and dimensional variation in castings.",
+      "evidence": [
+        "CQI-27 assessment",
+        "chemistry/mechanical properties",
+        "X-ray/CT",
+        "heat-treat records",
+        "traceability"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "Castings are special-process-sensitive; verify melting, pouring and NDT controls."
+    },
+    {
+      "id": "QS-ISO17025",
+      "name": "ISO/IEC 17025",
+      "version": "2017",
+      "status": "current",
+      "status_note": "ISO/IEC 17025:2017 is the current laboratory competence standard at the research cut-off.",
+      "type": "laboratory_accreditation",
+      "scope": "Testing and calibration laboratories.",
+      "mandatory_or_voluntary": "Voluntary accreditation; OEMs often require accredited labs for certain tests.",
+      "relevance": "Confidence in test results, calibration and measurement traceability.",
+      "evidence": [
+        "accreditation certificate",
+        "scope of accreditation",
+        "test reports with accreditation mark"
+      ],
+      "source_ids": [
+        "SRC-IAF-CERTSEARCH"
+      ],
+      "notes": "Check that the specific test is within the lab's accreditation scope."
+    },
+    {
+      "id": "QS-ISO26262",
+      "name": "ISO 26262",
+      "version": "2018",
+      "status": "current",
+      "status_note": "ISO 26262:2018 (road vehicles functional safety); confirm customer-specific ASIL requirements.",
+      "type": "functional_safety",
+      "scope": "Electrical/electronic safety-related systems.",
+      "mandatory_or_voluntary": "Customer-required for safety-related E/E systems.",
+      "relevance": "ASIL allocation, safety goals, hardware/software safety, verification and confirmation measures.",
+      "evidence": [
+        "safety plan",
+        "HARA",
+        "ASIL decomposition",
+        "safety case",
+        "confirmation measures"
+      ],
+      "source_ids": [
+        "SRC-ISO26262"
+      ],
+      "notes": "ISO 26262 is not a generic 'quality certificate'; it is a project-specific safety argument."
+    },
+    {
+      "id": "QS-ISO21434",
+      "name": "ISO/SAE 21434",
+      "version": "2021",
+      "status": "current",
+      "status_note": "ISO/SAE 21434:2021 (road vehicle cybersecurity engineering).",
+      "type": "cybersecurity",
+      "scope": "Cybersecurity engineering across the vehicle lifecycle.",
+      "mandatory_or_voluntary": "Customer-required for connected/automated systems; regulatory expectations are increasing.",
+      "relevance": "Threat analysis, TARA, security requirements, incident response and update management.",
+      "evidence": [
+        "cybersecurity plan",
+        "TARA",
+        "security requirements",
+        "penetration test",
+        "incident response"
+      ],
+      "source_ids": [
+        "SRC-ISO21434"
+      ],
+      "notes": "Cybersecurity claims need project evidence, not only a certificate or policy."
+    },
+    {
+      "id": "QS-ASPICE",
+      "name": "Automotive SPICE",
+      "version": "current PAM",
+      "status": "current",
+      "status_note": "Automotive SPICE process assessment model; confirm the version required by the customer.",
+      "type": "software_process",
+      "scope": "Software and system development processes.",
+      "mandatory_or_voluntary": "Customer-required for many automotive software projects.",
+      "relevance": "Software development capability, traceability, verification and supplier capability.",
+      "evidence": [
+        "ASPICE assessment",
+        "process area ratings",
+        "traceability",
+        "test coverage"
+      ],
+      "source_ids": [
+        "SRC-ISO26262"
+      ],
+      "notes": "ASPICE maturity is not a product safety or cybersecurity proof by itself."
+    },
+    {
+      "id": "QS-AECQ",
+      "name": "AEC-Q100 / Q101 / Q200",
+      "version": "current revisions",
+      "status": "current",
+      "status_note": "AEC reliability standards for ICs, discrete semiconductors and passive components; confirm the applicable grade.",
+      "type": "component_reliability",
+      "scope": "Automotive electronic components.",
+      "mandatory_or_voluntary": "Customer-required for automotive semiconductors/passives.",
+      "relevance": "Qualification and reliability of electronic components used in ECUs/sensors.",
+      "evidence": [
+        "AEC qualification report",
+        "grade/temperature range",
+        "PPAP",
+        "reliability data"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ],
+      "notes": "AEC-Q qualification is component-level; it does not qualify the complete ECU or system."
+    },
+    {
+      "id": "QS-IMDS",
+      "name": "IMDS",
+      "version": "current system",
+      "status": "current",
+      "status_note": "International Material Data System; OEM acceptance rules and deadlines vary.",
+      "type": "material_data",
+      "scope": "Material and substance reporting for automotive parts.",
+      "mandatory_or_voluntary": "Customer-required in most OEM supply chains.",
+      "relevance": "REACH/RoHS/ELV and OEM restricted-substance compliance.",
+      "evidence": [
+        "IMDS ID",
+        "material data sheet",
+        "substance declarations",
+        "customer acceptance"
+      ],
+      "source_ids": [
+        "SRC-IMDS",
+        "SRC-REACH",
+        "SRC-ROHS",
+        "SRC-ELV"
+      ],
+      "notes": "An IMDS entry is not automatically accepted; check customer status and data quality."
+    },
+    {
+      "id": "QS-REACH",
+      "name": "EU REACH",
+      "version": "current regulation",
+      "status": "current",
+      "status_note": "REACH obligations evolve with the Candidate List and restrictions; check ECHA for the current list.",
+      "type": "chemical_compliance",
+      "scope": "Substances in articles, SVHC communication, restrictions and authorisation.",
+      "mandatory_or_voluntary": "Mandatory for EU market access.",
+      "relevance": "SVHC >0.1% communication, restriction compliance, customer declarations.",
+      "evidence": [
+        "SVHC declaration",
+        "material data",
+        "IMDS",
+        "test reports"
+      ],
+      "source_ids": [
+        "SRC-REACH"
+      ],
+      "notes": "REACH is not a one-time certificate; the Candidate List changes."
+    },
+    {
+      "id": "QS-ROHS",
+      "name": "EU RoHS",
+      "version": "current directive",
+      "status": "current",
+      "status_note": "RoHS scope and exemptions change; verify the current exemption status.",
+      "type": "chemical_compliance",
+      "scope": "Electrical and electronic equipment restrictions.",
+      "mandatory_or_voluntary": "Mandatory for in-scope EEE in the EU.",
+      "relevance": "Lead, mercury, cadmium, hexavalent chromium, PBB, PBDE and restricted phthalates.",
+      "evidence": [
+        "RoHS declaration",
+        "test reports",
+        "exemption reference",
+        "IMDS"
+      ],
+      "source_ids": [
+        "SRC-ROHS"
+      ],
+      "notes": "Automotive E/E parts may be in scope or rely on exemptions; confirm with the customer."
+    },
+    {
+      "id": "QS-ELV",
+      "name": "EU End-of-Life Vehicles Directive",
+      "version": "current directive",
+      "status": "current",
+      "status_note": "ELV material restrictions and exemptions; check the current consolidated text.",
+      "type": "material_compliance",
+      "scope": "Vehicle materials and recyclability.",
+      "mandatory_or_voluntary": "Mandatory for vehicles placed on the EU market.",
+      "relevance": "Restrictions on lead, mercury, cadmium and hexavalent chromium, with exemptions.",
+      "evidence": [
+        "material declaration",
+        "IMDS",
+        "exemption reference",
+        "recyclability data"
+      ],
+      "source_ids": [
+        "SRC-ELV"
+      ],
+      "notes": "ELV compliance is material/part-specific; do not rely on a generic 'green' claim."
+    },
+    {
+      "id": "QS-UNECE",
+      "name": "UNECE WP.29 Regulations",
+      "version": "current regulations",
+      "status": "current",
+      "status_note": "UN Regulations and GTRs are periodically amended; type-approval applicability depends on market and vehicle category.",
+      "type": "homologation",
+      "scope": "Vehicle systems/components and type approval.",
+      "mandatory_or_voluntary": "Mandatory where the destination market requires type approval.",
+      "relevance": "Lighting, braking, glazing, seat belts, emissions, EV safety and cybersecurity.",
+      "evidence": [
+        "type-approval certificate",
+        "test reports",
+        "E-mark",
+        "COP records"
+      ],
+      "source_ids": [
+        "SRC-UNECE"
+      ],
+      "notes": "A part can be technically compliant but still need the correct approval/ marking for the market."
+    },
+    {
+      "id": "QS-FMVSS",
+      "name": "U.S. FMVSS",
+      "version": "current standards",
+      "status": "current",
+      "status_note": "FMVSS are periodically amended; manufacturer certification and test requirements apply.",
+      "type": "homologation",
+      "scope": "Motor vehicles and specified items of motor vehicle equipment.",
+      "mandatory_or_voluntary": "Mandatory for the U.S. market.",
+      "relevance": "Safety performance and marking for regulated equipment.",
+      "evidence": [
+        "FMVSS test reports",
+        "manufacturer certification",
+        "marking",
+        "recall process"
+      ],
+      "source_ids": [
+        "SRC-NHTSA"
+      ],
+      "notes": "FMVSS compliance is not a customs classification or a quality certificate."
+    }
+  ],
+  "core_tools": [
+    {
+      "id": "TOOL-APQP",
+      "name": "APQP",
+      "purpose": "从概念到量产的质量策划和阶段门评审",
+      "key_outputs": [
+        "项目 timing",
+        "阶段评审",
+        "DFMEA/PFMEA",
+        "控制计划",
+        "PPAP 计划"
+      ],
+      "common_failures": [
+        "只做文件",
+        "跨职能缺失",
+        "风险未闭环",
+        "阶段门流于形式"
+      ],
+      "source_ids": [
+        "SRC-AIAG-APQP"
+      ]
+    },
+    {
+      "id": "TOOL-PPAP",
+      "name": "PPAP",
+      "purpose": "量产前证明产品/过程满足客户要求",
+      "key_outputs": [
+        "PSW",
+        "尺寸报告",
+        "材料/性能",
+        "MSA/Cpk",
+        "控制计划",
+        "样件"
+      ],
+      "common_failures": [
+        "未批准就量产",
+        "样件与量产不一致",
+        "Cpk 不足",
+        "材料报告缺失"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "TOOL-FMEA",
+      "name": "FMEA",
+      "purpose": "识别失效模式、原因、后果并优先降低风险",
+      "key_outputs": [
+        "DFMEA",
+        "PFMEA",
+        "AP 行动",
+        "特殊特性"
+      ],
+      "common_failures": [
+        "模板化",
+        "原因分析浅",
+        "措施无效",
+        "未更新"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "TOOL-MSA",
+      "name": "MSA",
+      "purpose": "确认测量系统变差可接受",
+      "key_outputs": [
+        "GR&R",
+        "偏倚/线性",
+        "校准",
+        "测量不确定度"
+      ],
+      "common_failures": [
+        "只校准不做 GR&R",
+        "样本不代表过程",
+        "评价人培训不足"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "TOOL-SPC",
+      "name": "SPC",
+      "purpose": "监控过程稳定性和能力",
+      "key_outputs": [
+        "控制图",
+        "Cpk/Ppk",
+        "反应计划",
+        "改进"
+      ],
+      "common_failures": [
+        "控制限错误",
+        "过程不稳定就算 Cpk",
+        "反应计划不执行"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "TOOL-CONTROL-PLAN",
+      "name": "Control Plan",
+      "purpose": "规定特性、控制方法、频次、记录和反应计划",
+      "key_outputs": [
+        "样件/试生产/量产控制计划",
+        "特殊特性",
+        "反应计划"
+      ],
+      "common_failures": [
+        "与 FMEA 不一致",
+        "现场不执行",
+        "频次/样本量不合理"
+      ],
+      "source_ids": [
+        "SRC-AIAG-APQP"
+      ]
+    }
+  ],
+  "special_processes": [
+    {
+      "id": "SP-HEAT",
+      "name": "热处理",
+      "cqi": "CQI-9",
+      "risk": "硬度/层深/变形/裂纹",
+      "evidence": [
+        "TUS/SAT",
+        "硬度/层深",
+        "金相",
+        "追溯"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "SP-PLATING",
+      "name": "电镀",
+      "cqi": "CQI-11",
+      "risk": "膜厚/附着力/氢脆/盐雾",
+      "evidence": [
+        "槽液控制",
+        "膜厚",
+        "附着力",
+        "氢脆烘烤"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "SP-COATING",
+      "name": "涂装",
+      "cqi": "CQI-12",
+      "risk": "外观/附着力/腐蚀/VOC",
+      "evidence": [
+        "膜厚",
+        "色差",
+        "盐雾",
+        "固化"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "SP-WELD",
+      "name": "焊接",
+      "cqi": "CQI-15",
+      "risk": "虚焊/熔深/变形/飞溅",
+      "evidence": [
+        "WPS/PQR",
+        "参数记录",
+        "破坏/NDT",
+        "电极维护"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "SP-MOLD",
+      "name": "模塑",
+      "cqi": "CQI-23",
+      "risk": "尺寸/外观/材料性能",
+      "evidence": [
+        "工艺参数",
+        "材料干燥",
+        "模具维护",
+        "Cpk"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "SP-CAST",
+      "name": "铸造",
+      "cqi": "CQI-27",
+      "risk": "气孔/缩松/材质/尺寸",
+      "evidence": [
+        "化学成分",
+        "X-ray/CT",
+        "热处理",
+        "追溯"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "SP-SOLDER",
+      "name": "电子焊接/钎焊",
+      "cqi": "CQI-17 / IPC-A-610",
+      "risk": "虚焊/空洞/热损伤",
+      "evidence": [
+        "炉温曲线",
+        "AOI/X-ray",
+        "推力/拉力",
+        "IPC 标准"
+      ],
+      "source_ids": [
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "SP-ADDITIVE",
+      "name": "增材制造",
+      "cqi": "客户/ISO/ASTM",
+      "risk": "孔隙/各向异性/粉末污染",
+      "evidence": [
+        "CT",
+        "金相",
+        "粉末批次",
+        "热处理"
+      ],
+      "source_ids": [
+        "SRC-NIST-MANUFACTURING"
+      ]
+    }
+  ],
+  "customer_specific_requirements": [
+    {
+      "id": "CSR-VW",
+      "customer": "Volkswagen Group",
+      "framework": "Formel Q / VW Group supplier requirements",
+      "note": "New supplier qualification, process audit and escalation logic; confirm the current Formel Q edition."
+    },
+    {
+      "id": "CSR-BMW",
+      "customer": "BMW Group",
+      "framework": "BMW Group supplier quality requirements",
+      "note": "Customer-specific requirements and process approvals; confirm current documents in the supplier portal."
+    },
+    {
+      "id": "CSR-MB",
+      "customer": "Mercedes-Benz",
+      "framework": "Mercedes-Benz Special Terms / supplier quality requirements",
+      "note": "Special terms and quality requirements; confirm current MBST and portal documents."
+    },
+    {
+      "id": "CSR-FORD",
+      "customer": "Ford",
+      "framework": "Ford Q1",
+      "note": "Q1 award and supplier quality requirements; Q1 is not the same as IATF certification."
+    },
+    {
+      "id": "CSR-GM",
+      "customer": "General Motors",
+      "framework": "GM BIQS (Built-In Quality Supply)",
+      "note": "BIQS capability assessment; confirm the current version and scope."
+    },
+    {
+      "id": "CSR-STELLANTIS",
+      "customer": "Stellantis",
+      "framework": "Stellantis supplier quality requirements",
+      "note": "Customer-specific quality and launch requirements; confirm current portal documents."
+    },
+    {
+      "id": "CSR-TOYOTA",
+      "customer": "Toyota",
+      "framework": "Toyota supplier quality assurance requirements",
+      "note": "Toyota's supplier development and quality assurance expectations; confirm with the purchasing/sQA contact."
+    },
+    {
+      "id": "CSR-HONDA",
+      "customer": "Honda",
+      "framework": "Honda supplier quality requirements",
+      "note": "Customer-specific requirements; confirm current documents with the customer."
+    }
+  ],
+  "audit_types": [
+    {
+      "id": "AUDIT-SYSTEM",
+      "name": "体系审核",
+      "purpose": "验证 QMS 符合性和有效性",
+      "examples": [
+        "IATF 16949 认证审核",
+        "ISO 9001 认证审核",
+        "内部体系审核"
+      ],
+      "output": "证书/审核报告/不符合项"
+    },
+    {
+      "id": "AUDIT-PROCESS",
+      "name": "过程审核",
+      "purpose": "验证过程能力、控制和风险",
+      "examples": [
+        "VDA 6.3",
+        "CQI-9/11/12/15/23/27",
+        "顾客过程审核"
+      ],
+      "output": "过程审核报告/成熟度/行动计划"
+    },
+    {
+      "id": "AUDIT-PRODUCT",
+      "name": "产品审核",
+      "purpose": "验证成品/零件符合客户和法规要求",
+      "examples": [
+        "VDA 6.5",
+        "年度产品审核",
+        "包装/标识审核"
+      ],
+      "output": "产品审核报告/缺陷清单"
+    },
+    {
+      "id": "AUDIT-SECOND-PARTY",
+      "name": "第二方审核",
+      "purpose": "客户对供应商的审核",
+      "examples": [
+        "OEM 潜在供应商审核",
+        "Tier 1 供应商审核",
+        "项目启动审核"
+      ],
+      "output": "审核报告/定点条件/改进计划"
+    },
+    {
+      "id": "AUDIT-THIRD-PARTY",
+      "name": "第三方审核",
+      "purpose": "独立认证/认可",
+      "examples": [
+        "IATF 认证",
+        "ISO 9001/14001/45001",
+        "ISO/IEC 17025"
+      ],
+      "output": "证书/审核报告"
+    }
+  ],
+  "verification_protocol": [
+    {
+      "step": 1,
+      "action": "核对证书上的组织名称、地址、范围是否与目标工厂/产品一致。",
+      "why": "集团证书不自动覆盖每个工厂或每条产品线。"
+    },
+    {
+      "step": 2,
+      "action": "核对标准版本、证书编号、有效期、认证机构和认可标志。",
+      "why": "过期、撤销或非认可机构的证书不能作为准入依据。"
+    },
+    {
+      "step": 3,
+      "action": "在 IAF CertSearch 或 IATF 认证机构/数据库查询证书状态。",
+      "why": "防止伪造、过期、暂停或转移中的证书。"
+    },
+    {
+      "step": 4,
+      "action": "核对审核类型、最近一次监督审核、不符合项关闭情况。",
+      "why": "证书有效不代表没有重大不符合或未关闭整改。"
+    },
+    {
+      "step": 5,
+      "action": "核对客户特定要求（CSR）、PPAP 批准、Cpk、IMDS、法规认证。",
+      "why": "IATF/ISO 证书不等于产品批准或法规合规。"
+    },
+    {
+      "step": 6,
+      "action": "现场/远程审核关键过程，查看实际记录与现场一致性。",
+      "why": "文件可以准备，过程能力必须现场验证。"
+    },
+    {
+      "step": 7,
+      "action": "保留证据快照（证书、查询结果、审核报告、日期、查询人）。",
+      "why": "支持客户/合规审计和后续复核。"
+    }
+  ],
+  "red_flags": [
+    "证书过期、暂停、撤销或无法在认可数据库查到。",
+    "证书范围不包含目标产品/工艺/工厂地址。",
+    "声称 IATF 16949 但无证书编号、认证机构或审核报告。",
+    "把 ISO 9001 说成 IATF 16949，或把 IATF 证书说成产品认证。",
+    "PPAP 仅“提交”未“批准”，或样件与量产件不一致。",
+    "无 Cpk/Ppk、MSA/GR&R 或控制图，仅提供最终检验。",
+    "无材料/IMDS/REACH/RoHS 声明，或声明与材质不符。",
+    "安全件（制动/转向/安全带/气囊）无台架、碰撞或法规证据。",
+    "证书地址与实际生产地址不一致，或关键工序外协未申报。",
+    "审核报告中的重大不符合未关闭，或纠正措施无效。"
+  ],
+  "maturity_levels": [
+    {
+      "level": 0,
+      "name": "无体系",
+      "description": "无成文 QMS，依赖最终检验。"
+    },
+    {
+      "level": 1,
+      "name": "基础",
+      "description": "ISO 9001 框架，基本文件和控制，缺少汽车核心工具。"
+    },
+    {
+      "level": 2,
+      "name": "汽车准入",
+      "description": "IATF 16949 认证，APQP/PPAP/FMEA/MSA/SPC 基本运行。"
+    },
+    {
+      "level": 3,
+      "name": "稳定量产",
+      "description": "Cpk/过程审核/供应商管理/追溯稳定，客户绩效良好。"
+    },
+    {
+      "level": 4,
+      "name": "卓越",
+      "description": "持续改进、数字化质量、零缺陷文化、跨工厂复制能力。"
+    }
+  ],
+  "stats": {
+    "standards": 29,
+    "core_tools": 6,
+    "special_processes": 8,
+    "customer_specific_requirements": 8
+  }
+}

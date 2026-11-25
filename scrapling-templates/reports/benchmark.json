@@ -1,0 +1,4452 @@
+{
+  "generated_at": "2026-11-24T15:32:58+00:00",
+  "totals": {
+    "samples": 35,
+    "expected_fields": 377,
+    "correct": 313,
+    "accuracy": 0.8302,
+    "partial_accuracy": 0.8329,
+    "completeness": 0.5747,
+    "quality_score": 0.666,
+    "latency_p50_ms": 16.34,
+    "latency_p95_ms": 37.77,
+    "adaptive_fields": 0,
+    "fallback_fields": 203
+  },
+  "by_variant": {
+    "classic": {
+      "samples": 12,
+      "expected_fields": 131,
+      "correct": 131,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6906,
+      "quality_score": 0.7296,
+      "latency_p50_ms": 19.13,
+      "latency_p95_ms": 43.47,
+      "adaptive_fields": 0,
+      "fallback_fields": 40
+    },
+    "revamp": {
+      "samples": 12,
+      "expected_fields": 131,
+      "correct": 131,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6451,
+      "quality_score": 0.7059,
+      "latency_p50_ms": 17.29,
+      "latency_p95_ms": 21.28,
+      "adaptive_fields": 0,
+      "fallback_fields": 96
+    },
+    "terse": {
+      "samples": 11,
+      "expected_fields": 115,
+      "correct": 51,
+      "accuracy": 0.4435,
+      "partial_accuracy": 0.4522,
+      "completeness": 0.3714,
+      "quality_score": 0.553,
+      "latency_p50_ms": 9.91,
+      "latency_p95_ms": 15.75,
+      "adaptive_fields": 0,
+      "fallback_fields": 67
+    }
+  },
+  "by_kind": {
+    "association": {
+      "samples": 3,
+      "expected_fields": 27,
+      "correct": 21,
+      "accuracy": 0.7778,
+      "partial_accuracy": 0.7778,
+      "completeness": 0.5606,
+      "quality_score": 0.6411,
+      "latency_p50_ms": 14.74,
+      "latency_p95_ms": 15.44,
+      "adaptive_fields": 0,
+      "fallback_fields": 13
+    },
+    "dealer": {
+      "samples": 3,
+      "expected_fields": 30,
+      "correct": 25,
+      "accuracy": 0.8333,
+      "partial_accuracy": 0.8333,
+      "completeness": 0.6,
+      "quality_score": 0.6648,
+      "latency_p50_ms": 15.6,
+      "latency_p95_ms": 19.13,
+      "adaptive_fields": 0,
+      "fallback_fields": 9
+    },
+    "exhibitor_directory": {
+      "samples": 3,
+      "expected_fields": 36,
+      "correct": 31,
+      "accuracy": 0.8611,
+      "partial_accuracy": 0.8611,
+      "completeness": 0.3146,
+      "quality_score": 0.6293,
+      "latency_p50_ms": 37.77,
+      "latency_p95_ms": 43.47,
+      "adaptive_fields": 0,
+      "fallback_fields": 37
+    },
+    "generic_corporate": {
+      "samples": 6,
+      "expected_fields": 63,
+      "correct": 52,
+      "accuracy": 0.8254,
+      "partial_accuracy": 0.8254,
+      "completeness": 0.5606,
+      "quality_score": 0.6512,
+      "latency_p50_ms": 15.13,
+      "latency_p95_ms": 199.55,
+      "adaptive_fields": 0,
+      "fallback_fields": 30
+    },
+    "industrial_manufacturing": {
+      "samples": 3,
+      "expected_fields": 27,
+      "correct": 21,
+      "accuracy": 0.7778,
+      "partial_accuracy": 0.7963,
+      "completeness": 0.6,
+      "quality_score": 0.6666,
+      "latency_p50_ms": 17.38,
+      "latency_p95_ms": 20.16,
+      "adaptive_fields": 0,
+      "fallback_fields": 20
+    },
+    "machinery": {
+      "samples": 3,
+      "expected_fields": 30,
+      "correct": 22,
+      "accuracy": 0.7333,
+      "partial_accuracy": 0.7333,
+      "completeness": 0.6212,
+      "quality_score": 0.6797,
+      "latency_p50_ms": 17.29,
+      "latency_p95_ms": 17.67,
+      "adaptive_fields": 0,
+      "fallback_fields": 13
+    },
+    "oem": {
+      "samples": 6,
+      "expected_fields": 63,
+      "correct": 50,
+      "accuracy": 0.7937,
+      "partial_accuracy": 0.7937,
+      "completeness": 0.5652,
+      "quality_score": 0.6531,
+      "latency_p50_ms": 16.9,
+      "latency_p95_ms": 19.21,
+      "adaptive_fields": 0,
+      "fallback_fields": 32
+    },
+    "procurement_notice": {
+      "samples": 2,
+      "expected_fields": 32,
+      "correct": 32,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6562,
+      "quality_score": 0.7341,
+      "latency_p50_ms": 21.28,
+      "latency_p95_ms": 22.63,
+      "adaptive_fields": 0,
+      "fallback_fields": 9
+    },
+    "tier1": {
+      "samples": 3,
+      "expected_fields": 36,
+      "correct": 31,
+      "accuracy": 0.8611,
+      "partial_accuracy": 0.8611,
+      "completeness": 0.6522,
+      "quality_score": 0.6931,
+      "latency_p50_ms": 16.91,
+      "latency_p95_ms": 18.03,
+      "adaptive_fields": 0,
+      "fallback_fields": 16
+    },
+    "tier2": {
+      "samples": 3,
+      "expected_fields": 33,
+      "correct": 28,
+      "accuracy": 0.8485,
+      "partial_accuracy": 0.8636,
+      "completeness": 0.6667,
+      "quality_score": 0.6969,
+      "latency_p50_ms": 15.1,
+      "latency_p95_ms": 16.34,
+      "adaptive_fields": 0,
+      "fallback_fields": 24
+    }
+  },
+  "revamp_recovery": {
+    "classic_accuracy": 1.0,
+    "revamp_accuracy": 1.0,
+    "ratio": 1.0,
+    "per_kind": {
+      "association": {
+        "classic": 1.0,
+        "revamp": 1.0,
+        "retained": 1.0
+      },
+      "dealer": {
+        "classic": 1.0,
+        "revamp": 1.0,
+        "retained": 1.0
+      },
+      "exhibitor_directory": {
+        "classic": 1.0,
+        "revamp": 1.0,
+        "retained": 1.0
+      },
+      "generic_corporate": {
+        "classic": 1.0,
+        "revamp": 1.0,
+        "retained": 1.0
+      },
+      "industrial_manufacturing": {
+        "classic": 1.0,
+        "revamp": 1.0,
+        "retained": 1.0
+      },
+      "machinery": {
+        "classic": 1.0,
+        "revamp": 1.0,
+        "retained": 1.0
+      },
+      "oem": {
+        "classic": 1.0,
+        "revamp": 1.0,
+        "retained": 1.0
+      },
+      "procurement_notice": {
+        "classic": 1.0,
+        "revamp": 1.0,
+        "retained": 1.0
+      },
+      "tier1": {
+        "classic": 1.0,
+        "revamp": 1.0,
+        "retained": 1.0
+      },
+      "tier2": {
+        "classic": 1.0,
+        "revamp": 1.0,
+        "retained": 1.0
+      }
+    }
+  },
+  "template_selection": {
+    "correct": 34,
+    "total": 35,
+    "accuracy": 0.9714
+  },
+  "field_diagnostics": [
+    {
+      "field": "company.address.city",
+      "attempts": 30,
+      "wrong": 10,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.address.country",
+      "attempts": 30,
+      "wrong": 10,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.employee_count",
+      "attempts": 24,
+      "wrong": 8,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.brand_names",
+      "attempts": 15,
+      "wrong": 5,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.business.products",
+      "attempts": 9,
+      "wrong": 3,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.business.industries_served",
+      "attempts": 6,
+      "wrong": 2,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.business.manufacturing_processes",
+      "attempts": 9,
+      "wrong": 2,
+      "error_rate": 0.2222
+    },
+    {
+      "field": "company.business.parts_categories",
+      "attempts": 6,
+      "wrong": 2,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.business.segments",
+      "attempts": 6,
+      "wrong": 2,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.business.service_regions",
+      "attempts": 6,
+      "wrong": 2,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.founded_year",
+      "attempts": 30,
+      "wrong": 2,
+      "error_rate": 0.0667
+    },
+    {
+      "field": "company.identifiers.stock_exchange",
+      "attempts": 6,
+      "wrong": 2,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.identifiers.ticker",
+      "attempts": 6,
+      "wrong": 2,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.association.member_count",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.association.member_types",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.association.scope",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.association.services",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.business.oem_customers",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.certifications",
+      "attempts": 15,
+      "wrong": 1,
+      "error_rate": 0.0667
+    },
+    {
+      "field": "company.identifiers.vat",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "items[0].exhibitor.country",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "items[0].exhibitor.product_categories",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "show.dates",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "show.organizer",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "show.venue",
+      "attempts": 3,
+      "wrong": 1,
+      "error_rate": 0.3333
+    },
+    {
+      "field": "company.business.channel_types",
+      "attempts": 3,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "company.business.materials",
+      "attempts": 6,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "company.business.vehicle_types",
+      "attempts": 6,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "company.contacts.general_email",
+      "attempts": 6,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "company.contacts.general_phone",
+      "attempts": 3,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "company.contacts.sales_email",
+      "attempts": 3,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "company.legal_name",
+      "attempts": 32,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "company.tier_level",
+      "attempts": 6,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "company.website",
+      "attempts": 30,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "items[0].company.legal_name",
+      "attempts": 3,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "items[0].exhibitor.booth",
+      "attempts": 3,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "items[0].exhibitor.hall",
+      "attempts": 3,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "items[1].company.legal_name",
+      "attempts": 3,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "items[2].company.legal_name",
+      "attempts": 3,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "items[3].company.legal_name",
+      "attempts": 3,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.bid_open_at",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.budget",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.buyer_name",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.category",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.contact_email",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.contact_name",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.contact_phone",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.currency",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.deadline_at",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.delivery_place",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.documents",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.published_at",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.qualification_requirements",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.reference_no",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "notice.tender_title",
+      "attempts": 2,
+      "wrong": 0,
+      "error_rate": 0.0
+    },
+    {
+      "field": "show.name",
+      "attempts": 3,
+      "wrong": 0,
+      "error_rate": 0.0
+    }
+  ],
+  "samples": [
+    {
+      "key": "generic_corporate_en",
+      "kind": "generic_corporate",
+      "locale": "en",
+      "variant": "classic",
+      "expected_fields": 11,
+      "correct": 11,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6818,
+      "quality_score": 0.7278,
+      "latency_ms": 199.55,
+      "adaptive_fields": 0,
+      "fallback_fields": 0,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Northwind Industrial Group Ltd.",
+          "actual": "Northwind Industrial Group Ltd.",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.northwind-industrial.example",
+          "actual": "https://www.northwind-industrial.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1987,
+          "actual": 1987,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 2400,
+          "actual": 2400,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Leeds",
+          "actual": "Leeds",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "GB",
+          "actual": "GB",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.contacts.general_email",
+          "expected": "info@northwind-industrial.example",
+          "actual": "info@northwind-industrial.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "Northwind",
+            "AireTech"
+          ],
+          "actual": [
+            "Northwind",
+            "AireTech"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "ISO 9001:2015",
+            "ISO 14001:2015"
+          ],
+          "actual": [
+            "ISO 9001:2015",
+            "ISO 14001:2015"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.segments",
+          "expected": [
+            "Industrial Services",
+            "Flow Control"
+          ],
+          "actual": [
+            "Industrial Services",
+            "Flow Control"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.products",
+          "expected": [
+            "Centrifugal pumps",
+            "Butterfly valves"
+          ],
+          "actual": [
+            "Centrifugal pumps",
+            "Butterfly valves"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "generic_corporate_en",
+      "kind": "generic_corporate",
+      "locale": "en",
+      "variant": "revamp",
+      "expected_fields": 11,
+      "correct": 11,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6364,
+      "quality_score": 0.6857,
+      "latency_ms": 17.41,
+      "adaptive_fields": 0,
+      "fallback_fields": 9,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Northwind Industrial Group Ltd.",
+          "actual": "Northwind Industrial Group Ltd.",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.northwind-industrial.example",
+          "actual": "https://www.northwind-industrial.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1987,
+          "actual": 1987,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 2400,
+          "actual": 2400,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Leeds",
+          "actual": "Leeds",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "GB",
+          "actual": "GB",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.contacts.general_email",
+          "expected": "info@northwind-industrial.example",
+          "actual": "info@northwind-industrial.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "Northwind",
+            "AireTech"
+          ],
+          "actual": [
+            "Northwind",
+            "AireTech"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "ISO 9001:2015",
+            "ISO 14001:2015"
+          ],
+          "actual": [
+            "ISO 9001:2015",
+            "ISO 14001:2015"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.segments",
+          "expected": [
+            "Industrial Services",
+            "Flow Control"
+          ],
+          "actual": [
+            "Industrial Services",
+            "Flow Control"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.products",
+          "expected": [
+            "Centrifugal pumps",
+            "Butterfly valves"
+          ],
+          "actual": [
+            "Centrifugal pumps",
+            "Butterfly valves"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "generic_corporate_en",
+      "kind": "generic_corporate",
+      "locale": "en",
+      "variant": "terse",
+      "expected_fields": 11,
+      "correct": 5,
+      "accuracy": 0.4545,
+      "partial_accuracy": 0.4545,
+      "completeness": 0.3636,
+      "quality_score": 0.5401,
+      "latency_ms": 9.13,
+      "adaptive_fields": 0,
+      "fallback_fields": 6,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Northwind Industrial Group Ltd.",
+          "actual": "Northwind Industrial Group Ltd.",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.northwind-industrial.example",
+          "actual": "https://www.northwind-industrial.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1987,
+          "actual": 1987,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 2400,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Leeds",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "GB",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.contacts.general_email",
+          "expected": "info@northwind-industrial.example",
+          "actual": "info@northwind-industrial.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "Northwind",
+            "AireTech"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "ISO 9001:2015",
+            "ISO 14001:2015"
+          ],
+          "actual": [
+            "ISO 9001:2015",
+            "ISO 14001:2015"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.segments",
+          "expected": [
+            "Industrial Services",
+            "Flow Control"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.products",
+          "expected": [
+            "Centrifugal pumps",
+            "Butterfly valves"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        }
+      ]
+    },
+    {
+      "key": "generic_corporate_zh",
+      "kind": "generic_corporate",
+      "locale": "zh",
+      "variant": "classic",
+      "expected_fields": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6818,
+      "quality_score": 0.7278,
+      "latency_ms": 16.15,
+      "adaptive_fields": 0,
+      "fallback_fields": 0,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "星驰工业集团股份有限公司",
+          "actual": "星驰工业集团股份有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.xingchi-group.example",
+          "actual": "https://www.xingchi-group.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 2005,
+          "actual": 2005,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 3200,
+          "actual": 3200,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "上海市",
+          "actual": "上海市",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": "CN",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.contacts.general_email",
+          "expected": "contact@xingchi-group.example",
+          "actual": "contact@xingchi-group.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "星驰",
+            "驰远"
+          ],
+          "actual": [
+            "星驰",
+            "驰远"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "ISO 9001:2015",
+            "IATF 16949:2016"
+          ],
+          "actual": [
+            "ISO 9001:2015",
+            "IATF 16949:2016"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.segments",
+          "expected": [
+            "自动化装备",
+            "流体控制"
+          ],
+          "actual": [
+            "自动化装备",
+            "流体控制"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "generic_corporate_zh",
+      "kind": "generic_corporate",
+      "locale": "zh",
+      "variant": "revamp",
+      "expected_fields": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6364,
+      "quality_score": 0.6857,
+      "latency_ms": 15.13,
+      "adaptive_fields": 0,
+      "fallback_fields": 9,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "星驰工业集团股份有限公司",
+          "actual": "星驰工业集团股份有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.xingchi-group.example",
+          "actual": "https://www.xingchi-group.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 2005,
+          "actual": 2005,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 3200,
+          "actual": 3200,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "上海市",
+          "actual": "上海市",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": "CN",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.contacts.general_email",
+          "expected": "contact@xingchi-group.example",
+          "actual": "contact@xingchi-group.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "星驰",
+            "驰远"
+          ],
+          "actual": [
+            "星驰",
+            "驰远"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "ISO 9001:2015",
+            "IATF 16949:2016"
+          ],
+          "actual": [
+            "ISO 9001:2015",
+            "IATF 16949:2016"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.segments",
+          "expected": [
+            "自动化装备",
+            "流体控制"
+          ],
+          "actual": [
+            "自动化装备",
+            "流体控制"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "generic_corporate_zh",
+      "kind": "generic_corporate",
+      "locale": "zh",
+      "variant": "terse",
+      "expected_fields": 10,
+      "correct": 5,
+      "accuracy": 0.5,
+      "partial_accuracy": 0.5,
+      "completeness": 0.3636,
+      "quality_score": 0.5401,
+      "latency_ms": 10.27,
+      "adaptive_fields": 0,
+      "fallback_fields": 6,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "星驰工业集团股份有限公司",
+          "actual": "星驰工业集团股份有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.xingchi-group.example",
+          "actual": "https://www.xingchi-group.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 2005,
+          "actual": 2005,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 3200,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "上海市",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.contacts.general_email",
+          "expected": "contact@xingchi-group.example",
+          "actual": "contact@xingchi-group.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "星驰",
+            "驰远"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "ISO 9001:2015",
+            "IATF 16949:2016"
+          ],
+          "actual": [
+            "ISO 9001:2015",
+            "IATF 16949:2016"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.segments",
+          "expected": [
+            "自动化装备",
+            "流体控制"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_oem_de",
+      "kind": "oem",
+      "locale": "de",
+      "variant": "classic",
+      "expected_fields": 11,
+      "correct": 11,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6957,
+      "quality_score": 0.7339,
+      "latency_ms": 19.21,
+      "adaptive_fields": 0,
+      "fallback_fields": 1,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Aurelia Motors AG",
+          "actual": "Aurelia Motors AG",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.aurelia-motors.example",
+          "actual": "https://www.aurelia-motors.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1923,
+          "actual": 1923,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 48500,
+          "actual": 48500,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Stuttgart",
+          "actual": "Stuttgart",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": "DE",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "Aurelia",
+            "Aurelia Van"
+          ],
+          "actual": [
+            "Aurelia",
+            "Aurelia Van"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.vehicle_types",
+          "expected": [
+            "Passenger cars",
+            "Electric vehicles",
+            "Light trucks"
+          ],
+          "actual": [
+            "Passenger cars",
+            "Electric vehicles",
+            "Light trucks"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.products",
+          "expected": [
+            "Aurelia One",
+            "Aurelia Two",
+            "Aurelia Cargo"
+          ],
+          "actual": [
+            "Aurelia One",
+            "Aurelia Two",
+            "Aurelia Cargo"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.ticker",
+          "expected": "AUR",
+          "actual": "AUR",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.stock_exchange",
+          "expected": "XETRA",
+          "actual": "XETRA",
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_oem_de",
+      "kind": "oem",
+      "locale": "de",
+      "variant": "revamp",
+      "expected_fields": 11,
+      "correct": 11,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6522,
+      "quality_score": 0.6942,
+      "latency_ms": 17.63,
+      "adaptive_fields": 0,
+      "fallback_fields": 9,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Aurelia Motors AG",
+          "actual": "Aurelia Motors AG",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.aurelia-motors.example",
+          "actual": "https://www.aurelia-motors.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1923,
+          "actual": 1923,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 48500,
+          "actual": 48500,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Stuttgart",
+          "actual": "Stuttgart",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": "DE",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "Aurelia",
+            "Aurelia Van"
+          ],
+          "actual": [
+            "Aurelia",
+            "Aurelia Van"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.vehicle_types",
+          "expected": [
+            "Passenger cars",
+            "Electric vehicles",
+            "Light trucks"
+          ],
+          "actual": [
+            "Passenger cars",
+            "Electric vehicles",
+            "Light trucks"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.products",
+          "expected": [
+            "Aurelia One",
+            "Aurelia Two",
+            "Aurelia Cargo"
+          ],
+          "actual": [
+            "Aurelia One",
+            "Aurelia Two",
+            "Aurelia Cargo"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.ticker",
+          "expected": "AUR",
+          "actual": "AUR",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.stock_exchange",
+          "expected": "XETRA",
+          "actual": "XETRA",
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_oem_de",
+      "kind": "oem",
+      "locale": "de",
+      "variant": "terse",
+      "expected_fields": 11,
+      "correct": 4,
+      "accuracy": 0.3636,
+      "partial_accuracy": 0.3636,
+      "completeness": 0.3478,
+      "quality_score": 0.5313,
+      "latency_ms": 9.2,
+      "adaptive_fields": 0,
+      "fallback_fields": 6,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Aurelia Motors AG",
+          "actual": "Aurelia Motors AG",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.aurelia-motors.example",
+          "actual": "https://www.aurelia-motors.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1923,
+          "actual": 1923,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 48500,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Stuttgart",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "Aurelia",
+            "Aurelia Van"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.vehicle_types",
+          "expected": [
+            "Passenger cars",
+            "Electric vehicles",
+            "Light trucks"
+          ],
+          "actual": [
+            "Passenger cars",
+            "Electric vehicles",
+            "Light trucks"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.products",
+          "expected": [
+            "Aurelia One",
+            "Aurelia Two",
+            "Aurelia Cargo"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.identifiers.ticker",
+          "expected": "AUR",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.identifiers.stock_exchange",
+          "expected": "XETRA",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_oem_zh",
+      "kind": "oem",
+      "locale": "zh",
+      "variant": "classic",
+      "expected_fields": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6957,
+      "quality_score": 0.7339,
+      "latency_ms": 17.84,
+      "adaptive_fields": 0,
+      "fallback_fields": 1,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "傲锐汽车集团有限公司",
+          "actual": "傲锐汽车集团有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.aorui-auto.example",
+          "actual": "https://www.aorui-auto.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 2001,
+          "actual": 2001,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 26000,
+          "actual": 26000,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "广州市",
+          "actual": "广州市",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": "CN",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "傲锐",
+            "锐行"
+          ],
+          "actual": [
+            "傲锐",
+            "锐行"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.vehicle_types",
+          "expected": [
+            "乘用车",
+            "新能源汽车",
+            "商用车"
+          ],
+          "actual": [
+            "乘用车",
+            "新能源汽车",
+            "商用车"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.ticker",
+          "expected": "600XXX",
+          "actual": "600XXX",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.stock_exchange",
+          "expected": "上海证券交易所",
+          "actual": "上海证券交易所",
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_oem_zh",
+      "kind": "oem",
+      "locale": "zh",
+      "variant": "revamp",
+      "expected_fields": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6522,
+      "quality_score": 0.6942,
+      "latency_ms": 16.9,
+      "adaptive_fields": 0,
+      "fallback_fields": 9,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "傲锐汽车集团有限公司",
+          "actual": "傲锐汽车集团有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.aorui-auto.example",
+          "actual": "https://www.aorui-auto.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 2001,
+          "actual": 2001,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 26000,
+          "actual": 26000,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "广州市",
+          "actual": "广州市",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": "CN",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "傲锐",
+            "锐行"
+          ],
+          "actual": [
+            "傲锐",
+            "锐行"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.vehicle_types",
+          "expected": [
+            "乘用车",
+            "新能源汽车",
+            "商用车"
+          ],
+          "actual": [
+            "乘用车",
+            "新能源汽车",
+            "商用车"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.ticker",
+          "expected": "600XXX",
+          "actual": "600XXX",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.stock_exchange",
+          "expected": "上海证券交易所",
+          "actual": "上海证券交易所",
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_oem_zh",
+      "kind": "oem",
+      "locale": "zh",
+      "variant": "terse",
+      "expected_fields": 10,
+      "correct": 4,
+      "accuracy": 0.4,
+      "partial_accuracy": 0.4,
+      "completeness": 0.3478,
+      "quality_score": 0.5313,
+      "latency_ms": 10.6,
+      "adaptive_fields": 0,
+      "fallback_fields": 6,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "傲锐汽车集团有限公司",
+          "actual": "傲锐汽车集团有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.aorui-auto.example",
+          "actual": "https://www.aorui-auto.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 2001,
+          "actual": 2001,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 26000,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "广州市",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "傲锐",
+            "锐行"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.vehicle_types",
+          "expected": [
+            "乘用车",
+            "新能源汽车",
+            "商用车"
+          ],
+          "actual": [
+            "乘用车",
+            "新能源汽车",
+            "商用车"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.ticker",
+          "expected": "600XXX",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.identifiers.stock_exchange",
+          "expected": "上海证券交易所",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_tier1_en",
+      "kind": "tier1",
+      "locale": "en",
+      "variant": "classic",
+      "expected_fields": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.7826,
+      "quality_score": 0.7755,
+      "latency_ms": 18.03,
+      "adaptive_fields": 0,
+      "fallback_fields": 0,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Kessler Powertrain Systems GmbH",
+          "actual": "Kessler Powertrain Systems GmbH",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.kessler-powertrain.example",
+          "actual": "https://www.kessler-powertrain.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1958,
+          "actual": 1958,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 12600,
+          "actual": 12600,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Stuttgart",
+          "actual": "Stuttgart",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": "DE",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.tier_level",
+          "expected": 1,
+          "actual": 1,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.parts_categories",
+          "expected": [
+            "Transmissions",
+            "Axles",
+            "Thermal modules"
+          ],
+          "actual": [
+            "Transmissions",
+            "Axles",
+            "Thermal modules"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.oem_customers",
+          "expected": [
+            "Mercedes-Benz",
+            "BMW",
+            "Volkswagen"
+          ],
+          "actual": [
+            "Mercedes-Benz",
+            "BMW",
+            "Volkswagen"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.materials",
+          "expected": [
+            "Aluminium",
+            "Steel"
+          ],
+          "actual": [
+            "Aluminium",
+            "Steel"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.manufacturing_processes",
+          "expected": [
+            "Die casting",
+            "Machining",
+            "Assembly"
+          ],
+          "actual": [
+            "Die casting",
+            "Machining",
+            "Assembly"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "IATF 16949:2016",
+            "ISO 14001:2015"
+          ],
+          "actual": [
+            "IATF 16949:2016",
+            "ISO 14001:2015"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_tier1_en",
+      "kind": "tier1",
+      "locale": "en",
+      "variant": "revamp",
+      "expected_fields": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6957,
+      "quality_score": 0.7197,
+      "latency_ms": 16.91,
+      "adaptive_fields": 0,
+      "fallback_fields": 8,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Kessler Powertrain Systems GmbH",
+          "actual": "Kessler Powertrain Systems GmbH",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.kessler-powertrain.example",
+          "actual": "https://www.kessler-powertrain.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1958,
+          "actual": 1958,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 12600,
+          "actual": 12600,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Stuttgart",
+          "actual": "Stuttgart",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": "DE",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.tier_level",
+          "expected": 1,
+          "actual": 1,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.parts_categories",
+          "expected": [
+            "Transmissions",
+            "Axles",
+            "Thermal modules"
+          ],
+          "actual": [
+            "Transmissions",
+            "Axles",
+            "Thermal modules"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.oem_customers",
+          "expected": [
+            "Mercedes-Benz",
+            "BMW",
+            "Volkswagen"
+          ],
+          "actual": [
+            "Mercedes-Benz",
+            "BMW",
+            "Volkswagen"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.materials",
+          "expected": [
+            "Aluminium",
+            "Steel"
+          ],
+          "actual": [
+            "Aluminium",
+            "Steel"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.manufacturing_processes",
+          "expected": [
+            "Die casting",
+            "Machining",
+            "Assembly"
+          ],
+          "actual": [
+            "Die casting",
+            "Machining",
+            "Assembly"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "IATF 16949:2016",
+            "ISO 14001:2015"
+          ],
+          "actual": [
+            "IATF 16949:2016",
+            "ISO 14001:2015"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_tier1_en",
+      "kind": "tier1",
+      "locale": "en",
+      "variant": "terse",
+      "expected_fields": 12,
+      "correct": 7,
+      "accuracy": 0.5833,
+      "partial_accuracy": 0.5833,
+      "completeness": 0.4783,
+      "quality_score": 0.5842,
+      "latency_ms": 9.51,
+      "adaptive_fields": 0,
+      "fallback_fields": 8,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Kessler Powertrain Systems GmbH",
+          "actual": "Kessler Powertrain Systems GmbH",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.kessler-powertrain.example",
+          "actual": "https://www.kessler-powertrain.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1958,
+          "actual": 1958,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 12600,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Stuttgart",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.tier_level",
+          "expected": 1,
+          "actual": 1,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.parts_categories",
+          "expected": [
+            "Transmissions",
+            "Axles",
+            "Thermal modules"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.oem_customers",
+          "expected": [
+            "Mercedes-Benz",
+            "BMW",
+            "Volkswagen"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.materials",
+          "expected": [
+            "Aluminium",
+            "Steel"
+          ],
+          "actual": [
+            "Aluminium",
+            "Steel"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.manufacturing_processes",
+          "expected": [
+            "Die casting",
+            "Machining",
+            "Assembly"
+          ],
+          "actual": [
+            "Die casting",
+            "Machining",
+            "Assembly"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "IATF 16949:2016",
+            "ISO 14001:2015"
+          ],
+          "actual": [
+            "IATF 16949:2016",
+            "ISO 14001:2015"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_tier2_zh",
+      "kind": "tier2",
+      "locale": "zh",
+      "variant": "classic",
+      "expected_fields": 11,
+      "correct": 11,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.7273,
+      "quality_score": 0.7373,
+      "latency_ms": 16.34,
+      "adaptive_fields": 0,
+      "fallback_fields": 8,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "江苏瑞达精密紧固件有限公司",
+          "actual": "江苏瑞达精密紧固件有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.ruida-fastener.example",
+          "actual": "https://www.ruida-fastener.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1998,
+          "actual": 1998,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 860,
+          "actual": 860,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "苏州市",
+          "actual": "苏州市",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": "CN",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.tier_level",
+          "expected": 2,
+          "actual": 2,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.parts_categories",
+          "expected": [
+            "紧固件",
+            "冲压件"
+          ],
+          "actual": [
+            "紧固件",
+            "冲压件"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.materials",
+          "expected": [
+            "钢材",
+            "不锈钢",
+            "铝合金"
+          ],
+          "actual": [
+            "钢材",
+            "不锈钢",
+            "铝合金"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.manufacturing_processes",
+          "expected": [
+            "冷镦",
+            "热处理",
+            "电镀"
+          ],
+          "actual": [
+            "冷镦",
+            "热处理",
+            "电镀"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "IATF 16949:2016"
+          ],
+          "actual": [
+            "IATF 16949:2016"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_tier2_zh",
+      "kind": "tier2",
+      "locale": "zh",
+      "variant": "revamp",
+      "expected_fields": 11,
+      "correct": 11,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.7273,
+      "quality_score": 0.7339,
+      "latency_ms": 15.1,
+      "adaptive_fields": 0,
+      "fallback_fields": 8,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "江苏瑞达精密紧固件有限公司",
+          "actual": "江苏瑞达精密紧固件有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.ruida-fastener.example",
+          "actual": "https://www.ruida-fastener.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1998,
+          "actual": 1998,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 860,
+          "actual": 860,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "苏州市",
+          "actual": "苏州市",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": "CN",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.tier_level",
+          "expected": 2,
+          "actual": 2,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.parts_categories",
+          "expected": [
+            "紧固件",
+            "冲压件"
+          ],
+          "actual": [
+            "紧固件",
+            "冲压件"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.materials",
+          "expected": [
+            "钢材",
+            "不锈钢",
+            "铝合金"
+          ],
+          "actual": [
+            "钢材",
+            "不锈钢",
+            "铝合金"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.manufacturing_processes",
+          "expected": [
+            "冷镦",
+            "热处理",
+            "电镀"
+          ],
+          "actual": [
+            "冷镦",
+            "热处理",
+            "电镀"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "IATF 16949:2016"
+          ],
+          "actual": [
+            "IATF 16949:2016"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "automotive_tier2_zh",
+      "kind": "tier2",
+      "locale": "zh",
+      "variant": "terse",
+      "expected_fields": 11,
+      "correct": 6,
+      "accuracy": 0.5455,
+      "partial_accuracy": 0.5909,
+      "completeness": 0.5455,
+      "quality_score": 0.6195,
+      "latency_ms": 11.22,
+      "adaptive_fields": 0,
+      "fallback_fields": 8,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "江苏瑞达精密紧固件有限公司",
+          "actual": "江苏瑞达精密紧固件有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.ruida-fastener.example",
+          "actual": "https://www.ruida-fastener.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1998,
+          "actual": 1998,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 860,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "苏州市",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.tier_level",
+          "expected": 2,
+          "actual": 2,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.parts_categories",
+          "expected": [
+            "紧固件",
+            "冲压件"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.materials",
+          "expected": [
+            "钢材",
+            "不锈钢",
+            "铝合金"
+          ],
+          "actual": [
+            "钢材",
+            "不锈钢",
+            "铝合金"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.manufacturing_processes",
+          "expected": [
+            "冷镦",
+            "热处理",
+            "电镀"
+          ],
+          "actual": [
+            "热处理",
+            "电镀",
+            "冲压"
+          ],
+          "correct": false,
+          "jaccard": 0.5
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "IATF 16949:2016"
+          ],
+          "actual": [
+            "IATF 16949:2016"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "dealer_de",
+      "kind": "dealer",
+      "locale": "de",
+      "variant": "classic",
+      "expected_fields": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.75,
+      "quality_score": 0.7205,
+      "latency_ms": 19.13,
+      "adaptive_fields": 0,
+      "fallback_fields": 0,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "AutoHaus Müller KG",
+          "actual": "AutoHaus Müller KG",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.autohaus-mueller.example",
+          "actual": "https://www.autohaus-mueller.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1979,
+          "actual": 1979,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Stuttgart",
+          "actual": "Stuttgart",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": "DE",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "BMW",
+            "Mini"
+          ],
+          "actual": [
+            "BMW",
+            "Mini"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.contacts.general_phone",
+          "expected": "+49 711 253 800",
+          "actual": "+49711253800",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.contacts.sales_email",
+          "expected": "verkauf@autohaus-mueller.example",
+          "actual": "verkauf@autohaus-mueller.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.channel_types",
+          "expected": [
+            "car dealer"
+          ],
+          "actual": [
+            "car dealer"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.service_regions",
+          "expected": [
+            "Stuttgart",
+            "Esslingen",
+            "Böblingen"
+          ],
+          "actual": [
+            "Stuttgart",
+            "Esslingen",
+            "Böblingen"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "dealer_de",
+      "kind": "dealer",
+      "locale": "de",
+      "variant": "revamp",
+      "expected_fields": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.65,
+      "quality_score": 0.6949,
+      "latency_ms": 15.6,
+      "adaptive_fields": 0,
+      "fallback_fields": 6,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "AutoHaus Müller KG",
+          "actual": "AutoHaus Müller KG",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.autohaus-mueller.example",
+          "actual": "https://www.autohaus-mueller.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1979,
+          "actual": 1979,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Stuttgart",
+          "actual": "Stuttgart",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": "DE",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "BMW",
+            "Mini"
+          ],
+          "actual": [
+            "BMW",
+            "Mini"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.contacts.general_phone",
+          "expected": "+49 711 253 800",
+          "actual": "+49711253800",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.contacts.sales_email",
+          "expected": "verkauf@autohaus-mueller.example",
+          "actual": "verkauf@autohaus-mueller.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.channel_types",
+          "expected": [
+            "car dealer"
+          ],
+          "actual": [
+            "car dealer"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.service_regions",
+          "expected": [
+            "Stuttgart",
+            "Esslingen",
+            "Böblingen"
+          ],
+          "actual": [
+            "Stuttgart",
+            "Esslingen",
+            "Böblingen"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "dealer_de",
+      "kind": "dealer",
+      "locale": "de",
+      "variant": "terse",
+      "expected_fields": 10,
+      "correct": 5,
+      "accuracy": 0.5,
+      "partial_accuracy": 0.5,
+      "completeness": 0.4,
+      "quality_score": 0.5789,
+      "latency_ms": 9.91,
+      "adaptive_fields": 0,
+      "fallback_fields": 3,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "AutoHaus Müller KG",
+          "actual": "AutoHaus Müller KG",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.autohaus-mueller.example",
+          "actual": "https://www.autohaus-mueller.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1979,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Stuttgart",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.brand_names",
+          "expected": [
+            "BMW",
+            "Mini"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.contacts.general_phone",
+          "expected": "+49 711 253 800",
+          "actual": "+49711253800",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.contacts.sales_email",
+          "expected": "verkauf@autohaus-mueller.example",
+          "actual": "verkauf@autohaus-mueller.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.channel_types",
+          "expected": [
+            "car dealer"
+          ],
+          "actual": [
+            "car dealer"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.service_regions",
+          "expected": [
+            "Stuttgart",
+            "Esslingen",
+            "Böblingen"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        }
+      ]
+    },
+    {
+      "key": "industrial_manufacturing_zh",
+      "kind": "industrial_manufacturing",
+      "locale": "zh",
+      "variant": "classic",
+      "expected_fields": 9,
+      "correct": 9,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.7,
+      "quality_score": 0.7236,
+      "latency_ms": 20.16,
+      "adaptive_fields": 0,
+      "fallback_fields": 7,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "元禾电子制造（深圳）有限公司",
+          "actual": "元禾电子制造(深圳)有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.yuanhe-em.example",
+          "actual": "https://www.yuanhe-em.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 2010,
+          "actual": 2010,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 1800,
+          "actual": 1800,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "深圳市",
+          "actual": "深圳市",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": "CN",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.industries_served",
+          "expected": [
+            "消费电子",
+            "汽车电子",
+            "医疗设备"
+          ],
+          "actual": [
+            "消费电子",
+            "汽车电子",
+            "医疗设备"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.manufacturing_processes",
+          "expected": [
+            "SMT 贴装",
+            "注塑",
+            "组装"
+          ],
+          "actual": [
+            "SMT 贴装",
+            "注塑",
+            "组装"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "ISO 9001:2015",
+            "ISO 13485:2016"
+          ],
+          "actual": [
+            "ISO 9001:2015",
+            "ISO 13485:2016"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "industrial_manufacturing_zh",
+      "kind": "industrial_manufacturing",
+      "locale": "zh",
+      "variant": "revamp",
+      "expected_fields": 9,
+      "correct": 9,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.7,
+      "quality_score": 0.7197,
+      "latency_ms": 17.38,
+      "adaptive_fields": 0,
+      "fallback_fields": 7,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "元禾电子制造（深圳）有限公司",
+          "actual": "元禾电子制造(深圳)有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.yuanhe-em.example",
+          "actual": "https://www.yuanhe-em.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 2010,
+          "actual": 2010,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 1800,
+          "actual": 1800,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "深圳市",
+          "actual": "深圳市",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": "CN",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.industries_served",
+          "expected": [
+            "消费电子",
+            "汽车电子",
+            "医疗设备"
+          ],
+          "actual": [
+            "消费电子",
+            "汽车电子",
+            "医疗设备"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.manufacturing_processes",
+          "expected": [
+            "SMT 贴装",
+            "注塑",
+            "组装"
+          ],
+          "actual": [
+            "SMT 贴装",
+            "注塑",
+            "组装"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "ISO 9001:2015",
+            "ISO 13485:2016"
+          ],
+          "actual": [
+            "ISO 9001:2015",
+            "ISO 13485:2016"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "industrial_manufacturing_zh",
+      "kind": "industrial_manufacturing",
+      "locale": "zh",
+      "variant": "terse",
+      "expected_fields": 9,
+      "correct": 3,
+      "accuracy": 0.3333,
+      "partial_accuracy": 0.3889,
+      "completeness": 0.4,
+      "quality_score": 0.5564,
+      "latency_ms": 9.81,
+      "adaptive_fields": 0,
+      "fallback_fields": 6,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "元禾电子制造（深圳）有限公司",
+          "actual": "元禾电子制造(深圳)有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.yuanhe-em.example",
+          "actual": "https://www.yuanhe-em.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 2010,
+          "actual": 2010,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 1800,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "深圳市",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.industries_served",
+          "expected": [
+            "消费电子",
+            "汽车电子",
+            "医疗设备"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.manufacturing_processes",
+          "expected": [
+            "SMT 贴装",
+            "注塑",
+            "组装"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.certifications",
+          "expected": [
+            "ISO 9001:2015",
+            "ISO 13485:2016"
+          ],
+          "actual": [
+            "ISO 9001:2015"
+          ],
+          "correct": false,
+          "jaccard": 0.5
+        }
+      ]
+    },
+    {
+      "key": "machinery_de",
+      "kind": "machinery",
+      "locale": "de",
+      "variant": "classic",
+      "expected_fields": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.8182,
+      "quality_score": 0.7859,
+      "latency_ms": 17.67,
+      "adaptive_fields": 0,
+      "fallback_fields": 0,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Bauerwerk Maschinenbau GmbH",
+          "actual": "Bauerwerk Maschinenbau GmbH",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.bauerwerk-maschinen.example",
+          "actual": "https://www.bauerwerk-maschinen.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1902,
+          "actual": 1902,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 640,
+          "actual": 640,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Munich",
+          "actual": "Munich",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": "DE",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.products",
+          "expected": [
+            "CNC press brakes",
+            "Laser cutting systems",
+            "Automation cells"
+          ],
+          "actual": [
+            "CNC press brakes",
+            "Laser cutting systems",
+            "Automation cells"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.industries_served",
+          "expected": [
+            "Sheet metal",
+            "Automotive",
+            "Aerospace"
+          ],
+          "actual": [
+            "Sheet metal",
+            "Automotive",
+            "Aerospace"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.service_regions",
+          "expected": [
+            "Europe",
+            "North America",
+            "Asia"
+          ],
+          "actual": [
+            "Europe",
+            "North America",
+            "Asia"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.vat",
+          "expected": "DE811234567",
+          "actual": "DE811234567",
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "machinery_de",
+      "kind": "machinery",
+      "locale": "de",
+      "variant": "revamp",
+      "expected_fields": 10,
+      "correct": 10,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.7273,
+      "quality_score": 0.7276,
+      "latency_ms": 17.29,
+      "adaptive_fields": 0,
+      "fallback_fields": 8,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Bauerwerk Maschinenbau GmbH",
+          "actual": "Bauerwerk Maschinenbau GmbH",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.bauerwerk-maschinen.example",
+          "actual": "https://www.bauerwerk-maschinen.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1902,
+          "actual": 1902,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 640,
+          "actual": 640,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Munich",
+          "actual": "Munich",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": "DE",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.products",
+          "expected": [
+            "CNC press brakes",
+            "Laser cutting systems",
+            "Automation cells"
+          ],
+          "actual": [
+            "CNC press brakes",
+            "Laser cutting systems",
+            "Automation cells"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.industries_served",
+          "expected": [
+            "Sheet metal",
+            "Automotive",
+            "Aerospace"
+          ],
+          "actual": [
+            "Sheet metal",
+            "Automotive",
+            "Aerospace"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.business.service_regions",
+          "expected": [
+            "Europe",
+            "North America",
+            "Asia"
+          ],
+          "actual": [
+            "Europe",
+            "North America",
+            "Asia"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.identifiers.vat",
+          "expected": "DE811234567",
+          "actual": "DE811234567",
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "machinery_de",
+      "kind": "machinery",
+      "locale": "de",
+      "variant": "terse",
+      "expected_fields": 10,
+      "correct": 2,
+      "accuracy": 0.2,
+      "partial_accuracy": 0.2,
+      "completeness": 0.3182,
+      "quality_score": 0.5256,
+      "latency_ms": 9.05,
+      "adaptive_fields": 0,
+      "fallback_fields": 5,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "Bauerwerk Maschinenbau GmbH",
+          "actual": "Bauerwerk Maschinenbau GmbH",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.bauerwerk-maschinen.example",
+          "actual": "https://www.bauerwerk-maschinen.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1902,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.employee_count",
+          "expected": 640,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "Munich",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "DE",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.products",
+          "expected": [
+            "CNC press brakes",
+            "Laser cutting systems",
+            "Automation cells"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.industries_served",
+          "expected": [
+            "Sheet metal",
+            "Automotive",
+            "Aerospace"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.business.service_regions",
+          "expected": [
+            "Europe",
+            "North America",
+            "Asia"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.identifiers.vat",
+          "expected": "DE811234567",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        }
+      ]
+    },
+    {
+      "key": "association_zh",
+      "kind": "association",
+      "locale": "zh",
+      "variant": "classic",
+      "expected_fields": 9,
+      "correct": 9,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.7273,
+      "quality_score": 0.7108,
+      "latency_ms": 15.44,
+      "adaptive_fields": 0,
+      "fallback_fields": 1,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "中国汽车零部件工业协会",
+          "actual": "中国汽车零部件工业协会",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.ca-parts-assoc.example",
+          "actual": "https://www.ca-parts-assoc.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1988,
+          "actual": 1988,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "北京市",
+          "actual": "北京市",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": "CN",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.association.member_count",
+          "expected": 2300,
+          "actual": 2300,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.association.scope",
+          "expected": "全国",
+          "actual": "全国",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.association.member_types",
+          "expected": [
+            "整车厂",
+            "零部件企业",
+            "科研院所"
+          ],
+          "actual": [
+            "整车厂",
+            "零部件企业",
+            "科研院所"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.association.services",
+          "expected": [
+            "行业研究",
+            "标准制定",
+            "展会组织"
+          ],
+          "actual": [
+            "行业研究",
+            "标准制定",
+            "展会组织"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "association_zh",
+      "kind": "association",
+      "locale": "zh",
+      "variant": "revamp",
+      "expected_fields": 9,
+      "correct": 9,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6364,
+      "quality_score": 0.6857,
+      "latency_ms": 14.74,
+      "adaptive_fields": 0,
+      "fallback_fields": 7,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "中国汽车零部件工业协会",
+          "actual": "中国汽车零部件工业协会",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.ca-parts-assoc.example",
+          "actual": "https://www.ca-parts-assoc.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1988,
+          "actual": 1988,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "北京市",
+          "actual": "北京市",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": "CN",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.association.member_count",
+          "expected": 2300,
+          "actual": 2300,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.association.scope",
+          "expected": "全国",
+          "actual": "全国",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.association.member_types",
+          "expected": [
+            "整车厂",
+            "零部件企业",
+            "科研院所"
+          ],
+          "actual": [
+            "整车厂",
+            "零部件企业",
+            "科研院所"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.association.services",
+          "expected": [
+            "行业研究",
+            "标准制定",
+            "展会组织"
+          ],
+          "actual": [
+            "行业研究",
+            "标准制定",
+            "展会组织"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "association_zh",
+      "kind": "association",
+      "locale": "zh",
+      "variant": "terse",
+      "expected_fields": 9,
+      "correct": 3,
+      "accuracy": 0.3333,
+      "partial_accuracy": 0.3333,
+      "completeness": 0.3182,
+      "quality_score": 0.5269,
+      "latency_ms": 9.98,
+      "adaptive_fields": 0,
+      "fallback_fields": 5,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "中国汽车零部件工业协会",
+          "actual": "中国汽车零部件工业协会",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.website",
+          "expected": "https://www.ca-parts-assoc.example",
+          "actual": "https://www.ca-parts-assoc.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.founded_year",
+          "expected": 1988,
+          "actual": 1988,
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "company.address.city",
+          "expected": "北京市",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.address.country",
+          "expected": "CN",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.association.member_count",
+          "expected": 2300,
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.association.scope",
+          "expected": "全国",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.association.member_types",
+          "expected": [
+            "整车厂",
+            "零部件企业",
+            "科研院所"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "company.association.services",
+          "expected": [
+            "行业研究",
+            "标准制定",
+            "展会组织"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        }
+      ]
+    },
+    {
+      "key": "exhibitor_directory_en",
+      "kind": "exhibitor_directory",
+      "locale": "en",
+      "variant": "classic",
+      "expected_fields": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.3708,
+      "quality_score": 0.6687,
+      "latency_ms": 43.47,
+      "adaptive_fields": 0,
+      "fallback_fields": 17,
+      "fields": [
+        {
+          "field": "show.name",
+          "expected": "Automechanika Frankfurt 2026",
+          "actual": "Automechanika Frankfurt 2026",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "show.dates",
+          "expected": "8–12 September 2026",
+          "actual": "8–12 September 2026",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "show.venue",
+          "expected": "Messe Frankfurt",
+          "actual": "Messe Frankfurt",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "show.organizer",
+          "expected": "Messe Frankfurt GmbH",
+          "actual": "Messe Frankfurt GmbH",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].company.legal_name",
+          "expected": "Brembo S.p.A.",
+          "actual": "Brembo S.p.A.",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.booth",
+          "expected": "A12",
+          "actual": "A12",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.hall",
+          "expected": "3",
+          "actual": "3",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.country",
+          "expected": "IT",
+          "actual": "IT",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.product_categories",
+          "expected": [
+            "Brake systems",
+            "Racing brakes"
+          ],
+          "actual": [
+            "Brake systems",
+            "Racing brakes"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[1].company.legal_name",
+          "expected": "Hella GmbH & Co. KGaA",
+          "actual": "Hella GmbH & Co. KGaA",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[2].company.legal_name",
+          "expected": "Valeo Service",
+          "actual": "Valeo Service",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[3].company.legal_name",
+          "expected": "Denso Corporation",
+          "actual": "Denso Corporation",
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "exhibitor_directory_en",
+      "kind": "exhibitor_directory",
+      "locale": "en",
+      "variant": "revamp",
+      "expected_fields": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.3708,
+      "quality_score": 0.6705,
+      "latency_ms": 37.77,
+      "adaptive_fields": 0,
+      "fallback_fields": 12,
+      "fields": [
+        {
+          "field": "show.name",
+          "expected": "Automechanika Frankfurt 2026",
+          "actual": "Automechanika Frankfurt 2026",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "show.dates",
+          "expected": "8–12 September 2026",
+          "actual": "8–12 September 2026",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "show.venue",
+          "expected": "Messe Frankfurt",
+          "actual": "Messe Frankfurt",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "show.organizer",
+          "expected": "Messe Frankfurt GmbH",
+          "actual": "Messe Frankfurt GmbH",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].company.legal_name",
+          "expected": "Brembo S.p.A.",
+          "actual": "Brembo S.p.A.",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.booth",
+          "expected": "A12",
+          "actual": "A12",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.hall",
+          "expected": "3",
+          "actual": "3",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.country",
+          "expected": "IT",
+          "actual": "IT",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.product_categories",
+          "expected": [
+            "Brake systems",
+            "Racing brakes"
+          ],
+          "actual": [
+            "Brake systems",
+            "Racing brakes"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[1].company.legal_name",
+          "expected": "Hella GmbH & Co. KGaA",
+          "actual": "Hella GmbH & Co. KGaA",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[2].company.legal_name",
+          "expected": "Valeo Service",
+          "actual": "Valeo Service",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[3].company.legal_name",
+          "expected": "Denso Corporation",
+          "actual": "Denso Corporation",
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "exhibitor_directory_en",
+      "kind": "exhibitor_directory",
+      "locale": "en",
+      "variant": "terse",
+      "expected_fields": 12,
+      "correct": 7,
+      "accuracy": 0.5833,
+      "partial_accuracy": 0.5833,
+      "completeness": 0.2022,
+      "quality_score": 0.5488,
+      "latency_ms": 15.75,
+      "adaptive_fields": 0,
+      "fallback_fields": 8,
+      "fields": [
+        {
+          "field": "show.name",
+          "expected": "Automechanika Frankfurt 2026",
+          "actual": "Automechanika Frankfurt 2026",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "show.dates",
+          "expected": "8–12 September 2026",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "show.venue",
+          "expected": "Messe Frankfurt",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "show.organizer",
+          "expected": "Messe Frankfurt GmbH",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "items[0].company.legal_name",
+          "expected": "Brembo S.p.A.",
+          "actual": "Brembo S.p.A.",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.booth",
+          "expected": "A12",
+          "actual": "A12",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.hall",
+          "expected": "3",
+          "actual": "3",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[0].exhibitor.country",
+          "expected": "IT",
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "items[0].exhibitor.product_categories",
+          "expected": [
+            "Brake systems",
+            "Racing brakes"
+          ],
+          "actual": null,
+          "correct": false,
+          "jaccard": 0.0
+        },
+        {
+          "field": "items[1].company.legal_name",
+          "expected": "Hella GmbH & Co. KGaA",
+          "actual": "Hella GmbH & Co. KGaA",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[2].company.legal_name",
+          "expected": "Valeo Service",
+          "actual": "Valeo Service",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "items[3].company.legal_name",
+          "expected": "Denso Corporation",
+          "actual": "Denso Corporation",
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "procurement_notice_zh",
+      "kind": "procurement_notice",
+      "locale": "zh",
+      "variant": "classic",
+      "expected_fields": 16,
+      "correct": 16,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6562,
+      "quality_score": 0.7091,
+      "latency_ms": 22.63,
+      "adaptive_fields": 0,
+      "fallback_fields": 5,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "临港新片区公共交通有限公司",
+          "actual": "临港新片区公共交通有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.tender_title",
+          "expected": "临港新片区公交充电站设备采购项目招标公告",
+          "actual": "临港新片区公交充电站设备采购项目招标公告",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.buyer_name",
+          "expected": "临港新片区公共交通有限公司",
+          "actual": "临港新片区公共交通有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.reference_no",
+          "expected": "LGZB-2026-0147",
+          "actual": "LGZB-2026-0147",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.published_at",
+          "expected": "2026-11-18",
+          "actual": "2026-11-18",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.deadline_at",
+          "expected": "2026-12-09T09:30:00",
+          "actual": "2026-12-09T09:30:00",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.bid_open_at",
+          "expected": "2026-12-09T09:30:00",
+          "actual": "2026-12-09T09:30:00",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.category",
+          "expected": "货物类",
+          "actual": "货物类",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.budget",
+          "expected": "12800000",
+          "actual": "12800000",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.currency",
+          "expected": "CNY",
+          "actual": "CNY",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.delivery_place",
+          "expected": "上海市浦东新区",
+          "actual": "上海市浦东新区",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.contact_name",
+          "expected": "王工",
+          "actual": "王工",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.contact_phone",
+          "expected": "+86 21 6828 1234",
+          "actual": "+862168281234",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.contact_email",
+          "expected": "tender@lgpt.example",
+          "actual": "tender@lgpt.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.documents",
+          "expected": [
+            "https://www.lgpt-tender.example/files/2026-0147-tender.pdf",
+            "https://www.lgpt-tender.example/files/2026-0147-form.docx"
+          ],
+          "actual": [
+            "https://www.lgpt-tender.example/files/2026-0147-tender.pdf",
+            "https://www.lgpt-tender.example/files/2026-0147-form.docx"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.qualification_requirements",
+          "expected": [
+            "具有独立法人资格",
+            "近三年无重大违法记录"
+          ],
+          "actual": [
+            "具有独立法人资格",
+            "近三年无重大违法记录"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    },
+    {
+      "key": "procurement_notice_zh",
+      "kind": "procurement_notice",
+      "locale": "zh",
+      "variant": "revamp",
+      "expected_fields": 16,
+      "correct": 16,
+      "accuracy": 1.0,
+      "partial_accuracy": 1.0,
+      "completeness": 0.6562,
+      "quality_score": 0.7591,
+      "latency_ms": 21.28,
+      "adaptive_fields": 0,
+      "fallback_fields": 4,
+      "fields": [
+        {
+          "field": "company.legal_name",
+          "expected": "临港新片区公共交通有限公司",
+          "actual": "临港新片区公共交通有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.tender_title",
+          "expected": "临港新片区公交充电站设备采购项目招标公告",
+          "actual": "临港新片区公交充电站设备采购项目招标公告",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.buyer_name",
+          "expected": "临港新片区公共交通有限公司",
+          "actual": "临港新片区公共交通有限公司",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.reference_no",
+          "expected": "LGZB-2026-0147",
+          "actual": "LGZB-2026-0147",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.published_at",
+          "expected": "2026-11-18",
+          "actual": "2026-11-18",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.deadline_at",
+          "expected": "2026-12-09T09:30:00",
+          "actual": "2026-12-09T09:30:00",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.bid_open_at",
+          "expected": "2026-12-09T09:30:00",
+          "actual": "2026-12-09T09:30:00",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.category",
+          "expected": "货物类",
+          "actual": "货物类",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.budget",
+          "expected": "12800000",
+          "actual": "12800000",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.currency",
+          "expected": "CNY",
+          "actual": "CNY",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.delivery_place",
+          "expected": "上海市浦东新区",
+          "actual": "上海市浦东新区",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.contact_name",
+          "expected": "王工",
+          "actual": "王工",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.contact_phone",
+          "expected": "+86 21 6828 1234",
+          "actual": "+862168281234",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.contact_email",
+          "expected": "tender@lgpt.example",
+          "actual": "tender@lgpt.example",
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.documents",
+          "expected": [
+            "https://www.lgpt-tender.example/files/2026-0147-tender.pdf",
+            "https://www.lgpt-tender.example/files/2026-0147-form.docx"
+          ],
+          "actual": [
+            "https://www.lgpt-tender.example/files/2026-0147-tender.pdf",
+            "https://www.lgpt-tender.example/files/2026-0147-form.docx"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        },
+        {
+          "field": "notice.qualification_requirements",
+          "expected": [
+            "具有独立法人资格",
+            "近三年无重大违法记录"
+          ],
+          "actual": [
+            "具有独立法人资格",
+            "近三年无重大违法记录"
+          ],
+          "correct": true,
+          "jaccard": 1.0
+        }
+      ]
+    }
+  ]
+}

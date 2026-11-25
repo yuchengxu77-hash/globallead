@@ -2,7 +2,7 @@ import json
 import re
 from hashlib import sha256
 from typing import Annotated, Literal, Protocol
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import Field, model_validator
@@ -10,6 +10,7 @@ from sqlalchemy import select
 
 from .analysis_evidence import BLOCKED, LOCATORS, wikidata_source
 from .auth import CurrentUser, Db
+from .automotive_knowledge import product_reference
 from .candidate_review_models import CandidateReview
 from .candidate_import_routes import _allowed_host
 from .companies import owned_company
@@ -138,6 +139,7 @@ def deepseek_check(user: CurrentUser):
 class DeepSeekSearchInput(Strict):
     query: Annotated[str, Field(min_length=1, max_length=128)]
     count: Annotated[int, Field(ge=1, le=50)] = 10
+    save_job: bool = False
 
 
 @router.post("/deepseek/search", dependencies=WRITE)
@@ -156,6 +158,25 @@ def deepseek_search(body: DeepSeekSearchInput, user: CurrentUser, db: Db):
         raise HTTPException(status, str(error)) from None
     record_usage(db, user, "search", billable_search=bool(result["supplier_reported_results"]))
     db.commit()
+    if body.save_job:
+        now = database_now(db)
+        job = SearchJob(
+            organization_id=user.organization_id, created_by=user.id, request_id=uuid4(),
+            product_keyword=query, target_countries=[], target_customer_types=[],
+            status="completed" if result["candidates"] else "partial",
+            current_stage="result_processing", progress=100, budget_limit=0,
+            external_call_count=1, started_at=now, completed_at=now,
+        )
+        db.add(job)
+        db.flush()
+        db.add_all(SearchCandidate(
+            organization_id=user.organization_id, job_id=job.id,
+            normalized_host=group["domain"], website_url=group["sources"][0]["url"],
+            candidate_type="unknown", source_type="deepseek_search", evaluated_at=now,
+            identity_assessment={"explanation": "DeepSeek 搜索来源，企业身份及官网待核验"},
+        ) for group in result["candidates"])
+        db.commit()
+        result["job_id"] = job.id
     return result
 
 
@@ -360,8 +381,13 @@ def generate(body: DraftInput, user: CurrentUser, db: Db, preview: bool = False)
                 raise HTTPException(422, "DeepSeek 草稿请选择生成并保存")
             if body.ai_use_evidence and not excerpts:
                 raise HTTPException(422, "请先选择允许用于开发信的企业证据")
+            industry_products = product_reference(body.product_name)["items"]
+            prompt = DRAFT_AI_PROMPT
+            if industry_products:
+                prompt += (" Use automotive industry terminology where it clarifies the product. "
+                           "Avoid asserting OEM or Tier relationships or procurement plans without direct evidence.")
             completion = complete_json(
-                DRAFT_AI_PROMPT,
+                prompt,
                 {"product": body.product_name, "description": body.product_description, "tone": body.tone,
                  "approved_company_excerpts": excerpts if body.ai_use_evidence else []},
                 model=body.ai_model, thinking=body.ai_thinking,

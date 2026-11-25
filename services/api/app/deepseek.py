@@ -141,7 +141,7 @@ def search_sources(query, count):
         try:
             address = urlsplit(url)
             host = (address.hostname or "").rstrip(".").lower().removeprefix("www.")
-            if (address.scheme not in {"http", "https"} or not host or address.username is not None
+            if (address.scheme not in {"http", "https"} or not host or len(host) > 253 or address.username is not None
                     or address.port not in (None, 80 if address.scheme == "http" else 443)
                     or not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*", host)
                     or host.endswith((".localhost", ".local", ".internal", ".invalid", ".test"))):

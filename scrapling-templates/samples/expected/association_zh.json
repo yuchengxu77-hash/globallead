@@ -1,0 +1,19 @@
+{
+  "company.legal_name": "中国汽车零部件工业协会",
+  "company.website": "https://www.ca-parts-assoc.example",
+  "company.founded_year": 1988,
+  "company.address.city": "北京市",
+  "company.address.country": "CN",
+  "company.association.member_count": 2300,
+  "company.association.scope": "全国",
+  "company.association.member_types": [
+    "整车厂",
+    "零部件企业",
+    "科研院所"
+  ],
+  "company.association.services": [
+    "行业研究",
+    "标准制定",
+    "展会组织"
+  ]
+}

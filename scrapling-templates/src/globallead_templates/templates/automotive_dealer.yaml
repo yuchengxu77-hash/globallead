@@ -1,0 +1,142 @@
+api_version: globallead.templates/v1
+extends: _base_company.yaml
+
+template:
+  id: automotive_dealer_v1
+  version: 1.0.0
+  kind: dealer
+  title: 汽车零部件经销商 / 授权经销商
+  title_en: Automotive dealer or distributor
+  status: stable
+  locales: [en, zh, de, fr, es, ja]
+  updated_at: "2026-11-24"
+  description: >
+    Dealers and distributors are small-footprint pages: one location, a brand
+    list, a sales contact and a service region. This template keeps those facts
+    and labels the channel explicitly instead of guessing it.
+  changelog:
+    - "1.0.0: first release"
+  sources: [synthetic]
+
+match:
+  any_of:
+    - { source: text_contains, value: "authorized dealer" }
+    - { source: text_contains, value: "authorised dealer" }
+    - { source: text_contains, value: "vertragspartner" }
+    - { source: text_contains, value: "授权经销商" }
+  min_score: 0.2
+
+output:
+  mode: single
+
+fields:
+  - key: company.business.channel_types
+    label: 渠道类型
+    type: list[string]
+    weight: 1.0
+    strategies:
+      - source: literal
+        literal: ["car dealer"]
+        confidence: 1.0
+
+  - key: company.brand_names
+    label: 经营品牌
+    type: list[string]
+    weight: 2.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Brands, Brands sold, Franchises, Makes, Marques]
+          zh: [经营品牌, 授权品牌, 代理品牌, 品牌]
+          de: [Marken, Vertragspartner]
+          fr: [Marques]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='brand'] img, [class*='marque'] img, [class*='logo'] img[alt]"
+        extract: attr
+        attribute: alt
+        all: true
+        confidence: 0.7
+
+  - key: company.business.products
+    label: 在售车型
+    type: list[string]
+    weight: 1.6
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: css
+        selector: "[class*='vehicle'] h3, [class*='model'] h3, [class*='car'] h3, [class*='vehicle'] [itemprop='name']"
+        all: true
+        confidence: 0.8
+      - source: table
+        labels:
+          default: [Models, Vehicles, Model range, Stock]
+          zh: [车型, 在售车型, 现车]
+          de: [Modelle, Fahrzeuge]
+        confidence: 0.8
+
+  - key: company.business.service_regions
+    label: 服务区域
+    type: list[string]
+    weight: 1.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Service area, Areas served, Region, Catchment area, Service regions]
+          zh: [服务区域, 服务范围, 覆盖区域]
+          de: [Einzugsgebiet, Region, Servicegebiete, Servicegebiet]
+        confidence: 0.85
+      - source: css
+        selector: "[class*='service-area'] li, [class*='region'] li"
+        all: true
+        confidence: 0.7
+
+  - key: company.contacts.sales_email
+    label: 销售邮箱
+    type: email
+    weight: 1.5
+    normalize: [email_clean]
+    strategies:
+      - source: css
+        selector: "a[href^='mailto:']"
+        extract: attr
+        attribute: href
+        confidence: 0.75
+      - source: table
+        labels:
+          default: [Sales, Sales email, Contact, Enquiries]
+          zh: [销售, 销售邮箱, 联系方式]
+          de: [Vertrieb, Verkauf, Kontakt]
+        confidence: 0.8
+
+  - key: company.contacts.general_phone
+    label: 门店电话
+    type: phone
+    weight: 2.0
+    normalize: [phone_normalize]
+    strategies:
+      - source: css
+        selector: "a[href^='tel:']"
+        extract: attr
+        attribute: href
+        confidence: 0.9
+      - source: table
+        labels:
+          default: [Phone, Call us, Telephone, Service hotline]
+          zh: [电话, 服务热线, 联系电话]
+          de: [Telefon, Servicehotline]
+        confidence: 0.9
+
+  - key: company.business.oem_customers
+    label: 合作整车厂
+    type: list[string]
+    weight: 0.6
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Manufacturer partners, OEM partners, Franchise partners]
+          zh: [合作厂商, 合作品牌方]
+        confidence: 0.75

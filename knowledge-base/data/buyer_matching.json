@@ -1,0 +1,1500 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "archetypes": [
+    {
+      "id": "B01",
+      "name_zh": "全球乘用车 OEM",
+      "name_en": "Global passenger-car OEM",
+      "description_zh": "拥有多个品牌和全球平台的大型乘用车制造商，采购系统/模块/零件，供应商准入和项目管理体系成熟。",
+      "examples": [
+        "大众集团",
+        "丰田",
+        "Stellantis",
+        "通用汽车",
+        "福特",
+        "现代起亚",
+        "雷诺-日产",
+        "宝马",
+        "梅赛德斯-奔驰"
+      ],
+      "buying_roles": [
+        "平台采购",
+        "先期采购",
+        "商品采购",
+        "SQA",
+        "研发"
+      ],
+      "typical_needs": [
+        "系统/模块能力",
+        "全球供货",
+        "同步开发",
+        "成本路线图",
+        "碳足迹/材料合规"
+      ],
+      "decision_criteria": [
+        "技术方案",
+        "质量历史",
+        "成本",
+        "产能/全球布局",
+        "IATF 16949",
+        "PPAP/Cpk",
+        "财务稳定"
+      ],
+      "qualification": "严格：供应商注册→RFQ→技术评审→现场审核→定点→APQP→PPAP→SOP。",
+      "sales_cycle": "12-36 个月",
+      "deal_size": "高",
+      "entry_offer": "以细分系统/模块或差异化工艺切入，提供对标车型案例、DVP&R 和产能方案。",
+      "red_flags": [
+        "无汽车量产经验",
+        "无法提供 PPAP/ Cpk",
+        "财务无法支撑项目",
+        "只靠低价"
+      ],
+      "product_fit": [
+        "SYS-01",
+        "SYS-02",
+        "SYS-03",
+        "SYS-04",
+        "SYS-05",
+        "SYS-06",
+        "SYS-07",
+        "SYS-08"
+      ]
+    },
+    {
+      "id": "B02",
+      "name_zh": "商用车 OEM",
+      "name_en": "Commercial-vehicle OEM",
+      "description_zh": "重卡、轻卡、客车和公交制造商，重视耐久、载荷、全生命周期成本和售后网络。",
+      "examples": [
+        "戴姆勒卡车",
+        "Traton/斯堪尼亚",
+        "沃尔沃卡车",
+        "帕卡",
+        "一汽解放",
+        "东风商用车",
+        "宇通",
+        "比亚迪商用车"
+      ],
+      "buying_roles": [
+        "采购",
+        "底盘/动力总成工程",
+        "售后采购",
+        "SQA"
+      ],
+      "typical_needs": [
+        "高耐久",
+        "低维护成本",
+        "大批量稳定供货",
+        "售后配件",
+        "法规合规"
+      ],
+      "decision_criteria": [
+        "耐久/载荷",
+        "TCO",
+        "服务网络",
+        "产能",
+        "IATF 16949",
+        "PPAP"
+      ],
+      "qualification": "严格，重视现场审核、耐久试验和售后件供应。",
+      "sales_cycle": "9-24 个月",
+      "deal_size": "中高",
+      "entry_offer": "以长寿命、低故障率、轻量化和售后支持切入。",
+      "red_flags": [
+        "只做乘用车经验",
+        "无商用车耐久数据",
+        "售后网络不足"
+      ],
+      "product_fit": [
+        "SYS-02",
+        "SYS-03",
+        "SYS-07",
+        "SYS-10"
+      ]
+    },
+    {
+      "id": "B03",
+      "name_zh": "新势力/EV 原生 OEM",
+      "name_en": "EV-native OEM",
+      "description_zh": "以纯电车型为主、迭代快、垂直整合程度不一的新能源车企，重视上市速度、成本、软件和供应链韧性。",
+      "examples": [
+        "特斯拉",
+        "蔚来",
+        "小鹏",
+        "理想",
+        "Rivian",
+        "Lucid",
+        "比亚迪（新能源）"
+      ],
+      "buying_roles": [
+        "供应链/采购",
+        "三电工程",
+        "质量",
+        "成本工程"
+      ],
+      "typical_needs": [
+        "电池/电驱/热管理",
+        "快速迭代",
+        "成本竞争力",
+        "产能爬坡",
+        "功能安全/网络安全"
+      ],
+      "decision_criteria": [
+        "技术指标",
+        "成本",
+        "交付速度",
+        "产能",
+        "功能安全",
+        "质量一致性"
+      ],
+      "qualification": "较快但要求高：技术评审→样件→小批量→PPAP/量产。",
+      "sales_cycle": "6-18 个月",
+      "deal_size": "中高",
+      "entry_offer": "以电池包、热管理、电驱、轻量化或快速样件能力切入。",
+      "red_flags": [
+        "无量产产能",
+        "无法满足功能安全",
+        "现金流风险",
+        "只靠单一大客户"
+      ],
+      "product_fit": [
+        "SYS-01",
+        "SYS-05",
+        "SYS-06",
+        "SYS-03"
+      ]
+    },
+    {
+      "id": "B04",
+      "name_zh": "一级系统集成商",
+      "name_en": "Tier 1 system integrator",
+      "description_zh": "直接向 OEM 交付系统/模块（制动、转向、内饰、座椅、电驱、热管理等），对二级供应商有完整采购和 SQA 体系。",
+      "examples": [
+        "博世",
+        "采埃孚",
+        "大陆",
+        "电装",
+        "麦格纳",
+        "安波福",
+        "佛瑞亚",
+        "法雷奥",
+        "李尔",
+        "宁德时代（电池系统）"
+      ],
+      "buying_roles": [
+        "商品采购",
+        "项目采购",
+        "SQA",
+        "工程"
+      ],
+      "typical_needs": [
+        "零件/子总成",
+        "工艺能力",
+        "成本",
+        "交付",
+        "IATF/PPAP"
+      ],
+      "decision_criteria": [
+        "质量",
+        "成本",
+        "技术",
+        "产能",
+        "项目管理",
+        "全球化"
+      ],
+      "qualification": "严格：供应商注册→审核→RFQ→PPAP→量产。",
+      "sales_cycle": "6-18 个月",
+      "deal_size": "中高",
+      "entry_offer": "以专精工艺、二级总成、快速打样和成本优势切入其非核心件。",
+      "red_flags": [
+        "无 IATF",
+        "无 PPAP 经验",
+        "产能不足",
+        "质量记录差"
+      ],
+      "product_fit": [
+        "SYS-01",
+        "SYS-02",
+        "SYS-03",
+        "SYS-04",
+        "SYS-05",
+        "SYS-06",
+        "SYS-07",
+        "SYS-08"
+      ]
+    },
+    {
+      "id": "B05",
+      "name_zh": "一级零部件制造商",
+      "name_en": "Tier 1 component manufacturer",
+      "description_zh": "直接向 OEM 供应零件/子系统，但系统集成深度低于 B04，通常在特定零件领域有优势。",
+      "examples": [
+        "车灯、制动、座椅、内饰、线束、轮毂等细分一级供应商"
+      ],
+      "buying_roles": [
+        "采购",
+        "SQA",
+        "工程"
+      ],
+      "typical_needs": [
+        "铸锻件",
+        "冲压件",
+        "注塑件",
+        "机加工件",
+        "表面处理",
+        "子总成"
+      ],
+      "decision_criteria": [
+        "质量",
+        "成本",
+        "交付",
+        "工艺匹配",
+        "IATF"
+      ],
+      "qualification": "标准汽车供应链准入，PPAP 必备。",
+      "sales_cycle": "3-12 个月",
+      "deal_size": "中",
+      "entry_offer": "以工艺专长、快速响应、模具/工装能力和稳定质量切入。",
+      "red_flags": [
+        "无汽车客户",
+        "无 IATF",
+        "只做非汽车件"
+      ],
+      "product_fit": [
+        "SYS-01",
+        "SYS-02",
+        "SYS-03",
+        "SYS-04",
+        "SYS-05",
+        "SYS-06",
+        "SYS-07",
+        "SYS-08"
+      ]
+    },
+    {
+      "id": "B06",
+      "name_zh": "二级精密制造商",
+      "name_en": "Tier 2 precision manufacturer",
+      "description_zh": "为一级供应商提供精密零件、工艺服务或材料，决策链较短，价格和交付压力大。",
+      "examples": [
+        "精密机加工、冲压、注塑、铸造、紧固件、弹簧、模具企业"
+      ],
+      "buying_roles": [
+        "采购",
+        "老板/总经理",
+        "工程"
+      ],
+      "typical_needs": [
+        "按图加工",
+        "材料",
+        "表面处理",
+        "工装",
+        "小批量/多品种"
+      ],
+      "decision_criteria": [
+        "价格",
+        "交期",
+        "质量一致性",
+        "工程配合",
+        "最小起订量"
+      ],
+      "qualification": "以客户图纸/规范为主，IATF 是加分项。",
+      "sales_cycle": "1-6 个月",
+      "deal_size": "低-中",
+      "entry_offer": "快速报价、打样、模具/工装、稳定交付。",
+      "red_flags": [
+        "无图纸能力",
+        "无质量体系",
+        "产能太小",
+        "付款风险"
+      ],
+      "product_fit": [
+        "SYS-01",
+        "SYS-02",
+        "SYS-03",
+        "SYS-05",
+        "SYS-06",
+        "SYS-07",
+        "SYS-08"
+      ]
+    },
+    {
+      "id": "B07",
+      "name_zh": "三级材料/工艺供应商",
+      "name_en": "Tier 3 material/process supplier",
+      "description_zh": "提供原材料、标准件、基础工艺、模具、物流或服务，位于供应链上游。",
+      "examples": [
+        "钢材/铝材/塑料粒子供应商",
+        "标准件",
+        "热处理/表面处理",
+        "模具",
+        "物流"
+      ],
+      "buying_roles": [
+        "采购",
+        "生产/工艺"
+      ],
+      "typical_needs": [
+        "稳定质量",
+        "价格",
+        "交期",
+        "合规"
+      ],
+      "decision_criteria": [
+        "价格",
+        "质量",
+        "交付",
+        "合规",
+        "产能"
+      ],
+      "qualification": "按材料/工艺规范，客户审核为主。",
+      "sales_cycle": "1-3 个月",
+      "deal_size": "低-中",
+      "entry_offer": "材料认证、工艺能力、稳定供应和合规文件。",
+      "red_flags": [
+        "无材料认证",
+        "环保/安全合规问题",
+        "产能不稳定"
+      ],
+      "product_fit": [
+        "SYS-08",
+        "SYS-07"
+      ]
+    },
+    {
+      "id": "B08",
+      "name_zh": "售后经销商",
+      "name_en": "Aftermarket distributor",
+      "description_zh": "采购品牌件/白牌件并分销给维修厂、连锁店或电商，关注车型覆盖、库存周转和毛利。",
+      "examples": [
+        "区域汽配经销商",
+        "全国连锁",
+        "电商平台",
+        "出口商"
+      ],
+      "buying_roles": [
+        "采购经理",
+        "品类经理",
+        "老板"
+      ],
+      "typical_needs": [
+        "车型覆盖",
+        "质量分级",
+        "包装",
+        "目录/数据",
+        "小批量多品种",
+        "交期"
+      ],
+      "decision_criteria": [
+        "价格",
+        "车型覆盖",
+        "质量稳定",
+        "包装/品牌",
+        "起订量",
+        "交期"
+      ],
+      "qualification": "较轻，重视样品、目录、质保和供货稳定。",
+      "sales_cycle": "1-3 个月",
+      "deal_size": "低-中",
+      "entry_offer": "车型覆盖清单、质量分级、品牌/白牌、小批量试单。",
+      "red_flags": [
+        "只做一次性低价",
+        "无质保",
+        "无车型数据",
+        "付款风险"
+      ],
+      "product_fit": [
+        "SYS-09",
+        "SYS-02",
+        "SYS-06",
+        "SYS-07"
+      ]
+    },
+    {
+      "id": "B09",
+      "name_zh": "售后品牌/私有品牌商",
+      "name_en": "Aftermarket brand / private-label owner",
+      "description_zh": "拥有售后品牌、产品定义和渠道，生产可自製或外包，关注质量、包装、认证和供应链稳定。",
+      "examples": [
+        "售后制动/滤清器/悬挂品牌",
+        "连锁私有品牌",
+        "电商品牌"
+      ],
+      "buying_roles": [
+        "品类采购",
+        "产品经理",
+        "质量"
+      ],
+      "typical_needs": [
+        "OEM/ODM",
+        "质量分级",
+        "包装",
+        "认证",
+        "稳定供货"
+      ],
+      "decision_criteria": [
+        "质量",
+        "价格",
+        "开发能力",
+        "包装/品牌",
+        "合规"
+      ],
+      "qualification": "中等：样品→小批量→品牌批准→量产。",
+      "sales_cycle": "2-6 个月",
+      "deal_size": "中",
+      "entry_offer": "OEM/ODM、质量分级、包装和认证支持。",
+      "red_flags": [
+        "无质量体系",
+        "无开发能力",
+        "包装/品牌能力弱",
+        "知识产权风险"
+      ],
+      "product_fit": [
+        "SYS-09",
+        "SYS-02",
+        "SYS-06",
+        "SYS-07"
+      ]
+    },
+    {
+      "id": "B10",
+      "name_zh": "再制造商",
+      "name_en": "Remanufacturer",
+      "description_zh": "回收核心件，拆解、清洗、修复/更换磨损件并测试到约定性能。",
+      "examples": [
+        "发动机/变速器/转向机/制动件再制造企业"
+      ],
+      "buying_roles": [
+        "采购",
+        "质量",
+        "工程"
+      ],
+      "typical_needs": [
+        "核心件",
+        "易损件",
+        "密封件",
+        "机加工",
+        "清洗/测试"
+      ],
+      "decision_criteria": [
+        "核心件供应",
+        "零件质量",
+        "成本",
+        "追溯",
+        "质保"
+      ],
+      "qualification": "中等，重视核心件追溯和再制造工艺。",
+      "sales_cycle": "1-4 个月",
+      "deal_size": "中",
+      "entry_offer": "易损件、密封件、机加工和核心件回收合作。",
+      "red_flags": [
+        "无核心件来源",
+        "无追溯",
+        "质保能力弱"
+      ],
+      "product_fit": [
+        "SYS-09",
+        "SYS-08",
+        "SYS-07"
+      ]
+    },
+    {
+      "id": "B11",
+      "name_zh": "合同制造商/EMS",
+      "name_en": "Contract manufacturer / EMS",
+      "description_zh": "按客户设计/品牌生产，覆盖电子、塑料、金属或模块装配，可作为产能补充或客户。",
+      "examples": [
+        "电子代工",
+        "塑料/金属代工",
+        "模块装配"
+      ],
+      "buying_roles": [
+        "采购",
+        "项目经理",
+        "工程"
+      ],
+      "typical_needs": [
+        "零件",
+        "模具",
+        "装配",
+        "测试",
+        "产能"
+      ],
+      "decision_criteria": [
+        "成本",
+        "交期",
+        "质量",
+        "工程配合",
+        "产能"
+      ],
+      "qualification": "按客户/项目要求，可能需 IATF。",
+      "sales_cycle": "1-6 个月",
+      "deal_size": "中",
+      "entry_offer": "零件/模具/装配产能和快速导入。",
+      "red_flags": [
+        "无汽车经验",
+        "无质量体系",
+        "知识产权保护弱"
+      ],
+      "product_fit": [
+        "SYS-01",
+        "SYS-03",
+        "SYS-05",
+        "SYS-06",
+        "SYS-08"
+      ]
+    },
+    {
+      "id": "B12",
+      "name_zh": "非公路/专用车 OEM",
+      "name_en": "Off-highway / specialty vehicle OEM",
+      "description_zh": "工程机械、农业机械、矿山、港口、机场等专用车辆制造商，重视耐久、可靠性和工况适配。",
+      "examples": [
+        "卡特彼勒",
+        "小松",
+        "约翰迪尔",
+        "CNH",
+        "徐工",
+        "三一",
+        "中联重科"
+      ],
+      "buying_roles": [
+        "采购",
+        "工程",
+        "售后"
+      ],
+      "typical_needs": [
+        "重载传动",
+        "液压",
+        "制动",
+        "结构件",
+        "滤清",
+        "耐久"
+      ],
+      "decision_criteria": [
+        "可靠性",
+        "工况适配",
+        "TCO",
+        "服务",
+        "产能"
+      ],
+      "qualification": "中等-严格，重视现场验证和耐久。",
+      "sales_cycle": "6-18 个月",
+      "deal_size": "中高",
+      "entry_offer": "重载/耐久件、工况定制和售后支持。",
+      "red_flags": [
+        "无重载经验",
+        "无耐久数据",
+        "服务网络不足"
+      ],
+      "product_fit": [
+        "SYS-10",
+        "SYS-02",
+        "SYS-07",
+        "SYS-08"
+      ]
+    },
+    {
+      "id": "B13",
+      "name_zh": "挂车/车身制造商",
+      "name_en": "Trailer / body builder",
+      "description_zh": "挂车、半挂车、专用车厢和上装制造商，采购车轴、悬挂、制动、结构件和附件。",
+      "examples": [
+        "挂车厂",
+        "冷藏车厢",
+        "罐车",
+        "专用车上装"
+      ],
+      "buying_roles": [
+        "采购",
+        "工程",
+        "老板"
+      ],
+      "typical_needs": [
+        "车轴",
+        "悬挂",
+        "制动",
+        "结构件",
+        "附件"
+      ],
+      "decision_criteria": [
+        "价格",
+        "载荷",
+        "交付",
+        "法规",
+        "售后"
+      ],
+      "qualification": "中等，重视法规认证和载荷。",
+      "sales_cycle": "1-6 个月",
+      "deal_size": "中",
+      "entry_offer": "车轴/悬挂/制动套件和法规支持。",
+      "red_flags": [
+        "无法规认证",
+        "载荷不足",
+        "质量不稳定"
+      ],
+      "product_fit": [
+        "SYS-10",
+        "SYS-02",
+        "SYS-03"
+      ]
+    },
+    {
+      "id": "B14",
+      "name_zh": "OEM/Tier 1 亚洲采购办公室",
+      "name_en": "OEM/Tier 1 sourcing office",
+      "description_zh": "跨国车企/一级供应商在中国或亚洲设立的采购/质量/工程办公室，负责本地寻源和供应商开发。",
+      "examples": [
+        "大众/通用/丰田/博世/采埃孚等区域采购中心"
+      ],
+      "buying_roles": [
+        "采购",
+        "SQA",
+        "工程"
+      ],
+      "typical_needs": [
+        "本地化",
+        "成本",
+        "产能",
+        "质量",
+        "出口能力"
+      ],
+      "decision_criteria": [
+        "质量",
+        "成本",
+        "交付",
+        "合规",
+        "沟通"
+      ],
+      "qualification": "严格，通常需总部批准。",
+      "sales_cycle": "6-18 个月",
+      "deal_size": "中高",
+      "entry_offer": "本地化方案、成本对比、出口/全球供货能力。",
+      "red_flags": [
+        "无出口经验",
+        "无 IATF",
+        "沟通/项目管理弱"
+      ],
+      "product_fit": [
+        "SYS-01",
+        "SYS-02",
+        "SYS-03",
+        "SYS-04",
+        "SYS-05",
+        "SYS-06",
+        "SYS-07",
+        "SYS-08"
+      ]
+    },
+    {
+      "id": "B15",
+      "name_zh": "MRO/工业买家",
+      "name_en": "MRO / industrial buyer",
+      "description_zh": "非汽车主业的工业维修、设备、备件采购方，可能是相邻市场机会，但不应与汽车客户混同。",
+      "examples": [
+        "工厂维修",
+        "设备制造",
+        "工业备件分销"
+      ],
+      "buying_roles": [
+        "采购",
+        "维修",
+        "工程"
+      ],
+      "typical_needs": [
+        "标准件",
+        "备件",
+        "机加工",
+        "密封件",
+        "轴承"
+      ],
+      "decision_criteria": [
+        "价格",
+        "交期",
+        "适配",
+        "最小起订量"
+      ],
+      "qualification": "较轻，按工业标准。",
+      "sales_cycle": "0.5-3 个月",
+      "deal_size": "低",
+      "entry_offer": "标准件/备件目录、快速交付。",
+      "red_flags": [
+        "非汽车要求",
+        "低价一次性",
+        "付款风险"
+      ],
+      "product_fit": [
+        "SYS-08",
+        "SYS-07"
+      ]
+    },
+    {
+      "id": "B16",
+      "name_zh": "国防/安全车辆",
+      "name_en": "Defense / security vehicle",
+      "description_zh": "军用、警用、安保和特种车辆制造商，采购受出口管制和保密要求约束。",
+      "examples": [
+        "军用车辆",
+        "警用车",
+        "装甲车",
+        "特种改装"
+      ],
+      "buying_roles": [
+        "采购",
+        "项目",
+        "合规"
+      ],
+      "typical_needs": [
+        "重载",
+        "防护",
+        "极端环境",
+        "国产化",
+        "出口合规"
+      ],
+      "decision_criteria": [
+        "合规",
+        "可靠性",
+        "保密",
+        "国产化",
+        "寿命"
+      ],
+      "qualification": "严格，涉及出口管制、保密和国产化。",
+      "sales_cycle": "12-36 个月",
+      "deal_size": "中高",
+      "entry_offer": "仅在有资质和合规前提下提供非敏感零件。",
+      "red_flags": [
+        "出口管制风险",
+        "无资质",
+        "保密能力不足"
+      ],
+      "product_fit": [
+        "SYS-10",
+        "SYS-02",
+        "SYS-08"
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "id": "PM-01",
+      "category_ids": [
+        "CAT-03-01"
+      ],
+      "product_ids": [
+        "P-027",
+        "P-028",
+        "P-029",
+        "P-030",
+        "P-031",
+        "P-032"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "fit": "high",
+      "rationale": "车身冲压/焊接件是 OEM 和车身系统一级供应商的核心采购品类，二级冲压厂可切入其非核心件。",
+      "entry_point": "OEM 车身采购/车身系统 Tier 1 的商品采购；先做支架/加强件等非外观件。",
+      "typical_rfq": "按图纸+年量+模具归属报价；要求 CMM/检具、PPAP、Cpk、模具寿命。",
+      "red_flags": [
+        "无大型压机",
+        "无模具能力",
+        "无 CMM/检具",
+        "无法做高强钢/铝"
+      ]
+    },
+    {
+      "id": "PM-02",
+      "category_ids": [
+        "CAT-03-02"
+      ],
+      "product_ids": [
+        "P-033",
+        "P-034",
+        "P-035"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "fit": "high",
+      "rationale": "保险杠/外饰/玻璃是外观件，OEM 和外饰系统 Tier 1 对注塑、涂装、颜色开发和装配能力要求高。",
+      "entry_point": "外饰系统 Tier 1 的注塑/涂装采购；OEM 的附件/特别版项目。",
+      "typical_rfq": "颜色开发、模具、涂装线、限度样、耐候/法规；玻璃需 ECE/FMVSS。",
+      "red_flags": [
+        "无涂装线",
+        "无色差控制",
+        "无外观限度样",
+        "无法规认证"
+      ]
+    },
+    {
+      "id": "PM-03",
+      "category_ids": [
+        "CAT-03-03"
+      ],
+      "product_ids": [
+        "P-036"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "fit": "high",
+      "rationale": "车灯是电子+光学+外观复合件，OEM/车灯 Tier 1 主导，售后市场对认证和车型覆盖敏感。",
+      "entry_point": "车灯 Tier 1 的注塑/电子/装配；售后品牌的车灯总成。",
+      "typical_rfq": "配光/法规、EMC、密封、LED 驱动、模具、PPAP；售后需 E-mark/SAE。",
+      "red_flags": [
+        "无配光能力",
+        "无 EMC",
+        "无密封测试",
+        "无法规认证"
+      ]
+    },
+    {
+      "id": "PM-04",
+      "category_ids": [
+        "CAT-02-01"
+      ],
+      "product_ids": [
+        "P-015",
+        "P-016",
+        "P-017",
+        "P-018",
+        "P-076",
+        "P-079"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08",
+        "B09"
+      ],
+      "fit": "high",
+      "rationale": "制动件是安全件，OEM/Tier 1 要求 IATF、PPAP、台架/整车验证；售后市场重视车型覆盖和法规。",
+      "entry_point": "制动 Tier 1 的铸件/机加工/摩擦材料；售后品牌的白牌制动盘/片。",
+      "typical_rfq": "材料、台架、热衰退、NVH、盐雾、PPAP；售后需 ECE R90 等。",
+      "red_flags": [
+        "无台架/路试",
+        "无 IATF",
+        "无法规认证",
+        "材料追溯不足"
+      ]
+    },
+    {
+      "id": "PM-05",
+      "category_ids": [
+        "CAT-02-02"
+      ],
+      "product_ids": [
+        "P-019",
+        "P-020",
+        "P-043"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "fit": "high",
+      "rationale": "转向系统是功能安全件，Tier 1 主导，二级供应商可提供壳体、齿轮、传感器、电机和装配。",
+      "entry_point": "转向 Tier 1 的机加工/铸件/传感器/装配；售后转向机再制造。",
+      "typical_rfq": "功能安全、EOL 测试、泄漏、耐久、PPAP；再制造需核心件追溯。",
+      "red_flags": [
+        "无功能安全",
+        "无 EOL 测试",
+        "无清洁度",
+        "无追溯"
+      ]
+    },
+    {
+      "id": "PM-06",
+      "category_ids": [
+        "CAT-02-03"
+      ],
+      "product_ids": [
+        "P-021",
+        "P-022",
+        "P-023",
+        "P-024"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "fit": "high",
+      "rationale": "悬架件是安全/耐久件，Tier 1 和售后品牌都采购，锻造/冲焊/橡胶/轴承工艺均可切入。",
+      "entry_point": "悬架 Tier 1 的锻件/冲焊/衬套/轴承；售后品牌的减震器/控制臂。",
+      "typical_rfq": "疲劳、盐雾、NVH、台架、PPAP；售后需车型覆盖和质保。",
+      "red_flags": [
+        "无疲劳试验",
+        "无盐雾",
+        "无 IATF",
+        "无台架"
+      ]
+    },
+    {
+      "id": "PM-07",
+      "category_ids": [
+        "CAT-02-04"
+      ],
+      "product_ids": [
+        "P-025",
+        "P-026"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B02",
+        "B08",
+        "B09"
+      ],
+      "fit": "high",
+      "rationale": "轮毂/轮胎是标准化程度较高但法规/品牌强的品类；OEM 和售后渠道并存。",
+      "entry_point": "OEM 轮毂 Tier 1 的铸造/锻造/涂装；售后轮毂品牌；轮胎需品牌/法规。",
+      "typical_rfq": "造型、强度/疲劳、动平衡、涂装、法规；轮胎需标签/认证。",
+      "red_flags": [
+        "无强度/疲劳",
+        "无动平衡",
+        "无法规",
+        "品牌/渠道弱"
+      ]
+    },
+    {
+      "id": "PM-08",
+      "category_ids": [
+        "CAT-01-01"
+      ],
+      "product_ids": [
+        "P-001",
+        "P-002",
+        "P-003",
+        "P-004",
+        "P-005",
+        "P-006",
+        "P-007",
+        "P-082",
+        "P-083",
+        "P-084"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "fit": "high",
+      "rationale": "发动机零件是高精度/高可靠性品类，Tier 1 和二级专精厂主导；售后市场对再制造/维修件有需求。",
+      "entry_point": "发动机 Tier 1 的铸锻/机加工/装配；售后维修件/再制造。",
+      "typical_rfq": "材料、清洁度、Cpk、台架、PPAP；安全/排放相关需法规。",
+      "red_flags": [
+        "无清洁度",
+        "无 Cpk",
+        "无台架",
+        "无 IATF"
+      ]
+    },
+    {
+      "id": "PM-09",
+      "category_ids": [
+        "CAT-01-02"
+      ],
+      "product_ids": [
+        "P-008",
+        "P-009",
+        "P-010",
+        "P-011",
+        "P-085"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06",
+        "B08"
+      ],
+      "fit": "high",
+      "rationale": "变速器/传动件是精密机加工+热处理+装配品类，Tier 1 主导，二级供应商机会多。",
+      "entry_point": "变速器 Tier 1 的壳体/齿轮/轴/CV 接头；售后传动件。",
+      "typical_rfq": "齿轮精度、热处理、NVH、清洁度、台架、PPAP。",
+      "red_flags": [
+        "无齿轮/热处理",
+        "无 NVH",
+        "无清洁度",
+        "无台架"
+      ]
+    },
+    {
+      "id": "PM-10",
+      "category_ids": [
+        "CAT-01-03"
+      ],
+      "product_ids": [
+        "P-012"
+      ],
+      "buyer_ids": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "fit": "high",
+      "rationale": "电驱系统是 EV 核心，OEM 自製/外包并存，Tier 1 和电机专精厂是主要买家。",
+      "entry_point": "EV OEM 三电采购；电驱 Tier 1 的定转子/电机/装配。",
+      "typical_rfq": "效率 map、功率密度、NVH、功能安全、EOL、PPAP。",
+      "red_flags": [
+        "无 EOL",
+        "无功能安全",
+        "无 NVH",
+        "无量产经验"
+      ]
+    },
+    {
+      "id": "PM-11",
+      "category_ids": [
+        "CAT-01-04"
+      ],
+      "product_ids": [
+        "P-013",
+        "P-014",
+        "P-056"
+      ],
+      "buyer_ids": [
+        "B03",
+        "B04",
+        "B11"
+      ],
+      "fit": "high",
+      "rationale": "电池/热管理是 EV 高增长品类，电池厂/EV OEM/热管理 Tier 1 是主要买家。",
+      "entry_point": "电池厂/EV OEM 的电芯/壳体/冷却板；热管理 Tier 1 的冷却板/管路。",
+      "typical_rfq": "安全/滥用测试、密封、绝缘、热性能、产能、PPAP；电池需 UN38.3 等。",
+      "red_flags": [
+        "无安全测试",
+        "无密封/绝缘",
+        "无产能",
+        "无危险品合规"
+      ]
+    },
+    {
+      "id": "PM-12",
+      "category_ids": [
+        "CAT-04-01"
+      ],
+      "product_ids": [
+        "P-037",
+        "P-038",
+        "P-039",
+        "P-040"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04"
+      ],
+      "fit": "high",
+      "rationale": "座椅是系统总成，OEM 直接向座椅 Tier 1 采购，二级供应商做骨架/发泡/面套。",
+      "entry_point": "座椅 Tier 1 的骨架/发泡/面套/装配；OEM 的特别版/售后。",
+      "typical_rfq": "碰撞、VOC、阻燃、耐久、外观、PPAP。",
+      "red_flags": [
+        "无碰撞/阻燃",
+        "无 VOC",
+        "无 IATF",
+        "无座椅经验"
+      ]
+    },
+    {
+      "id": "PM-13",
+      "category_ids": [
+        "CAT-04-02"
+      ],
+      "product_ids": [
+        "P-041",
+        "P-042",
+        "P-043"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05"
+      ],
+      "fit": "high",
+      "rationale": "安全带/气囊/方向盘是强法规安全件，Tier 1 高度集中，准入门槛最高。",
+      "entry_point": "安全系统 Tier 1 的零件/装配；不建议无经验企业直接做总成。",
+      "typical_rfq": "法规、碰撞、气体发生器、危险品、PPAP、追溯。",
+      "red_flags": [
+        "无法规/碰撞",
+        "无危险品资质",
+        "无追溯",
+        "无 IATF"
+      ]
+    },
+    {
+      "id": "PM-14",
+      "category_ids": [
+        "CAT-04-03"
+      ],
+      "product_ids": [
+        "P-044",
+        "P-045"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "fit": "high",
+      "rationale": "仪表板/内饰是外观+功能复合件，OEM/内饰 Tier 1 对注塑、发泡、焊接、外观和 VOC 要求高。",
+      "entry_point": "内饰 Tier 1 的注塑/发泡/焊接/装配；OEM 的特别版。",
+      "typical_rfq": "外观、VOC、气味、阻燃、尺寸、PPAP。",
+      "red_flags": [
+        "无外观/VOC",
+        "无发泡/焊接",
+        "无 IATF",
+        "无色差控制"
+      ]
+    },
+    {
+      "id": "PM-15",
+      "category_ids": [
+        "CAT-05-01"
+      ],
+      "product_ids": [
+        "P-046",
+        "P-047"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "fit": "high",
+      "rationale": "线束/连接器是劳动+自动化密集品类，OEM/线束 Tier 1 主导，二级做连接器/端子/护套。",
+      "entry_point": "线束 Tier 1 的连接器/端子/护套；OEM 的本地化线束。",
+      "typical_rfq": "压接、导通、密封、EMC、UL/汽车标准、PPAP。",
+      "red_flags": [
+        "无压接/检测",
+        "无 EMC",
+        "无 IATF",
+        "无自动化"
+      ]
+    },
+    {
+      "id": "PM-16",
+      "category_ids": [
+        "CAT-05-02"
+      ],
+      "product_ids": [
+        "P-048",
+        "P-049"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "fit": "high",
+      "rationale": "传感器/ECU 是电子+软件品类，Tier 1 主导，二级做 PCB/壳体/连接器/代工。",
+      "entry_point": "电子 Tier 1 的 PCB/壳体/连接器/代工；传感器专精厂。",
+      "typical_rfq": "功能安全、EMC、环境试验、软件/网络安全、PPAP。",
+      "red_flags": [
+        "无 EMC",
+        "无功能安全",
+        "无软件能力",
+        "无 IATF"
+      ]
+    },
+    {
+      "id": "PM-17",
+      "category_ids": [
+        "CAT-05-03"
+      ],
+      "product_ids": [
+        "P-050",
+        "P-051",
+        "P-052"
+      ],
+      "buyer_ids": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "fit": "high",
+      "rationale": "座舱/ADAS 是电子+光学+软件品类，OEM/Tier 1 主导，迭代快、门槛高。",
+      "entry_point": "ADAS/座舱 Tier 1 的镜头/壳体/PCB/装配；OEM 的特定项目。",
+      "typical_rfq": "光学/射频、功能安全、网络安全、EMC、环境试验、PPAP。",
+      "red_flags": [
+        "无光学/射频",
+        "无功能安全",
+        "无网络安全",
+        "无量产经验"
+      ]
+    },
+    {
+      "id": "PM-18",
+      "category_ids": [
+        "CAT-06-01",
+        "CAT-06-02"
+      ],
+      "product_ids": [
+        "P-053",
+        "P-054",
+        "P-055",
+        "P-056",
+        "P-057"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B03",
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "fit": "high",
+      "rationale": "热管理是燃油/电动共有的增长品类，Tier 1 和 OEM 均采购，售后市场对散热器/压缩机有需求。",
+      "entry_point": "热管理 Tier 1 的换热器/压缩机/泵/冷却板；售后散热器/压缩机。",
+      "typical_rfq": "换热性能、压降、泄漏、NVH、耐腐蚀、PPAP。",
+      "red_flags": [
+        "无换热/泄漏测试",
+        "无 NVH",
+        "无 IATF",
+        "无售后车型覆盖"
+      ]
+    },
+    {
+      "id": "PM-19",
+      "category_ids": [
+        "CAT-07-01"
+      ],
+      "product_ids": [
+        "P-058",
+        "P-059"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05",
+        "B08"
+      ],
+      "fit": "high",
+      "rationale": "燃油/油箱是燃油车和混动车仍有需求的品类，OEM/Tier 1 主导，售后泵/油箱有市场。",
+      "entry_point": "燃油系统 Tier 1 的油箱/泵/阀；售后燃油泵。",
+      "typical_rfq": "EVAP、碰撞、泄漏、流量/压力、PPAP。",
+      "red_flags": [
+        "无 EVAP/泄漏",
+        "无碰撞",
+        "无 IATF",
+        "无售后覆盖"
+      ]
+    },
+    {
+      "id": "PM-20",
+      "category_ids": [
+        "CAT-07-02"
+      ],
+      "product_ids": [
+        "P-060",
+        "P-061",
+        "P-062",
+        "P-063",
+        "P-064"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B08",
+        "B09"
+      ],
+      "fit": "high",
+      "rationale": "滤清/排气是售后高频品类，OEM/Tier 1 和售后品牌均采购；排气需耐热/焊接。",
+      "entry_point": "滤清/排气 Tier 1 的滤材/壳体/焊接；售后滤清器/排气件。",
+      "typical_rfq": "过滤效率、背压、耐热、盐雾、法规、PPAP。",
+      "red_flags": [
+        "无过滤/耐热测试",
+        "无焊接",
+        "无法规",
+        "无售后覆盖"
+      ]
+    },
+    {
+      "id": "PM-21",
+      "category_ids": [
+        "CAT-07-03"
+      ],
+      "product_ids": [
+        "P-065",
+        "P-066",
+        "P-067"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06",
+        "B08"
+      ],
+      "fit": "high",
+      "rationale": "密封/软管是基础但关键的品类，Tier 1/2 和售后都采购，材料配方和密封测试是核心。",
+      "entry_point": "密封/流体 Tier 1 的橡胶/塑料件；售后密封件/软管。",
+      "typical_rfq": "材料相容性、压缩永久变形、耐压/脉冲、泄漏、PPAP。",
+      "red_flags": [
+        "无材料配方",
+        "无密封/脉冲测试",
+        "无 IATF",
+        "无追溯"
+      ]
+    },
+    {
+      "id": "PM-22",
+      "category_ids": [
+        "CAT-08-01"
+      ],
+      "product_ids": [
+        "P-068",
+        "P-069"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06",
+        "B08"
+      ],
+      "fit": "high",
+      "rationale": "紧固件/轴承是标准化+规模化品类，Tier 1/2 和分销商都采购，成本/质量/交付是关键。",
+      "entry_point": "紧固件/轴承 Tier 1 的制造/分销；售后维修市场。",
+      "typical_rfq": "强度/精度、摩擦系数、盐雾、寿命、PPAP。",
+      "red_flags": [
+        "无材料/热处理",
+        "无盐雾/寿命",
+        "无 IATF",
+        "无规模成本"
+      ]
+    },
+    {
+      "id": "PM-23",
+      "category_ids": [
+        "CAT-08-02"
+      ],
+      "product_ids": [
+        "P-070",
+        "P-071",
+        "P-072"
+      ],
+      "buyer_ids": [
+        "B04",
+        "B05",
+        "B06"
+      ],
+      "fit": "high",
+      "rationale": "铸锻/机加工是汽车供应链的基础能力，Tier 1/2 大量外协，工艺/材料/检测是核心。",
+      "entry_point": "Tier 1/2 的铸锻/机加工外协；按图报价。",
+      "typical_rfq": "材料、模具、公差、CMM、NDT、Cpk、PPAP。",
+      "red_flags": [
+        "无材料/热处理",
+        "无 CMM/NDT",
+        "无 Cpk",
+        "无 IATF"
+      ]
+    },
+    {
+      "id": "PM-24",
+      "category_ids": [
+        "CAT-08-03"
+      ],
+      "product_ids": [
+        "P-073",
+        "P-074",
+        "P-075"
+      ],
+      "buyer_ids": [
+        "B01",
+        "B04",
+        "B05"
+      ],
+      "fit": "high",
+      "rationale": "模具/注塑/橡胶件是 OEM/Tier 1 的工装和零件采购品类，模具能力可带动零件订单。",
+      "entry_point": "OEM/Tier 1 的模具/注塑/橡胶件采购；先做模具再转量产。",
+      "typical_rfq": "模具寿命、型腔、材料、CMM、外观、PPAP。",
+      "red_flags": [
+        "无模具/注塑",
+        "无 CMM",
+        "无外观控制",
+        "无 IATF"
+      ]
+    },
+    {
+      "id": "PM-25",
+      "category_ids": [
+        "CAT-09-01",
+        "CAT-09-02"
+      ],
+      "product_ids": [
+        "P-076",
+        "P-077",
+        "P-078"
+      ],
+      "buyer_ids": [
+        "B08",
+        "B09",
+        "B10"
+      ],
+      "fit": "high",
+      "rationale": "售后市场是独立渠道，重视车型覆盖、质量分级、包装、认证和小批量多品种。",
+      "entry_point": "售后经销商/品牌商的品类采购；再制造商的核心件/易损件。",
+      "typical_rfq": "车型覆盖、质量分级、包装、认证、MOQ、交期。",
+      "red_flags": [
+        "无车型数据",
+        "无质保",
+        "无认证",
+        "只做低价"
+      ]
+    },
+    {
+      "id": "PM-26",
+      "category_ids": [
+        "CAT-10-01",
+        "CAT-10-02"
+      ],
+      "product_ids": [
+        "P-079",
+        "P-080",
+        "P-081"
+      ],
+      "buyer_ids": [
+        "B02",
+        "B12",
+        "B13",
+        "B04"
+      ],
+      "fit": "high",
+      "rationale": "商用车/挂车/非公路是耐久+法规驱动品类，OEM/车桥 Tier 1/挂车厂是主要买家。",
+      "entry_point": "商用车/挂车 OEM 的车桥/制动/结构件；非公路的传动/液压。",
+      "typical_rfq": "载荷、耐久、法规、TCO、服务、PPAP。",
+      "red_flags": [
+        "无耐久/载荷",
+        "无法规",
+        "无服务网络",
+        "无 IATF"
+      ]
+    }
+  ],
+  "disclaimer": "Company names in archetype examples are illustrative of the buyer type, not statements about their suppliers, purchasing status or current sourcing relationships.",
+  "matching_logic": [
+    "先按产品系统/品类匹配买家 archetype，再用公司证据确认它是否真的属于该 archetype。",
+    "同一公司可能同时是多个 archetype（如 Tier 1 + 售后品牌），按产品线/法律实体分别匹配。",
+    "优先选择有明确采购需求、预算、项目时间和准入路径的买家，而不是只看规模。",
+    "对每个匹配输出：匹配理由、证据、缺口、下一步动作、置信度。"
+  ],
+  "disqualifiers": [
+    "制裁/出口管制/强迫劳动等合规红线",
+    "明确只做竞争者产品且无采购需求",
+    "无相关工艺/产能且无投资计划",
+    "财务/付款风险高",
+    "仅贸易商/中间商且无法确认终端需求"
+  ],
+  "stats": {
+    "archetypes": 16,
+    "matches": 26
+  }
+}

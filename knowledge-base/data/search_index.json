@@ -1,0 +1,4804 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "usage": "Use for retrieval; always cite the underlying data file and source_ids.",
+  "entries": [
+    {
+      "id": "P-001",
+      "type": "product",
+      "title_zh": "气缸体",
+      "title_en": "Cylinder block",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "keywords": [
+        "气缸体",
+        "发动机缸体",
+        "cylinder block",
+        "engine block",
+        "Zylinderblock"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-002",
+      "type": "product",
+      "title_zh": "气缸盖",
+      "title_en": "Cylinder head",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "keywords": [
+        "气缸盖",
+        "缸盖",
+        "cylinder head",
+        "Zylinderkopf",
+        "culata"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-003",
+      "type": "product",
+      "title_zh": "曲轴",
+      "title_en": "Crankshaft",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "keywords": [
+        "曲轴",
+        "crankshaft",
+        "Kurbelwelle",
+        "vilebrequin",
+        "cigüeñal"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-004",
+      "type": "product",
+      "title_zh": "连杆",
+      "title_en": "Connecting rod",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "keywords": [
+        "连杆",
+        "connecting rod",
+        "conrod",
+        "Pleuelstange",
+        "bielle"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-005",
+      "type": "product",
+      "title_zh": "活塞",
+      "title_en": "Piston",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "keywords": [
+        "活塞",
+        "piston",
+        "Kolben",
+        "pistón",
+        "ピストン"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-006",
+      "type": "product",
+      "title_zh": "涡轮增压器",
+      "title_en": "Turbocharger",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "keywords": [
+        "涡轮增压器",
+        "turbocharger",
+        "Turbolader",
+        "turbocompresseur",
+        "turbocargador"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-007",
+      "type": "product",
+      "title_zh": "喷油器",
+      "title_en": "Fuel injector",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "keywords": [
+        "喷油器",
+        "喷油嘴",
+        "fuel injector",
+        "injector",
+        "Einspritzventil",
+        "inyector"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-008",
+      "type": "product",
+      "title_zh": "变速器壳体",
+      "title_en": "Transmission housing",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-02",
+      "keywords": [
+        "变速器壳体",
+        "变速箱壳体",
+        "transmission housing",
+        "gearbox housing",
+        "Getriebegehäuse"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-009",
+      "type": "product",
+      "title_zh": "齿轮组",
+      "title_en": "Gear set",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-02",
+      "keywords": [
+        "齿轮",
+        "齿轮组",
+        "gear set",
+        "gears",
+        "Zahnradsatz",
+        "engranaje"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-010",
+      "type": "product",
+      "title_zh": "传动轴",
+      "title_en": "Driveshaft",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-02",
+      "keywords": [
+        "传动轴",
+        "driveshaft",
+        "prop shaft",
+        "Gelenkwelle",
+        "arbre de transmission"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-011",
+      "type": "product",
+      "title_zh": "等速万向节",
+      "title_en": "CV joint",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-02",
+      "keywords": [
+        "等速万向节",
+        "球笼",
+        "CV joint",
+        "constant velocity joint",
+        "Gleichlaufgelenk",
+        "junta homocinética"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-012",
+      "type": "product",
+      "title_zh": "驱动电机",
+      "title_en": "Traction motor",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-03",
+      "keywords": [
+        "驱动电机",
+        "电机",
+        "traction motor",
+        "EV motor",
+        "Traktionsmotor",
+        "moteur de traction"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-013",
+      "type": "product",
+      "title_zh": "电芯",
+      "title_en": "Battery cell",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-04",
+      "keywords": [
+        "电芯",
+        "锂离子电芯",
+        "battery cell",
+        "Li-ion cell",
+        "Batteriezelle",
+        "celda de batería"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-014",
+      "type": "product",
+      "title_zh": "电池包壳体",
+      "title_en": "Battery pack enclosure",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-04",
+      "keywords": [
+        "电池包壳体",
+        "电池箱体",
+        "battery pack enclosure",
+        "battery housing",
+        "Batteriegehäuse"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-082",
+      "type": "product",
+      "title_zh": "火花塞",
+      "title_en": "Spark plug",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "keywords": [
+        "火花塞",
+        "spark plug",
+        "Zündkerze",
+        "bougie d'allumage",
+        "bujía"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-083",
+      "type": "product",
+      "title_zh": "起动机",
+      "title_en": "Starter motor",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "keywords": [
+        "起动机",
+        "starter motor",
+        "starter",
+        "Anlasser",
+        "démarreur",
+        "motor de arranque"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-084",
+      "type": "product",
+      "title_zh": "发电机",
+      "title_en": "Alternator",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-01",
+      "keywords": [
+        "发电机",
+        "alternator",
+        "Lichtmaschine",
+        "alternateur",
+        "alternador"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-085",
+      "type": "product",
+      "title_zh": "离合器",
+      "title_en": "Clutch",
+      "system_id": "SYS-01",
+      "category_id": "CAT-01-02",
+      "keywords": [
+        "离合器",
+        "clutch",
+        "Kupplung",
+        "embrayage",
+        "embrague"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-015",
+      "type": "product",
+      "title_zh": "制动盘",
+      "title_en": "Brake disc",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-01",
+      "keywords": [
+        "制动盘",
+        "刹车盘",
+        "brake disc",
+        "brake rotor",
+        "Bremsscheibe",
+        "disco de freno"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-016",
+      "type": "product",
+      "title_zh": "制动片",
+      "title_en": "Brake pad",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-01",
+      "keywords": [
+        "制动片",
+        "刹车片",
+        "brake pad",
+        "brake lining",
+        "Bremsbelag",
+        "pastilla de freno"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-017",
+      "type": "product",
+      "title_zh": "制动钳",
+      "title_en": "Brake caliper",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-01",
+      "keywords": [
+        "制动钳",
+        "刹车卡钳",
+        "brake caliper",
+        "caliper",
+        "Bremssattel",
+        "pinza de freno"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-018",
+      "type": "product",
+      "title_zh": "ABS/ESC 模块",
+      "title_en": "ABS/ESC module",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-01",
+      "keywords": [
+        "ABS模块",
+        "ESC模块",
+        "ABS/ESC module",
+        "ABS modulator",
+        "ABS-Steuergerät"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-019",
+      "type": "product",
+      "title_zh": "转向机",
+      "title_en": "Steering gear",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-02",
+      "keywords": [
+        "转向机",
+        "转向器",
+        "steering gear",
+        "steering rack",
+        "Lenkgetriebe",
+        "crémaillère de direction"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-020",
+      "type": "product",
+      "title_zh": "转向管柱",
+      "title_en": "Steering column",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-02",
+      "keywords": [
+        "转向管柱",
+        "steering column",
+        "Lenksäule",
+        "colonne de direction",
+        "columna de dirección"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-021",
+      "type": "product",
+      "title_zh": "控制臂",
+      "title_en": "Control arm",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-03",
+      "keywords": [
+        "控制臂",
+        "摆臂",
+        "control arm",
+        "wishbone",
+        "Querlenker",
+        "brazo de suspensión"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-022",
+      "type": "product",
+      "title_zh": "减震器",
+      "title_en": "Shock absorber",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-03",
+      "keywords": [
+        "减震器",
+        "避震器",
+        "shock absorber",
+        "damper",
+        "Stoßdämpfer",
+        "amortiguador"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-023",
+      "type": "product",
+      "title_zh": "螺旋弹簧",
+      "title_en": "Coil spring",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-03",
+      "keywords": [
+        "螺旋弹簧",
+        "悬架弹簧",
+        "coil spring",
+        "suspension spring",
+        "Schraubenfeder",
+        "resorte helicoidal"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-024",
+      "type": "product",
+      "title_zh": "轮毂轴承单元",
+      "title_en": "Wheel hub bearing",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-03",
+      "keywords": [
+        "轮毂轴承",
+        "轮毂单元",
+        "wheel hub bearing",
+        "hub unit",
+        "Radlagereinheit",
+        "buje de rueda"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-025",
+      "type": "product",
+      "title_zh": "铝合金轮毂",
+      "title_en": "Alloy wheel",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-04",
+      "keywords": [
+        "铝合金轮毂",
+        "轮毂",
+        "alloy wheel",
+        "wheel rim",
+        "Alufelge",
+        "llanta de aleación"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-026",
+      "type": "product",
+      "title_zh": "汽车轮胎",
+      "title_en": "Tyre",
+      "system_id": "SYS-02",
+      "category_id": "CAT-02-04",
+      "keywords": [
+        "轮胎",
+        "汽车轮胎",
+        "tyre",
+        "tire",
+        "Reifen",
+        "neumático"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-027",
+      "type": "product",
+      "title_zh": "车身冲压件",
+      "title_en": "Body stamping",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "keywords": [
+        "车身冲压件",
+        "冲压件",
+        "body stamping",
+        "BIW stamping",
+        "Karosseriestanzteil",
+        "pièce emboutie"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-028",
+      "type": "product",
+      "title_zh": "保险杠横梁",
+      "title_en": "Bumper beam",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "keywords": [
+        "保险杠横梁",
+        "防撞梁",
+        "bumper beam",
+        "bumper reinforcement",
+        "Stoßfängerträger"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-029",
+      "type": "product",
+      "title_zh": "车门板",
+      "title_en": "Door panel",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "keywords": [
+        "车门板",
+        "车门",
+        "door panel",
+        "Türblech",
+        "panneau de porte"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-030",
+      "type": "product",
+      "title_zh": "发动机罩",
+      "title_en": "Hood",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "keywords": [
+        "发动机罩",
+        "引擎盖",
+        "hood",
+        "bonnet",
+        "Motorhaube",
+        "capó"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-031",
+      "type": "product",
+      "title_zh": "尾门",
+      "title_en": "Tailgate",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "keywords": [
+        "尾门",
+        "后备箱盖",
+        "tailgate",
+        "liftgate",
+        "Heckklappe",
+        "portón trasero"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-032",
+      "type": "product",
+      "title_zh": "车架",
+      "title_en": "Chassis frame",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-01",
+      "keywords": [
+        "车架",
+        "大梁",
+        "chassis frame",
+        "frame",
+        "Rahmen",
+        "chasis"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-033",
+      "type": "product",
+      "title_zh": "保险杠外罩",
+      "title_en": "Bumper fascia",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-02",
+      "keywords": [
+        "保险杠外罩",
+        "保险杠",
+        "bumper fascia",
+        "bumper cover",
+        "Stoßfängerverkleidung",
+        "parachoques"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-034",
+      "type": "product",
+      "title_zh": "外饰件",
+      "title_en": "Exterior trim",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-02",
+      "keywords": [
+        "外饰件",
+        "格栅",
+        "饰条",
+        "exterior trim",
+        "Außenverkleidung",
+        "moldura exterior"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-035",
+      "type": "product",
+      "title_zh": "挡风玻璃",
+      "title_en": "Windshield",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-02",
+      "keywords": [
+        "挡风玻璃",
+        "前挡玻璃",
+        "windshield",
+        "windscreen",
+        "Windschutzscheibe",
+        "parabrisas"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-036",
+      "type": "product",
+      "title_zh": "前大灯",
+      "title_en": "Headlamp",
+      "system_id": "SYS-03",
+      "category_id": "CAT-03-03",
+      "keywords": [
+        "前大灯",
+        "大灯",
+        "headlamp",
+        "headlight",
+        "Scheinwerfer",
+        "faro delantero"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-037",
+      "type": "product",
+      "title_zh": "座椅骨架",
+      "title_en": "Seat frame",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-01",
+      "keywords": [
+        "座椅骨架",
+        "seat frame",
+        "seat structure",
+        "Sitzrahmen",
+        "estructura de asiento"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-038",
+      "type": "product",
+      "title_zh": "座椅发泡",
+      "title_en": "Seat foam",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-01",
+      "keywords": [
+        "座椅发泡",
+        "座椅泡沫",
+        "seat foam",
+        "polyurethane foam",
+        "Sitzschaum",
+        "espuma de asiento"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-039",
+      "type": "product",
+      "title_zh": "座椅面套",
+      "title_en": "Seat cover",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-01",
+      "keywords": [
+        "座椅面套",
+        "座椅套",
+        "seat cover",
+        "trim cover",
+        "Sitzbezug",
+        "funda de asiento"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-040",
+      "type": "product",
+      "title_zh": "座椅总成",
+      "title_en": "Seat assembly",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-01",
+      "keywords": [
+        "座椅总成",
+        "汽车座椅",
+        "seat assembly",
+        "complete seat",
+        "Sitzmodul",
+        "asiento completo"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-041",
+      "type": "product",
+      "title_zh": "安全带",
+      "title_en": "Seat belt",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-02",
+      "keywords": [
+        "安全带",
+        "seat belt",
+        "safety belt",
+        "Sicherheitsgurt",
+        "ceinture de sécurité",
+        "cinturón de seguridad"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-042",
+      "type": "product",
+      "title_zh": "安全气囊模块",
+      "title_en": "Airbag module",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-02",
+      "keywords": [
+        "安全气囊",
+        "气囊模块",
+        "airbag",
+        "airbag module",
+        "Airbagmodul",
+        "módulo de airbag"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-043",
+      "type": "product",
+      "title_zh": "方向盘",
+      "title_en": "Steering wheel",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-02",
+      "keywords": [
+        "方向盘",
+        "steering wheel",
+        "Lenkrad",
+        "volant",
+        "volante"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-044",
+      "type": "product",
+      "title_zh": "仪表板",
+      "title_en": "Instrument panel",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-03",
+      "keywords": [
+        "仪表板",
+        "dashboard",
+        "instrument panel",
+        "Instrumententafel",
+        "planche de bord",
+        "panel de instrumentos"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-045",
+      "type": "product",
+      "title_zh": "内饰件",
+      "title_en": "Interior trim",
+      "system_id": "SYS-04",
+      "category_id": "CAT-04-03",
+      "keywords": [
+        "内饰件",
+        "门板",
+        "顶棚",
+        "interior trim",
+        "door trim",
+        "Innenverkleidung",
+        "moldura interior"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-046",
+      "type": "product",
+      "title_zh": "线束",
+      "title_en": "Wiring harness",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-01",
+      "keywords": [
+        "线束",
+        "汽车线束",
+        "wiring harness",
+        "cable harness",
+        "Kabelbaum",
+        "mazo de cables"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-047",
+      "type": "product",
+      "title_zh": "连接器",
+      "title_en": "Connector",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-01",
+      "keywords": [
+        "连接器",
+        "插接件",
+        "connector",
+        "automotive connector",
+        "Steckverbinder",
+        "conector"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-048",
+      "type": "product",
+      "title_zh": "传感器",
+      "title_en": "Sensor",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-02",
+      "keywords": [
+        "传感器",
+        "温度传感器",
+        "压力传感器",
+        "sensor",
+        "Sensor",
+        "capteur",
+        "sensor"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-049",
+      "type": "product",
+      "title_zh": "电子控制单元",
+      "title_en": "ECU",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-02",
+      "keywords": [
+        "电子控制单元",
+        "控制器",
+        "ECU",
+        "electronic control unit",
+        "Steuergerät",
+        "unidad de control"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-050",
+      "type": "product",
+      "title_zh": "信息娱乐主机",
+      "title_en": "Infotainment head unit",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-03",
+      "keywords": [
+        "信息娱乐主机",
+        "车机",
+        "infotainment head unit",
+        "head unit",
+        "Infotainment-Steuergerät",
+        "unidad central de infoentretenimiento"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-051",
+      "type": "product",
+      "title_zh": "摄像头模组",
+      "title_en": "Camera module",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-03",
+      "keywords": [
+        "摄像头模组",
+        "车载摄像头",
+        "camera module",
+        "ADAS camera",
+        "Kameramodul",
+        "módulo de cámara"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-052",
+      "type": "product",
+      "title_zh": "毫米波雷达",
+      "title_en": "Radar module",
+      "system_id": "SYS-05",
+      "category_id": "CAT-05-03",
+      "keywords": [
+        "毫米波雷达",
+        "雷达",
+        "radar module",
+        "radar sensor",
+        "Radarmodul",
+        "módulo de radar"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-053",
+      "type": "product",
+      "title_zh": "散热器",
+      "title_en": "Radiator",
+      "system_id": "SYS-06",
+      "category_id": "CAT-06-01",
+      "keywords": [
+        "散热器",
+        "水箱",
+        "radiator",
+        "Kühler",
+        "radiateur",
+        "radiador"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-054",
+      "type": "product",
+      "title_zh": "空调总成",
+      "title_en": "HVAC module",
+      "system_id": "SYS-06",
+      "category_id": "CAT-06-02",
+      "keywords": [
+        "空调总成",
+        "暖通空调",
+        "HVAC module",
+        "HVAC",
+        "Klimaanlage",
+        "módulo de climatización"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-055",
+      "type": "product",
+      "title_zh": "空调压缩机",
+      "title_en": "AC compressor",
+      "system_id": "SYS-06",
+      "category_id": "CAT-06-02",
+      "keywords": [
+        "空调压缩机",
+        "压缩机",
+        "AC compressor",
+        "compressor",
+        "Klimakompressor",
+        "compresor de aire acondicionado"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-056",
+      "type": "product",
+      "title_zh": "电池冷却板",
+      "title_en": "Battery cooling plate",
+      "system_id": "SYS-06",
+      "category_id": "CAT-06-02",
+      "keywords": [
+        "电池冷却板",
+        "液冷板",
+        "cold plate",
+        "battery cooling plate",
+        "Batteriekühlplatte",
+        "placa de refrigeración"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-057",
+      "type": "product",
+      "title_zh": "冷却液泵",
+      "title_en": "Coolant pump",
+      "system_id": "SYS-06",
+      "category_id": "CAT-06-01",
+      "keywords": [
+        "冷却液泵",
+        "水泵",
+        "coolant pump",
+        "water pump",
+        "Kühlmittelpumpe",
+        "bomba de refrigerante"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-058",
+      "type": "product",
+      "title_zh": "燃油箱",
+      "title_en": "Fuel tank",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-01",
+      "keywords": [
+        "燃油箱",
+        "油箱",
+        "fuel tank",
+        "Kraftstofftank",
+        "réservoir de carburant",
+        "depósito de combustible"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-059",
+      "type": "product",
+      "title_zh": "燃油泵",
+      "title_en": "Fuel pump",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-01",
+      "keywords": [
+        "燃油泵",
+        "汽油泵",
+        "fuel pump",
+        "Kraftstoffpumpe",
+        "pompe à carburant",
+        "bomba de combustible"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-060",
+      "type": "product",
+      "title_zh": "空气滤清器",
+      "title_en": "Air filter",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-02",
+      "keywords": [
+        "空气滤清器",
+        "空滤",
+        "air filter",
+        "Luftfilter",
+        "filtre à air",
+        "filtro de aire"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-061",
+      "type": "product",
+      "title_zh": "机油滤清器",
+      "title_en": "Oil filter",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-02",
+      "keywords": [
+        "机油滤清器",
+        "机滤",
+        "oil filter",
+        "Ölfilter",
+        "filtre à huile",
+        "filtro de aceite"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-062",
+      "type": "product",
+      "title_zh": "排气歧管",
+      "title_en": "Exhaust manifold",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-02",
+      "keywords": [
+        "排气歧管",
+        "exhaust manifold",
+        "Abgaskrümmer",
+        "collecteur d'échappement",
+        "colector de escape"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-063",
+      "type": "product",
+      "title_zh": "催化转化器",
+      "title_en": "Catalytic converter",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-02",
+      "keywords": [
+        "催化转化器",
+        "三元催化",
+        "catalytic converter",
+        "catalyst",
+        "Katalysator",
+        "catalizador"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-064",
+      "type": "product",
+      "title_zh": "消声器",
+      "title_en": "Muffler",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-02",
+      "keywords": [
+        "消声器",
+        "排气消声器",
+        "muffler",
+        "silencer",
+        "Schalldämpfer",
+        "silenciador"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-065",
+      "type": "product",
+      "title_zh": "垫片",
+      "title_en": "Gasket",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-03",
+      "keywords": [
+        "垫片",
+        "密封垫",
+        "gasket",
+        "Dichtung",
+        "joint",
+        "junta"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-066",
+      "type": "product",
+      "title_zh": "密封件",
+      "title_en": "Seal",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-03",
+      "keywords": [
+        "密封件",
+        "油封",
+        "O型圈",
+        "seal",
+        "oil seal",
+        "O-ring",
+        "Dichtring",
+        "junta tórica"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-067",
+      "type": "product",
+      "title_zh": "软管",
+      "title_en": "Hose",
+      "system_id": "SYS-07",
+      "category_id": "CAT-07-03",
+      "keywords": [
+        "软管",
+        "胶管",
+        "hose",
+        "rubber hose",
+        "Schlauch",
+        "manguera"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-068",
+      "type": "product",
+      "title_zh": "紧固件",
+      "title_en": "Fastener",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-01",
+      "keywords": [
+        "紧固件",
+        "螺栓",
+        "螺母",
+        "fastener",
+        "bolt",
+        "nut",
+        "Befestigungselement",
+        "sujetador"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-069",
+      "type": "product",
+      "title_zh": "轴承",
+      "title_en": "Bearing",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-01",
+      "keywords": [
+        "轴承",
+        "滚珠轴承",
+        "bearing",
+        "ball bearing",
+        "Wälzlager",
+        "rodamiento"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-070",
+      "type": "product",
+      "title_zh": "铸件",
+      "title_en": "Casting",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-02",
+      "keywords": [
+        "铸件",
+        "压铸件",
+        "casting",
+        "cast part",
+        "Gussteil",
+        "pieza fundida"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-071",
+      "type": "product",
+      "title_zh": "锻件",
+      "title_en": "Forging",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-02",
+      "keywords": [
+        "锻件",
+        "模锻件",
+        "forging",
+        "forged part",
+        "Schmiedeteil",
+        "pieza forjada"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-072",
+      "type": "product",
+      "title_zh": "机加工件",
+      "title_en": "Machined part",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-02",
+      "keywords": [
+        "机加工件",
+        "CNC加工",
+        "machined part",
+        "CNC part",
+        "Zerspanungsteil",
+        "pieza mecanizada"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-073",
+      "type": "product",
+      "title_zh": "冲压模具",
+      "title_en": "Stamping die",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-03",
+      "keywords": [
+        "冲压模具",
+        "冲模",
+        "stamping die",
+        "press tool",
+        "Stanzwerkzeug",
+        "matriz de estampado"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-074",
+      "type": "product",
+      "title_zh": "注塑件",
+      "title_en": "Plastic molding",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-03",
+      "keywords": [
+        "注塑件",
+        "塑料件",
+        "plastic molding",
+        "injection molded part",
+        "Spritzgussteil",
+        "pieza de plástico"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-075",
+      "type": "product",
+      "title_zh": "橡胶模压件",
+      "title_en": "Rubber molding",
+      "system_id": "SYS-08",
+      "category_id": "CAT-08-03",
+      "keywords": [
+        "橡胶件",
+        "橡胶模压件",
+        "rubber molding",
+        "rubber part",
+        "GummiFormteil",
+        "pieza de goma"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-076",
+      "type": "product",
+      "title_zh": "售后制动套件",
+      "title_en": "Aftermarket brake kit",
+      "system_id": "SYS-09",
+      "category_id": "CAT-09-01",
+      "keywords": [
+        "售后制动套件",
+        "刹车套件",
+        "aftermarket brake kit",
+        "brake kit",
+        "Bremsen-Kit",
+        "kit de frenos"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-077",
+      "type": "product",
+      "title_zh": "售后滤清器",
+      "title_en": "Aftermarket filter",
+      "system_id": "SYS-09",
+      "category_id": "CAT-09-01",
+      "keywords": [
+        "售后滤清器",
+        "滤清器",
+        "aftermarket filter",
+        "Ersatzfilter",
+        "filtro de posventa"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-078",
+      "type": "product",
+      "title_zh": "再制造件",
+      "title_en": "Remanufactured part",
+      "system_id": "SYS-09",
+      "category_id": "CAT-09-02",
+      "keywords": [
+        "再制造件",
+        "再制造",
+        "remanufactured part",
+        "reman part",
+        "wiederaufbereitetes Teil",
+        "pieza remanufacturada"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-079",
+      "type": "product",
+      "title_zh": "商用车制动器",
+      "title_en": "Commercial vehicle brake",
+      "system_id": "SYS-10",
+      "category_id": "CAT-10-01",
+      "keywords": [
+        "商用车制动器",
+        "卡车制动器",
+        "commercial vehicle brake",
+        "CV brake",
+        "Nutzfahrzeugbremse",
+        "freno de vehículo comercial"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-080",
+      "type": "product",
+      "title_zh": "商用车车桥",
+      "title_en": "Commercial vehicle axle",
+      "system_id": "SYS-10",
+      "category_id": "CAT-10-01",
+      "keywords": [
+        "商用车车桥",
+        "卡车车桥",
+        "commercial vehicle axle",
+        "CV axle",
+        "Nutzfahrzeugachse",
+        "eje de vehículo comercial"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "P-081",
+      "type": "product",
+      "title_zh": "挂车车轴",
+      "title_en": "Trailer axle",
+      "system_id": "SYS-10",
+      "category_id": "CAT-10-02",
+      "keywords": [
+        "挂车车轴",
+        "拖车轴",
+        "trailer axle",
+        "Anhängerachse",
+        "eje de remolque"
+      ],
+      "path": "data/product_taxonomy.json#products"
+    },
+    {
+      "id": "TRM-SC-001",
+      "type": "term",
+      "title_zh": "原始设备制造商",
+      "title_en": "Original Equipment Manufacturer (OEM)",
+      "category": "supply_chain",
+      "keywords": [
+        "OEM",
+        "整车厂",
+        "主机厂",
+        "car manufacturer",
+        "Automobilhersteller",
+        "constructeur automobile",
+        "fabricante de automóviles",
+        "自動車メーカー"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-002",
+      "type": "term",
+      "title_zh": "一级供应商",
+      "title_en": "Tier 1 supplier",
+      "category": "supply_chain",
+      "keywords": [
+        "Tier 1",
+        "一级供应商",
+        "tier one supplier",
+        "Tier-1-Zulieferer",
+        "fournisseur de rang 1",
+        "proveedor de nivel 1",
+        "一次サプライヤー"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-003",
+      "type": "term",
+      "title_zh": "二级供应商",
+      "title_en": "Tier 2 supplier",
+      "category": "supply_chain",
+      "keywords": [
+        "Tier 2",
+        "二级供应商",
+        "tier two supplier",
+        "Tier-2-Zulieferer",
+        "fournisseur de rang 2",
+        "proveedor de nivel 2",
+        "二次サプライヤー"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-004",
+      "type": "term",
+      "title_zh": "三级供应商",
+      "title_en": "Tier 3 supplier",
+      "category": "supply_chain",
+      "keywords": [
+        "Tier 3",
+        "三级供应商",
+        "tier three supplier",
+        "Tier-3-Zulieferer",
+        "fournisseur de rang 3",
+        "proveedor de nivel 3",
+        "三次サプライヤー"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-005",
+      "type": "term",
+      "title_zh": "采购",
+      "title_en": "Procurement",
+      "category": "supply_chain",
+      "keywords": [
+        "采购",
+        "寻源",
+        "procurement",
+        "sourcing",
+        "Beschaffung",
+        "achats",
+        "compras",
+        "調達"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-006",
+      "type": "term",
+      "title_zh": "供应商开发",
+      "title_en": "Supplier development",
+      "category": "supply_chain",
+      "keywords": [
+        "供应商开发",
+        "supplier development",
+        "Lieferantenentwicklung",
+        "développement fournisseurs",
+        "desarrollo de proveedores",
+        "サプライヤー育成"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-007",
+      "type": "term",
+      "title_zh": "询价",
+      "title_en": "Request for Quotation (RFQ)",
+      "category": "supply_chain",
+      "keywords": [
+        "询价",
+        "报价",
+        "RFQ",
+        "request for quotation",
+        "Angebotsanfrage",
+        "demande de devis",
+        "solicitud de cotización",
+        "見積依頼"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-008",
+      "type": "term",
+      "title_zh": "招标",
+      "title_en": "Tender",
+      "category": "supply_chain",
+      "keywords": [
+        "招标",
+        "tender",
+        "call for tenders",
+        "Ausschreibung",
+        "appel d'offres",
+        "licitación",
+        "入札"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-009",
+      "type": "term",
+      "title_zh": "本地化",
+      "title_en": "Localization",
+      "category": "supply_chain",
+      "keywords": [
+        "本地化",
+        "国产化",
+        "localization",
+        "localisation",
+        "Lokalisierung",
+        "localización",
+        "現地化"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-010",
+      "type": "term",
+      "title_zh": "近岸外包",
+      "title_en": "Nearshoring",
+      "category": "supply_chain",
+      "keywords": [
+        "近岸外包",
+        "nearshoring",
+        "Nearshoring",
+        "nearshoring",
+        "nearshoring",
+        "ニアショアリング"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-011",
+      "type": "term",
+      "title_zh": "回流",
+      "title_en": "Reshoring",
+      "category": "supply_chain",
+      "keywords": [
+        "回流",
+        "制造业回流",
+        "reshoring",
+        "Reshoring",
+        "relocalisation",
+        "relocalización",
+        "リショアリング"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-012",
+      "type": "term",
+      "title_zh": "售后市场",
+      "title_en": "Aftermarket",
+      "category": "supply_chain",
+      "keywords": [
+        "售后市场",
+        "汽车后市场",
+        "aftermarket",
+        "Ersatzteilmarkt",
+        "après-vente",
+        "posventa",
+        "アフターマーケット"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-013",
+      "type": "term",
+      "title_zh": "再制造",
+      "title_en": "Remanufacturing",
+      "category": "supply_chain",
+      "keywords": [
+        "再制造",
+        "remanufacturing",
+        "Remanufacturing",
+        "remanufacturation",
+        "remanufactura",
+        "リマニュファクチャリング"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-014",
+      "type": "term",
+      "title_zh": "合同制造",
+      "title_en": "Contract manufacturing",
+      "category": "supply_chain",
+      "keywords": [
+        "合同制造",
+        "代工",
+        "contract manufacturing",
+        "Auftragsfertigung",
+        "fabrication sous contrat",
+        "fabricación por contrato",
+        "受託製造"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-015",
+      "type": "term",
+      "title_zh": "纵向整合",
+      "title_en": "Vertical integration",
+      "category": "supply_chain",
+      "keywords": [
+        "纵向整合",
+        "垂直整合",
+        "vertical integration",
+        "vertikale Integration",
+        "intégration verticale",
+        "integración vertical",
+        "垂直統合"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-SC-016",
+      "type": "term",
+      "title_zh": "供应商大会",
+      "title_en": "Supplier day",
+      "category": "supply_chain",
+      "keywords": [
+        "供应商大会",
+        "供应商日",
+        "supplier day",
+        "Lieferantentag",
+        "journée fournisseurs",
+        "día del proveedor",
+        "サプライヤーデー"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-001",
+      "type": "term",
+      "title_zh": "质量管理体系",
+      "title_en": "Quality Management System (QMS)",
+      "category": "quality",
+      "keywords": [
+        "质量管理体系",
+        "QMS",
+        "quality management system",
+        "Qualitätsmanagementsystem",
+        "système de management de la qualité",
+        "sistema de gestión de la calidad",
+        "品質マネジメントシステム"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-002",
+      "type": "term",
+      "title_zh": "认证",
+      "title_en": "Certification",
+      "category": "quality",
+      "keywords": [
+        "认证",
+        "certification",
+        "Zertifizierung",
+        "certification",
+        "certificación",
+        "認証"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-003",
+      "type": "term",
+      "title_zh": "审核",
+      "title_en": "Audit",
+      "category": "quality",
+      "keywords": [
+        "审核",
+        "audit",
+        "Audit",
+        "audit",
+        "auditoría",
+        "監査"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-004",
+      "type": "term",
+      "title_zh": "过程审核",
+      "title_en": "Process audit",
+      "category": "quality",
+      "keywords": [
+        "过程审核",
+        "process audit",
+        "VDA 6.3",
+        "Prozessaudit",
+        "audit de processus",
+        "auditoría de proceso",
+        "プロセス監査"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-005",
+      "type": "term",
+      "title_zh": "产品审核",
+      "title_en": "Product audit",
+      "category": "quality",
+      "keywords": [
+        "产品审核",
+        "product audit",
+        "Produktaudit",
+        "audit produit",
+        "auditoría de producto",
+        "製品監査"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-006",
+      "type": "term",
+      "title_zh": "纠正措施",
+      "title_en": "Corrective action",
+      "category": "quality",
+      "keywords": [
+        "纠正措施",
+        "corrective action",
+        "Korrekturmaßnahme",
+        "action corrective",
+        "acción correctiva",
+        "是正措置"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-007",
+      "type": "term",
+      "title_zh": "8D 报告",
+      "title_en": "8D report",
+      "category": "quality",
+      "keywords": [
+        "8D报告",
+        "8D",
+        "8D report",
+        "8D-Bericht",
+        "rapport 8D",
+        "informe 8D",
+        "8Dレポート"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-008",
+      "type": "term",
+      "title_zh": "生产件批准程序",
+      "title_en": "Production Part Approval Process (PPAP)",
+      "category": "quality",
+      "keywords": [
+        "PPAP",
+        "生产件批准程序",
+        "Production Part Approval Process",
+        "Produktionsteil-Freigabeverfahren",
+        "processus d'approbation des pièces de production",
+        "proceso de aprobación de piezas de producción",
+        "生産部品承認プロセス"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-009",
+      "type": "term",
+      "title_zh": "先期产品质量策划",
+      "title_en": "Advanced Product Quality Planning (APQP)",
+      "category": "quality",
+      "keywords": [
+        "APQP",
+        "先期产品质量策划",
+        "Advanced Product Quality Planning",
+        "Produktqualitätsvorausplanung",
+        "planification avancée de la qualité produit",
+        "planificación avanzada de la calidad del producto",
+        "先行製品品質計画"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-010",
+      "type": "term",
+      "title_zh": "失效模式与影响分析",
+      "title_en": "Failure Mode and Effects Analysis (FMEA)",
+      "category": "quality",
+      "keywords": [
+        "FMEA",
+        "DFMEA",
+        "PFMEA",
+        "failure mode and effects analysis",
+        "Fehlermöglichkeits- und Einflussanalyse",
+        "AMDEC",
+        "AMEF",
+        "故障モード影響解析"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-011",
+      "type": "term",
+      "title_zh": "测量系统分析",
+      "title_en": "Measurement System Analysis (MSA)",
+      "category": "quality",
+      "keywords": [
+        "MSA",
+        "GR&R",
+        "测量系统分析",
+        "Measurement System Analysis",
+        "Messsystemanalyse",
+        "analyse des systèmes de mesure",
+        "análisis del sistema de medición",
+        "測定システム解析"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-012",
+      "type": "term",
+      "title_zh": "统计过程控制",
+      "title_en": "Statistical Process Control (SPC)",
+      "category": "quality",
+      "keywords": [
+        "SPC",
+        "统计过程控制",
+        "control chart",
+        "Cpk",
+        "Statistische Prozessregelung",
+        "maîtrise statistique des procédés",
+        "control estadístico de procesos",
+        "統計的工程管理"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-013",
+      "type": "term",
+      "title_zh": "控制计划",
+      "title_en": "Control plan",
+      "category": "quality",
+      "keywords": [
+        "控制计划",
+        "control plan",
+        "Kontrollplan",
+        "plan de contrôle",
+        "plan de control",
+        "コントロールプラン"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-014",
+      "type": "term",
+      "title_zh": "可追溯性",
+      "title_en": "Traceability",
+      "category": "quality",
+      "keywords": [
+        "可追溯性",
+        "追溯",
+        "traceability",
+        "Rückverfolgbarkeit",
+        "traçabilité",
+        "trazabilidad",
+        "トレーサビリティ"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-015",
+      "type": "term",
+      "title_zh": "校准",
+      "title_en": "Calibration",
+      "category": "quality",
+      "keywords": [
+        "校准",
+        "标定",
+        "calibration",
+        "Kalibrierung",
+        "étalonnage",
+        "calibración",
+        "校正"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-QU-016",
+      "type": "term",
+      "title_zh": "不合格品",
+      "title_en": "Nonconforming product",
+      "category": "quality",
+      "keywords": [
+        "不合格品",
+        "不良品",
+        "nonconforming product",
+        "fehlerhaftes Produkt",
+        "produit non conforme",
+        "producto no conforme",
+        "不適合品"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-001",
+      "type": "term",
+      "title_zh": "冲压",
+      "title_en": "Stamping",
+      "category": "process",
+      "keywords": [
+        "冲压",
+        "stamping",
+        "press",
+        "Stanzen",
+        "emboutissage",
+        "estampado",
+        "プレス加工"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-002",
+      "type": "term",
+      "title_zh": "级进模",
+      "title_en": "Progressive die",
+      "category": "process",
+      "keywords": [
+        "级进模",
+        "连续模",
+        "progressive die",
+        "Folgeverbundwerkzeug",
+        "outil à progression",
+        "troquel progresivo",
+        "順送金型"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-003",
+      "type": "term",
+      "title_zh": "拉延",
+      "title_en": "Drawing",
+      "category": "process",
+      "keywords": [
+        "拉延",
+        "深拉延",
+        "drawing",
+        "deep drawing",
+        "Tiefziehen",
+        "emboutissage profond",
+        "embutición",
+        "絞り加工"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-004",
+      "type": "term",
+      "title_zh": "修边",
+      "title_en": "Trimming",
+      "category": "process",
+      "keywords": [
+        "修边",
+        "切边",
+        "trimming",
+        "Beschneiden",
+        "détourage",
+        "recorte",
+        "トリミング"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-005",
+      "type": "term",
+      "title_zh": "冲孔",
+      "title_en": "Piercing",
+      "category": "process",
+      "keywords": [
+        "冲孔",
+        "打孔",
+        "piercing",
+        "Lochen",
+        "poinçonnage",
+        "punzonado",
+        "穴抜き"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-006",
+      "type": "term",
+      "title_zh": "焊接",
+      "title_en": "Welding",
+      "category": "process",
+      "keywords": [
+        "焊接",
+        "welding",
+        "Schweißen",
+        "soudage",
+        "soldadura",
+        "溶接"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-007",
+      "type": "term",
+      "title_zh": "点焊",
+      "title_en": "Spot welding",
+      "category": "process",
+      "keywords": [
+        "点焊",
+        "电阻点焊",
+        "spot welding",
+        "resistance spot welding",
+        "Widerstandspunktschweißen",
+        "soudage par points",
+        "soldadura por puntos",
+        "スポット溶接"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-008",
+      "type": "term",
+      "title_zh": "激光焊",
+      "title_en": "Laser welding",
+      "category": "process",
+      "keywords": [
+        "激光焊",
+        "laser welding",
+        "Laserschweißen",
+        "soudage laser",
+        "soldadura láser",
+        "レーザー溶接"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-009",
+      "type": "term",
+      "title_zh": "注塑",
+      "title_en": "Injection molding",
+      "category": "process",
+      "keywords": [
+        "注塑",
+        "注射成型",
+        "injection molding",
+        "Spritzgießen",
+        "moulage par injection",
+        "moldeo por inyección",
+        "射出成形"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-010",
+      "type": "term",
+      "title_zh": "铸造",
+      "title_en": "Casting",
+      "category": "process",
+      "keywords": [
+        "铸造",
+        "casting",
+        "Gießen",
+        "fonderie",
+        "fundición",
+        "鋳造"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-011",
+      "type": "term",
+      "title_zh": "压铸",
+      "title_en": "Die casting",
+      "category": "process",
+      "keywords": [
+        "压铸",
+        "die casting",
+        "Druckguss",
+        "moulage sous pression",
+        "fundición a presión",
+        "ダイカスト"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-012",
+      "type": "term",
+      "title_zh": "机加工",
+      "title_en": "Machining",
+      "category": "process",
+      "keywords": [
+        "机加工",
+        "切削加工",
+        "machining",
+        "Zerspanung",
+        "usinage",
+        "mecanizado",
+        "機械加工"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-013",
+      "type": "term",
+      "title_zh": "CNC 加工",
+      "title_en": "CNC machining",
+      "category": "process",
+      "keywords": [
+        "CNC加工",
+        "数控加工",
+        "CNC machining",
+        "CNC-Bearbeitung",
+        "usinage CNC",
+        "mecanizado CNC",
+        "CNC加工"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-014",
+      "type": "term",
+      "title_zh": "装配",
+      "title_en": "Assembly",
+      "category": "process",
+      "keywords": [
+        "装配",
+        "总装",
+        "assembly",
+        "Montage",
+        "assemblage",
+        "ensamblaje",
+        "組立"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-015",
+      "type": "term",
+      "title_zh": "热处理",
+      "title_en": "Heat treatment",
+      "category": "process",
+      "keywords": [
+        "热处理",
+        "淬火",
+        "回火",
+        "heat treatment",
+        "Wärmebehandlung",
+        "traitement thermique",
+        "tratamiento térmico",
+        "熱処理"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PR-016",
+      "type": "term",
+      "title_zh": "表面处理",
+      "title_en": "Surface treatment",
+      "category": "process",
+      "keywords": [
+        "表面处理",
+        "涂装",
+        "电镀",
+        "surface treatment",
+        "Oberflächenbehandlung",
+        "traitement de surface",
+        "tratamiento superficial",
+        "表面処理"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-TR-001",
+      "type": "term",
+      "title_zh": "HS 编码",
+      "title_en": "HS code",
+      "category": "trade",
+      "keywords": [
+        "HS编码",
+        "海关编码",
+        "HS code",
+        "Zolltarifnummer",
+        "code SH",
+        "código SA",
+        "HSコード"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-TR-002",
+      "type": "term",
+      "title_zh": "关税",
+      "title_en": "Customs duty",
+      "category": "trade",
+      "keywords": [
+        "关税",
+        "进口税",
+        "customs duty",
+        "duty",
+        "Zoll",
+        "droits de douane",
+        "arancel",
+        "関税"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-TR-003",
+      "type": "term",
+      "title_zh": "原产地",
+      "title_en": "Origin",
+      "category": "trade",
+      "keywords": [
+        "原产地",
+        "origin",
+        "Ursprung",
+        "origine",
+        "origen",
+        "原産地"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-TR-004",
+      "type": "term",
+      "title_zh": "报关",
+      "title_en": "Customs declaration",
+      "category": "trade",
+      "keywords": [
+        "报关",
+        "清关",
+        "customs declaration",
+        "Zollanmeldung",
+        "déclaration en douane",
+        "declaración aduanera",
+        "通関申告"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-TR-005",
+      "type": "term",
+      "title_zh": "约束性关税分类信息",
+      "title_en": "Binding Tariff Information (BTI)",
+      "category": "trade",
+      "keywords": [
+        "BTI",
+        "预归类",
+        "binding tariff information",
+        "vZTA",
+        "RTC",
+        "ITV",
+        "拘束的関税分類情報"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-TR-006",
+      "type": "term",
+      "title_zh": "国际贸易术语",
+      "title_en": "Incoterms",
+      "category": "trade",
+      "keywords": [
+        "Incoterms",
+        "贸易术语",
+        "Incoterms",
+        "Incoterms",
+        "Incoterms",
+        "インコタームズ"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-TR-007",
+      "type": "term",
+      "title_zh": "提单",
+      "title_en": "Bill of lading",
+      "category": "trade",
+      "keywords": [
+        "提单",
+        "B/L",
+        "bill of lading",
+        "Konnossement",
+        "connaissement",
+        "conocimiento de embarque",
+        "船荷証券"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-TR-008",
+      "type": "term",
+      "title_zh": "商业发票",
+      "title_en": "Commercial invoice",
+      "category": "trade",
+      "keywords": [
+        "商业发票",
+        "invoice",
+        "commercial invoice",
+        "Handelsrechnung",
+        "facture commerciale",
+        "factura comercial",
+        "商業送り状"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-TR-009",
+      "type": "term",
+      "title_zh": "自由贸易协定",
+      "title_en": "Free Trade Agreement (FTA)",
+      "category": "trade",
+      "keywords": [
+        "自由贸易协定",
+        "FTA",
+        "free trade agreement",
+        "Freihandelsabkommen",
+        "accord de libre-échange",
+        "acuerdo de libre comercio",
+        "自由貿易協定"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-TR-010",
+      "type": "term",
+      "title_zh": "反倾销",
+      "title_en": "Anti-dumping",
+      "category": "trade",
+      "keywords": [
+        "反倾销",
+        "anti-dumping",
+        "Antidumping",
+        "antidumping",
+        "antidumping",
+        "アンチダンピング"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-001",
+      "type": "term",
+      "title_zh": "气缸体",
+      "title_en": "Cylinder block",
+      "category": "product",
+      "keywords": [
+        "气缸体",
+        "发动机缸体",
+        "cylinder block",
+        "engine block",
+        "Zylinderblock",
+        "bloc-cylindres",
+        "bloque de cilindros",
+        "シリンダーブロック"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-002",
+      "type": "term",
+      "title_zh": "气缸盖",
+      "title_en": "Cylinder head",
+      "category": "product",
+      "keywords": [
+        "气缸盖",
+        "缸盖",
+        "cylinder head",
+        "Zylinderkopf",
+        "culasse",
+        "culata",
+        "シリンダーヘッド"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-003",
+      "type": "term",
+      "title_zh": "曲轴",
+      "title_en": "Crankshaft",
+      "category": "product",
+      "keywords": [
+        "曲轴",
+        "crankshaft",
+        "Kurbelwelle",
+        "vilebrequin",
+        "cigüeñal",
+        "クランクシャフト"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-005",
+      "type": "term",
+      "title_zh": "活塞",
+      "title_en": "Piston",
+      "category": "product",
+      "keywords": [
+        "活塞",
+        "piston",
+        "Kolben",
+        "piston",
+        "pistón",
+        "ピストン"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-006",
+      "type": "term",
+      "title_zh": "涡轮增压器",
+      "title_en": "Turbocharger",
+      "category": "product",
+      "keywords": [
+        "涡轮增压器",
+        "涡轮",
+        "turbocharger",
+        "turbo",
+        "Turbolader",
+        "turbocompresseur",
+        "turbocargador",
+        "ターボチャージャー"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-008",
+      "type": "term",
+      "title_zh": "变速器壳体",
+      "title_en": "Transmission housing",
+      "category": "product",
+      "keywords": [
+        "变速器壳体",
+        "变速箱壳体",
+        "transmission housing",
+        "gearbox housing",
+        "Getriebegehäuse",
+        "carter de boîte de vitesses",
+        "carcasa de transmisión",
+        "トランスミッションケース"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-010",
+      "type": "term",
+      "title_zh": "传动轴",
+      "title_en": "Driveshaft",
+      "category": "product",
+      "keywords": [
+        "传动轴",
+        "driveshaft",
+        "prop shaft",
+        "Gelenkwelle",
+        "arbre de transmission",
+        "árbol de transmisión",
+        "ドライブシャフト"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-011",
+      "type": "term",
+      "title_zh": "等速万向节",
+      "title_en": "CV joint",
+      "category": "product",
+      "keywords": [
+        "等速万向节",
+        "球笼",
+        "CV joint",
+        "constant velocity joint",
+        "Gleichlaufgelenk",
+        "joint homocinétique",
+        "junta homocinética",
+        "等速ジョイント"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-012",
+      "type": "term",
+      "title_zh": "驱动电机",
+      "title_en": "Traction motor",
+      "category": "product",
+      "keywords": [
+        "驱动电机",
+        "电机",
+        "traction motor",
+        "EV motor",
+        "Traktionsmotor",
+        "moteur de traction",
+        "motor de tracción",
+        "駆動モーター"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-013",
+      "type": "term",
+      "title_zh": "电芯",
+      "title_en": "Battery cell",
+      "category": "product",
+      "keywords": [
+        "电芯",
+        "锂离子电芯",
+        "battery cell",
+        "Li-ion cell",
+        "Batteriezelle",
+        "cellule de batterie",
+        "celda de batería",
+        "電池セル"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-014",
+      "type": "term",
+      "title_zh": "电池包壳体",
+      "title_en": "Battery pack enclosure",
+      "category": "product",
+      "keywords": [
+        "电池包壳体",
+        "电池箱体",
+        "battery pack enclosure",
+        "battery housing",
+        "Batteriegehäuse",
+        "carter de batterie",
+        "carcasa del paquete de baterías",
+        "バッテリーパック筐体"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-015",
+      "type": "term",
+      "title_zh": "制动盘",
+      "title_en": "Brake disc",
+      "category": "product",
+      "keywords": [
+        "制动盘",
+        "刹车盘",
+        "brake disc",
+        "brake rotor",
+        "Bremsscheibe",
+        "disque de frein",
+        "disco de freno",
+        "ブレーキディスク"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-016",
+      "type": "term",
+      "title_zh": "制动片",
+      "title_en": "Brake pad",
+      "category": "product",
+      "keywords": [
+        "制动片",
+        "刹车片",
+        "brake pad",
+        "brake lining",
+        "Bremsbelag",
+        "plaquette de frein",
+        "pastilla de freno",
+        "ブレーキパッド"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-017",
+      "type": "term",
+      "title_zh": "制动钳",
+      "title_en": "Brake caliper",
+      "category": "product",
+      "keywords": [
+        "制动钳",
+        "刹车卡钳",
+        "brake caliper",
+        "caliper",
+        "Bremssattel",
+        "étrier de frein",
+        "pinza de freno",
+        "ブレーキキャリパー"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-019",
+      "type": "term",
+      "title_zh": "转向机",
+      "title_en": "Steering gear",
+      "category": "product",
+      "keywords": [
+        "转向机",
+        "转向器",
+        "steering gear",
+        "steering rack",
+        "Lenkgetriebe",
+        "boîtier de direction",
+        "caja de dirección",
+        "ステアリングギア"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-021",
+      "type": "term",
+      "title_zh": "控制臂",
+      "title_en": "Control arm",
+      "category": "product",
+      "keywords": [
+        "控制臂",
+        "摆臂",
+        "control arm",
+        "wishbone",
+        "Querlenker",
+        "triangle de suspension",
+        "brazo de suspensión",
+        "サスペンションアーム"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-022",
+      "type": "term",
+      "title_zh": "减震器",
+      "title_en": "Shock absorber",
+      "category": "product",
+      "keywords": [
+        "减震器",
+        "避震器",
+        "shock absorber",
+        "damper",
+        "Stoßdämpfer",
+        "amortisseur",
+        "amortiguador",
+        "ショックアブソーバー"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-024",
+      "type": "term",
+      "title_zh": "轮毂轴承单元",
+      "title_en": "Wheel hub bearing",
+      "category": "product",
+      "keywords": [
+        "轮毂轴承",
+        "轮毂单元",
+        "wheel hub bearing",
+        "hub unit",
+        "Radlagereinheit",
+        "moyeu de roue",
+        "buje de rueda",
+        "ハブベアリングユニット"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-025",
+      "type": "term",
+      "title_zh": "铝合金轮毂",
+      "title_en": "Alloy wheel",
+      "category": "product",
+      "keywords": [
+        "铝合金轮毂",
+        "轮毂",
+        "alloy wheel",
+        "wheel rim",
+        "Alufelge",
+        "jante en alliage",
+        "llanta de aleación",
+        "アルミホイール"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-026",
+      "type": "term",
+      "title_zh": "汽车轮胎",
+      "title_en": "Tyre",
+      "category": "product",
+      "keywords": [
+        "轮胎",
+        "汽车轮胎",
+        "tyre",
+        "tire",
+        "Reifen",
+        "pneu",
+        "neumático",
+        "タイヤ"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-027",
+      "type": "term",
+      "title_zh": "车身冲压件",
+      "title_en": "Body stamping",
+      "category": "product",
+      "keywords": [
+        "车身冲压件",
+        "冲压件",
+        "body stamping",
+        "BIW stamping",
+        "Karosseriestanzteil",
+        "pièce emboutie de carrosserie",
+        "pieza estampada de carrocería",
+        "ボディプレス部品"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-028",
+      "type": "term",
+      "title_zh": "保险杠横梁",
+      "title_en": "Bumper beam",
+      "category": "product",
+      "keywords": [
+        "保险杠横梁",
+        "防撞梁",
+        "bumper beam",
+        "bumper reinforcement",
+        "Stoßfängerträger",
+        "poutre de pare-chocs",
+        "viga del parachoques",
+        "バンパービーム"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-033",
+      "type": "term",
+      "title_zh": "保险杠外罩",
+      "title_en": "Bumper fascia",
+      "category": "product",
+      "keywords": [
+        "保险杠外罩",
+        "保险杠",
+        "bumper fascia",
+        "bumper cover",
+        "Stoßfängerverkleidung",
+        "habillage de pare-chocs",
+        "cubierta del parachoques",
+        "バンパーフェイシア"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-035",
+      "type": "term",
+      "title_zh": "挡风玻璃",
+      "title_en": "Windshield",
+      "category": "product",
+      "keywords": [
+        "挡风玻璃",
+        "前挡玻璃",
+        "windshield",
+        "windscreen",
+        "Windschutzscheibe",
+        "pare-brise",
+        "parabrisas",
+        "フロントガラス"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-036",
+      "type": "term",
+      "title_zh": "前大灯",
+      "title_en": "Headlamp",
+      "category": "product",
+      "keywords": [
+        "前大灯",
+        "大灯",
+        "headlamp",
+        "headlight",
+        "Scheinwerfer",
+        "phare avant",
+        "faro delantero",
+        "ヘッドランプ"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-040",
+      "type": "term",
+      "title_zh": "座椅总成",
+      "title_en": "Seat assembly",
+      "category": "product",
+      "keywords": [
+        "座椅总成",
+        "汽车座椅",
+        "seat assembly",
+        "complete seat",
+        "Sitzmodul",
+        "ensemble de siège",
+        "conjunto de asiento",
+        "シートアッセンブリ"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-041",
+      "type": "term",
+      "title_zh": "安全带",
+      "title_en": "Seat belt",
+      "category": "product",
+      "keywords": [
+        "安全带",
+        "seat belt",
+        "safety belt",
+        "Sicherheitsgurt",
+        "ceinture de sécurité",
+        "cinturón de seguridad",
+        "シートベルト"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-042",
+      "type": "term",
+      "title_zh": "安全气囊模块",
+      "title_en": "Airbag module",
+      "category": "product",
+      "keywords": [
+        "安全气囊",
+        "气囊模块",
+        "airbag",
+        "airbag module",
+        "Airbagmodul",
+        "module d'airbag",
+        "módulo de airbag",
+        "エアバッグモジュール"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-046",
+      "type": "term",
+      "title_zh": "线束",
+      "title_en": "Wiring harness",
+      "category": "product",
+      "keywords": [
+        "线束",
+        "汽车线束",
+        "wiring harness",
+        "cable harness",
+        "Kabelbaum",
+        "faisceau de câblage",
+        "mazo de cables",
+        "ワイヤーハーネス"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-047",
+      "type": "term",
+      "title_zh": "连接器",
+      "title_en": "Connector",
+      "category": "product",
+      "keywords": [
+        "连接器",
+        "插接件",
+        "connector",
+        "automotive connector",
+        "Steckverbinder",
+        "connecteur",
+        "conector",
+        "コネクタ"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-048",
+      "type": "term",
+      "title_zh": "传感器",
+      "title_en": "Sensor",
+      "category": "product",
+      "keywords": [
+        "传感器",
+        "sensor",
+        "Sensor",
+        "capteur",
+        "sensor",
+        "センサー"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-049",
+      "type": "term",
+      "title_zh": "电子控制单元",
+      "title_en": "Electronic control unit (ECU)",
+      "category": "product",
+      "keywords": [
+        "电子控制单元",
+        "控制器",
+        "ECU",
+        "electronic control unit",
+        "Steuergerät",
+        "calculateur électronique",
+        "unidad de control electrónica",
+        "電子制御ユニット"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-053",
+      "type": "term",
+      "title_zh": "散热器",
+      "title_en": "Radiator",
+      "category": "product",
+      "keywords": [
+        "散热器",
+        "水箱",
+        "radiator",
+        "Kühler",
+        "radiateur",
+        "radiador",
+        "ラジエーター"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-054",
+      "type": "term",
+      "title_zh": "空调总成",
+      "title_en": "HVAC module",
+      "category": "product",
+      "keywords": [
+        "空调总成",
+        "暖通空调",
+        "HVAC module",
+        "HVAC",
+        "Klimaanlage",
+        "module de climatisation",
+        "módulo de climatización",
+        "HVACモジュール"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-058",
+      "type": "term",
+      "title_zh": "燃油箱",
+      "title_en": "Fuel tank",
+      "category": "product",
+      "keywords": [
+        "燃油箱",
+        "油箱",
+        "fuel tank",
+        "Kraftstofftank",
+        "réservoir de carburant",
+        "depósito de combustible",
+        "燃料タンク"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-060",
+      "type": "term",
+      "title_zh": "空气滤清器",
+      "title_en": "Air filter",
+      "category": "product",
+      "keywords": [
+        "空气滤清器",
+        "空滤",
+        "air filter",
+        "Luftfilter",
+        "filtre à air",
+        "filtro de aire",
+        "エアフィルター"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-062",
+      "type": "term",
+      "title_zh": "排气歧管",
+      "title_en": "Exhaust manifold",
+      "category": "product",
+      "keywords": [
+        "排气歧管",
+        "exhaust manifold",
+        "Abgaskrümmer",
+        "collecteur d'échappement",
+        "colector de escape",
+        "エキゾーストマニホールド"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-063",
+      "type": "term",
+      "title_zh": "催化转化器",
+      "title_en": "Catalytic converter",
+      "category": "product",
+      "keywords": [
+        "催化转化器",
+        "三元催化",
+        "catalytic converter",
+        "catalyst",
+        "Katalysator",
+        "pot catalytique",
+        "catalizador",
+        "触媒コンバーター"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-068",
+      "type": "term",
+      "title_zh": "紧固件",
+      "title_en": "Fastener",
+      "category": "product",
+      "keywords": [
+        "紧固件",
+        "螺栓",
+        "螺母",
+        "fastener",
+        "bolt",
+        "nut",
+        "Befestigungselement",
+        "élément de fixation",
+        "sujetador",
+        "締結部品"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-069",
+      "type": "term",
+      "title_zh": "轴承",
+      "title_en": "Bearing",
+      "category": "product",
+      "keywords": [
+        "轴承",
+        "滚珠轴承",
+        "bearing",
+        "ball bearing",
+        "Wälzlager",
+        "roulement",
+        "rodamiento",
+        "軸受"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-070",
+      "type": "term",
+      "title_zh": "铸件",
+      "title_en": "Casting",
+      "category": "product",
+      "keywords": [
+        "铸件",
+        "压铸件",
+        "casting",
+        "cast part",
+        "Gussteil",
+        "pièce moulée",
+        "pieza fundida",
+        "鋳造品"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-071",
+      "type": "term",
+      "title_zh": "锻件",
+      "title_en": "Forging",
+      "category": "product",
+      "keywords": [
+        "锻件",
+        "模锻件",
+        "forging",
+        "forged part",
+        "Schmiedeteil",
+        "pièce forgée",
+        "pieza forjada",
+        "鍛造品"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-072",
+      "type": "term",
+      "title_zh": "机加工件",
+      "title_en": "Machined part",
+      "category": "product",
+      "keywords": [
+        "机加工件",
+        "CNC加工",
+        "machined part",
+        "CNC part",
+        "Zerspanungsteil",
+        "pièce usinée",
+        "pieza mecanizada",
+        "機械加工部品"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-074",
+      "type": "term",
+      "title_zh": "注塑件",
+      "title_en": "Plastic molding",
+      "category": "product",
+      "keywords": [
+        "注塑件",
+        "塑料件",
+        "plastic molding",
+        "injection molded part",
+        "Spritzgussteil",
+        "pièce moulée par injection",
+        "pieza de plástico inyectado",
+        "射出成形品"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-076",
+      "type": "term",
+      "title_zh": "售后制动套件",
+      "title_en": "Aftermarket brake kit",
+      "category": "product",
+      "keywords": [
+        "售后制动套件",
+        "刹车套件",
+        "aftermarket brake kit",
+        "brake kit",
+        "Bremsen-Kit",
+        "kit de freins",
+        "kit de frenos",
+        "アフターマーケットブレーキキット"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "TRM-PD-078",
+      "type": "term",
+      "title_zh": "再制造件",
+      "title_en": "Remanufactured part",
+      "category": "product",
+      "keywords": [
+        "再制造件",
+        "再制造",
+        "remanufactured part",
+        "reman part",
+        "wiederaufbereitetes Teil",
+        "pièce remanufacturée",
+        "pieza remanufacturada",
+        "リマニュファクチャリング部品"
+      ],
+      "path": "data/glossary.json#terms"
+    },
+    {
+      "id": "HS-8409-91",
+      "type": "hs_candidate",
+      "title_zh": "专用于或主要用于点燃式内燃机的零件",
+      "title_en": "Parts suitable for use solely or principally with spark-ignition internal combustion piston engines",
+      "code": "8409.91",
+      "keywords": [
+        "8409.91",
+        "8409-91"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8409-99",
+      "type": "hs_candidate",
+      "title_zh": "其他内燃机零件（含压燃式）",
+      "title_en": "Other parts suitable for use solely or principally with internal combustion piston engines",
+      "code": "8409.99",
+      "keywords": [
+        "8409.99",
+        "8409-99"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8413-30",
+      "type": "hs_candidate",
+      "title_zh": "内燃机用燃油泵、润滑油泵或冷却液泵",
+      "title_en": "Fuel, lubricating or cooling medium pumps for internal combustion piston engines",
+      "code": "8413.30",
+      "keywords": [
+        "8413.30",
+        "8413-30"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8413-70",
+      "type": "hs_candidate",
+      "title_zh": "离心泵（其他）",
+      "title_en": "Centrifugal pumps, other",
+      "code": "8413.70",
+      "keywords": [
+        "8413.70",
+        "8413-70"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8414-30",
+      "type": "hs_candidate",
+      "title_zh": "制冷设备用压缩机",
+      "title_en": "Compressors used in refrigerating equipment",
+      "code": "8414.30",
+      "keywords": [
+        "8414.30",
+        "8414-30"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8414-80",
+      "type": "hs_candidate",
+      "title_zh": "其他空气泵、真空泵、压缩机、风机及涡轮增压器",
+      "title_en": "Other air or vacuum pumps, air or other gas compressors, fans and turbochargers",
+      "code": "8414.80",
+      "keywords": [
+        "8414.80",
+        "8414-80"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8415-20",
+      "type": "hs_candidate",
+      "title_zh": "机动车用空调器",
+      "title_en": "Air conditioning machines of a kind used for persons, in motor vehicles",
+      "code": "8415.20",
+      "keywords": [
+        "8415.20",
+        "8415-20"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8419-50",
+      "type": "hs_candidate",
+      "title_zh": "热交换装置",
+      "title_en": "Heat exchange units",
+      "code": "8419.50",
+      "keywords": [
+        "8419.50",
+        "8419-50"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8421-23",
+      "type": "hs_candidate",
+      "title_zh": "内燃机用机油或燃油滤清器",
+      "title_en": "Oil or petrol-filters for internal combustion engines",
+      "code": "8421.23",
+      "keywords": [
+        "8421.23",
+        "8421-23"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8421-31",
+      "type": "hs_candidate",
+      "title_zh": "内燃机用进气空气滤清器",
+      "title_en": "Intake air filters for internal combustion engines",
+      "code": "8421.31",
+      "keywords": [
+        "8421.31",
+        "8421-31"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8482-10",
+      "type": "hs_candidate",
+      "title_zh": "球轴承",
+      "title_en": "Ball bearings",
+      "code": "8482.10",
+      "keywords": [
+        "8482.10",
+        "8482-10"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8482-20",
+      "type": "hs_candidate",
+      "title_zh": "锥形滚子轴承",
+      "title_en": "Tapered roller bearings, including cone and tapered roller assemblies",
+      "code": "8482.20",
+      "keywords": [
+        "8482.20",
+        "8482-20"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8482-99",
+      "type": "hs_candidate",
+      "title_zh": "轴承零件",
+      "title_en": "Other parts of ball or roller bearings",
+      "code": "8482.99",
+      "keywords": [
+        "8482.99",
+        "8482-99"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8483-10",
+      "type": "hs_candidate",
+      "title_zh": "传动轴及曲柄",
+      "title_en": "Transmission shafts (including cam shafts and crank shafts) and cranks",
+      "code": "8483.10",
+      "keywords": [
+        "8483.10",
+        "8483-10"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8483-40",
+      "type": "hs_candidate",
+      "title_zh": "齿轮箱及其他变速装置",
+      "title_en": "Gear boxes and other speed changers",
+      "code": "8483.40",
+      "keywords": [
+        "8483.40",
+        "8483-40"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8484-10",
+      "type": "hs_candidate",
+      "title_zh": "金属片与其他材料组合的垫片",
+      "title_en": "Gaskets and similar joints of metal sheeting combined with other material or of two or more layers of metal",
+      "code": "8484.10",
+      "keywords": [
+        "8484.10",
+        "8484-10"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8484-90",
+      "type": "hs_candidate",
+      "title_zh": "其他垫片及类似接头",
+      "title_en": "Other gaskets and similar joints",
+      "code": "8484.90",
+      "keywords": [
+        "8484.90",
+        "8484-90"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8501-32",
+      "type": "hs_candidate",
+      "title_zh": "直流电动机/发电机，输出 750W-75kW",
+      "title_en": "DC motors and generators, output >750 W but <=75 kW",
+      "code": "8501.32",
+      "keywords": [
+        "8501.32",
+        "8501-32"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8501-53",
+      "type": "hs_candidate",
+      "title_zh": "交流多相电动机，输出超过 75kW",
+      "title_en": "AC multi-phase motors, output >75 kW",
+      "code": "8501.53",
+      "keywords": [
+        "8501.53",
+        "8501-53"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8504-40",
+      "type": "hs_candidate",
+      "title_zh": "静止式变流器",
+      "title_en": "Static converters",
+      "code": "8504.40",
+      "keywords": [
+        "8504.40",
+        "8504-40"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8507-10",
+      "type": "hs_candidate",
+      "title_zh": "铅酸启动电池",
+      "title_en": "Lead-acid electric accumulators of a kind used for starting piston engines",
+      "code": "8507.10",
+      "keywords": [
+        "8507.10",
+        "8507-10"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8507-60",
+      "type": "hs_candidate",
+      "title_zh": "锂离子蓄电池",
+      "title_en": "Lithium-ion electric accumulators",
+      "code": "8507.60",
+      "keywords": [
+        "8507.60",
+        "8507-60"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8507-90",
+      "type": "hs_candidate",
+      "title_zh": "蓄电池零件",
+      "title_en": "Parts of electric accumulators",
+      "code": "8507.90",
+      "keywords": [
+        "8507.90",
+        "8507-90"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8511-10",
+      "type": "hs_candidate",
+      "title_zh": "火花塞",
+      "title_en": "Spark plugs",
+      "code": "8511.10",
+      "keywords": [
+        "8511.10",
+        "8511-10"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8511-40",
+      "type": "hs_candidate",
+      "title_zh": "起动电机",
+      "title_en": "Starter motors and dual-purpose starters",
+      "code": "8511.40",
+      "keywords": [
+        "8511.40",
+        "8511-40"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8511-50",
+      "type": "hs_candidate",
+      "title_zh": "其他发电机",
+      "title_en": "Other generators",
+      "code": "8511.50",
+      "keywords": [
+        "8511.50",
+        "8511-50"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8512-20",
+      "type": "hs_candidate",
+      "title_zh": "其他照明或视觉信号装置",
+      "title_en": "Other lighting or visual signalling equipment",
+      "code": "8512.20",
+      "keywords": [
+        "8512.20",
+        "8512-20"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8512-40",
+      "type": "hs_candidate",
+      "title_zh": "挡风玻璃刮水器、除霜器、除雾器",
+      "title_en": "Windscreen wipers, defrosters and demisters",
+      "code": "8512.40",
+      "keywords": [
+        "8512.40",
+        "8512-40"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8512-90",
+      "type": "hs_candidate",
+      "title_zh": "照明/信号/刮水器零件",
+      "title_en": "Parts of lighting or signalling equipment, windscreen wipers, defrosters or demisters",
+      "code": "8512.90",
+      "keywords": [
+        "8512.90",
+        "8512-90"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8525-89",
+      "type": "hs_candidate",
+      "title_zh": "其他电视摄像机、数字摄像机",
+      "title_en": "Other television cameras, digital cameras and video camera recorders",
+      "code": "8525.89",
+      "keywords": [
+        "8525.89",
+        "8525-89"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8526-10",
+      "type": "hs_candidate",
+      "title_zh": "雷达装置",
+      "title_en": "Radar apparatus",
+      "code": "8526.10",
+      "keywords": [
+        "8526.10",
+        "8526-10"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8527-91",
+      "type": "hs_candidate",
+      "title_zh": "带录音/放音功能的无线电广播接收机",
+      "title_en": "Radio-broadcast receivers combined with sound recording or reproducing apparatus",
+      "code": "8527.91",
+      "keywords": [
+        "8527.91",
+        "8527-91"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8536-50",
+      "type": "hs_candidate",
+      "title_zh": "其他开关",
+      "title_en": "Other switches",
+      "code": "8536.50",
+      "keywords": [
+        "8536.50",
+        "8536-50"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8536-69",
+      "type": "hs_candidate",
+      "title_zh": "其他插头、插座、连接器",
+      "title_en": "Other plugs and sockets / connectors",
+      "code": "8536.69",
+      "keywords": [
+        "8536.69",
+        "8536-69"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8537-10",
+      "type": "hs_candidate",
+      "title_zh": "电压 ≤1000V 的控制板/盘/台",
+      "title_en": "Boards, panels, consoles, desks, cabinets and other bases for electric control, for a voltage <=1000 V",
+      "code": "8537.10",
+      "keywords": [
+        "8537.10",
+        "8537-10"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8544-30",
+      "type": "hs_candidate",
+      "title_zh": "车辆/航空器/船舶用点火线组及其他线束",
+      "title_en": "Ignition wiring sets and other wiring sets of a kind used in vehicles, aircraft or ships",
+      "code": "8544.30",
+      "keywords": [
+        "8544.30",
+        "8544-30"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8544-42",
+      "type": "hs_candidate",
+      "title_zh": "电压 ≤1000V 的带连接器绝缘导线",
+      "title_en": "Insulated electric conductors for a voltage <=1000 V, fitted with connectors",
+      "code": "8544.42",
+      "keywords": [
+        "8544.42",
+        "8544-42"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8544-60",
+      "type": "hs_candidate",
+      "title_zh": "电压 >1000V 的绝缘导线",
+      "title_en": "Insulated electric conductors for a voltage >1000 V",
+      "code": "8544.60",
+      "keywords": [
+        "8544.60",
+        "8544-60"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-10",
+      "type": "hs_candidate",
+      "title_zh": "保险杠及其零件",
+      "title_en": "Bumpers and parts thereof",
+      "code": "8708.10",
+      "keywords": [
+        "8708.10",
+        "8708-10"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-21",
+      "type": "hs_candidate",
+      "title_zh": "安全带",
+      "title_en": "Safety seat belts",
+      "code": "8708.21",
+      "keywords": [
+        "8708.21",
+        "8708-21"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-22",
+      "type": "hs_candidate",
+      "title_zh": "已装框的挡风玻璃、后窗及其他车窗",
+      "title_en": "Front windscreens (windshields), rear windows and other windows, framed, and parts thereof",
+      "code": "8708.22",
+      "keywords": [
+        "8708.22",
+        "8708-22"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-29",
+      "type": "hs_candidate",
+      "title_zh": "其他车身零件及附件",
+      "title_en": "Other parts and accessories of bodies",
+      "code": "8708.29",
+      "keywords": [
+        "8708.29",
+        "8708-29"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-30",
+      "type": "hs_candidate",
+      "title_zh": "制动器、助力制动器及其零件",
+      "title_en": "Brakes, servo-brakes and parts thereof",
+      "code": "8708.30",
+      "keywords": [
+        "8708.30",
+        "8708-30"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-40",
+      "type": "hs_candidate",
+      "title_zh": "变速器及其零件",
+      "title_en": "Gear boxes and parts thereof",
+      "code": "8708.40",
+      "keywords": [
+        "8708.40",
+        "8708-40"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-50",
+      "type": "hs_candidate",
+      "title_zh": "驱动桥、非驱动桥及其零件",
+      "title_en": "Drive axles with differential, non-driving axles and parts thereof",
+      "code": "8708.50",
+      "keywords": [
+        "8708.50",
+        "8708-50"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-70",
+      "type": "hs_candidate",
+      "title_zh": "车轮及其零件附件",
+      "title_en": "Road wheels and parts and accessories thereof",
+      "code": "8708.70",
+      "keywords": [
+        "8708.70",
+        "8708-70"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-80",
+      "type": "hs_candidate",
+      "title_zh": "悬架系统及其零件",
+      "title_en": "Suspension systems and parts thereof",
+      "code": "8708.80",
+      "keywords": [
+        "8708.80",
+        "8708-80"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-91",
+      "type": "hs_candidate",
+      "title_zh": "散热器及其零件",
+      "title_en": "Radiators and parts thereof",
+      "code": "8708.91",
+      "keywords": [
+        "8708.91",
+        "8708-91"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-92",
+      "type": "hs_candidate",
+      "title_zh": "消声器、排气管及其零件",
+      "title_en": "Silencers (mufflers), exhaust pipes and parts thereof",
+      "code": "8708.92",
+      "keywords": [
+        "8708.92",
+        "8708-92"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-93",
+      "type": "hs_candidate",
+      "title_zh": "离合器及其零件",
+      "title_en": "Clutches and parts thereof",
+      "code": "8708.93",
+      "keywords": [
+        "8708.93",
+        "8708-93"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-94",
+      "type": "hs_candidate",
+      "title_zh": "转向盘、转向柱、转向器及其零件",
+      "title_en": "Steering wheels, steering columns, steering boxes and parts thereof",
+      "code": "8708.94",
+      "keywords": [
+        "8708.94",
+        "8708-94"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-95",
+      "type": "hs_candidate",
+      "title_zh": "安全气囊及带充气系统的安全气囊装置",
+      "title_en": "Safety airbags with inflator system and parts thereof",
+      "code": "8708.95",
+      "keywords": [
+        "8708.95",
+        "8708-95"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8708-99",
+      "type": "hs_candidate",
+      "title_zh": "其他车辆零件及附件",
+      "title_en": "Other parts and accessories of vehicles of headings 8701 to 8705",
+      "code": "8708.99",
+      "keywords": [
+        "8708.99",
+        "8708-99"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8716-90",
+      "type": "hs_candidate",
+      "title_zh": "挂车、半挂车及其他非机动车辆零件",
+      "title_en": "Parts of trailers, semi-trailers and other vehicles not mechanically propelled",
+      "code": "8716.90",
+      "keywords": [
+        "8716.90",
+        "8716-90"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-9401-20",
+      "type": "hs_candidate",
+      "title_zh": "机动车辆用座椅",
+      "title_en": "Seats of a kind used for motor vehicles",
+      "code": "9401.20",
+      "keywords": [
+        "9401.20",
+        "9401-20"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-9401-99",
+      "type": "hs_candidate",
+      "title_zh": "其他座椅零件",
+      "title_en": "Parts of seats, other than those of heading 9401.10 to 9401.80",
+      "code": "9401.99",
+      "keywords": [
+        "9401.99",
+        "9401-99"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8207-30",
+      "type": "hs_candidate",
+      "title_zh": "压印、冲压、冲孔用工具",
+      "title_en": "Tools for pressing, stamping or punching",
+      "code": "8207.30",
+      "keywords": [
+        "8207.30",
+        "8207-30"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8480-71",
+      "type": "hs_candidate",
+      "title_zh": "注塑或压塑用模具",
+      "title_en": "Moulds for injection or compression moulding",
+      "code": "8480.71",
+      "keywords": [
+        "8480.71",
+        "8480-71"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-4009-12",
+      "type": "hs_candidate",
+      "title_zh": "带接头的硫化橡胶管",
+      "title_en": "Tubes, pipes and hoses of vulcanised rubber, with fittings",
+      "code": "4009.12",
+      "keywords": [
+        "4009.12",
+        "4009-12"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-3917-32",
+      "type": "hs_candidate",
+      "title_zh": "塑料软管（未增强、不带接头）",
+      "title_en": "Plastic tubes, pipes and hoses, not reinforced or otherwise combined with other materials, without fittings",
+      "code": "3917.32",
+      "keywords": [
+        "3917.32",
+        "3917-32"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-4011-10",
+      "type": "hs_candidate",
+      "title_zh": "汽车用新充气轮胎",
+      "title_en": "New pneumatic tyres, of rubber, of a kind used on motor cars",
+      "code": "4011.10",
+      "keywords": [
+        "4011.10",
+        "4011-10"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-4011-20",
+      "type": "hs_candidate",
+      "title_zh": "巴士/卡车用新充气轮胎",
+      "title_en": "New pneumatic tyres, of rubber, of a kind used on buses or lorries",
+      "code": "4011.20",
+      "keywords": [
+        "4011.20",
+        "4011-20"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-7007-11",
+      "type": "hs_candidate",
+      "title_zh": "钢化安全玻璃（车辆/航空/船舶等）",
+      "title_en": "Tempered safety glass, of a kind used for vehicles, aircraft, ships or boats",
+      "code": "7007.11",
+      "keywords": [
+        "7007.11",
+        "7007-11"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-7007-21",
+      "type": "hs_candidate",
+      "title_zh": "夹层安全玻璃（车辆/航空/船舶等）",
+      "title_en": "Laminated safety glass, of a kind used for vehicles, aircraft, ships or boats",
+      "code": "7007.21",
+      "keywords": [
+        "7007.21",
+        "7007-21"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-7009-10",
+      "type": "hs_candidate",
+      "title_zh": "后视镜",
+      "title_en": "Rear-view mirrors",
+      "code": "7009.10",
+      "keywords": [
+        "7009.10",
+        "7009-10"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-7318-15",
+      "type": "hs_candidate",
+      "title_zh": "钢铁制螺钉、螺栓",
+      "title_en": "Screws and bolts, of iron or steel",
+      "code": "7318.15",
+      "keywords": [
+        "7318.15",
+        "7318-15"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-7318-16",
+      "type": "hs_candidate",
+      "title_zh": "钢铁制螺母",
+      "title_en": "Nuts, of iron or steel",
+      "code": "7318.16",
+      "keywords": [
+        "7318.16",
+        "7318-16"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-7320-20",
+      "type": "hs_candidate",
+      "title_zh": "螺旋弹簧",
+      "title_en": "Helical springs",
+      "code": "7320.20",
+      "keywords": [
+        "7320.20",
+        "7320-20"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-7325-99",
+      "type": "hs_candidate",
+      "title_zh": "其他钢铁铸件",
+      "title_en": "Other cast articles of iron or steel",
+      "code": "7325.99",
+      "keywords": [
+        "7325.99",
+        "7325-99"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-7326-90",
+      "type": "hs_candidate",
+      "title_zh": "其他钢铁制品",
+      "title_en": "Other articles of iron or steel",
+      "code": "7326.90",
+      "keywords": [
+        "7326.90",
+        "7326-90"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-7616-99",
+      "type": "hs_candidate",
+      "title_zh": "其他铝制品",
+      "title_en": "Other articles of aluminium",
+      "code": "7616.99",
+      "keywords": [
+        "7616.99",
+        "7616-99"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-3926-90",
+      "type": "hs_candidate",
+      "title_zh": "其他塑料制品",
+      "title_en": "Other articles of plastics",
+      "code": "3926.90",
+      "keywords": [
+        "3926.90",
+        "3926-90"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-4016-93",
+      "type": "hs_candidate",
+      "title_zh": "硫化橡胶制垫片、垫圈、密封件",
+      "title_en": "Gaskets, washers and other seals, of vulcanised rubber",
+      "code": "4016.93",
+      "keywords": [
+        "4016.93",
+        "4016-93"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-8481-80",
+      "type": "hs_candidate",
+      "title_zh": "其他阀门及类似装置",
+      "title_en": "Other valves and similar appliances",
+      "code": "8481.80",
+      "keywords": [
+        "8481.80",
+        "8481-80"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-9025-19",
+      "type": "hs_candidate",
+      "title_zh": "其他温度计/高温计",
+      "title_en": "Other thermometers and pyrometers",
+      "code": "9025.19",
+      "keywords": [
+        "9025.19",
+        "9025-19"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-9026-20",
+      "type": "hs_candidate",
+      "title_zh": "压力测量/检测仪器",
+      "title_en": "Instruments for measuring or checking pressure",
+      "code": "9026.20",
+      "keywords": [
+        "9026.20",
+        "9026-20"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-9031-80",
+      "type": "hs_candidate",
+      "title_zh": "其他测量/检验仪器",
+      "title_en": "Other measuring or checking instruments, appliances and machines",
+      "code": "9031.80",
+      "keywords": [
+        "9031.80",
+        "9031-80"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "HS-9032-89",
+      "type": "hs_candidate",
+      "title_zh": "其他自动调节/控制仪器",
+      "title_en": "Other automatic regulating or controlling instruments and apparatus",
+      "code": "9032.89",
+      "keywords": [
+        "9032.89",
+        "9032-89"
+      ],
+      "path": "data/hs_codes.json#candidates"
+    },
+    {
+      "id": "B01",
+      "type": "buyer_archetype",
+      "title_zh": "全球乘用车 OEM",
+      "title_en": "Global passenger-car OEM",
+      "keywords": [
+        "大众集团",
+        "丰田",
+        "Stellantis",
+        "通用汽车",
+        "福特",
+        "现代起亚",
+        "雷诺-日产",
+        "宝马",
+        "梅赛德斯-奔驰"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B02",
+      "type": "buyer_archetype",
+      "title_zh": "商用车 OEM",
+      "title_en": "Commercial-vehicle OEM",
+      "keywords": [
+        "戴姆勒卡车",
+        "Traton/斯堪尼亚",
+        "沃尔沃卡车",
+        "帕卡",
+        "一汽解放",
+        "东风商用车",
+        "宇通",
+        "比亚迪商用车"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B03",
+      "type": "buyer_archetype",
+      "title_zh": "新势力/EV 原生 OEM",
+      "title_en": "EV-native OEM",
+      "keywords": [
+        "特斯拉",
+        "蔚来",
+        "小鹏",
+        "理想",
+        "Rivian",
+        "Lucid",
+        "比亚迪（新能源）"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B04",
+      "type": "buyer_archetype",
+      "title_zh": "一级系统集成商",
+      "title_en": "Tier 1 system integrator",
+      "keywords": [
+        "博世",
+        "采埃孚",
+        "大陆",
+        "电装",
+        "麦格纳",
+        "安波福",
+        "佛瑞亚",
+        "法雷奥",
+        "李尔",
+        "宁德时代（电池系统）"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B05",
+      "type": "buyer_archetype",
+      "title_zh": "一级零部件制造商",
+      "title_en": "Tier 1 component manufacturer",
+      "keywords": [
+        "车灯、制动、座椅、内饰、线束、轮毂等细分一级供应商"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B06",
+      "type": "buyer_archetype",
+      "title_zh": "二级精密制造商",
+      "title_en": "Tier 2 precision manufacturer",
+      "keywords": [
+        "精密机加工、冲压、注塑、铸造、紧固件、弹簧、模具企业"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B07",
+      "type": "buyer_archetype",
+      "title_zh": "三级材料/工艺供应商",
+      "title_en": "Tier 3 material/process supplier",
+      "keywords": [
+        "钢材/铝材/塑料粒子供应商",
+        "标准件",
+        "热处理/表面处理",
+        "模具",
+        "物流"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B08",
+      "type": "buyer_archetype",
+      "title_zh": "售后经销商",
+      "title_en": "Aftermarket distributor",
+      "keywords": [
+        "区域汽配经销商",
+        "全国连锁",
+        "电商平台",
+        "出口商"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B09",
+      "type": "buyer_archetype",
+      "title_zh": "售后品牌/私有品牌商",
+      "title_en": "Aftermarket brand / private-label owner",
+      "keywords": [
+        "售后制动/滤清器/悬挂品牌",
+        "连锁私有品牌",
+        "电商品牌"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B10",
+      "type": "buyer_archetype",
+      "title_zh": "再制造商",
+      "title_en": "Remanufacturer",
+      "keywords": [
+        "发动机/变速器/转向机/制动件再制造企业"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B11",
+      "type": "buyer_archetype",
+      "title_zh": "合同制造商/EMS",
+      "title_en": "Contract manufacturer / EMS",
+      "keywords": [
+        "电子代工",
+        "塑料/金属代工",
+        "模块装配"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B12",
+      "type": "buyer_archetype",
+      "title_zh": "非公路/专用车 OEM",
+      "title_en": "Off-highway / specialty vehicle OEM",
+      "keywords": [
+        "卡特彼勒",
+        "小松",
+        "约翰迪尔",
+        "CNH",
+        "徐工",
+        "三一",
+        "中联重科"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B13",
+      "type": "buyer_archetype",
+      "title_zh": "挂车/车身制造商",
+      "title_en": "Trailer / body builder",
+      "keywords": [
+        "挂车厂",
+        "冷藏车厢",
+        "罐车",
+        "专用车上装"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B14",
+      "type": "buyer_archetype",
+      "title_zh": "OEM/Tier 1 亚洲采购办公室",
+      "title_en": "OEM/Tier 1 sourcing office",
+      "keywords": [
+        "大众/通用/丰田/博世/采埃孚等区域采购中心"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B15",
+      "type": "buyer_archetype",
+      "title_zh": "MRO/工业买家",
+      "title_en": "MRO / industrial buyer",
+      "keywords": [
+        "工厂维修",
+        "设备制造",
+        "工业备件分销"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "B16",
+      "type": "buyer_archetype",
+      "title_zh": "国防/安全车辆",
+      "title_en": "Defense / security vehicle",
+      "keywords": [
+        "军用车辆",
+        "警用车",
+        "装甲车",
+        "特种改装"
+      ],
+      "path": "data/buyer_matching.json#archetypes"
+    },
+    {
+      "id": "SIG-EXP-01",
+      "type": "signal",
+      "title_zh": "新建工厂/绿地投资",
+      "title_en": "New plant / greenfield investment",
+      "category": "expansion",
+      "keywords": [
+        "新建工厂/绿地投资",
+        "New plant / greenfield investment"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-EXP-02",
+      "type": "signal",
+      "title_zh": "产能扩建",
+      "title_en": "Capacity expansion",
+      "category": "expansion",
+      "keywords": [
+        "产能扩建",
+        "Capacity expansion"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-EXP-03",
+      "type": "signal",
+      "title_zh": "新产线/新工艺导入",
+      "title_en": "New production line / process",
+      "category": "expansion",
+      "keywords": [
+        "新产线/新工艺导入",
+        "New production line / process"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-EXP-04",
+      "type": "signal",
+      "title_zh": "本地化计划",
+      "title_en": "Localization program",
+      "category": "expansion",
+      "keywords": [
+        "本地化计划",
+        "Localization program"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-EXP-05",
+      "type": "signal",
+      "title_zh": "近岸/回流",
+      "title_en": "Nearshoring / reshoring",
+      "category": "expansion",
+      "keywords": [
+        "近岸/回流",
+        "Nearshoring / reshoring"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-EXP-06",
+      "type": "signal",
+      "title_zh": "新车型/新平台发布",
+      "title_en": "New model / platform launch",
+      "category": "expansion",
+      "keywords": [
+        "新车型/新平台发布",
+        "New model / platform launch"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-EXP-07",
+      "type": "signal",
+      "title_zh": "电池/EV 投资",
+      "title_en": "Battery / EV investment",
+      "category": "expansion",
+      "keywords": [
+        "电池/EV 投资",
+        "Battery / EV investment"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-SUP-01",
+      "type": "signal",
+      "title_zh": "供应商大会/供应商日",
+      "title_en": "Supplier day",
+      "category": "supplier_recruitment",
+      "keywords": [
+        "供应商大会/供应商日",
+        "Supplier day"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-SUP-02",
+      "type": "signal",
+      "title_zh": "供应商注册门户开放",
+      "title_en": "Supplier registration open",
+      "category": "supplier_recruitment",
+      "keywords": [
+        "供应商注册门户开放",
+        "Supplier registration open"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-SUP-03",
+      "type": "signal",
+      "title_zh": "新零件 RFQ/RFI",
+      "title_en": "RFQ/RFI for new part",
+      "category": "supplier_recruitment",
+      "keywords": [
+        "新零件 RFQ/RFI",
+        "RFQ/RFI for new part"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-SUP-04",
+      "type": "signal",
+      "title_zh": "本地含量/国产化项目",
+      "title_en": "Local content program",
+      "category": "supplier_recruitment",
+      "keywords": [
+        "本地含量/国产化项目",
+        "Local content program"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-SUP-05",
+      "type": "signal",
+      "title_zh": "新供应商审核/准入",
+      "title_en": "New supplier qualification",
+      "category": "supplier_recruitment",
+      "keywords": [
+        "新供应商审核/准入",
+        "New supplier qualification"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-SUP-06",
+      "type": "signal",
+      "title_zh": "采购对接会/展会",
+      "title_en": "Sourcing fair / matchmaking",
+      "category": "supplier_recruitment",
+      "keywords": [
+        "采购对接会/展会",
+        "Sourcing fair / matchmaking"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-PRO-01",
+      "type": "signal",
+      "title_zh": "公共招标",
+      "title_en": "Public tender",
+      "category": "procurement",
+      "keywords": [
+        "公共招标",
+        "Public tender"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-PRO-02",
+      "type": "signal",
+      "title_zh": "框架协议/长期供货",
+      "title_en": "Framework agreement",
+      "category": "procurement",
+      "keywords": [
+        "框架协议/长期供货",
+        "Framework agreement"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-PRO-03",
+      "type": "signal",
+      "title_zh": "车队/公交/售后招标",
+      "title_en": "Fleet / bus / aftermarket tender",
+      "category": "procurement",
+      "keywords": [
+        "车队/公交/售后招标",
+        "Fleet / bus / aftermarket tender"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-PRO-04",
+      "type": "signal",
+      "title_zh": "MRO/备件招标",
+      "title_en": "MRO / spare parts tender",
+      "category": "procurement",
+      "keywords": [
+        "MRO/备件招标",
+        "MRO / spare parts tender"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-PRO-05",
+      "type": "signal",
+      "title_zh": "国防/安全车辆采购",
+      "title_en": "Defense / security vehicle procurement",
+      "category": "procurement",
+      "keywords": [
+        "国防/安全车辆采购",
+        "Defense / security vehicle procurement"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-DEM-01",
+      "type": "signal",
+      "title_zh": "量产爬坡",
+      "title_en": "Production ramp",
+      "category": "demand",
+      "keywords": [
+        "量产爬坡",
+        "Production ramp"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-DEM-02",
+      "type": "signal",
+      "title_zh": "新 OEM 合同/定点",
+      "title_en": "New OEM contract / nomination",
+      "category": "demand",
+      "keywords": [
+        "新 OEM 合同/定点",
+        "New OEM contract / nomination"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-DEM-03",
+      "type": "signal",
+      "title_zh": "改款/换代",
+      "title_en": "Facelift / redesign",
+      "category": "demand",
+      "keywords": [
+        "改款/换代",
+        "Facelift / redesign"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-DEM-04",
+      "type": "signal",
+      "title_zh": "召回/替换需求",
+      "title_en": "Recall / replacement demand",
+      "category": "demand",
+      "keywords": [
+        "召回/替换需求",
+        "Recall / replacement demand"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-DEM-05",
+      "type": "signal",
+      "title_zh": "售后需求增长",
+      "title_en": "Aftermarket demand growth",
+      "category": "demand",
+      "keywords": [
+        "售后需求增长",
+        "Aftermarket demand growth"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-FIN-01",
+      "type": "signal",
+      "title_zh": "融资/投资",
+      "title_en": "Funding / investment",
+      "category": "financial_org",
+      "keywords": [
+        "融资/投资",
+        "Funding / investment"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-FIN-02",
+      "type": "signal",
+      "title_zh": "IPO/并购/重组",
+      "title_en": "IPO / M&A / restructuring",
+      "category": "financial_org",
+      "keywords": [
+        "IPO/并购/重组",
+        "IPO / M&A / restructuring"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-ORG-01",
+      "type": "signal",
+      "title_zh": "招聘采购/质量/工程",
+      "title_en": "Hiring procurement / quality / engineering",
+      "category": "financial_org",
+      "keywords": [
+        "招聘采购/质量/工程",
+        "Hiring procurement / quality / engineering"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-ORG-02",
+      "type": "signal",
+      "title_zh": "新工厂/扩张岗位",
+      "title_en": "New plant / expansion roles",
+      "category": "financial_org",
+      "keywords": [
+        "新工厂/扩张岗位",
+        "New plant / expansion roles"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-CER-01",
+      "type": "signal",
+      "title_zh": "IATF/ISO 认证",
+      "title_en": "IATF / ISO certification",
+      "category": "compliance",
+      "keywords": [
+        "IATF/ISO 认证",
+        "IATF / ISO certification"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-CER-02",
+      "type": "signal",
+      "title_zh": "客户奖/质量奖",
+      "title_en": "Customer award / quality award",
+      "category": "compliance",
+      "keywords": [
+        "客户奖/质量奖",
+        "Customer award / quality award"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-CER-03",
+      "type": "signal",
+      "title_zh": "法规/标准变化",
+      "title_en": "Regulatory / standard change",
+      "category": "compliance",
+      "keywords": [
+        "法规/标准变化",
+        "Regulatory / standard change"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-NEG-01",
+      "type": "signal",
+      "title_zh": "工厂关闭/裁员",
+      "title_en": "Plant closure / layoffs",
+      "category": "negative",
+      "keywords": [
+        "工厂关闭/裁员",
+        "Plant closure / layoffs"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-NEG-02",
+      "type": "signal",
+      "title_zh": "破产/付款违约",
+      "title_en": "Bankruptcy / payment default",
+      "category": "negative",
+      "keywords": [
+        "破产/付款违约",
+        "Bankruptcy / payment default"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-NEG-03",
+      "type": "signal",
+      "title_zh": "召回/质量危机",
+      "title_en": "Recall / quality crisis",
+      "category": "negative",
+      "keywords": [
+        "召回/质量危机",
+        "Recall / quality crisis"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    },
+    {
+      "id": "SIG-NEG-04",
+      "type": "signal",
+      "title_zh": "制裁/出口管制/强迫劳动",
+      "title_en": "Sanctions / export control / forced labor",
+      "category": "negative",
+      "keywords": [
+        "制裁/出口管制/强迫劳动",
+        "Sanctions / export control / forced labor"
+      ],
+      "path": "data/opportunity_signals.json#signals"
+    }
+  ],
+  "stats": {
+    "entries": 317,
+    "by_type": {
+      "product": 85,
+      "term": 104,
+      "hs_candidate": 78,
+      "buyer_archetype": 16,
+      "signal": 34
+    }
+  }
+}

@@ -22,6 +22,20 @@ const decisions: Record<string, string> = {
   match_inaccurate: "产品匹配错误", insufficient_reason: "依据不足", false_positive: "误判", false_negative: "漏判",
 };
 type Feedback = { id: string; decision: string; note: string };
+type IndustryScore = {
+  scores: Record<string, number>;
+  relationship: string;
+  company_type: string;
+  priority_band: string;
+  verified_procurement_evidence_ids: string[];
+  reasons: { code: string; text: string; evidence_ids: string[] }[];
+  unknowns: { field: string; label: string; next_check: string }[];
+  evidence: { id: string; source_url: string; excerpt: string }[];
+};
+const industryMetrics: Record<string, string> = {
+  product_match: "产品匹配", supply_chain_fit: "供应链适配", customer_type_fit: "客户类型适配",
+  data_confidence: "数据可信度", priority: "开发优先级",
+};
 type Report = {
   id: string; status: string; model_version?: string; prompt_version?: string; rule_version?: string;
   error_code?: string; history?: { id: string; model_version: string; analysis_status: string }[];
@@ -45,6 +59,8 @@ export function LeadAnalysis({ path, revision, fixture = true }: { path: string;
   const profile = useProfile();
   const [modelEnabled, setModelEnabled] = useState(false);
   const [modelBusy, setModelBusy] = useState(false);
+  const [industry, setIndustry] = useState<IndustryScore>();
+  const [industryBusy, setIndustryBusy] = useState(false);
   const [modelResult, setModelResult] = useState<{ model: string; analysis: NonNullable<Report["analysis"]>;
     usage: Record<string, number> }>();
   const sources = useRef<HTMLDetailsElement>(null);
@@ -101,6 +117,37 @@ export function LeadAnalysis({ path, revision, fixture = true }: { path: string;
     .map(claim => claim.evidence_id));
   return <section aria-label={fixture ? "模拟分析报告" : "企业分析报告"} className="mt-3 space-y-3 rounded-md border p-4">
     <h4 className="font-semibold">{fixture ? "模拟分析 · Fixture" : "开放数据 · 企业分析"}</h4>
+    {!fixture && <Button variant="outline" disabled={industryBusy} onClick={async () => {
+      setIndustryBusy(true);
+      setError("");
+      setIndustry(undefined);
+      try {
+        setIndustry(await api<IndustryScore>(path + "/industry-score"));
+      } catch {
+        setError("行业评分需要可用的企业名称证据。");
+      } finally {
+        setIndustryBusy(false);
+      }
+    }}>{industryBusy ? "正在评分…" : "计算行业评分"}</Button>}
+    {industry && <section aria-label="行业评分结果" className="space-y-2">
+      <p>推断客户类型 {industry.company_type} · 关系 {industry.relationship} · 优先等级 {industry.priority_band}</p>
+      <dl className="detail-grid">{Object.entries(industry.scores).map(([key, score]) =>
+        <div key={key}><dt>{industryMetrics[key] ?? key}</dt><dd>{score}/100</dd></div>
+      )}</dl>
+      <p>已核实采购信号 · {industry.verified_procurement_evidence_ids.length} 条</p>
+      <details><summary>评分依据和待核验信息</summary>
+        <ul className="space-y-2">{industry.reasons.map(reason => <li key={reason.code}>
+          <p>{reason.text}</p>
+          {industry.evidence.filter(item => reason.evidence_ids.includes(item.id)).map(item =>
+            <a key={item.id} className="block underline" href={item.source_url} target="_blank" rel="noreferrer">
+              {item.excerpt}
+            </a>)}
+        </li>)}</ul>
+        {industry.unknowns.length > 0 && <ul>{industry.unknowns.map(item =>
+          <li key={item.field}>{item.label} · {item.next_check}</li>
+        )}</ul>}
+      </details>
+    </section>}
     {modelEnabled && profile?.role === "admin" && <form onSubmit={async event => {
       event.preventDefault();
       const values = new FormData(event.currentTarget);
@@ -119,6 +166,7 @@ export function LeadAnalysis({ path, revision, fixture = true }: { path: string;
       }
     }}>
       <label>分析模型 <select name="model" className="field">
+        <option value="auto">自动选择 Flash / Pro</option>
         <option value="deepseek-flash">DeepSeek Flash</option>
         <option value="deepseek-v4-pro">DeepSeek V4 Pro</option>
       </select></label>

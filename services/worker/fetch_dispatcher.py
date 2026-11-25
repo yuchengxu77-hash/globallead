@@ -106,14 +106,15 @@ def settle(db, identity, token, input_bytes, signed, body, task_key, result_key)
         return
     search = db.get(SearchJob, candidate.job_id)
     template = template_for_product(search.product_keyword if search else "")
-    page = extract_page(body, "homepage", template=template)
+    page = extract_page(body, "homepage", template=template, source_url=result["final_url"])
     snapshot = FetchSnapshot(
         organization_id=row.organization_id, candidate_id=row.candidate_id, source_url=result["final_url"],
         source_type="approved_test_html", permission_basis="approved_test_fixture",
         fetched_at=at, retain_until=min(approval.retain_until, approval.expires_at), content_sha256=page.sha256,
         extractor_version=EXTRACTOR_VERSION, ingest_key=str(row.id),
         page_details={"status": page.status, "page_type": "homepage", "language": page.language,
-                      "template_version": page.template_version},
+                      "template_version": page.template_version,
+                      "template_review_fields": page.template_review_fields},
     )
     db.add(snapshot)
     db.flush()

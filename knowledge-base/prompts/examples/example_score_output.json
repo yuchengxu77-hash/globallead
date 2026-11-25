@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-11-24",
+  "entity_id": "EX-001",
+  "legal_name": "Nordlicht Getriebe GmbH",
+  "total_score": 62.1,
+  "tier": "C",
+  "confidence": "medium",
+  "dimension_scores": {
+    "fit": 82.7,
+    "intent": 41.3,
+    "capability": 69.5,
+    "accessibility": 36.0,
+    "risk": 74.0
+  },
+  "subscores": [
+    {"subcriterion_id": "FIT-PRODUCT", "score": 8, "weight": 12, "rationale": "Fictional profile says gears and shafts are bought in for transmission assembly.", "evidence": [{"id": "E1", "url": null, "quote": "Transmission assemblies; gears/shafts are bought in."}], "gap": "Confirm annual volume and current part numbers."},
+    {"subcriterion_id": "FIT-PROCESS", "score": 9, "weight": 8, "rationale": "Seller's machining and CQI-9 heat treatment match gear/shaft requirements.", "evidence": [{"id": "E2", "url": null, "quote": "IATF 16949 and heat-treatment capability."}], "gap": null},
+    {"subcriterion_id": "FIT-BUYER", "score": 8, "weight": 6, "rationale": "Tier 1 transmission assembler is a target buyer archetype (B05).", "evidence": [{"id": "E1", "url": null, "quote": "Tier 1 transmission assemblies for commercial-vehicle OEMs."}], "gap": null},
+    {"subcriterion_id": "FIT-GEO", "score": 8, "weight": 4, "rationale": "Germany-to-Germany supply is logistically straightforward.", "evidence": [{"id": "E1", "url": null, "quote": "Hamburg, Germany."}], "gap": null},
+    {"subcriterion_id": "INTENT-SOURCING", "score": 3, "weight": 12, "rationale": "No RFQ or supplier registration evidence; only general product fit.", "evidence": [], "gap": "Find RFQ, supplier portal or sourcing event."},
+    {"subcriterion_id": "INTENT-EXPANSION", "score": 7, "weight": 8, "rationale": "Capacity expansion announced for 2027, a positive timing signal.", "evidence": [{"id": "E2", "url": null, "quote": "Announced expansion of transmission assembly capacity in 2027."}], "gap": "Confirm whether expansion adds gear/shaft demand."},
+    {"subcriterion_id": "INTENT-DEMAND", "score": 4, "weight": 6, "rationale": "Commercial-vehicle transmission demand is plausible but no new programme is confirmed.", "evidence": [], "gap": "Identify new OEM programme."},
+    {"subcriterion_id": "INTENT-TRIGGER", "score": 2, "weight": 4, "rationale": "No event, visit or sample request yet.", "evidence": [], "gap": "Use the expansion announcement as a conversation trigger."},
+    {"subcriterion_id": "CAP-QUALITY", "score": 6, "weight": 7, "rationale": "IATF 16949 claimed, not verified.", "evidence": [{"id": "E2", "url": null, "quote": "IATF 16949 certification claimed."}], "gap": "Verify certificate scope and validity."},
+    {"subcriterion_id": "CAP-TECH", "score": 8, "weight": 6, "rationale": "Transmission assembly and machining capability; likely technical fit.", "evidence": [{"id": "E1", "url": null, "quote": "Transmission assemblies and machining."}], "gap": null},
+    {"subcriterion_id": "CAP-CAPACITY", "score": 7, "weight": 4, "rationale": "Expansion suggests capacity, but volume is unknown.", "evidence": [{"id": "E2", "url": null, "quote": "Capacity expansion."}], "gap": "Request annual volume and ramp timing."},
+    {"subcriterion_id": "CAP-FINANCE", "score": 7, "weight": 3, "rationale": "Family-owned, EUR 185m revenue; no adverse credit signal in the fictional input.", "evidence": [{"id": "E1", "url": null, "quote": "EUR 185m revenue, family-owned."}], "gap": "Credit check before large credit terms."},
+    {"subcriterion_id": "ACCESS-CONTACT", "score": 3, "weight": 4, "rationale": "Only a general website; no named procurement contact.", "evidence": [], "gap": "Identify purchasing/procurement lead."},
+    {"subcriterion_id": "ACCESS-LANG", "score": 8, "weight": 2, "rationale": "German/English business communication is feasible.", "evidence": [], "gap": null},
+    {"subcriterion_id": "ACCESS-REL", "score": 0, "weight": 2, "rationale": "No existing relationship.", "evidence": [], "gap": "Look for common contacts/trade fair."},
+    {"subcriterion_id": "ACCESS-PATH", "score": 4, "weight": 2, "rationale": "No confirmed supplier portal registration; a path is plausible.", "evidence": [], "gap": "Find supplier registration page."},
+    {"subcriterion_id": "RISK-COMPLIANCE", "score": 8, "weight": 4, "rationale": "No sanctions or forced-labour red flag in the fictional input; full screening still required.", "evidence": [], "gap": "Run OFAC/EU/UN/BIS screening."},
+    {"subcriterion_id": "RISK-FINANCE", "score": 7, "weight": 3, "rationale": "Stable revenue profile; no adverse signal.", "evidence": [{"id": "E1", "url": null, "quote": "EUR 185m revenue."}], "gap": "Credit report."},
+    {"subcriterion_id": "RISK-SUPPLY", "score": 7, "weight": 2, "rationale": "No quality crisis in the input.", "evidence": [], "gap": "Check recalls/customer performance."},
+    {"subcriterion_id": "RISK-REPUTATION", "score": 7, "weight": 1, "rationale": "No negative media in the input.", "evidence": [], "gap": "Media check."}
+  ],
+  "disqualifiers": [],
+  "gaps": ["No verified RFQ or supplier registration", "No named procurement contact", "IATF certificate not verified", "Annual gear volume unknown"],
+  "recommended_action": "C-tier nurture: verify supplier portal, identify the purchasing lead, and use the 2027 expansion as a specific trigger. Do not quote or travel until intent is confirmed.",
+  "next_step": {"action": "Find the supplier registration page and the procurement lead for transmission components.", "owner": "Sales research", "due": "2026-12-01", "evidence_needed": ["supplier portal URL", "procurement contact role", "current gear sourcing model"]}
+}

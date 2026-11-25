@@ -1,0 +1,24 @@
+{
+  "company.legal_name": "Aurelia Motors AG",
+  "company.website": "https://www.aurelia-motors.example",
+  "company.founded_year": 1923,
+  "company.employee_count": 48500,
+  "company.address.city": "Stuttgart",
+  "company.address.country": "DE",
+  "company.brand_names": [
+    "Aurelia",
+    "Aurelia Van"
+  ],
+  "company.business.vehicle_types": [
+    "Passenger cars",
+    "Electric vehicles",
+    "Light trucks"
+  ],
+  "company.business.products": [
+    "Aurelia One",
+    "Aurelia Two",
+    "Aurelia Cargo"
+  ],
+  "company.identifiers.ticker": "AUR",
+  "company.identifiers.stock_exchange": "XETRA"
+}

@@ -20,7 +20,7 @@ type EvidenceResponse = {
   pages: {
     id: string; source_url: string; source_type: string; fetched_at: string; retain_until: string;
     content_sha256: string; extractor_version: string;
-    details: { status: string; page_type: string; language: string | null; render_required: boolean; template_version?: string };
+    details: { status: string; page_type: string; language: string | null; render_required: boolean; template_version?: string; template_review_fields?: string[] };
     evidence: { id: string; field_name: string; source_excerpt: string; verification_status: string }[];
   }[];
 };
@@ -51,6 +51,7 @@ export function WebsiteEvidence({ path, revision }: { path: string; revision: st
       <p>{page.source_url}</p>
       <p>语言 {page.details.language ?? "未知"} · 提取于 {new Date(page.fetched_at).toLocaleString()}</p>
       <p>{page.extractor_version}{page.details.template_version && ` · 模板 ${page.details.template_version}`} · 保留至 {new Date(page.retain_until).toLocaleDateString()}</p>
+      {!!page.details.template_review_fields?.length && <p>字段待核验 · {page.details.template_review_fields.join("、")}</p>}
       <details><summary>快照校验信息</summary><p className="break-all">{page.content_sha256}</p></details>
       {page.details.render_required && <p>静态内容不足，可能需要动态渲染。</p>}
       <dl>{page.evidence.map(item => <div key={item.id} className="mt-2">

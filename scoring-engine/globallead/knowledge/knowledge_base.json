@@ -1,0 +1,1053 @@
+{
+  "version": "1.0.0",
+  "name": "GlobalLead AI industrial & automotive parts knowledge base",
+  "default_industry": "industrial_auto_parts",
+  "updated_at": "2026-11-24",
+  "industries": {
+    "industrial_auto_parts": {
+      "label_zh": "工业品 / 汽车零部件",
+      "label_en": "Industrial products / automotive parts",
+      "weights": {
+        "product_match": 0.33,
+        "supply_chain_fit": 0.21,
+        "customer_type_fit": 0.14,
+        "market_fit": 0.12,
+        "procurement_signal": 0.16,
+        "commercial_scale": 0.04
+      },
+      "default_target_customer_types": [
+        "automotive_tier1",
+        "industrial_oem",
+        "distributor"
+      ]
+    },
+    "industrial_equipment": {
+      "label_zh": "工业设备与自动化",
+      "label_en": "Industrial equipment & automation",
+      "weights": {
+        "product_match": 0.30,
+        "supply_chain_fit": 0.25,
+        "customer_type_fit": 0.13,
+        "market_fit": 0.11,
+        "procurement_signal": 0.17,
+        "commercial_scale": 0.04
+      },
+      "default_target_customer_types": [
+        "industrial_oem",
+        "engineering_integrator",
+        "distributor"
+      ]
+    },
+    "auto_aftermarket": {
+      "label_zh": "汽车后市场",
+      "label_en": "Automotive aftermarket",
+      "weights": {
+        "product_match": 0.30,
+        "supply_chain_fit": 0.18,
+        "customer_type_fit": 0.15,
+        "market_fit": 0.12,
+        "procurement_signal": 0.20,
+        "commercial_scale": 0.05
+      },
+      "default_target_customer_types": [
+        "aftermarket_distributor",
+        "distributor"
+      ]
+    }
+  },
+  "categories": {
+    "raw_steel": {
+      "label_en": "Steel & steel products",
+      "label_zh": "钢材及钢铁原料",
+      "layer": "raw_material",
+      "sector": "cross",
+      "hs_prefixes": ["72", "7301", "7302", "7304", "7306"],
+      "aliases": ["steel", "steel products", "steel coil", "steel bar", "钢材", "钢铁", "钢板", "钢棒", "stahl", "stahlprodukte"],
+      "applications": ["industrial", "automotive"],
+      "downstream": ["castings", "forgings", "stampings", "fasteners", "machined_components", "tooling_mold"]
+    },
+    "raw_aluminum": {
+      "label_en": "Aluminium & aluminium products",
+      "label_zh": "铝材及铝制品原料",
+      "layer": "raw_material",
+      "sector": "cross",
+      "hs_prefixes": ["7601", "7604", "7605", "7606", "7607"],
+      "aliases": ["aluminium", "aluminum", "aluminium ingot", "aluminum billet", "aluminium extrusion", "aluminum extrusion", "铝材", "铝锭", "铝棒", "铝型材", "铝合金", "aluminiumprofile", "aluminum profile"],
+      "applications": ["industrial", "automotive", "lightweighting"],
+      "downstream": ["castings", "forgings", "machined_components", "body_structures"]
+    },
+    "raw_rubber": {
+      "label_en": "Rubber compounds",
+      "label_zh": "橡胶原料",
+      "layer": "raw_material",
+      "sector": "cross",
+      "hs_prefixes": ["4001", "4002", "4005"],
+      "aliases": ["rubber compound", "raw rubber", "rubber material", "橡胶原料", "混炼胶", "kautschuk"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["rubber_parts"]
+    },
+    "raw_plastics": {
+      "label_en": "Engineering plastics",
+      "label_zh": "工程塑料原料",
+      "layer": "raw_material",
+      "sector": "cross",
+      "hs_prefixes": ["3901", "3902", "3903", "3907", "3908"],
+      "aliases": ["engineering plastics", "plastic resin", "polymer granulate", "工程塑料", "塑料粒子", "塑料原料", "kunststoffgranulat"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["plastic_molded_parts", "interior_systems"]
+    },
+    "electronic_components": {
+      "label_en": "Electronic components",
+      "label_zh": "电子元器件",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["8532", "8533", "8534", "8541", "8542"],
+      "aliases": ["electronic components", "semiconductor", "pcb", "printed circuit board", "electronic parts", "电子元器件", "半导体", "电路板", "电子元件", "elektronikkomponenten"],
+      "applications": ["automotive", "industrial", "automation"],
+      "downstream": ["sensors", "automotive_modules", "industrial_automation"]
+    },
+    "bearings": {
+      "label_en": "Bearings",
+      "label_zh": "轴承",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["8482"],
+      "aliases": ["bearings", "ball bearing", "roller bearing", "wheel bearing", "轴承", "滚珠轴承", "滚子轴承", "wälzlager", "kugellager"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["motors", "transmission_systems", "industrial_equipment"]
+    },
+    "fasteners": {
+      "label_en": "Fasteners",
+      "label_zh": "紧固件",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["7318"],
+      "aliases": ["fasteners", "bolts", "nuts", "screws", "rivets", "紧固件", "螺栓", "螺母", "螺钉", "铆钉", "befestigungselemente", "schrauben"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["body_structures", "automotive_modules", "industrial_equipment"]
+    },
+    "castings": {
+      "label_en": "Castings",
+      "label_zh": "铸件",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["7325", "7616", "8708"],
+      "aliases": ["castings", "die casting", "sand casting", "investment casting", "aluminium casting", "aluminum casting", "铸件", "压铸", "砂型铸造", "精密铸造", "guss", "druckguss"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["machined_components", "brake_systems", "transmission_systems", "industrial_equipment"]
+    },
+    "forgings": {
+      "label_en": "Forgings",
+      "label_zh": "锻件",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["7326", "8708"],
+      "aliases": ["forgings", "forged parts", "hot forging", "cold forging", "锻件", "锻造", "模锻", "schmiedeteile"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["machined_components", "suspension_systems", "transmission_systems"]
+    },
+    "stampings": {
+      "label_en": "Metal stampings",
+      "label_zh": "金属冲压件",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["7326", "7616", "8708"],
+      "aliases": ["stampings", "metal stamping", "pressed parts", "sheet metal parts", "冲压件", "金属冲压", "钣金件", "stanzteile", "blechteile"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["body_structures", "brake_systems", "industrial_equipment"]
+    },
+    "machined_components": {
+      "label_en": "Precision machined components",
+      "label_zh": "精密机加工件",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["7326", "7616", "8708", "8487"],
+      "aliases": ["machined components", "machined parts", "cnc machined parts", "cnc machining", "precision machining", "precision components", "turned parts", "milled parts", "metal brackets", "aluminum brackets", "aluminium brackets", "cnc parts", "contract machining", "机加工件", "精密加工件", "数控加工件", "CNC加工", "机械加工", "铝合金支架", "金属支架", "精密零部件", "加工件", "cnc bearbeitung", "präzisionsteile", "zerspanung", "frästeile", "drehteile"],
+      "applications": ["automotive", "industrial", "automation", "lightweighting"],
+      "downstream": ["brake_systems", "steering_systems", "suspension_systems", "transmission_systems", "body_structures", "automotive_modules", "industrial_automation", "industrial_equipment"]
+    },
+    "plastic_molded_parts": {
+      "label_en": "Plastic moulded parts",
+      "label_zh": "塑料成型件",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["3926", "8708"],
+      "aliases": ["plastic moulded parts", "plastic molded parts", "injection moulding", "injection molding", "plastic components", "注塑件", "塑料件", "塑料成型", "spritzgussteile", "kunststoffteile"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["interior_systems", "automotive_modules", "industrial_equipment"]
+    },
+    "rubber_parts": {
+      "label_en": "Rubber parts & seals",
+      "label_zh": "橡胶件与密封件",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["4016", "8708"],
+      "aliases": ["rubber parts", "rubber seals", "gaskets", "o-rings", "sealing parts", "橡胶件", "密封件", "垫片", "密封圈", "gummitelle", "dichtungen"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["brake_systems", "suspension_systems", "body_structures", "industrial_equipment"]
+    },
+    "wiring_harness": {
+      "label_en": "Wiring harnesses",
+      "label_zh": "线束",
+      "layer": "component",
+      "sector": "automotive",
+      "hs_prefixes": ["8544"],
+      "aliases": ["wiring harness", "wire harness", "cable harness", "cable assembly", "线束", "电缆组件", "kabelbaum"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["automotive_modules", "industrial_equipment"]
+    },
+    "sensors": {
+      "label_en": "Sensors",
+      "label_zh": "传感器",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["9029", "8543"],
+      "aliases": ["sensors", "pressure sensor", "position sensor", "temperature sensor", "传感器", "压力传感器", "位置传感器", "sensoren"],
+      "applications": ["automotive", "industrial", "automation"],
+      "downstream": ["automotive_modules", "industrial_automation"]
+    },
+    "motors": {
+      "label_en": "Electric motors",
+      "label_zh": "电机",
+      "layer": "component",
+      "sector": "cross",
+      "hs_prefixes": ["8501"],
+      "aliases": ["electric motors", "motors", "servo motor", "traction motor", "电机", "电动机", "伺服电机", "驱动电机", "elektromotoren"],
+      "applications": ["automotive", "industrial", "ev"],
+      "downstream": ["automotive_modules", "industrial_automation", "industrial_equipment"]
+    },
+    "battery_systems": {
+      "label_en": "Battery systems",
+      "label_zh": "电池系统",
+      "layer": "component",
+      "sector": "automotive",
+      "hs_prefixes": ["8507"],
+      "aliases": ["battery systems", "battery pack", "traction battery", "battery module", "电池系统", "动力电池", "电池包", "batteriesysteme"],
+      "applications": ["automotive", "ev"],
+      "downstream": ["automotive_modules", "automotive_vehicle"]
+    },
+    "brake_systems": {
+      "label_en": "Brake systems",
+      "label_zh": "制动系统",
+      "layer": "subsystem",
+      "sector": "automotive",
+      "hs_prefixes": ["870830", "8708"],
+      "aliases": ["brake systems", "braking systems", "brake calipers", "brake discs", "brake pads", "abs systems", "制动系统", "刹车系统", "制动器", "刹车盘", "制动钳", "bremssysteme", "bremsen"],
+      "applications": ["automotive", "ev"],
+      "downstream": ["automotive_modules", "automotive_vehicle", "aftermarket_parts"]
+    },
+    "steering_systems": {
+      "label_en": "Steering systems",
+      "label_zh": "转向系统",
+      "layer": "subsystem",
+      "sector": "automotive",
+      "hs_prefixes": ["8708", "870894"],
+      "aliases": ["steering systems", "steering racks", "steering columns", "electric power steering", "转向系统", "转向机", "转向柱", "lenksysteme"],
+      "applications": ["automotive", "ev"],
+      "downstream": ["automotive_modules", "automotive_vehicle", "aftermarket_parts"]
+    },
+    "suspension_systems": {
+      "label_en": "Suspension systems",
+      "label_zh": "悬挂系统",
+      "layer": "subsystem",
+      "sector": "automotive",
+      "hs_prefixes": ["8708", "870880"],
+      "aliases": ["suspension systems", "suspension parts", "shock absorbers", "control arms", "axle modules", "悬挂系统", "悬架", "减震器", "控制臂", "fahrwerksysteme"],
+      "applications": ["automotive", "ev"],
+      "downstream": ["automotive_modules", "automotive_vehicle", "aftermarket_parts"]
+    },
+    "transmission_systems": {
+      "label_en": "Transmission & drivetrain",
+      "label_zh": "传动与动力总成",
+      "layer": "subsystem",
+      "sector": "automotive",
+      "hs_prefixes": ["8708", "870840"],
+      "aliases": ["transmission systems", "gearbox", "drivetrain", "powertrain", "transaxle", "传动系统", "变速箱", "动力总成", "驱动系统", "getriebe", "antriebsstrang"],
+      "applications": ["automotive", "ev"],
+      "downstream": ["automotive_modules", "automotive_vehicle", "aftermarket_parts"]
+    },
+    "exhaust_systems": {
+      "label_en": "Exhaust systems",
+      "label_zh": "排气系统",
+      "layer": "subsystem",
+      "sector": "automotive",
+      "hs_prefixes": ["8708", "870892"],
+      "aliases": ["exhaust systems", "exhaust parts", "catalytic converter", "muffler", "排气系统", "排气管", "三元催化", "abgasanlagen"],
+      "applications": ["automotive"],
+      "downstream": ["automotive_modules", "automotive_vehicle", "aftermarket_parts"]
+    },
+    "interior_systems": {
+      "label_en": "Interior systems",
+      "label_zh": "内饰系统",
+      "layer": "subsystem",
+      "sector": "automotive",
+      "hs_prefixes": ["8708"],
+      "aliases": ["interior systems", "cockpit", "instrument panel", "dashboard", "seat systems", "内饰系统", "仪表板", "座舱", "座椅系统", "innenraumsysteme"],
+      "applications": ["automotive", "ev"],
+      "downstream": ["automotive_modules", "automotive_vehicle", "aftermarket_parts"]
+    },
+    "body_structures": {
+      "label_en": "Body & chassis structures",
+      "label_zh": "车身与底盘结构件",
+      "layer": "subsystem",
+      "sector": "automotive",
+      "hs_prefixes": ["8708", "8707"],
+      "aliases": ["body structures", "chassis structures", "body in white", "biw", "structural parts", "车身结构", "白车身", "底盘结构件", "结构件", "karosseriestrukturen"],
+      "applications": ["automotive", "ev", "lightweighting"],
+      "downstream": ["automotive_modules", "automotive_vehicle"]
+    },
+    "automotive_modules": {
+      "label_en": "Automotive modules & systems",
+      "label_zh": "汽车模块与系统总成",
+      "layer": "system",
+      "sector": "automotive",
+      "hs_prefixes": ["8708"],
+      "aliases": ["automotive modules", "vehicle modules", "system modules", "rolling chassis", "cockpit module", "axle module", "汽车模块", "系统总成", "模块总成", "fahrzeugmodule"],
+      "applications": ["automotive", "ev"],
+      "downstream": ["automotive_vehicle"]
+    },
+    "automotive_vehicle": {
+      "label_en": "Vehicles / automotive OEM",
+      "label_zh": "整车制造",
+      "layer": "vehicle",
+      "sector": "automotive",
+      "hs_prefixes": ["8703", "8704", "8705"],
+      "aliases": ["passenger cars", "vehicles", "vehicle manufacturer", "car manufacturer", "automotive oem", "electric vehicles", "整车", "汽车制造", "乘用车", "商用车", "主机厂", "fahrzeughersteller", "automobilhersteller"],
+      "applications": ["automotive", "ev"],
+      "downstream": []
+    },
+    "automotive_parts_generic": {
+      "label_en": "Automotive parts (generic)",
+      "label_zh": "汽车零部件（泛类）",
+      "layer": "component",
+      "sector": "automotive",
+      "hs_prefixes": ["8708"],
+      "aliases": ["automotive parts", "auto parts", "vehicle parts", "car parts", "automotive components", "汽车零部件", "汽车配件", "汽车零件", "autoteile", "fahrzeugteile"],
+      "applications": ["automotive"],
+      "downstream": ["automotive_modules", "automotive_vehicle", "aftermarket_parts"]
+    },
+    "industrial_automation": {
+      "label_en": "Industrial automation systems",
+      "label_zh": "工业自动化系统",
+      "layer": "system",
+      "sector": "industrial",
+      "hs_prefixes": ["8479", "8537"],
+      "aliases": ["industrial automation", "automation systems", "robotic cells", "robot cells", "assembly automation", "工业自动化", "自动化系统", "机器人工作站", "装配线", "automatisierung"],
+      "applications": ["industrial", "automation"],
+      "downstream": ["industrial_equipment"]
+    },
+    "industrial_equipment": {
+      "label_en": "Industrial equipment & machinery",
+      "label_zh": "工业设备与机械",
+      "layer": "sector",
+      "sector": "industrial",
+      "hs_prefixes": ["8479", "8466", "8457"],
+      "aliases": ["industrial equipment", "machinery", "machine tools", "special purpose machinery", "production equipment", "工业设备", "机械设备", "机床", "专用设备", "生产设备", "maschinenbau", "anlagenbau"],
+      "applications": ["industrial", "automation"],
+      "downstream": []
+    },
+    "cnc_machining_service": {
+      "label_en": "CNC machining services / job shops",
+      "label_zh": "CNC 机加工服务",
+      "layer": "service",
+      "sector": "cross",
+      "hs_prefixes": ["9988"],
+      "aliases": ["cnc machining services", "machining services", "job shop", "contract manufacturing", "custom machining", "lohnfertigung", "机加工服务", "数控加工服务", "代工", "外协加工"],
+      "applications": ["automotive", "industrial"],
+      "downstream": []
+    },
+    "surface_treatment": {
+      "label_en": "Surface treatment & finishing",
+      "label_zh": "表面处理",
+      "layer": "service",
+      "sector": "cross",
+      "hs_prefixes": ["9988"],
+      "aliases": ["surface treatment", "anodizing", "electroplating", "powder coating", "heat treatment", "表面处理", "阳极氧化", "电镀", "喷涂", "热处理", "oberflächenbehandlung"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["machined_components", "castings", "forgings", "stampings"]
+    },
+    "tooling_mold": {
+      "label_en": "Tooling & moulds",
+      "label_zh": "工装与模具",
+      "layer": "tooling",
+      "sector": "cross",
+      "hs_prefixes": ["8480", "8207"],
+      "aliases": ["tooling", "moulds", "molds", "injection mould", "die", "fixtures", "工装", "模具", "注塑模具", "夹具", "werkzeuge", "formenbau"],
+      "applications": ["automotive", "industrial"],
+      "downstream": ["castings", "forgings", "stampings", "plastic_molded_parts"]
+    },
+    "distributor_industrial": {
+      "label_en": "Industrial component distribution",
+      "label_zh": "工业零部件分销",
+      "layer": "channel",
+      "sector": "cross",
+      "hs_prefixes": [],
+      "aliases": ["industrial distributor", "component distributor", "industrial supply", "technical distributor", "工业品分销", "零部件分销", "工业配件供应商", "industriedistribution"],
+      "applications": ["industrial", "automotive"],
+      "downstream": []
+    },
+    "aftermarket_parts": {
+      "label_en": "Aftermarket & spare parts",
+      "label_zh": "汽车后市场与备件",
+      "layer": "channel",
+      "sector": "automotive",
+      "hs_prefixes": ["8708"],
+      "aliases": ["aftermarket", "spare parts", "replacement parts", "aftermarket parts", "汽车后市场", "售后配件", "备件", "替换件", "ersatzteile", "aftermarkt"],
+      "applications": ["automotive"],
+      "downstream": []
+    }
+  },
+  "customer_types": {
+    "automotive_oem": {
+      "label_en": "Automotive OEM",
+      "label_zh": "汽车主机厂 / 整车厂",
+      "family": "automotive_buyer",
+      "role": "buyer",
+      "patterns": [
+        {"text": "vehicle manufacturer", "weight": 1.0},
+        {"text": "car manufacturer", "weight": 1.0},
+        {"text": "automotive oem", "weight": 0.9},
+        {"text": "automobile manufacturer", "weight": 0.95},
+        {"text": "passenger car production", "weight": 0.55},
+        {"text": "整车制造", "weight": 1.0},
+        {"text": "汽车主机厂", "weight": 1.0},
+        {"text": "乘用车制造", "weight": 0.8},
+        {"text": "fahrzeughersteller", "weight": 1.0},
+        {"text": "automobilhersteller", "weight": 1.0}
+      ]
+    },
+    "automotive_tier1": {
+      "label_en": "Automotive Tier 1",
+      "label_zh": "汽车一级供应商",
+      "family": "automotive_buyer",
+      "role": "buyer",
+      "patterns": [
+        {"text": "tier 1", "weight": 1.1},
+        {"text": "tier-1", "weight": 1.1},
+        {"text": "tier one", "weight": 1.0},
+        {"text": "first tier supplier", "weight": 1.0},
+        {"text": "1st tier", "weight": 1.0},
+        {"text": "system supplier", "weight": 0.8},
+        {"text": "supplies directly to", "weight": 0.65},
+        {"text": "direct supplier to", "weight": 0.65},
+        {"text": "一级供应商", "weight": 1.1},
+        {"text": "一级配套", "weight": 0.8},
+        {"text": "系统供应商", "weight": 0.7},
+        {"text": "tier-1-zulieferer", "weight": 1.1},
+        {"text": "tier 1 zulieferer", "weight": 1.1}
+      ]
+    },
+    "automotive_tier2": {
+      "label_en": "Automotive Tier 2",
+      "label_zh": "汽车二级供应商",
+      "family": "automotive_buyer",
+      "role": "buyer",
+      "patterns": [
+        {"text": "tier 2", "weight": 1.1},
+        {"text": "tier-2", "weight": 1.1},
+        {"text": "second tier", "weight": 0.95},
+        {"text": "sub-supplier", "weight": 0.8},
+        {"text": "component supplier", "weight": 0.65},
+        {"text": "二级供应商", "weight": 1.1},
+        {"text": "二级配套", "weight": 0.8},
+        {"text": "tier-2-zulieferer", "weight": 1.1}
+      ]
+    },
+    "automotive_supplier": {
+      "label_en": "Automotive supplier (tier unspecified)",
+      "label_zh": "汽车供应商（层级未披露）",
+      "family": "automotive_buyer",
+      "role": "buyer",
+      "patterns": [
+        {"text": "automotive supplier", "weight": 0.9},
+        {"text": "automotive components manufacturer", "weight": 0.8},
+        {"text": "automotive parts manufacturer", "weight": 0.8},
+        {"text": "supplies the automotive industry", "weight": 0.8},
+        {"text": "汽车供应商", "weight": 0.9},
+        {"text": "汽车零部件制造商", "weight": 0.8},
+        {"text": "automobilzulieferer", "weight": 0.9}
+      ]
+    },
+    "industrial_oem": {
+      "label_en": "Industrial OEM / machine builder",
+      "label_zh": "工业设备制造商",
+      "family": "industrial_buyer",
+      "role": "buyer",
+      "patterns": [
+        {"text": "machine builder", "weight": 1.0},
+        {"text": "machinery manufacturer", "weight": 1.0},
+        {"text": "equipment manufacturer", "weight": 0.95},
+        {"text": "plant engineering", "weight": 0.8},
+        {"text": "special purpose machine", "weight": 0.9},
+        {"text": "industrial automation", "weight": 0.6},
+        {"text": "machine tools", "weight": 0.6},
+        {"text": "设备制造商", "weight": 1.0},
+        {"text": "机械制造商", "weight": 1.0},
+        {"text": "工业自动化", "weight": 0.65},
+        {"text": "专用设备", "weight": 0.75},
+        {"text": "maschinenbauer", "weight": 1.0},
+        {"text": "maschinenbau", "weight": 0.85},
+        {"text": "sondermaschinenbau", "weight": 0.95}
+      ]
+    },
+    "engineering_integrator": {
+      "label_en": "Engineering / system integrator",
+      "label_zh": "工程与系统集成商",
+      "family": "industrial_buyer",
+      "role": "buyer",
+      "patterns": [
+        {"text": "system integrator", "weight": 1.0},
+        {"text": "turnkey", "weight": 0.9},
+        {"text": "engineering services", "weight": 0.8},
+        {"text": "plant integrator", "weight": 0.85},
+        {"text": "系统集成", "weight": 1.0},
+        {"text": "交钥匙", "weight": 0.85},
+        {"text": "anlagenbau", "weight": 0.9}
+      ]
+    },
+    "distributor": {
+      "label_en": "Distributor / wholesaler",
+      "label_zh": "经销商 / 批发商",
+      "family": "channel",
+      "role": "channel",
+      "patterns": [
+        {"text": "distributor", "weight": 1.0},
+        {"text": "wholesale", "weight": 1.0},
+        {"text": "stockist", "weight": 1.0},
+        {"text": "reseller", "weight": 0.9},
+        {"text": "authorized dealer", "weight": 0.8},
+        {"text": "distribution", "weight": 0.75},
+        {"text": "经销商", "weight": 1.0},
+        {"text": "批发", "weight": 1.0},
+        {"text": "分销", "weight": 0.9},
+        {"text": "händler", "weight": 0.95},
+        {"text": "grosshaendler", "weight": 1.0},
+        {"text": "distributor", "weight": 1.0}
+      ]
+    },
+    "aftermarket_distributor": {
+      "label_en": "Aftermarket distributor",
+      "label_zh": "汽车后市场经销商",
+      "family": "channel",
+      "role": "channel",
+      "patterns": [
+        {"text": "aftermarket", "weight": 1.0},
+        {"text": "spare parts", "weight": 1.0},
+        {"text": "replacement parts", "weight": 0.95},
+        {"text": "售后", "weight": 0.9},
+        {"text": "汽车后市场", "weight": 1.0},
+        {"text": "备件", "weight": 0.8},
+        {"text": "ersatzteile", "weight": 1.0}
+      ]
+    },
+    "trading_company": {
+      "label_en": "Trading company / importer",
+      "label_zh": "贸易商 / 进口商",
+      "family": "channel",
+      "role": "channel",
+      "patterns": [
+        {"text": "trading company", "weight": 1.0},
+        {"text": "import export", "weight": 1.0},
+        {"text": "importer", "weight": 0.9},
+        {"text": "exporter", "weight": 0.75},
+        {"text": "trading house", "weight": 1.0},
+        {"text": "贸易公司", "weight": 1.0},
+        {"text": "进出口", "weight": 0.9},
+        {"text": "handelsunternehmen", "weight": 1.0}
+      ]
+    },
+    "contract_manufacturer": {
+      "label_en": "Contract manufacturer / machining shop",
+      "label_zh": "代工制造商 / 机加工厂",
+      "family": "peer",
+      "role": "peer",
+      "patterns": [
+        {"text": "contract manufacturer", "weight": 1.0},
+        {"text": "job shop", "weight": 1.0},
+        {"text": "cnc machining", "weight": 0.9},
+        {"text": "machining services", "weight": 0.95},
+        {"text": "precision machining", "weight": 0.85},
+        {"text": "custom manufacturer", "weight": 0.7},
+        {"text": "代工", "weight": 1.0},
+        {"text": "机加工", "weight": 0.85},
+        {"text": "合同制造", "weight": 1.0},
+        {"text": "lohnfertigung", "weight": 1.0},
+        {"text": "zerspanung", "weight": 0.9}
+      ]
+    },
+    "materials_supplier": {
+      "label_en": "Materials / raw material supplier",
+      "label_zh": "材料与原材料供应商",
+      "family": "supplier",
+      "role": "supplier",
+      "patterns": [
+        {"text": "aluminum supplier", "weight": 1.0},
+        {"text": "aluminium supplier", "weight": 1.0},
+        {"text": "steel supplier", "weight": 1.0},
+        {"text": "metal distributor", "weight": 0.9},
+        {"text": "raw material", "weight": 0.9},
+        {"text": "materials supplier", "weight": 1.0},
+        {"text": "铝材", "weight": 0.95},
+        {"text": "钢材", "weight": 0.95},
+        {"text": "原材料", "weight": 1.0},
+        {"text": "金属材料", "weight": 0.9},
+        {"text": "werkstoff", "weight": 0.9},
+        {"text": "stahlhandel", "weight": 1.0}
+      ]
+    },
+    "end_user": {
+      "label_en": "End user / plant operator",
+      "label_zh": "终端用户 / 工厂运营方",
+      "family": "industrial_buyer",
+      "role": "buyer",
+      "patterns": [
+        {"text": "plant operator", "weight": 1.0},
+        {"text": "end user", "weight": 1.0},
+        {"text": "manufacturing plant", "weight": 0.7},
+        {"text": "工厂使用", "weight": 0.8},
+        {"text": "终端用户", "weight": 1.0},
+        {"text": "betreiber", "weight": 0.8}
+      ]
+    }
+  },
+  "target_type_aliases": {
+    "tier_1_automotive": "automotive_tier1",
+    "tier_1": "automotive_tier1",
+    "tier1": "automotive_tier1",
+    "tier 1": "automotive_tier1",
+    "tier-1": "automotive_tier1",
+    "tier1_automotive": "automotive_tier1",
+    "automotive_tier_1": "automotive_tier1",
+    "一级供应商": "automotive_tier1",
+    "汽车一级供应商": "automotive_tier1",
+    "oem": "automotive_oem",
+    "automotive_oem": "automotive_oem",
+    "汽车主机厂": "automotive_oem",
+    "整车厂": "automotive_oem",
+    "tier_2_automotive": "automotive_tier2",
+    "tier2": "automotive_tier2",
+    "industrial_oem": "industrial_oem",
+    "machine_builder": "industrial_oem",
+    "设备制造商": "industrial_oem",
+    "distributor": "distributor",
+    "wholesaler": "distributor",
+    "经销商": "distributor",
+    "aftermarket": "aftermarket_distributor",
+    "aftermarket_distributor": "aftermarket_distributor",
+    "汽车后市场": "aftermarket_distributor",
+    "trading_company": "trading_company",
+    "贸易商": "trading_company",
+    "engineering_integrator": "engineering_integrator",
+    "system_integrator": "engineering_integrator",
+    "contract_manufacturer": "contract_manufacturer",
+    "machining_shop": "contract_manufacturer",
+    "materials_supplier": "materials_supplier",
+    "end_user": "end_user"
+  },
+  "markets": {
+    "DE": {
+      "name_en": "Germany",
+      "name_zh": "德国",
+      "region": "EU",
+      "demand": {"automotive": 0.98, "industrial": 0.96},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "欧洲最大汽车与机械制造市场；主机厂/一级供应商集中，对 IATF 16949、VDA 6.3 与 PPAP 要求高。"
+    },
+    "NL": {
+      "name_en": "Netherlands",
+      "name_zh": "荷兰",
+      "region": "EU",
+      "demand": {"automotive": 0.78, "industrial": 0.90},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "欧洲分销与物流枢纽，适合寻找工业品分销商与港口贸易商。"
+    },
+    "FR": {
+      "name_en": "France",
+      "name_zh": "法国",
+      "region": "EU",
+      "demand": {"automotive": 0.90, "industrial": 0.86},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "汽车与航空工业集中；本地语言与供应商审核是进入门槛。"
+    },
+    "PL": {
+      "name_en": "Poland",
+      "name_zh": "波兰",
+      "region": "EU",
+      "demand": {"automotive": 0.84, "industrial": 0.88},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "中东欧汽车零部件制造与出口基地，成本敏感、响应速度快。"
+    },
+    "CZ": {
+      "name_en": "Czechia",
+      "name_zh": "捷克",
+      "region": "EU",
+      "demand": {"automotive": 0.86, "industrial": 0.90},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "汽车与机械制造密度高，适合精密机加工与模具供应商。"
+    },
+    "US": {
+      "name_en": "United States",
+      "name_zh": "美国",
+      "region": "North America",
+      "demand": {"automotive": 0.96, "industrial": 0.94},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "大型汽车与工业设备市场；关注关税、供应链本地化与交付周期。"
+    },
+    "MX": {
+      "name_en": "Mexico",
+      "name_zh": "墨西哥",
+      "region": "North America",
+      "demand": {"automotive": 0.88, "industrial": 0.82},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "北美近岸外包承接地，汽车零部件产业集群明显。"
+    },
+    "VN": {
+      "name_en": "Vietnam",
+      "name_zh": "越南",
+      "region": "Asia",
+      "demand": {"automotive": 0.72, "industrial": 0.84},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "制造业转移承接地；本地配套能力上升，价格竞争激烈。"
+    },
+    "TH": {
+      "name_en": "Thailand",
+      "name_zh": "泰国",
+      "region": "Asia",
+      "demand": {"automotive": 0.78, "industrial": 0.86},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "东南亚汽车与电子制造中心，日系供应链占比较高。"
+    },
+    "IN": {
+      "name_en": "India",
+      "name_zh": "印度",
+      "region": "Asia",
+      "demand": {"automotive": 0.80, "industrial": 0.82},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "内需与出口并重；价格敏感，本地化与关税影响明显。"
+    },
+    "GB": {
+      "name_en": "United Kingdom",
+      "name_zh": "英国",
+      "region": "Europe_non_EU",
+      "demand": {"automotive": 0.84, "industrial": 0.88},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "汽车与高端工程市场；脱欧后清关与合规成本需单独评估。"
+    },
+    "IT": {
+      "name_en": "Italy",
+      "name_zh": "意大利",
+      "region": "EU",
+      "demand": {"automotive": 0.82, "industrial": 0.85},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "汽车、机械与自动化产业集中，中小企业供应链发达。"
+    },
+    "ES": {
+      "name_en": "Spain",
+      "name_zh": "西班牙",
+      "region": "EU",
+      "demand": {"automotive": 0.78, "industrial": 0.82},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "汽车整车与零部件制造基地，成本与交期敏感。"
+    },
+    "TR": {
+      "name_en": "Turkey",
+      "name_zh": "土耳其",
+      "region": "Europe_non_EU",
+      "demand": {"automotive": 0.76, "industrial": 0.80},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "欧洲汽车供应链的重要近岸基地，价格竞争激烈。"
+    },
+    "BR": {
+      "name_en": "Brazil",
+      "name_zh": "巴西",
+      "region": "South America",
+      "demand": {"automotive": 0.74, "industrial": 0.78},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "拉美最大汽车市场；关税、认证与本地内容要求较高。"
+    },
+    "JP": {
+      "name_en": "Japan",
+      "name_zh": "日本",
+      "region": "Asia",
+      "demand": {"automotive": 0.90, "industrial": 0.93},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "高质量制造市场；供应商准入周期长，重视长期关系与精度。"
+    },
+    "KR": {
+      "name_en": "South Korea",
+      "name_zh": "韩国",
+      "region": "Asia",
+      "demand": {"automotive": 0.88, "industrial": 0.90},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "汽车与电子制造强国；本土供应链封闭度较高。"
+    },
+    "CA": {
+      "name_en": "Canada",
+      "name_zh": "加拿大",
+      "region": "North America",
+      "demand": {"automotive": 0.86, "industrial": 0.90},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "北美汽车供应链组成部分，与美国市场联动明显。"
+    },
+    "AT": {
+      "name_en": "Austria",
+      "name_zh": "奥地利",
+      "region": "EU",
+      "demand": {"automotive": 0.86, "industrial": 0.90},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "德语区精密制造与汽车零部件供应链发达。"
+    },
+    "CH": {
+      "name_en": "Switzerland",
+      "name_zh": "瑞士",
+      "region": "Europe_non_EU",
+      "demand": {"automotive": 0.80, "industrial": 0.92},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "高端精密制造与自动化市场，价格敏感度低但质量要求极高。"
+    },
+    "SE": {
+      "name_en": "Sweden",
+      "name_zh": "瑞典",
+      "region": "EU",
+      "demand": {"automotive": 0.82, "industrial": 0.92},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "北欧汽车与工业设备市场，重视可持续性与合规。"
+    },
+    "BE": {
+      "name_en": "Belgium",
+      "name_zh": "比利时",
+      "region": "EU",
+      "demand": {"automotive": 0.78, "industrial": 0.90},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "欧洲物流与分销枢纽，适合渠道型客户开发。"
+    },
+    "HU": {
+      "name_en": "Hungary",
+      "name_zh": "匈牙利",
+      "region": "EU",
+      "demand": {"automotive": 0.82, "industrial": 0.86},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "中东欧汽车产业集群，德系主机厂配套集中。"
+    },
+    "RO": {
+      "name_en": "Romania",
+      "name_zh": "罗马尼亚",
+      "region": "EU",
+      "demand": {"automotive": 0.76, "industrial": 0.82},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "成本优势明显的汽车与工业配套基地。"
+    },
+    "SK": {
+      "name_en": "Slovakia",
+      "name_zh": "斯洛伐克",
+      "region": "EU",
+      "demand": {"automotive": 0.85, "industrial": 0.86},
+      "required_certifications": {"automotive": ["IATF 16949"], "industrial": ["ISO 9001"]},
+      "notes_zh": "人均汽车产量高，整车与零部件供应链密集。"
+    }
+  },
+  "countries": {
+    "DE": ["germany", "deutschland", "德国", "联邦德国"],
+    "NL": ["netherlands", "the netherlands", "holland", "niederlande", "荷兰"],
+    "FR": ["france", "frankreich", "法国"],
+    "PL": ["poland", "polen", "波兰"],
+    "CZ": ["czechia", "czech republic", "tschechien", "捷克"],
+    "US": ["united states", "united states of america", "usa", "us", "america", "美国"],
+    "MX": ["mexico", "mexiko", "墨西哥"],
+    "VN": ["vietnam", "viet nam", "越南"],
+    "TH": ["thailand", "泰国"],
+    "IN": ["india", "indien", "印度"],
+    "GB": ["united kingdom", "uk", "great britain", "england", "英国"],
+    "IT": ["italy", "italien", "意大利"],
+    "ES": ["spain", "spanien", "西班牙"],
+    "TR": ["turkey", "türkiye", "turkiye", "土耳其"],
+    "BR": ["brazil", "brasilien", "巴西"],
+    "JP": ["japan", "japan", "日本"],
+    "KR": ["south korea", "korea", "südkorea", "韩国"],
+    "CA": ["canada", "kanada", "加拿大"],
+    "AT": ["austria", "österreich", "oesterreich", "奥地利"],
+    "CH": ["switzerland", "schweiz", "瑞士"],
+    "SE": ["sweden", "schweden", "瑞典"],
+    "BE": ["belgium", "belgien", "比利时"],
+    "HU": ["hungary", "ungarn", "匈牙利"],
+    "RO": ["romania", "rumänien", "罗马尼亚"],
+    "SK": ["slovakia", "slowakei", "斯洛伐克"],
+    "CN": ["china", "pr china", "中国"],
+    "TW": ["taiwan", "台湾"],
+    "SG": ["singapore", "新加坡"],
+    "AE": ["united arab emirates", "uae", "阿联酋"],
+    "ZA": ["south africa", "南非"],
+    "AU": ["australia", "australien", "澳大利亚"]
+  },
+  "region_aliases": {
+    "EU": ["eu", "european union", "欧盟", "europa"],
+    "Europe_non_EU": ["europe", "欧洲"],
+    "North America": ["north america", "北美", "nafta", "usmca"],
+    "Asia": ["asia", "亚洲", "asean", "东南亚"],
+    "South America": ["south america", "latin america", "南美", "拉美"]
+  },
+  "source_reliability": {
+    "official_registry": 0.95,
+    "government": 0.94,
+    "financial_filing": 0.93,
+    "certification_body": 0.92,
+    "customs": 0.92,
+    "official_site": 0.78,
+    "news_major": 0.80,
+    "trade_press": 0.72,
+    "trade_show": 0.70,
+    "directory": 0.60,
+    "marketplace": 0.52,
+    "social_media": 0.35,
+    "user_input": 0.25,
+    "input_claim": 0.25,
+    "inferred": 0.15,
+    "unknown": 0.20
+  },
+  "signal_types": {
+    "rfq": {"label_en": "Request for quotation", "label_zh": "询价 / RFQ", "weight": 0.98, "class": "actual"},
+    "sourcing_request": {"label_en": "Sourcing request", "label_zh": "采购寻源", "weight": 0.95, "class": "actual"},
+    "tender": {"label_en": "Tender / public procurement", "label_zh": "招标采购", "weight": 0.92, "class": "actual"},
+    "supplier_search": {"label_en": "Supplier search", "label_zh": "供应商征集", "weight": 0.90, "class": "actual"},
+    "distributor_search": {"label_en": "Distributor search", "label_zh": "经销商招募", "weight": 0.85, "class": "actual"},
+    "import_record": {"label_en": "Import / customs record", "label_zh": "进口 / 海关记录", "weight": 0.88, "class": "actual"},
+    "new_plant": {"label_en": "New plant / factory", "label_zh": "新建工厂", "weight": 0.75, "class": "inferred"},
+    "new_production_line": {"label_en": "New production line", "label_zh": "新增产线", "weight": 0.72, "class": "inferred"},
+    "expansion": {"label_en": "Capacity expansion", "label_zh": "产能扩张", "weight": 0.70, "class": "inferred"},
+    "product_launch": {"label_en": "New product launch", "label_zh": "新产品发布", "weight": 0.55, "class": "inferred"},
+    "certification": {"label_en": "New certification", "label_zh": "新认证", "weight": 0.35, "class": "inferred"},
+    "procurement_hiring": {"label_en": "Procurement / sourcing hiring", "label_zh": "采购岗位招聘", "weight": 0.48, "class": "inferred"},
+    "trade_show": {"label_en": "Trade show participation", "label_zh": "参展", "weight": 0.55, "class": "inferred"},
+    "partnership": {"label_en": "Partnership / cooperation", "label_zh": "合作 / 合资", "weight": 0.50, "class": "inferred"},
+    "other": {"label_en": "Other buying signal", "label_zh": "其他采购信号", "weight": 0.30, "class": "inferred"}
+  },
+  "synonyms": {
+    "aluminium": "aluminum",
+    "aluminum": "aluminum",
+    "铝合金": "aluminum",
+    "铝材": "aluminum",
+    "铝": "aluminum",
+    "cnc": "cnc_machining",
+    "数控": "cnc_machining",
+    "数控加工": "cnc_machining",
+    "机加工": "cnc_machining",
+    "machining": "cnc_machining",
+    "machined": "cnc_machining",
+    "zerspanung": "cnc_machining",
+    "praezisionsbearbeitung": "cnc_machining",
+    "automotive": "automotive",
+    "auto": "automotive",
+    "automobile": "automotive",
+    "car": "automotive",
+    "vehicle": "automotive",
+    "汽车": "automotive",
+    "乘用车": "automotive",
+    "tier 1": "tier1",
+    "tier-1": "tier1",
+    "tier1": "tier1",
+    "一级供应商": "tier1",
+    "oem": "oem",
+    "主机厂": "oem",
+    "aftermarket": "aftermarket",
+    "after market": "aftermarket",
+    "售后": "aftermarket",
+    "汽车后市场": "aftermarket",
+    "spare parts": "aftermarket",
+    "replacement parts": "aftermarket",
+    "distributor": "distributor",
+    "经销商": "distributor",
+    "分销": "distributor",
+    "haendler": "distributor",
+    "wholesale": "wholesale",
+    "批发": "wholesale",
+    "manufacturer": "manufacturer",
+    "制造商": "manufacturer",
+    "hersteller": "manufacturer",
+    "supplier": "supplier",
+    "供应商": "supplier",
+    "lieferant": "supplier",
+    "bracket": "bracket",
+    "brackets": "bracket",
+    "支架": "bracket",
+    "precision": "precision",
+    "精密": "precision",
+    "component": "component",
+    "components": "component",
+    "零部件": "component",
+    "零件": "component",
+    "teile": "component",
+    "part": "component",
+    "parts": "component",
+    "system": "system",
+    "systems": "system",
+    "系统": "system",
+    "casting": "casting",
+    "castings": "casting",
+    "铸件": "casting",
+    "guss": "casting",
+    "forging": "forging",
+    "forgings": "forging",
+    "锻件": "forging",
+    "stamping": "stamping",
+    "stampings": "stamping",
+    "冲压": "stamping",
+    "brake": "brake",
+    "brakes": "brake",
+    "braking": "brake",
+    "制动": "brake",
+    "刹车": "brake",
+    "bremse": "brake",
+    "electric vehicle": "ev",
+    "electric vehicles": "ev",
+    "ev": "ev",
+    "电动车": "ev",
+    "新能源汽车": "ev",
+    "industrial automation": "industrial_automation",
+    "工业自动化": "industrial_automation",
+    "machine builder": "machine_builder",
+    "设备制造商": "machine_builder",
+    "iatf 16949": "iatf_16949",
+    "iatf16949": "iatf_16949",
+    "iso 9001": "iso_9001",
+    "iso9001": "iso_9001"
+  },
+  "confidence": {
+    "dimension_weights": {
+      "identity": 0.10,
+      "products": 0.24,
+      "customer_type": 0.18,
+      "manufacturing": 0.17,
+      "procurement": 0.18,
+      "trade": 0.13
+    },
+    "recency_half_life_days": 540,
+    "no_external_cap": 30,
+    "conflict_penalty_each": 0.15,
+    "max_conflict_penalty": 0.35,
+    "external_source_min": 0.5
+  },
+  "priority": {
+    "confidence_floor": 0.55,
+    "bands": {"A": 70, "B": 58, "C": 40},
+    "minimum_confidence_for_A": 58,
+    "relationship_factors": {
+      "customer": 1.0,
+      "channel_customer": 0.90,
+      "unknown": 0.65,
+      "unrelated": 0.25,
+      "supplier": 0.30,
+      "competitor": 0.08
+    },
+    "caps": {
+      "competitor": 15,
+      "supplier": 25,
+      "unrelated": 30,
+      "unknown_relationship": 55,
+      "no_external_evidence": 46,
+      "confidence_below_25": 40,
+      "confidence_below_40": 55,
+      "unknown_customer_type": 70,
+      "market_ineligible": 48
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://globallead.ai/schemas/hs_candidate.schema.json",
+  "title": "GlobalLead AI HS Candidate Analysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["as_of", "product_summary", "classification_factors", "candidates", "preferred_candidate", "open_questions", "destination_checks", "recommended_next_step", "disclaimer", "review_required"],
+  "properties": {
+    "as_of": {"type": "string", "format": "date"},
+    "product_summary": {"type": "string"},
+    "classification_factors": {"type": "array", "items": {"type": "string"}},
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rank", "code", "description", "confidence", "applicable_when", "not_applicable_when", "why_this_rank", "national_check"],
+        "properties": {
+          "rank": {"type": "integer", "minimum": 1},
+          "code": {"type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}$"},
+          "description": {"type": "string"},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+          "applicable_when": {"type": "array", "items": {"type": "string"}},
+          "not_applicable_when": {"type": "array", "items": {"type": "string"}},
+          "why_this_rank": {"type": "string"},
+          "national_check": {"type": "string"}
+        }
+      }
+    },
+    "preferred_candidate": {"type": ["string", "null"]},
+    "open_questions": {"type": "array", "items": {"type": "string"}},
+    "destination_checks": {"type": "array", "items": {"type": "string"}},
+    "recommended_next_step": {"type": "string"},
+    "disclaimer": {"type": "string"},
+    "review_required": {"type": "boolean", "const": true}
+  }
+}

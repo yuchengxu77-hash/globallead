@@ -1,0 +1,67 @@
+{
+  "as_of": "2026-11-24",
+  "entity_id": "EX-001",
+  "language": "en",
+  "persona": "procurement",
+  "do_not_contact": false,
+  "reason_if_blocked": null,
+  "subject_lines": [
+    "Gear and shaft capacity for your 2027 transmission ramp",
+    "CQI-9 heat-treated gears for Nordlicht Getriebe",
+    "A second source for commercial-vehicle transmission gears"
+  ],
+  "emails": [
+    {
+      "variant": "direct",
+      "subject": "Gear and shaft capacity for your 2027 transmission ramp",
+      "body": "Hello [Name],\n\nI saw that Nordlicht Getriebe is expanding transmission assembly capacity in 2027. That usually puts pressure on the gear and shaft supply base before the ramp, not after.\n\nWe machine and heat-treat commercial-vehicle transmission gears and shafts in Germany, with IATF 16949 and CQI-9 processes. If you are reviewing a second source for the expansion, I can share our process route and a capacity profile in a 15-minute call.\n\nWould next Tuesday or Thursday work?\n\nBest regards,\n[Name]\n[Company] · [Address] · [Phone]\nIf this is not relevant, reply \u201cunsubscribe\u201d and I will remove you.",
+      "cta": "15-minute call next Tuesday or Thursday",
+      "proof_points": ["IATF 16949 claimed", "CQI-9 heat treatment", "Germany-based machining"],
+      "personalisation_evidence": [
+        {"id": "E1", "url": null, "quote": "Transmission assemblies; gears/shafts are bought in."},
+        {"id": "E2", "url": null, "quote": "Announced expansion of transmission assembly capacity in 2027."}
+      ],
+      "word_count": 105
+    },
+    {
+      "variant": "technical",
+      "subject": "CQI-9 heat-treated gears for Nordlicht Getriebe",
+      "body": "Hello [Name],\n\nYour transmission assemblies use bought-in gears and shafts. The risk in a 2027 ramp is usually not machining capacity but heat-treat variation and PPAP timing.\n\nWe run machining and CQI-9 heat treatment in one route, with Cpk and traceability data per lot. I can send a one-page process map and the latest capability data for a comparable gear family.\n\nWould a short technical review with your engineering team be useful?\n\nBest regards,\n[Name]\n[Company] · [Address] · [Phone]\nIf this is not relevant, reply \u201cunsubscribe\u201d and I will remove you.",
+      "cta": "Short technical review with engineering",
+      "proof_points": ["CQI-9 heat treatment", "Cpk and lot traceability", "Comparable gear family"],
+      "personalisation_evidence": [
+        {"id": "E1", "url": null, "quote": "Transmission assemblies; gears/shafts are bought in."}
+      ],
+      "word_count": 104
+    },
+    {
+      "variant": "localisation",
+      "subject": "A German second source for transmission gears",
+      "body": "Hello [Name],\n\nWith the 2027 assembly expansion, a German second source for gears and shafts may reduce lead time and logistics risk without adding a new customs route.\n\nWe are a German machining and heat-treatment supplier for commercial-vehicle transmission parts. If localisation is part of your sourcing review, I can share our capacity, IATF scope and CQI-9 evidence.\n\nWould it make sense to compare notes for 15 minutes?\n\nBest regards,\n[Name]\n[Company] · [Address] · [Phone]\nIf this is not relevant, reply \u201cunsubscribe\u201d and I will remove you.",
+      "cta": "15-minute localisation discussion",
+      "proof_points": ["Germany-based supply", "IATF 16949 claimed", "CQI-9 heat treatment"],
+      "personalisation_evidence": [
+        {"id": "E2", "url": null, "quote": "Announced expansion of transmission assembly capacity in 2027."}
+      ],
+      "word_count": 96
+    }
+  ],
+  "follow_ups": [
+    {
+      "day": 4,
+      "subject": "Re: Gear and shaft capacity for your 2027 transmission ramp",
+      "body": "Hello [Name],\n\nA quick follow-up: if the 2027 ramp includes new gear or shaft part numbers, I can prepare a capacity and process-route comparison before your RFQ. Would that be useful?\n\nBest regards,\n[Name]"
+    },
+    {
+      "day": 9,
+      "subject": "Re: Gear and shaft capacity for your 2027 transmission ramp",
+      "body": "Hello [Name],\n\nI will close the loop here. If a second source for machined and heat-treated transmission gears becomes relevant, feel free to reply and I will send the process map. No further emails from me on this topic.\n\nBest regards,\n[Name]"
+    }
+  ],
+  "compliance_notes": [
+    "Fictional example; replace all bracketed details with verified business information.",
+    "Include a lawful basis/legitimate-interest note and a working opt-out for EU/UK recipients.",
+    "Do not claim a customer relationship, certification or capacity that has not been verified."
+  ],
+  "review_required": true
+}

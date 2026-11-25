@@ -20,6 +20,7 @@ async function forward(request: NextRequest, { params }: Context) {
   }
   const modelRequest = request.method === "POST" && (
     path.join("/") === "outreach-drafts/generate" ||
+    path.join("/") === "extraction-templates/propose" ||
     (path[0] === "search-jobs" && path.at(-1) === "deepseek-preview")
   );
   try {
@@ -29,7 +30,11 @@ async function forward(request: NextRequest, { params }: Context) {
       body: request.method === "GET" ? undefined : await request.arrayBuffer(),
       cache: "no-store",
       redirect: "manual",
-      signal: AbortSignal.timeout(modelRequest ? 100_000 : path[0] === "open-reference" || path.at(-1) === "gleif" ? 28_000 : 10_000),
+      signal: AbortSignal.timeout(
+        modelRequest ? 100_000
+          : path.join("/") === "deepseek/search" ? 45_000
+          : path[0] === "open-reference" || path.at(-1) === "gleif" ? 28_000 : 10_000,
+      ),
     });
     const outputHeaders = new Headers({ "Cache-Control": "no-store" });
     const type = upstream.headers.get("content-type");

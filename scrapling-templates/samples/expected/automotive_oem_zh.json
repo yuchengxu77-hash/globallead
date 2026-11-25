@@ -1,0 +1,19 @@
+{
+  "company.legal_name": "傲锐汽车集团有限公司",
+  "company.website": "https://www.aorui-auto.example",
+  "company.founded_year": 2001,
+  "company.employee_count": 26000,
+  "company.address.city": "广州市",
+  "company.address.country": "CN",
+  "company.brand_names": [
+    "傲锐",
+    "锐行"
+  ],
+  "company.business.vehicle_types": [
+    "乘用车",
+    "新能源汽车",
+    "商用车"
+  ],
+  "company.identifiers.ticker": "600XXX",
+  "company.identifiers.stock_exchange": "上海证券交易所"
+}

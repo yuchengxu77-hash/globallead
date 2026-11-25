@@ -1,0 +1,1281 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "processes": [
+    {
+      "id": "PROC-STAMP",
+      "name_zh": "冲压",
+      "name_en": "Stamping",
+      "category": "metal_forming",
+      "definition_zh": "用压力机和模具对金属板料进行落料、拉延、修边、冲孔、弯曲、翻边和整形，获得车身结构件、覆盖件、支架和座椅骨架等。",
+      "why_it_matters": "冲压件的尺寸稳定性、回弹控制、模具寿命和材料利用率直接决定车身装配精度、成本与产能。",
+      "typical_products": [
+        "车身冲压件",
+        "车门板",
+        "发动机罩",
+        "尾门",
+        "保险杠横梁",
+        "座椅骨架",
+        "支架"
+      ],
+      "materials": [
+        "低碳钢",
+        "高强钢/先进高强钢",
+        "镀锌板",
+        "铝合金",
+        "拼焊板（tailor welded blank）"
+      ],
+      "key_equipment": [
+        "机械压力机",
+        "伺服压力机",
+        "多工位压力机",
+        "级进模",
+        "传送模",
+        "开卷落料线",
+        "机器人上下料"
+      ],
+      "critical_parameters": [
+        "材料牌号与厚度",
+        "模具间隙",
+        "压边力",
+        "拉延筋",
+        "冲压速度",
+        "润滑",
+        "模具温度",
+        "回弹补偿"
+      ],
+      "common_defects": [
+        "开裂",
+        "起皱",
+        "回弹/尺寸超差",
+        "减薄过度",
+        "毛刺",
+        "压痕",
+        "材料表面划伤",
+        "模具磨损"
+      ],
+      "inspection_methods": [
+        "首件检验",
+        "三坐标测量（CMM）",
+        "蓝光扫描",
+        "检具",
+        "金相/减薄率",
+        "表面目检",
+        "SPC"
+      ],
+      "quality_standards": [
+        "IATF 16949",
+        "APQP/PPAP",
+        "ISO 1101 GD&T",
+        "CQI-15（焊接，适用于总成）",
+        "客户冲压规范"
+      ],
+      "buyer_questions": [
+        "最大吨位和台面尺寸？",
+        "能否做高强钢/铝板？",
+        "模具自製还是客户提供？",
+        "SPM 和换模时间？",
+        "是否有级进模/多工位？",
+        "回弹补偿和检具能力？",
+        "表面处理和涂装线？"
+      ],
+      "search_keywords": {
+        "zh": [
+          "冲压",
+          "冲压件",
+          "车身冲压",
+          "级进模",
+          "拉延"
+        ],
+        "en": [
+          "stamping",
+          "metal stamping",
+          "body stamping",
+          "progressive die",
+          "deep drawing"
+        ],
+        "de": [
+          "Stanzen",
+          "Stanzteil",
+          "Karosseriestanzteil",
+          "Folgeverbundwerkzeug",
+          "Tiefziehen"
+        ],
+        "fr": [
+          "emboutissage",
+          "pièce emboutie",
+          "emboutissage de carrosserie",
+          "outil à progression"
+        ],
+        "es": [
+          "estampado",
+          "pieza estampada",
+          "estampado de carrocería",
+          "troquel progresivo"
+        ],
+        "ja": [
+          "プレス加工",
+          "プレス部品",
+          "ボディプレス",
+          "順送金型",
+          "絞り加工"
+        ]
+      },
+      "source_ids": [
+        "SRC-SME-STAMPING",
+        "SRC-ISO1101",
+        "SRC-IATF"
+      ]
+    },
+    {
+      "id": "PROC-WELD",
+      "name_zh": "焊接",
+      "name_en": "Welding",
+      "category": "joining",
+      "definition_zh": "通过电阻点焊、激光焊、MIG/MAG、电弧焊、摩擦搅拌焊、超声波焊等将金属件连接为车身总成、排气系统、电池包壳体或底盘件。",
+      "why_it_matters": "焊点/焊缝质量决定碰撞安全、密封、疲劳寿命和电池包安全；焊接参数和工装一致性是量产稳定性的核心。",
+      "typical_products": [
+        "白车身总成",
+        "车门总成",
+        "排气系统",
+        "电池包壳体",
+        "车架",
+        "座椅骨架",
+        "控制臂"
+      ],
+      "materials": [
+        "低碳钢",
+        "高强钢",
+        "铝合金",
+        "不锈钢",
+        "镀锌板"
+      ],
+      "key_equipment": [
+        "电阻点焊机器人",
+        "激光焊接系统",
+        "MIG/MAG 焊机",
+        "焊接夹具",
+        "焊缝跟踪",
+        "焊接控制器",
+        "NDT 设备"
+      ],
+      "critical_parameters": [
+        "焊接电流/电压",
+        "焊接时间",
+        "电极压力",
+        "电极头状态",
+        "保护气体",
+        "激光功率/速度/离焦量",
+        "装配间隙",
+        "夹具定位"
+      ],
+      "common_defects": [
+        "虚焊/未熔合",
+        "焊穿",
+        "气孔",
+        "裂纹",
+        "飞溅",
+        "焊偏",
+        "变形",
+        "热影响区软化"
+      ],
+      "inspection_methods": [
+        "外观检查",
+        "破坏性凿检/金相",
+        "超声波/射线检测",
+        "拉剪试验",
+        "熔核直径/熔深",
+        "泄漏测试",
+        "机器人参数追溯"
+      ],
+      "quality_standards": [
+        "IATF 16949",
+        "CQI-15 焊接系统评估",
+        "ISO 3834（熔化焊质量要求，适用时）",
+        "客户焊接规范/WPS/PQR"
+      ],
+      "buyer_questions": [
+        "有哪些焊接工艺？",
+        "机器人数量和品牌？",
+        "是否有 WPS/PQR 和焊工资质？",
+        "熔核/熔深如何监控？",
+        "破坏性试验频次？",
+        "铝/高强钢经验？",
+        "在线监测和追溯？"
+      ],
+      "search_keywords": {
+        "zh": [
+          "焊接",
+          "点焊",
+          "激光焊",
+          "白车身焊接",
+          "焊接总成"
+        ],
+        "en": [
+          "welding",
+          "spot welding",
+          "laser welding",
+          "BIW welding",
+          "welded assembly"
+        ],
+        "de": [
+          "Schweißen",
+          "Widerstandspunktschweißen",
+          "Laserschweißen",
+          "Karosseriebau",
+          "Schweißbaugruppe"
+        ],
+        "fr": [
+          "soudage",
+          "soudage par points",
+          "soudage laser",
+          "soudage de caisse",
+          "ensemble soudé"
+        ],
+        "es": [
+          "soldadura",
+          "soldadura por puntos",
+          "soldadura láser",
+          "soldadura de carrocería",
+          "conjunto soldado"
+        ],
+        "ja": [
+          "溶接",
+          "スポット溶接",
+          "レーザー溶接",
+          "ボディ溶接",
+          "溶接組立"
+        ]
+      },
+      "source_ids": [
+        "SRC-OSHA-WELDING",
+        "SRC-IATF",
+        "SRC-AIAG"
+      ]
+    },
+    {
+      "id": "PROC-INJECT",
+      "name_zh": "注塑",
+      "name_en": "Injection molding",
+      "category": "polymer_forming",
+      "definition_zh": "将干燥后的塑料粒料熔融，在压力下注入闭合模具，经保压、冷却和脱模得到外饰件、内饰件、连接器、电池壳体或密封件。",
+      "why_it_matters": "注塑件的尺寸、外观、翘曲和材料性能决定装配间隙、感知质量和功能可靠性；模具与工艺窗口是核心资产。",
+      "typical_products": [
+        "保险杠外罩",
+        "外饰件",
+        "内饰件",
+        "连接器",
+        "电池壳体",
+        "密封件",
+        "空调壳体"
+      ],
+      "materials": [
+        "PP",
+        "ABS",
+        "PC/ABS",
+        "PA",
+        "PBT",
+        "POM",
+        "TPE",
+        "工程塑料"
+      ],
+      "key_equipment": [
+        "注塑机",
+        "热流道/冷流道模具",
+        "模温机",
+        "干燥机",
+        "机械手",
+        "在线称重",
+        "视觉检测"
+      ],
+      "critical_parameters": [
+        "料筒温度",
+        "模温",
+        "注射压力/速度",
+        "保压压力/时间",
+        "冷却时间",
+        "背压",
+        "螺杆转速",
+        "锁模力"
+      ],
+      "common_defects": [
+        "短射",
+        "飞边",
+        "缩痕",
+        "翘曲",
+        "熔接线",
+        "银纹",
+        "气泡",
+        "尺寸超差",
+        "色差"
+      ],
+      "inspection_methods": [
+        "首件检验",
+        "CMM/影像测量",
+        "色差仪",
+        "外观限度样",
+        "重量/尺寸 SPC",
+        "材料性能测试",
+        "模流分析"
+      ],
+      "quality_standards": [
+        "IATF 16949",
+        "CQI-23 模塑系统评估",
+        "ISO 20457 模塑件公差",
+        "客户材料与外观规范"
+      ],
+      "buyer_questions": [
+        "锁模力/最大注射量？",
+        "能否做双色/包覆/微发泡？",
+        "模具自製还是客户提供？",
+        "模流分析能力？",
+        "材料干燥和回料控制？",
+        "外观件涂装/装配能力？",
+        "CQI-23 是否执行？"
+      ],
+      "search_keywords": {
+        "zh": [
+          "注塑",
+          "注塑件",
+          "塑料件",
+          "双色注塑",
+          "模具"
+        ],
+        "en": [
+          "injection molding",
+          "plastic injection",
+          "two-shot molding",
+          "molded parts",
+          "tooling"
+        ],
+        "de": [
+          "Spritzgießen",
+          "Spritzgussteil",
+          "Kunststoffspritzguss",
+          "Zweikomponenten-Spritzguss",
+          "Werkzeug"
+        ],
+        "fr": [
+          "moulage par injection",
+          "pièce plastique",
+          "bi-injection",
+          "moule",
+          "injection plastique"
+        ],
+        "es": [
+          "moldeo por inyección",
+          "pieza de plástico",
+          "doble inyección",
+          "molde",
+          "inyección de plástico"
+        ],
+        "ja": [
+          "射出成形",
+          "プラスチック成形",
+          "二色成形",
+          "金型",
+          "樹脂部品"
+        ]
+      },
+      "source_ids": [
+        "SRC-ISO20457",
+        "SRC-AIAG",
+        "SRC-IATF"
+      ]
+    },
+    {
+      "id": "PROC-CAST",
+      "name_zh": "铸造",
+      "name_en": "Casting",
+      "category": "metal_forming",
+      "definition_zh": "将熔融金属浇入砂型、金属型或压铸型，冷却凝固后获得气缸体、缸盖、变速器壳体、制动盘、转向节或结构件毛坯。",
+      "why_it_matters": "铸件的材质、致密度和内部缺陷直接影响强度、密封、加工余量和疲劳寿命；铸造是高能耗、高排放工序，需关注 ESG 与材料追溯。",
+      "typical_products": [
+        "气缸体",
+        "气缸盖",
+        "变速器壳体",
+        "制动盘",
+        "转向节",
+        "电机壳体",
+        "电池包壳体"
+      ],
+      "materials": [
+        "灰铸铁",
+        "蠕墨铸铁",
+        "球墨铸铁",
+        "铝合金",
+        "镁合金",
+        "铸钢"
+      ],
+      "key_equipment": [
+        "熔炼炉",
+        "砂处理线",
+        "造型线",
+        "压铸机",
+        "低压铸造机",
+        "热处理炉",
+        "X 射线/CT",
+        "光谱仪"
+      ],
+      "critical_parameters": [
+        "化学成分",
+        "熔炼温度",
+        "浇注温度/速度",
+        "模具温度",
+        "压射比压/速度",
+        "砂型强度",
+        "冷却曲线",
+        "热处理制度"
+      ],
+      "common_defects": [
+        "气孔",
+        "缩孔/缩松",
+        "冷隔",
+        "浇不足",
+        "夹渣",
+        "裂纹",
+        "变形",
+        "硬度不均"
+      ],
+      "inspection_methods": [
+        "化学成分分析",
+        "力学性能",
+        "金相",
+        "X 射线/CT",
+        "超声波",
+        "尺寸/划线",
+        "泄漏测试",
+        "首件/末件"
+      ],
+      "quality_standards": [
+        "IATF 16949",
+        "CQI-27 铸造系统评估",
+        "ISO 8062 铸件尺寸公差",
+        "客户材料规范"
+      ],
+      "buyer_questions": [
+        "砂型/压铸/低压/重力？",
+        "最大铸件重量和尺寸？",
+        "铝合金热处理能力？",
+        "X 射线/CT 是否在线？",
+        "模拟软件？",
+        "废品率和返修率？",
+        "废砂/能耗/排放管理？"
+      ],
+      "search_keywords": {
+        "zh": [
+          "铸造",
+          "压铸",
+          "铸件",
+          "砂型铸造",
+          "低压铸造"
+        ],
+        "en": [
+          "casting",
+          "die casting",
+          "sand casting",
+          "low pressure casting",
+          "foundry"
+        ],
+        "de": [
+          "Gießen",
+          "Druckguss",
+          "Sandguss",
+          "Niederdruckguss",
+          "Gießerei"
+        ],
+        "fr": [
+          "fonderie",
+          "moulage sous pression",
+          "moulage en sable",
+          "moulage basse pression",
+          "pièce moulée"
+        ],
+        "es": [
+          "fundición",
+          "fundición a presión",
+          "fundición en arena",
+          "fundición a baja presión",
+          "pieza fundida"
+        ],
+        "ja": [
+          "鋳造",
+          "ダイカスト",
+          "砂型鋳造",
+          "低圧鋳造",
+          "鋳物"
+        ]
+      },
+      "source_ids": [
+        "SRC-EPA-FOUNDRY",
+        "SRC-AIAG",
+        "SRC-IATF"
+      ]
+    },
+    {
+      "id": "PROC-MACH",
+      "name_zh": "机加工",
+      "name_en": "Machining",
+      "category": "subtractive",
+      "definition_zh": "用车、铣、钻、镗、磨、珩磨、拉削和电火花等切削工艺，将铸锻件、棒料或近净成形件加工到图纸尺寸、形位公差和表面质量。",
+      "why_it_matters": "机加工决定配合精度、密封面、轴承孔、齿轮精度和清洁度；夹具、刀具、测量和过程能力是供应商能力的核心证据。",
+      "typical_products": [
+        "缸体/缸盖",
+        "变速器壳体",
+        "制动盘",
+        "轮毂",
+        "转向节",
+        "齿轮",
+        "轴类",
+        "泵/阀体"
+      ],
+      "materials": [
+        "铸铁",
+        "钢",
+        "铝合金",
+        "铜合金",
+        "粉末冶金"
+      ],
+      "key_equipment": [
+        "CNC 车床",
+        "加工中心",
+        "磨床",
+        "珩磨机",
+        "拉床",
+        "EDM",
+        "CMM",
+        "专用夹具",
+        "清洗机"
+      ],
+      "critical_parameters": [
+        "切削速度/进给",
+        "刀具寿命",
+        "夹具定位",
+        "冷却液",
+        "主轴热变形",
+        "尺寸补偿",
+        "表面粗糙度",
+        "清洁度"
+      ],
+      "common_defects": [
+        "尺寸超差",
+        "形位公差超差",
+        "表面粗糙度不合格",
+        "毛刺",
+        "振纹",
+        "烧伤",
+        "刀具崩刃",
+        "清洁度超标"
+      ],
+      "inspection_methods": [
+        "CMM",
+        "专用检具",
+        "气动量仪",
+        "粗糙度仪",
+        "圆度/圆柱度仪",
+        "清洁度测试",
+        "SPC/Cpk",
+        "首件检验"
+      ],
+      "quality_standards": [
+        "IATF 16949",
+        "ISO 1101 GD&T",
+        "ISO 2768 一般公差",
+        "客户清洁度规范",
+        "CQI-9（热处理）"
+      ],
+      "buyer_questions": [
+        "有哪些 CNC 设备？",
+        "最大加工尺寸和精度？",
+        "CMM/在线测量？",
+        "Cpk 如何保证？",
+        "刀具寿命管理？",
+        "清洗和清洁度？",
+        "能否做夹具和首件？"
+      ],
+      "search_keywords": {
+        "zh": [
+          "机加工",
+          "CNC加工",
+          "精密加工",
+          "车削",
+          "铣削"
+        ],
+        "en": [
+          "machining",
+          "CNC machining",
+          "precision machining",
+          "turning",
+          "milling"
+        ],
+        "de": [
+          "Zerspanung",
+          "CNC-Bearbeitung",
+          "Präzisionsbearbeitung",
+          "Drehen",
+          "Fräsen"
+        ],
+        "fr": [
+          "usinage",
+          "usinage CNC",
+          "usinage de précision",
+          "tournage",
+          "fraisage"
+        ],
+        "es": [
+          "mecanizado",
+          "mecanizado CNC",
+          "mecanizado de precisión",
+          "torneado",
+          "fresado"
+        ],
+        "ja": [
+          "機械加工",
+          "CNC加工",
+          "精密加工",
+          "旋削",
+          "フライス加工"
+        ]
+      },
+      "source_ids": [
+        "SRC-NIST-MANUFACTURING",
+        "SRC-ISO1101",
+        "SRC-ISO2768",
+        "SRC-IATF"
+      ]
+    },
+    {
+      "id": "PROC-ASSY",
+      "name_zh": "装配",
+      "name_en": "Assembly",
+      "category": "assembly",
+      "definition_zh": "将零件和子总成按工艺顺序连接、调整、润滑、紧固、检测和包装，形成模块或整车系统，包括手动、半自动和自动装配线。",
+      "why_it_matters": "装配是防错、扭矩、泄漏、功能测试和追溯的集中环节；装配质量直接表现为客户零公里和保修故障。",
+      "typical_products": [
+        "座椅总成",
+        "仪表板",
+        "车门模块",
+        "制动钳",
+        "转向机",
+        "电驱动总成",
+        "电池包",
+        "空调总成"
+      ],
+      "materials": [
+        "金属件",
+        "塑料件",
+        "橡胶件",
+        "电子件",
+        "紧固件",
+        "润滑脂"
+      ],
+      "key_equipment": [
+        "装配线",
+        "拧紧枪/扭矩控制器",
+        "压装机",
+        "涂胶机",
+        "视觉检测",
+        "泄漏测试",
+        "EOL 测试台",
+        "MES/追溯系统"
+      ],
+      "critical_parameters": [
+        "扭矩/角度",
+        "压装力/位移",
+        "涂胶量",
+        "间隙/段差",
+        "泄漏率",
+        "功能测试参数",
+        "节拍",
+        "防错逻辑"
+      ],
+      "common_defects": [
+        "漏装/错装",
+        "扭矩不合格",
+        "压装不到位",
+        "泄漏",
+        "异响",
+        "功能失效",
+        "外观划伤",
+        "标签/追溯错误"
+      ],
+      "inspection_methods": [
+        "防错/Poka-yoke",
+        "扭矩数据记录",
+        "泄漏测试",
+        "EOL 功能测试",
+        "视觉检测",
+        "首件/巡检",
+        "追溯审计"
+      ],
+      "quality_standards": [
+        "IATF 16949",
+        "APQP/PPAP",
+        "控制计划",
+        "客户 EOL 规范",
+        "ISO 26262（安全相关）"
+      ],
+      "buyer_questions": [
+        "有哪些装配和测试设备？",
+        "扭矩/压装/泄漏数据是否自动记录？",
+        "MES 追溯粒度？",
+        "防错等级？",
+        "EOL 测试覆盖哪些功能？",
+        "节拍和换型能力？",
+        "是否做子总成？"
+      ],
+      "search_keywords": {
+        "zh": [
+          "装配",
+          "总装",
+          "模块装配",
+          "EOL测试",
+          "防错"
+        ],
+        "en": [
+          "assembly",
+          "module assembly",
+          "EOL testing",
+          "poka-yoke",
+          "final assembly"
+        ],
+        "de": [
+          "Montage",
+          "Modulmontage",
+          "End-of-Line-Test",
+          "Poka-Yoke",
+          "Endmontage"
+        ],
+        "fr": [
+          "assemblage",
+          "assemblage de modules",
+          "test de fin de ligne",
+          "poka-yoke",
+          "montage final"
+        ],
+        "es": [
+          "ensamblaje",
+          "ensamblaje de módulos",
+          "prueba de fin de línea",
+          "poka-yoke",
+          "montaje final"
+        ],
+        "ja": [
+          "組立",
+          "モジュール組立",
+          "EOLテスト",
+          "ポカヨケ",
+          "最終組立"
+        ]
+      },
+      "source_ids": [
+        "SRC-IATF",
+        "SRC-AIAG-APQP",
+        "SRC-ISO26262"
+      ]
+    },
+    {
+      "id": "PROC-FORGE",
+      "name_zh": "锻造",
+      "name_en": "Forging",
+      "category": "metal_forming",
+      "definition_zh": "利用锻压设备对金属坯料施加压力，使其发生塑性变形，获得曲轴、连杆、控制臂、转向节、齿轮坯或轮毂等高强度件。",
+      "why_it_matters": "锻造流线、致密度和热处理决定疲劳强度与冲击韧性；对安全件和重载件，锻造工艺和材料追溯是核心。",
+      "typical_products": [
+        "曲轴",
+        "连杆",
+        "控制臂",
+        "转向节",
+        "轮毂",
+        "齿轮坯",
+        "传动轴"
+      ],
+      "materials": [
+        "合金钢",
+        "碳钢",
+        "铝合金",
+        "钛合金"
+      ],
+      "key_equipment": [
+        "模锻压力机",
+        "热模锻线",
+        "辊锻机",
+        "加热炉",
+        "热处理炉",
+        "抛丸机",
+        "NDT",
+        "模具"
+      ],
+      "critical_parameters": [
+        "始锻/终锻温度",
+        "变形量",
+        "模具温度",
+        "润滑",
+        "打击能量",
+        "流线方向",
+        "热处理",
+        "冷却速度"
+      ],
+      "common_defects": [
+        "折叠",
+        "裂纹",
+        "过热/过烧",
+        "欠压",
+        "错模",
+        "流线不良",
+        "硬度不均",
+        "氧化皮压入"
+      ],
+      "inspection_methods": [
+        "尺寸/样板",
+        "磁粉/荧光渗透",
+        "超声波",
+        "金相",
+        "硬度",
+        "力学性能",
+        "流线检查",
+        "首件"
+      ],
+      "quality_standards": [
+        "IATF 16949",
+        "CQI-9 热处理系统评估",
+        "ISO 1101",
+        "客户锻件规范"
+      ],
+      "buyer_questions": [
+        "模锻/辊锻/自由锻？",
+        "最大吨位和件重？",
+        "热处理自製还是外协？",
+        "NDT 能力？",
+        "模具自製？",
+        "流线和折叠控制？",
+        "安全件经验？"
+      ],
+      "search_keywords": {
+        "zh": [
+          "锻造",
+          "模锻",
+          "锻件",
+          "热锻",
+          "精密锻造"
+        ],
+        "en": [
+          "forging",
+          "closed-die forging",
+          "hot forging",
+          "forged part",
+          "precision forging"
+        ],
+        "de": [
+          "Schmieden",
+          "Gesenschmieden",
+          "Warmschmieden",
+          "Schmiedeteil",
+          "Präzisionsschmieden"
+        ],
+        "fr": [
+          "forgeage",
+          "forgeage à chaud",
+          "pièce forgée",
+          "forgeage de précision",
+          "matriçage"
+        ],
+        "es": [
+          "forja",
+          "forja en caliente",
+          "pieza forjada",
+          "forja de precisión",
+          "forja con matriz"
+        ],
+        "ja": [
+          "鍛造",
+          "熱間鍛造",
+          "鍛造品",
+          "精密鍛造",
+          "型鍛造"
+        ]
+      },
+      "source_ids": [
+        "SRC-AIAG",
+        "SRC-IATF",
+        "SRC-ISO1101"
+      ]
+    },
+    {
+      "id": "PROC-HEAT",
+      "name_zh": "热处理",
+      "name_en": "Heat treatment",
+      "category": "material_property",
+      "definition_zh": "通过可控加热、保温和冷却改变金属组织，实现淬火、回火、渗碳、氮化、感应淬火、正火和去应力等性能目标。",
+      "why_it_matters": "热处理是安全件和传动件的特殊过程，硬度、层深、变形和裂纹控制不当会导致早期失效；过程参数通常不可由后续检验完全验证。",
+      "typical_products": [
+        "齿轮",
+        "轴",
+        "曲轴",
+        "连杆",
+        "轴承",
+        "弹簧",
+        "紧固件",
+        "模具"
+      ],
+      "materials": [
+        "合金钢",
+        "碳钢",
+        "工具钢",
+        "不锈钢"
+      ],
+      "key_equipment": [
+        "连续炉",
+        "箱式炉",
+        "真空炉",
+        "感应淬火设备",
+        "渗碳/氮化炉",
+        "淬火槽",
+        "回火炉",
+        "硬度计"
+      ],
+      "critical_parameters": [
+        "加热温度",
+        "保温时间",
+        "碳势/气氛",
+        "淬火介质/温度",
+        "搅拌",
+        "回火温度/时间",
+        "装炉方式",
+        "变形补偿"
+      ],
+      "common_defects": [
+        "硬度不足",
+        "过硬/脆裂",
+        "层深不足",
+        "变形超差",
+        "氧化脱碳",
+        "裂纹",
+        "组织不合格"
+      ],
+      "inspection_methods": [
+        "硬度",
+        "硬化层深度",
+        "金相",
+        "力学性能",
+        "变形测量",
+        "无损检测",
+        "炉温均匀性（TUS）",
+        "SAT"
+      ],
+      "quality_standards": [
+        "IATF 16949",
+        "CQI-9 热处理系统评估",
+        "AMS 2750（高温测量，适用时）",
+        "客户热处理规范"
+      ],
+      "buyer_questions": [
+        "有哪些炉型和产能？",
+        "CQI-9 是否执行？",
+        "TUS/SAT 记录？",
+        "层深和硬度如何控制？",
+        "变形校正能力？",
+        "外协热处理如何管控？",
+        "安全件经验？"
+      ],
+      "search_keywords": {
+        "zh": [
+          "热处理",
+          "淬火",
+          "回火",
+          "渗碳",
+          "感应淬火"
+        ],
+        "en": [
+          "heat treatment",
+          "quenching",
+          "tempering",
+          "carburizing",
+          "induction hardening"
+        ],
+        "de": [
+          "Wärmebehandlung",
+          "Härten",
+          "Anlassen",
+          "Einsatzhärten",
+          "Induktionshärten"
+        ],
+        "fr": [
+          "traitement thermique",
+          "trempe",
+          "revenu",
+          "cémentation",
+          "trempe par induction"
+        ],
+        "es": [
+          "tratamiento térmico",
+          "temple",
+          "revenido",
+          "cementación",
+          "temple por inducción"
+        ],
+        "ja": [
+          "熱処理",
+          "焼入れ",
+          "焼戻し",
+          "浸炭",
+          "高周波焼入れ"
+        ]
+      },
+      "source_ids": [
+        "SRC-AIAG",
+        "SRC-IATF"
+      ]
+    },
+    {
+      "id": "PROC-SURF",
+      "name_zh": "表面处理",
+      "name_en": "Surface treatment",
+      "category": "surface",
+      "definition_zh": "通过涂装、电镀、磷化、阳极氧化、喷丸、激光清洗和钝化等改善耐蚀、耐磨、外观、附着力和疲劳性能。",
+      "why_it_matters": "表面处理影响外观感知、盐雾寿命、装配摩擦和环保合规；前处理、槽液和膜厚控制是质量关键。",
+      "typical_products": [
+        "车身",
+        "轮毂",
+        "紧固件",
+        "制动钳",
+        "饰条",
+        "电池壳体",
+        "弹簧"
+      ],
+      "materials": [
+        "钢",
+        "铝",
+        "锌合金",
+        "塑料"
+      ],
+      "key_equipment": [
+        "前处理线",
+        "电泳/喷涂线",
+        "电镀槽",
+        "阳极氧化线",
+        "喷丸机",
+        "烘干炉",
+        "膜厚仪",
+        "盐雾箱"
+      ],
+      "critical_parameters": [
+        "前处理清洁度",
+        "槽液浓度/温度/pH",
+        "电流密度",
+        "膜厚",
+        "固化温度/时间",
+        "喷涂粘度",
+        "环境洁净度"
+      ],
+      "common_defects": [
+        "膜厚不足",
+        "附着力差",
+        "色差",
+        "橘皮",
+        "针孔",
+        "起泡",
+        "盐雾不合格",
+        "挂具印"
+      ],
+      "inspection_methods": [
+        "膜厚",
+        "附着力/划格",
+        "盐雾",
+        "色差",
+        "光泽",
+        "硬度",
+        "耐化学品",
+        "外观限度样"
+      ],
+      "quality_standards": [
+        "IATF 16949",
+        "CQI-11 电镀系统评估",
+        "CQI-12 涂装系统评估",
+        "客户外观/腐蚀规范"
+      ],
+      "buyer_questions": [
+        "有哪些表面处理线？",
+        "前处理和后处理？",
+        "膜厚/盐雾标准？",
+        "颜色开发和限度样？",
+        "环保许可和废水处理？",
+        "CQI-11/12？",
+        "外观件经验？"
+      ],
+      "search_keywords": {
+        "zh": [
+          "表面处理",
+          "涂装",
+          "电镀",
+          "阳极氧化",
+          "喷丸"
+        ],
+        "en": [
+          "surface treatment",
+          "painting",
+          "plating",
+          "anodizing",
+          "shot peening"
+        ],
+        "de": [
+          "Oberflächenbehandlung",
+          "Lackieren",
+          "Galvanisieren",
+          "Eloxieren",
+          "Kugelstrahlen"
+        ],
+        "fr": [
+          "traitement de surface",
+          "peinture",
+          "galvanisation",
+          "anodisation",
+          "grenaillage"
+        ],
+        "es": [
+          "tratamiento superficial",
+          "pintura",
+          "galvanizado",
+          "anodizado",
+          "granallado"
+        ],
+        "ja": [
+          "表面処理",
+          "塗装",
+          "めっき",
+          "陽極酸化",
+          "ショットピーニング"
+        ]
+      },
+      "source_ids": [
+        "SRC-AIAG",
+        "SRC-IATF"
+      ]
+    },
+    {
+      "id": "PROC-ADD",
+      "name_zh": "增材制造",
+      "name_en": "Additive manufacturing",
+      "category": "additive",
+      "definition_zh": "通过逐层堆积材料制造零件，包括激光粉末床熔融、粘结剂喷射、挤出和光固化，适用于快速原型、工装、备件和小批量复杂结构。",
+      "why_it_matters": "增材制造可缩短开发周期、实现拓扑优化和轻量化，但材料性能、各向异性、表面质量、尺寸和批量经济性需单独验证。",
+      "typical_products": [
+        "原型件",
+        "工装夹具",
+        "轻量化支架",
+        "备件",
+        "热交换器",
+        "小批量复杂件"
+      ],
+      "materials": [
+        "铝合金",
+        "钛合金",
+        "不锈钢",
+        "镍基合金",
+        "光敏树脂",
+        "工程塑料"
+      ],
+      "key_equipment": [
+        "SLM/DMLS",
+        "粘结剂喷射",
+        "FDM",
+        "SLA",
+        "后处理/热处理",
+        "CT",
+        "粉末管理"
+      ],
+      "critical_parameters": [
+        "层厚",
+        "激光功率/扫描速度",
+        "粉末粒径/流动性",
+        "支撑结构",
+        "取向",
+        "热处理",
+        "表面后处理"
+      ],
+      "common_defects": [
+        "孔隙",
+        "未熔合",
+        "变形",
+        "层间结合不良",
+        "表面粗糙",
+        "残余应力",
+        "粉末污染"
+      ],
+      "inspection_methods": [
+        "CT",
+        "金相",
+        "密度",
+        "拉伸",
+        "尺寸",
+        "表面粗糙度",
+        "粉末批次追溯"
+      ],
+      "quality_standards": [
+        "ISO/ASTM 52900 术语",
+        "ISO/ASTM 52920（适用时）",
+        "客户增材规范",
+        "IATF 16949（若进入量产供应链）"
+      ],
+      "buyer_questions": [
+        "有哪些增材工艺和材料？",
+        "最大成型尺寸？",
+        "是否有 CT/金相？",
+        "粉末批次和回收管理？",
+        "后处理和热处理？",
+        "能否做批量经济性评估？",
+        "汽车量产经验？"
+      ],
+      "search_keywords": {
+        "zh": [
+          "增材制造",
+          "3D打印",
+          "金属打印",
+          "快速原型"
+        ],
+        "en": [
+          "additive manufacturing",
+          "3D printing",
+          "metal printing",
+          "rapid prototyping"
+        ],
+        "de": [
+          "additive Fertigung",
+          "3D-Druck",
+          "Metall Druck",
+          "Rapid Prototyping"
+        ],
+        "fr": [
+          "fabrication additive",
+          "impression 3D",
+          "impression métal",
+          "prototypage rapide"
+        ],
+        "es": [
+          "fabricación aditiva",
+          "impresión 3D",
+          "impresión de metal",
+          "prototipado rápido"
+        ],
+        "ja": [
+          "積層造形",
+          "3Dプリント",
+          "金属3Dプリント",
+          "ラピッドプロトタイピング"
+        ]
+      },
+      "source_ids": [
+        "SRC-NIST-MANUFACTURING",
+        "SRC-IATF"
+      ]
+    }
+  ],
+  "selection_notes": [
+    "A product's process route is not unique: a control arm can be forged or stamped/welded; a battery enclosure can be extruded, stamped or die-cast.",
+    "Screen suppliers on the actual process, material and quality evidence for the part family, not on a generic 'we do automotive' claim.",
+    "Special processes (heat treatment, welding, plating, coating, molding, casting) require CQI-style assessments or equivalent customer approval."
+  ],
+  "stats": {
+    "processes": 10
+  }
+}

@@ -1,0 +1,913 @@
+{
+  "$defs": {
+    "FieldSpec": {
+      "additionalProperties": false,
+      "description": "A canonical output field and the ordered ways to obtain it.",
+      "properties": {
+        "key": {
+          "maxLength": 120,
+          "minLength": 3,
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "type": {
+          "default": "string",
+          "enum": [
+            "string",
+            "url",
+            "email",
+            "phone",
+            "date",
+            "datetime",
+            "integer",
+            "number",
+            "boolean",
+            "list[string]",
+            "list[url]",
+            "list[date]"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "weight": {
+          "default": 1.0,
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
+        },
+        "scope": {
+          "default": "item",
+          "enum": [
+            "item",
+            "document"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "normalize": {
+          "items": {
+            "$ref": "#/$defs/NormalizeOp"
+          },
+          "title": "Normalize",
+          "type": "array"
+        },
+        "validate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldValidation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "strategies": {
+          "items": {
+            "$ref": "#/$defs/Strategy"
+          },
+          "title": "Strategies",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "title": "FieldSpec",
+      "type": "object"
+    },
+    "FieldValidation": {
+      "additionalProperties": false,
+      "properties": {
+        "min_length": {
+          "anyOf": [
+            {
+              "maximum": 20000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Length"
+        },
+        "max_length": {
+          "anyOf": [
+            {
+              "maximum": 20000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Length"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pattern"
+        },
+        "enum": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enum"
+        },
+        "min_items": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Items"
+        },
+        "max_items": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Items"
+        },
+        "url_schemes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url Schemes"
+        },
+        "reject_patterns": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reject Patterns"
+        },
+        "min_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Value"
+        },
+        "max_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Value"
+        }
+      },
+      "title": "FieldValidation",
+      "type": "object"
+    },
+    "MatchCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "jsonld_type",
+            "meta_property",
+            "css_present",
+            "text_contains",
+            "url_host",
+            "url_path",
+            "html_lang"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "weight": {
+          "default": 1.0,
+          "maximum": 10.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source",
+        "value"
+      ],
+      "title": "MatchCondition",
+      "type": "object"
+    },
+    "MatchRule": {
+      "additionalProperties": false,
+      "properties": {
+        "any_of": {
+          "items": {
+            "$ref": "#/$defs/MatchCondition"
+          },
+          "title": "Any Of",
+          "type": "array"
+        },
+        "min_score": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Min Score",
+          "type": "number"
+        }
+      },
+      "title": "MatchRule",
+      "type": "object"
+    },
+    "NormalizeOp": {
+      "additionalProperties": false,
+      "description": "One named normalisation step; ``args`` are checked against the registry.",
+      "properties": {
+        "op": {
+          "maxLength": 48,
+          "minLength": 1,
+          "title": "Op",
+          "type": "string"
+        },
+        "args": {
+          "additionalProperties": true,
+          "title": "Args",
+          "type": "object"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "NormalizeOp",
+      "type": "object"
+    },
+    "OutputSpec": {
+      "additionalProperties": false,
+      "description": "How the extracted fields become a document.",
+      "properties": {
+        "mode": {
+          "default": "single",
+          "enum": [
+            "single",
+            "list"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "base_selector": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Selector"
+        },
+        "item_label": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Label"
+        },
+        "max_items": {
+          "default": 200,
+          "maximum": 5000,
+          "minimum": 1,
+          "title": "Max Items",
+          "type": "integer"
+        }
+      },
+      "title": "OutputSpec",
+      "type": "object"
+    },
+    "Strategy": {
+      "additionalProperties": false,
+      "description": "One ordered attempt at locating a value.",
+      "properties": {
+        "source": {
+          "enum": [
+            "jsonld",
+            "css",
+            "xpath",
+            "meta",
+            "itemprop",
+            "table",
+            "trafilatura",
+            "regex_text",
+            "url",
+            "literal"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        },
+        "xpath": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Xpath"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "itemprop": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Itemprop"
+        },
+        "meta_key": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Meta Key"
+        },
+        "ld_type": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ld Type"
+        },
+        "ld_path": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ld Path"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Labels"
+        },
+        "trafilatura_field": {
+          "anyOf": [
+            {
+              "enum": [
+                "title",
+                "author",
+                "date",
+                "sitename",
+                "description",
+                "language",
+                "text",
+                "excerpt",
+                "categories",
+                "tags",
+                "hostname",
+                "image",
+                "pagetype"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trafilatura Field"
+        },
+        "url_field": {
+          "anyOf": [
+            {
+              "enum": [
+                "host",
+                "origin",
+                "path",
+                "url",
+                "tld"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url Field"
+        },
+        "literal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Literal"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pattern"
+        },
+        "group": {
+          "default": 1,
+          "maximum": 9,
+          "minimum": 0,
+          "title": "Group",
+          "type": "integer"
+        },
+        "ignore_case": {
+          "default": true,
+          "title": "Ignore Case",
+          "type": "boolean"
+        },
+        "extract": {
+          "default": "text",
+          "enum": [
+            "text",
+            "all_text",
+            "html",
+            "attr",
+            "value"
+          ],
+          "title": "Extract",
+          "type": "string"
+        },
+        "attribute": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribute"
+        },
+        "all": {
+          "default": false,
+          "title": "All",
+          "type": "boolean"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "maximum": 5000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index"
+        },
+        "join": {
+          "default": " ",
+          "title": "Join",
+          "type": "string"
+        },
+        "fallback_tag": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback Tag"
+        },
+        "text_hint": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text Hint"
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor"
+        },
+        "adaptive": {
+          "default": true,
+          "title": "Adaptive",
+          "type": "boolean"
+        },
+        "confidence": {
+          "default": 0.9,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "Strategy",
+      "type": "object"
+    },
+    "TemplateMeta": {
+      "additionalProperties": false,
+      "description": "Identity and lifecycle of a template.\n\n``fallback`` marks the template used when no industry-specific template\nmatches: it must never outrank a positive industry match.",
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 3,
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "generic_corporate",
+            "oem",
+            "tier1",
+            "tier2",
+            "dealer",
+            "industrial_manufacturing",
+            "machinery",
+            "association",
+            "exhibitor_directory",
+            "procurement_notice"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 2,
+          "title": "Title",
+          "type": "string"
+        },
+        "title_en": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title En"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "status": {
+          "default": "stable",
+          "enum": [
+            "stable",
+            "beta",
+            "draft",
+            "deprecated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "fallback": {
+          "default": false,
+          "title": "Fallback",
+          "type": "boolean"
+        },
+        "locales": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Locales",
+          "type": "array"
+        },
+        "requires_engine": {
+          "default": ">=1.0.0,<2.0.0",
+          "title": "Requires Engine",
+          "type": "string"
+        },
+        "maintainer": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maintainer"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        },
+        "changelog": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Changelog",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "title"
+      ],
+      "title": "TemplateMeta",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A complete template document as authored in YAML/JSON.",
+  "properties": {
+    "api_version": {
+      "const": "globallead.templates/v1",
+      "default": "globallead.templates/v1",
+      "title": "Api Version",
+      "type": "string"
+    },
+    "extends": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extends"
+    },
+    "template": {
+      "$ref": "#/$defs/TemplateMeta"
+    },
+    "match": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MatchRule"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "output": {
+      "$ref": "#/$defs/OutputSpec"
+    },
+    "fields": {
+      "items": {
+        "$ref": "#/$defs/FieldSpec"
+      },
+      "title": "Fields",
+      "type": "array"
+    }
+  },
+  "required": [
+    "template"
+  ],
+  "title": "TemplateConfig",
+  "type": "object",
+  "$id": "https://globallead.ai/schemas/template.schema.json"
+}

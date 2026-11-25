@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://globallead.ai/schemas/company_profile.schema.json",
+  "title": "GlobalLead AI Company Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["as_of", "entity", "business", "evidence", "unknowns", "confidence", "review_required"],
+  "properties": {
+    "as_of": {"type": "string", "format": "date"},
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entity_id", "legal_name", "aliases", "website", "country"],
+      "properties": {
+        "entity_id": {"type": "string"},
+        "legal_name": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string"}},
+        "website": {"type": ["string", "null"]},
+        "country": {"type": ["string", "null"]},
+        "headquarters": {"type": ["string", "null"]},
+        "legal_form": {"type": ["string", "null"]},
+        "founded_year": {"type": ["integer", "null"]},
+        "employees": {"type": ["integer", "null"]},
+        "revenue": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "currency", "year"],
+          "properties": {
+            "value": {"type": ["number", "null"]},
+            "currency": {"type": ["string", "null"]},
+            "year": {"type": ["integer", "null"]}
+          }
+        },
+        "ownership": {"type": ["string", "null"]},
+        "plants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["location", "products", "evidence_ids"],
+            "properties": {
+              "location": {"type": "string"},
+              "products": {"type": "array", "items": {"type": "string"}},
+              "evidence_ids": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "business": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "products", "processes", "materials", "buyer_types", "channels", "certifications"],
+      "properties": {
+        "summary": {"type": "string"},
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "taxonomy_id", "taxonomy_status", "evidence_ids"],
+            "properties": {
+              "name": {"type": "string"},
+              "taxonomy_id": {"type": ["string", "null"]},
+              "taxonomy_status": {"type": "string", "enum": ["matched", "adjacent", "unmatched"]},
+              "evidence_ids": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "process_id", "evidence_ids"],
+            "properties": {
+              "name": {"type": "string"},
+              "process_id": {"type": ["string", "null"]},
+              "evidence_ids": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "materials": {"type": "array", "items": {"type": "string"}},
+        "buyer_types": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "buyer_id", "evidence_ids"],
+            "properties": {
+              "name": {"type": "string"},
+              "buyer_id": {"type": ["string", "null"]},
+              "evidence_ids": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "channels": {"type": "array", "items": {"type": "string", "enum": ["OEM", "Tier 1", "Tier 2", "Tier 3", "aftermarket", "export", "unknown"]}},
+        "certifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "version", "status", "evidence_ids"],
+            "properties": {
+              "name": {"type": "string"},
+              "version": {"type": ["string", "null"]},
+              "status": {"type": "string", "enum": ["claimed", "verified", "unknown"]},
+              "evidence_ids": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["signal_id", "summary", "date", "evidence_ids"],
+        "properties": {
+          "signal_id": {"type": ["string", "null"]},
+          "summary": {"type": "string"},
+          "date": {"type": ["string", "null"], "format": "date"},
+          "evidence_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "url", "quote", "source_type", "retrieved_at"],
+        "properties": {
+          "id": {"type": "string"},
+          "url": {"type": ["string", "null"]},
+          "quote": {"type": "string"},
+          "source_type": {"type": "string", "enum": ["primary", "secondary", "user_input"]},
+          "retrieved_at": {"type": "string", "format": "date"}
+        }
+      }
+    },
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+    "review_required": {"type": "boolean"}
+  }
+}

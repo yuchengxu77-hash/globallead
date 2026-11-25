@@ -1,0 +1,453 @@
+{
+  "kb_id": "globallead-automotive-kb",
+  "kb_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "generated_at_utc": "2026-11-24T15:28:18+00:00",
+  "language_order": [
+    "zh",
+    "en",
+    "de",
+    "fr",
+    "es",
+    "ja"
+  ],
+  "counts": {
+    "systems": 10,
+    "categories": 29,
+    "products": 85,
+    "glossary_terms": 104,
+    "hs_candidates": 78,
+    "manufacturing_processes": 10,
+    "buyer_archetypes": 16,
+    "buyer_match_rules": 26,
+    "quality_standards": 29,
+    "quality_tools": 6,
+    "special_processes": 8,
+    "opportunity_signals": 34,
+    "competitor_rules": 15,
+    "scoring_subcriteria": 20,
+    "sources": 73
+  },
+  "term_coverage": {
+    "products_with_term": 46,
+    "products_without_term": 39,
+    "missing_term_ids_normalized": [
+      "P-004:TRM-PD-004",
+      "P-007:TRM-PD-007",
+      "P-009:TRM-PD-009",
+      "P-018:TRM-PD-018",
+      "P-020:TRM-PD-020",
+      "P-023:TRM-PD-023",
+      "P-029:TRM-PD-029",
+      "P-030:TRM-PD-030",
+      "P-031:TRM-PD-031",
+      "P-032:TRM-PD-032",
+      "P-034:TRM-PD-034",
+      "P-037:TRM-PD-037",
+      "P-038:TRM-PD-038",
+      "P-039:TRM-PD-039",
+      "P-043:TRM-PD-043",
+      "P-044:TRM-PD-044",
+      "P-045:TRM-PD-045",
+      "P-050:TRM-PD-050",
+      "P-051:TRM-PD-051",
+      "P-052:TRM-PD-052",
+      "P-055:TRM-PD-055",
+      "P-056:TRM-PD-056",
+      "P-057:TRM-PD-057",
+      "P-059:TRM-PD-059",
+      "P-061:TRM-PD-061",
+      "P-064:TRM-PD-064",
+      "P-065:TRM-PD-065",
+      "P-066:TRM-PD-066",
+      "P-067:TRM-PD-067",
+      "P-073:TRM-PD-073",
+      "P-075:TRM-PD-075",
+      "P-077:TRM-PD-077",
+      "P-079:TRM-PD-079",
+      "P-080:TRM-PD-080",
+      "P-081:TRM-PD-081"
+    ]
+  },
+  "validation": {
+    "status": "passed",
+    "errors": []
+  },
+  "files": [
+    {
+      "path": "csv/buyer_archetypes.csv",
+      "bytes": 10407,
+      "sha256": "d0c74c3146cc6b5e08cb17384972a768f6a4396c172ec8d230c634908b69dc6b"
+    },
+    {
+      "path": "csv/buyer_matching.csv",
+      "bytes": 9983,
+      "sha256": "50e31a821398c31c145fe3832dd798f9c97dd931165c89d4e997c635131aa1e6"
+    },
+    {
+      "path": "csv/competitor_rules.csv",
+      "bytes": 6681,
+      "sha256": "67345f18cd0f78651e3bc3be924789dcb94b16c5da56f4dbfdf26e1269bff6e8"
+    },
+    {
+      "path": "csv/glossary.csv",
+      "bytes": 52472,
+      "sha256": "8e8c9964a29b5ca24c1d4a299c103b0efc9e42e8896ee9a207661b3ca4a7994e"
+    },
+    {
+      "path": "csv/hs_codes.csv",
+      "bytes": 33031,
+      "sha256": "d5da9b13c44a8c67228626f7ee57996c4561ee515f04b1530065c25b523e2f6f"
+    },
+    {
+      "path": "csv/manufacturing_processes.csv",
+      "bytes": 12985,
+      "sha256": "b34346a73565362bc29de6534fcad1627a0516ee79a76f32a87c6c24358062de"
+    },
+    {
+      "path": "csv/opportunity_signals.csv",
+      "bytes": 12373,
+      "sha256": "707eae8ba27fd0724d935896fa5716607678cb08206539c87e8bd4e18d1145af"
+    },
+    {
+      "path": "csv/products.csv",
+      "bytes": 42817,
+      "sha256": "5d43258aab307efe029ea269268ca52f8482944fea87bfaa2761ddc6fc661a2d"
+    },
+    {
+      "path": "csv/quality_core_tools.csv",
+      "bytes": 1272,
+      "sha256": "8e74650d5f96b36f99b85ecd108f59ee625651d159627e5372bca636213b48a5"
+    },
+    {
+      "path": "csv/quality_special_processes.csv",
+      "bytes": 963,
+      "sha256": "c4b6f8500479e704791b820c9b56dd55dffd187a97a77e13440af9fb132bf441"
+    },
+    {
+      "path": "csv/quality_standards.csv",
+      "bytes": 16742,
+      "sha256": "64b1176911c5e9e52ed9e25caa98fcf43a8e9c6261aca19d5983af960bfafd87"
+    },
+    {
+      "path": "csv/scoring_rubric.csv",
+      "bytes": 4800,
+      "sha256": "42e9811d2d529aaf687c255d3e17db95bfe4babd604ac1b15aa7972eefa44548"
+    },
+    {
+      "path": "csv/sources.csv",
+      "bytes": 14884,
+      "sha256": "ac1356b74365a534d1a2e14606b2c96e95f6f20935f9196b67863e1ca856f7c1"
+    },
+    {
+      "path": "csv/supply_chain_tiers.csv",
+      "bytes": 2046,
+      "sha256": "5f9325a1b5178baa083bd581ddbd1f6fc0b1ab97694d847f4e3db63989019e8e"
+    },
+    {
+      "path": "csv/taxonomy.csv",
+      "bytes": 4868,
+      "sha256": "15bf01ec8ad036f93ba2bd63c2768723dd95951fc6d399f9b0eb848448f32e5b"
+    },
+    {
+      "path": "data/buyer_matching.json",
+      "bytes": 41823,
+      "sha256": "bcc211445eaf83d82241762db7baa180866e9983de66ad9aee7688d1cda85065"
+    },
+    {
+      "path": "data/competitor_rules.json",
+      "bytes": 17043,
+      "sha256": "00142d0fa1299f4fdf4de6613a439361c68e4d0f2e5282991afa7ec774cf9ae7"
+    },
+    {
+      "path": "data/glossary.json",
+      "bytes": 108345,
+      "sha256": "553668483be1d3a333eba409d4e2d678e8851bcf0064d3a5b3c862b1243d26ad"
+    },
+    {
+      "path": "data/hs_codes.json",
+      "bytes": 80017,
+      "sha256": "551ad6b350847b944cd8f89e82e362eb1a6e1283d70e243a118f56c8c5ff321e"
+    },
+    {
+      "path": "data/manufacturing_processes.json",
+      "bytes": 34213,
+      "sha256": "613a53c139214fff192c100b2e588c3892f7812f80c6693f67d87c6cfb92a870"
+    },
+    {
+      "path": "data/opportunity_signals.json",
+      "bytes": 38740,
+      "sha256": "4d32bc7eaaee18c3b1e5af2888e5e3ae5fecbf0724dafbafca7c36c38b6f32ff"
+    },
+    {
+      "path": "data/product_taxonomy.json",
+      "bytes": 113933,
+      "sha256": "7566ed7179ffd22bd1cb47b0ad7a326a61d545ed42bf9ddb4c810f62379b0217"
+    },
+    {
+      "path": "data/quality_systems.json",
+      "bytes": 38772,
+      "sha256": "c26309ca66d5b9cc46711a7d715744e7dcd7fbbb2e651ac4d71ed935c07a3f6a"
+    },
+    {
+      "path": "data/scoring_model.json",
+      "bytes": 14572,
+      "sha256": "e681e17dffb0f2e97c9f13218c5690d2428d99fdacff22e120e2287d9deb7b10"
+    },
+    {
+      "path": "data/search_index.json",
+      "bytes": 126028,
+      "sha256": "fd6aa10a3c88c801d1e970664f1bd46d1b67531fc8675b2753a6e0c3310706e5"
+    },
+    {
+      "path": "data/sources.json",
+      "bytes": 42853,
+      "sha256": "7e16e0943df6d81be994bc85131b8f1cd013bb853fa3a7880f6b696639f6838e"
+    },
+    {
+      "path": "data/supply_chain.json",
+      "bytes": 11825,
+      "sha256": "c25e5398e9ad330a9cd5b8bace33ee0fa5a6640c6eb246d525c3829c31d55ecd"
+    },
+    {
+      "path": "docs/00_data_dictionary.md",
+      "bytes": 5689,
+      "sha256": "0d240cb85df4d044422a7243864782d477f075181981358769a26ad2de36267a"
+    },
+    {
+      "path": "docs/01_product_taxonomy.md",
+      "bytes": 5687,
+      "sha256": "cbf15c91e63006ecea9c2d225eed6ddbc33cc678e9b300a9f14032aeb7001e45"
+    },
+    {
+      "path": "docs/02_supply_chain.md",
+      "bytes": 5992,
+      "sha256": "0c56fd6842e6889107e11bdba92c81eda11be879a864ac21f0850cf6b4fbbd16"
+    },
+    {
+      "path": "docs/03_manufacturing_processes.md",
+      "bytes": 7130,
+      "sha256": "055788949e0e18885e77c4e4fe56dee9b73f45801f8befe37f916ea1b1f265db"
+    },
+    {
+      "path": "docs/04_multilingual_glossary.md",
+      "bytes": 6324,
+      "sha256": "d90671c8d6c7c28fce4bea1f5fc38a4efe613c283c8df3ab656ad8d87992b7d6"
+    },
+    {
+      "path": "docs/05_hs_codes.md",
+      "bytes": 10258,
+      "sha256": "0f243e9b4f94a93c41494116b858068c2e9293606bdba71ad107a07c9c47dfec"
+    },
+    {
+      "path": "docs/06_buyer_matching.md",
+      "bytes": 6533,
+      "sha256": "e139b3a781448dad128532f81963f006faef6ad43fa1d7eb5756a9641f5fe797"
+    },
+    {
+      "path": "docs/07_quality_systems.md",
+      "bytes": 9326,
+      "sha256": "e6eecabf5b2f2084255ec9646a12d6e2ab57b0f480c7fd8012e0842d501e4b35"
+    },
+    {
+      "path": "docs/08_opportunity_signals.md",
+      "bytes": 7633,
+      "sha256": "0795c8d98edefea257b2ccd9f1de228ec2c89b65bf2a40bdda46ecc3e52f86c2"
+    },
+    {
+      "path": "docs/09_customer_vs_competitor.md",
+      "bytes": 7548,
+      "sha256": "06e81d166fdc4018a81470a864c3a9b4be5a87e5e4f4a3f892313b1aa862a884"
+    },
+    {
+      "path": "docs/10_prompts_and_scoring.md",
+      "bytes": 7098,
+      "sha256": "2bdcc6c9613489beaf9faf0cd5d97a329b903c7d2affecf63fa40eba6d1072da"
+    },
+    {
+      "path": "docs/11_methodology_and_sources.md",
+      "bytes": 8419,
+      "sha256": "f04334a54cfd6cdfba4317521b11e58b808a877c54592be7e04839ae24246ace"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 1262,
+      "sha256": "8d86070545db93078712fcae0dda44c8ad283bf8f25f72ef9ca27c95e54fd338"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 1525,
+      "sha256": "08948c8c1be98ea1959c9b0dec0a85f6f9c11c9fbc66fa7462d3d009384867ad"
+    },
+    {
+      "path": "prompts/00_system_prefix.md",
+      "bytes": 7379,
+      "sha256": "b209d46a7ac716073b7fbd2c1d2d1f4548aae5f05a63a92ae4c8de66650ffe71"
+    },
+    {
+      "path": "prompts/01_kb_context.md",
+      "bytes": 10732,
+      "sha256": "f38688f7b91f81e61edea0422a131db4573d74e6880f5d60c010c475d6437ba1"
+    },
+    {
+      "path": "prompts/10_extract_company.md",
+      "bytes": 2804,
+      "sha256": "cb30b74a7c1246440ed83ab101d59423f8a47ad3d3fdd433837bf98ca5fd8d90"
+    },
+    {
+      "path": "prompts/20_classify_entity.md",
+      "bytes": 2496,
+      "sha256": "14ba099cab574fdf1f9966c15cad1383f50164e73e4fb702a8a418a31a15ef31"
+    },
+    {
+      "path": "prompts/30_match_products.md",
+      "bytes": 2081,
+      "sha256": "1f1975deb3613bbf576fc1129f81db6471adc5160eb917572fb284350162a8b9"
+    },
+    {
+      "path": "prompts/40_score_lead.md",
+      "bytes": 2683,
+      "sha256": "afaf54cbec4c448b6b8bc75fe4e4a0ef327745dcdc72f9171ab8584becffce42"
+    },
+    {
+      "path": "prompts/50_generate_outreach.md",
+      "bytes": 2559,
+      "sha256": "34b21afe6504cd4e1211de41c8aef53d9ce337a65ec566bf859fb8be7cbaa562"
+    },
+    {
+      "path": "prompts/60_hs_candidate.md",
+      "bytes": 2745,
+      "sha256": "77e5a1eecb5590ae7c593424c7ef3caf9de875bcb845c5283f39c1368aafa56d"
+    },
+    {
+      "path": "prompts/examples/example_company_input.json",
+      "bytes": 3741,
+      "sha256": "3408d52cb93cc871373d1d6cf5eb2e49d5de04d22eadc6bc2c929ee0d6f399c1"
+    },
+    {
+      "path": "prompts/examples/example_outreach_output.json",
+      "bytes": 4709,
+      "sha256": "995652ba00f9e5a0ec5d47a3c441692e0bcd5a8083af0c0115a07b476beeb730"
+    },
+    {
+      "path": "prompts/examples/example_score_output.json",
+      "bytes": 5601,
+      "sha256": "ea91ec13ad42b559cd1ab2e09eb0ec415971709dc8e14d050c445d7cefb80198"
+    },
+    {
+      "path": "prompts/prefix_manifest.json",
+      "bytes": 4499,
+      "sha256": "351636a0eff34c4648c89011530c56fa135e3d8177bb309a541f8e0f9f08c924"
+    },
+    {
+      "path": "prompts/README.md",
+      "bytes": 3975,
+      "sha256": "3b75dfeaf00127d4221c16c57c3c94a397b53f7dcb2842191eb81534e0541ad4"
+    },
+    {
+      "path": "prompts/schemas/company_profile.schema.json",
+      "bytes": 5627,
+      "sha256": "4267e3ffba5d31cb769a51146f057e8f9cc5582662dddec0080ccfbce00ce75a"
+    },
+    {
+      "path": "prompts/schemas/entity_classification.schema.json",
+      "bytes": 3126,
+      "sha256": "eb1aa237a34e9e6a31fcb89ea27702f0f401d549346a2b4691f2c3dd00326d03"
+    },
+    {
+      "path": "prompts/schemas/hs_candidate.schema.json",
+      "bytes": 1843,
+      "sha256": "7ca024bf109e32c5f3848ced52b1e29d4db6cf611baa6e4e8fa4ea82b2e76d6a"
+    },
+    {
+      "path": "prompts/schemas/lead_score.schema.json",
+      "bytes": 3057,
+      "sha256": "50e9a139ed3e2e63b159ea5f95901b032e0356dd24fe3efe2024ef39a93ee133"
+    },
+    {
+      "path": "prompts/schemas/outreach.schema.json",
+      "bytes": 2470,
+      "sha256": "2fa22c72d2cae54f6036c3a3f904395509683169c56c0e1b836624deab495fde"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6606,
+      "sha256": "8082348a9c6c4245143baf193c713f775f899054d57ccc606db06741342551ce"
+    },
+    {
+      "path": "tools/assemble_prompt.py",
+      "bytes": 1927,
+      "sha256": "6453c24f347df696e4afd06ba9e11e4223027964d1357e10d8bce447cf7c6673"
+    },
+    {
+      "path": "tools/build_kb.py",
+      "bytes": 23765,
+      "sha256": "12503ad7b124a5dd76942edb944f8dfc4a928c49de8316e70b705990c492c459"
+    },
+    {
+      "path": "tools/build_prompts.py",
+      "bytes": 3385,
+      "sha256": "b478ac0c8a761e82115490a9c020aeff29ca8f913c9fb27648e217e334d9a25f"
+    },
+    {
+      "path": "tools/buyer_matching.py",
+      "bytes": 33415,
+      "sha256": "9d4b62ac3bdcf16be63224c4ca28cfeb1d2a83c4e757bc2dd500240e245546f1"
+    },
+    {
+      "path": "tools/competitor_rules.py",
+      "bytes": 16139,
+      "sha256": "64b2175879c11fd7f128b76e99f022d3a775067bc0c8dd70cd9cea71282deed7"
+    },
+    {
+      "path": "tools/glossary.py",
+      "bytes": 61227,
+      "sha256": "600e3ffad37ddbfd6f9b6a76a7c0b16ddefa9b6243ce9b501d60ed56a086f79d"
+    },
+    {
+      "path": "tools/hs.py",
+      "bytes": 43025,
+      "sha256": "83a74ef74df84b0222972ea1b3ccd9a13bbab0bc754ed8ec7fe13f584c628396"
+    },
+    {
+      "path": "tools/processes.py",
+      "bytes": 24873,
+      "sha256": "c1c5709570dbd5f2b22b53a034d93bb11d8a85b99edf03af2d8d924c4577dea1"
+    },
+    {
+      "path": "tools/quality_systems.py",
+      "bytes": 34718,
+      "sha256": "df189fb5829c0ef44f046b80043ab2abcb5378e277a2aaf8837206c42b610dfa"
+    },
+    {
+      "path": "tools/scoring.py",
+      "bytes": 10478,
+      "sha256": "14998dc7bb700bf00aef21c3df2bc98303899122552fb89b78820fef9785fe69"
+    },
+    {
+      "path": "tools/signals.py",
+      "bytes": 25265,
+      "sha256": "6648a88d0c85c5d06551e32c13d30210e38ce0c176d8cc98b7f08bcf6f91857a"
+    },
+    {
+      "path": "tools/sources.py",
+      "bytes": 41023,
+      "sha256": "7263b18629578d4a1e902673d2d8ab62d3433a00685c90ec9b4cb76e22e69298"
+    },
+    {
+      "path": "tools/supply_chain.py",
+      "bytes": 10356,
+      "sha256": "1a692aaed4a0a9627e51ab4ac408c6a9337ebf90ed658ba46073e29ac27baf9b"
+    },
+    {
+      "path": "tools/taxonomy.py",
+      "bytes": 82505,
+      "sha256": "5787ab478bf7c0977925ce494c3e9fbafd4834b0d91bcc520a14f98d54795d56"
+    },
+    {
+      "path": "tools/validate_outputs.py",
+      "bytes": 8975,
+      "sha256": "cc7672145f0ec962c3e1b5ac207b6bc9a77ab781605f2e882937b7ca25272fa5"
+    }
+  ]
+}

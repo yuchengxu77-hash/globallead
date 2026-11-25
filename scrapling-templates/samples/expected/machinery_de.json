@@ -1,0 +1,24 @@
+{
+  "company.legal_name": "Bauerwerk Maschinenbau GmbH",
+  "company.website": "https://www.bauerwerk-maschinen.example",
+  "company.founded_year": 1902,
+  "company.employee_count": 640,
+  "company.address.city": "Munich",
+  "company.address.country": "DE",
+  "company.business.products": [
+    "CNC press brakes",
+    "Laser cutting systems",
+    "Automation cells"
+  ],
+  "company.business.industries_served": [
+    "Sheet metal",
+    "Automotive",
+    "Aerospace"
+  ],
+  "company.business.service_regions": [
+    "Europe",
+    "North America",
+    "Asia"
+  ],
+  "company.identifiers.vat": "DE811234567"
+}

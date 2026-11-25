@@ -1,0 +1,386 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-24",
+  "definitions": {
+    "customer": "An entity that buys, or has a verified procurement need for, a product/service the seller offers, and is not primarily a competing supplier of the same product to the same buyer segment.",
+    "prospect": "An entity with a plausible product/buyer fit but no verified purchase or active procurement signal yet.",
+    "competitor": "An entity that offers a substitutable product/process to the same buyer segment and competes for the same sourcing decision, whether or not it has been encountered in a specific tender.",
+    "supplier": "An entity that sells materials, components, processes or services to the seller.",
+    "partner": "An entity with a互补 capability, channel, technology or geographic coverage, where collaboration creates value without direct substitution.",
+    "coopetition": "An entity that is simultaneously a customer/partner and a competitor in different product lines, programs or channels.",
+    "unknown": "Insufficient evidence to classify; must not be forced into customer or competitor."
+  },
+  "rules": [
+    {
+      "id": "CR-01",
+      "priority": 1,
+      "name": "Product overlap",
+      "rule": "If the entity's product catalog/process capability overlaps with the seller's core offering for the same application, mark competitor evidence +1.",
+      "test": "Compare product families, materials, processes, performance class and target applications — not company names or broad industry labels.",
+      "examples": [
+        "Both make brake discs for passenger cars",
+        "Both injection-mold bumper fascias for OEMs"
+      ],
+      "false_positive": "A distributor listing the product is not a manufacturer; a Tier 1 with a broad catalog may not compete in the seller's niche."
+    },
+    {
+      "id": "CR-02",
+      "priority": 1,
+      "name": "Buyer-segment overlap",
+      "rule": "If the entity sells to the same buyer segment (OEM, Tier 1, aftermarket) and competes for the same sourcing decision, mark competitor evidence +1.",
+      "test": "Identify the entity's customers/channel and the decision-maker for the product; overlapping catalogs sold to different segments may not compete.",
+      "examples": [
+        "Both bid for Tier 1 brake programs",
+        "Both supply the same aftermarket brand"
+      ],
+      "false_positive": "Same end market but different tier/channel (e.g., OEM vs independent aftermarket) can be adjacent rather than direct competition."
+    },
+    {
+      "id": "CR-03",
+      "priority": 1,
+      "name": "Purchase evidence",
+      "rule": "If there is a verified purchase order, supplier registration, RFQ response, tender award or repeated inbound inquiry for the seller's product, mark customer evidence +2.",
+      "test": "Prefer contracts, ERP records, PO, RFQ, supplier portal registration, paid invoices. A website 'contact us' form is not purchase evidence.",
+      "examples": [
+        "Signed PO",
+        "Approved supplier code",
+        "Paid sample order"
+      ],
+      "false_positive": "A sample request may be benchmarking/competitive intelligence, not buying intent."
+    },
+    {
+      "id": "CR-04",
+      "priority": 1,
+      "name": "Procurement need",
+      "rule": "If the entity publishes an active sourcing need/RFQ/tender for a product the seller can supply, mark customer/prospect evidence +2.",
+      "test": "Check the specification, volume, delivery location, qualification requirements and deadline; confirm the entity is the buyer, not an intermediary.",
+      "examples": [
+        "RFQ for castings",
+        "Tender for bus brake pads"
+      ],
+      "false_positive": "A tender agency or marketplace may publish on behalf of another buyer; identify the contracting authority."
+    },
+    {
+      "id": "CR-05",
+      "priority": 2,
+      "name": "Both buying and competing",
+      "rule": "If customer evidence >=2 and competitor evidence >=2, classify as coopetition, not as a pure customer or pure competitor.",
+      "test": "Separate by product line/program/channel; state which line is customer and which is competitor.",
+      "examples": [
+        "Buys castings from us but sells its own machined competitors",
+        "Distributes our brand but also owns a private-label brand"
+      ],
+      "false_positive": "Do not average across the group; a subsidiary's competing product does not automatically make the buying entity a competitor."
+    },
+    {
+      "id": "CR-06",
+      "priority": 2,
+      "name": "Distributor vs manufacturer",
+      "rule": "A reseller/distributor is a channel customer if it buys for resale and does not manufacture a competing product; if it owns a competing private label, treat that line as competitor/coopetition.",
+      "test": "Check whether it has manufacturing sites, patents, product design responsibility and private-label brands.",
+      "examples": [
+        "Aftermarket distributor",
+        "Private-label brake brand"
+      ],
+      "false_positive": "A distributor's supplier list may include the seller's competitors, but that does not make the distributor a competitor."
+    },
+    {
+      "id": "CR-07",
+      "priority": 2,
+      "name": "OEM is not automatically a customer",
+      "rule": "An OEM is a potential customer only if the seller's product fits its sourcing model and there is a procurement path; an OEM can also be a competitor in aftermarket/parts or insourced components.",
+      "test": "Check whether the OEM buys this commodity externally, has a supplier portal/RFQ, and whether it sells a competing part under its own brand.",
+      "examples": [
+        "OEM buys brake discs from Tier 1",
+        "OEM sells branded aftermarket parts"
+      ],
+      "false_positive": "Assuming every OEM is a customer because it is large."
+    },
+    {
+      "id": "CR-08",
+      "priority": 2,
+      "name": "Tier is relational",
+      "rule": "Do not classify an entity as competitor/customer from its Tier label alone; the same company can be Tier 1 for one commodity and Tier 2 for another.",
+      "test": "Use invoice/customer relationship, design responsibility and PPAP flow, not company size.",
+      "examples": [
+        "A Tier 1 buys castings from a Tier 2",
+        "A Tier 2 also sells aftermarket parts"
+      ],
+      "false_positive": "Treating 'Tier 1' as a permanent company attribute."
+    },
+    {
+      "id": "CR-09",
+      "priority": 2,
+      "name": "Legal entity, not brand",
+      "rule": "Classify at the legal-entity/site level; parent, subsidiary, JV and brand can have different roles.",
+      "test": "Match legal name, registration number, address, domain, tax ID and ownership; check whether the buying entity is the same legal entity as the competing manufacturer.",
+      "examples": [
+        "Group parent owns both a buying distributor and a competing factory"
+      ],
+      "false_positive": "Using a brand name that covers multiple legal entities."
+    },
+    {
+      "id": "CR-10",
+      "priority": 3,
+      "name": "Same product, different market",
+      "rule": "Same product in a different geography/channel with no overlapping buyer decision is adjacency, not direct competition.",
+      "test": "Check whether the entity can realistically serve the same buyer/program (capacity, certification, logistics, tariffs).",
+      "examples": [
+        "Local aftermarket brand in a market the seller does not serve",
+        "OEM-only supplier with no aftermarket channel"
+      ],
+      "false_positive": "Calling every global manufacturer a competitor regardless of market access."
+    },
+    {
+      "id": "CR-11",
+      "priority": 3,
+      "name": "Supplier that also competes",
+      "rule": "If the entity supplies the seller and also sells a competing product, classify as supplier + competitor/coopetition; protect confidential information.",
+      "test": "Check supply contracts, product catalog and customer segments.",
+      "examples": [
+        "A steel supplier that also makes stamped assemblies",
+        "A connector supplier with its own harness business"
+      ],
+      "false_positive": "Assuming a supplier cannot compete."
+    },
+    {
+      "id": "CR-12",
+      "priority": 3,
+      "name": "Customer acquired a competitor",
+      "rule": "After an M&A, re-evaluate the combined entity; a formerly pure customer may become coopetition.",
+      "test": "Check the acquired entity's product/channel overlap and the post-merger ownership.",
+      "examples": [
+        "Distributor acquires a brake manufacturer"
+      ],
+      "false_positive": "Keeping the old classification after ownership changed."
+    },
+    {
+      "id": "CR-13",
+      "priority": 3,
+      "name": "No evidence is not competitor",
+      "rule": "If evidence is insufficient, classify unknown/prospect, not competitor. Absence of evidence is not evidence of competition.",
+      "test": "Require at least two independent competitor indicators before a competitor label.",
+      "examples": [
+        "A company with a similar name but no product overlap"
+      ],
+      "false_positive": "Guilt by association or keyword matching."
+    },
+    {
+      "id": "CR-14",
+      "priority": 3,
+      "name": "Sanctions/compliance override",
+      "rule": "If the entity is sanctioned, listed, or linked to forced labor/export-control violations, flag compliance hold regardless of customer/competitor score.",
+      "test": "Screen against OFAC/EU/UN/BIS and applicable forced-labor lists; check ownership/control.",
+      "examples": [
+        "Entity on SDN list",
+        "Supplier linked to UFLPA"
+      ],
+      "false_positive": "Name-only matches without address/registration disambiguation."
+    },
+    {
+      "id": "CR-15",
+      "priority": 3,
+      "name": "Human review for high-stakes calls",
+      "rule": "Require human review when the classification drives a large quote, a JV/partnership, a legal dispute, or a sanctions/compliance decision.",
+      "test": "Route to sales + legal/compliance with evidence pack.",
+      "examples": [
+        "Coopetition with a top-5 customer",
+        "Competitor acquisition"
+      ],
+      "false_positive": "Automating a high-stakes call from a single source."
+    }
+  ],
+  "decision_model": {
+    "inputs": [
+      {
+        "field": "product_overlap",
+        "type": "0-3",
+        "definition": "0 none, 1 adjacent, 2 partial, 3 direct substitute"
+      },
+      {
+        "field": "buyer_overlap",
+        "type": "0-3",
+        "definition": "0 different market, 1 adjacent, 2 some overlap, 3 same buyer/program"
+      },
+      {
+        "field": "channel_overlap",
+        "type": "0-3",
+        "definition": "0 different channel, 1 adjacent, 2 partial, 3 same channel"
+      },
+      {
+        "field": "customer_evidence",
+        "type": "0-3",
+        "definition": "0 none, 1 inquiry, 2 RFQ/sample, 3 PO/approved supplier"
+      },
+      {
+        "field": "competitor_evidence",
+        "type": "0-3",
+        "definition": "0 none, 1 catalog/adjacent, 2 product+market, 3 direct bid/win evidence"
+      },
+      {
+        "field": "compliance_flag",
+        "type": "0/1",
+        "definition": "1 = sanctions/forced labor/export-control hold"
+      }
+    ],
+    "rules": [
+      {
+        "if": "compliance_flag == 1",
+        "then": "compliance_hold",
+        "action": "Stop outreach; escalate to compliance."
+      },
+      {
+        "if": "customer_evidence >= 2 and competitor_evidence >= 2",
+        "then": "coopetition",
+        "action": "Separate product lines; firewall information; approve with sales+legal."
+      },
+      {
+        "if": "customer_evidence >= 2 and competitor_evidence < 2",
+        "then": "customer",
+        "action": "Proceed with account plan."
+      },
+      {
+        "if": "competitor_evidence >= 2 and customer_evidence < 2",
+        "then": "competitor",
+        "action": "Track for intelligence; no outreach without approval."
+      },
+      {
+        "if": "product_overlap >= 2 and buyer_overlap >= 2 and channel_overlap >= 2 and competitor_evidence < 2",
+        "then": "likely_competitor",
+        "action": "Collect more evidence before labeling."
+      },
+      {
+        "if": "customer_evidence == 1 and competitor_evidence < 2",
+        "then": "prospect",
+        "action": "Nurture; verify procurement need."
+      },
+      {
+        "if": "product_overlap < 2 or buyer_overlap < 2",
+        "then": "adjacent_or_unknown",
+        "action": "Do not force a customer/competitor label."
+      },
+      {
+        "default": true,
+        "then": "unknown",
+        "action": "Request more evidence; do not scrape personal data."
+      }
+    ],
+    "confidence": {
+      "high": "2+ independent primary sources, current within 12 months, legal entity matched.",
+      "medium": "1 primary + 1 secondary source, or 1 strong primary source with minor gaps.",
+      "low": "secondary sources only, stale (>12 months), entity match uncertain, or conflicting evidence."
+    }
+  },
+  "evidence_hierarchy": [
+    {
+      "rank": 1,
+      "type": "Contract, PO, invoice, approved supplier code, PPAP approval",
+      "use": "customer evidence",
+      "reliability": "high"
+    },
+    {
+      "rank": 2,
+      "type": "RFQ, tender submission/award, supplier portal registration",
+      "use": "customer/prospect evidence",
+      "reliability": "high"
+    },
+    {
+      "rank": 3,
+      "type": "Product catalog, technical datasheet, patent, manufacturing site",
+      "use": "competitor evidence",
+      "reliability": "high"
+    },
+    {
+      "rank": 4,
+      "type": "Official company news, annual report, investor presentation",
+      "use": "both",
+      "reliability": "medium-high"
+    },
+    {
+      "rank": 5,
+      "type": "Trade press, association listing, exhibition directory",
+      "use": "both",
+      "reliability": "medium"
+    },
+    {
+      "rank": 6,
+      "type": "Job postings, social media, third-party database",
+      "use": "signal only",
+      "reliability": "low-medium"
+    }
+  ],
+  "conflict_cases": [
+    {
+      "case": "A distributor buys our parts but also sells a private-label competing line.",
+      "classification": "coopetition",
+      "handling": "Treat the resale line as customer; firewall the private-label line. Do not share roadmap/pricing across teams without approval."
+    },
+    {
+      "case": "An OEM buys a component from us and also sells a branded aftermarket part.",
+      "classification": "customer + aftermarket competitor",
+      "handling": "Classify by program/channel; OEM supply is customer, aftermarket brand is competitor. Use separate account plans."
+    },
+    {
+      "case": "A Tier 1 supplier buys castings from us and has an in-house casting shop.",
+      "classification": "customer + competitor (partial)",
+      "handling": "Treat as customer for external castings; monitor insourcing risk. Do not assume exclusivity."
+    },
+    {
+      "case": "A company has a similar name and product keywords but no verified product overlap.",
+      "classification": "unknown",
+      "handling": "Do not label competitor; verify legal entity, product page and customer segment."
+    },
+    {
+      "case": "A customer is acquired by a competitor.",
+      "classification": "re-evaluate; likely coopetition",
+      "handling": "Freeze outreach, check ownership/control, update account plan, involve legal/compliance."
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "entity_id",
+      "legal_name",
+      "classification",
+      "confidence",
+      "evidence",
+      "reason_codes",
+      "review_required",
+      "as_of"
+    ],
+    "allowed_classifications": [
+      "customer",
+      "prospect",
+      "competitor",
+      "supplier",
+      "partner",
+      "coopetition",
+      "unknown"
+    ],
+    "reason_codes": [
+      "PRODUCT_OVERLAP",
+      "BUYER_OVERLAP",
+      "CHANNEL_OVERLAP",
+      "PURCHASE_EVIDENCE",
+      "PROCUREMENT_NEED",
+      "COMPETITOR_CATALOG",
+      "COMPETITOR_BID",
+      "DISTRIBUTOR",
+      "PRIVATE_LABEL",
+      "SUPPLIER",
+      "M_AND_A",
+      "SANCTIONS_HOLD",
+      "INSUFFICIENT_EVIDENCE"
+    ]
+  },
+  "principles": [
+    "Classify at the legal-entity/product-line level, not the brand or group level.",
+    "A company can be a customer and a competitor at the same time; say which line/channel.",
+    "Customer evidence beats similarity; competitor evidence beats absence of evidence.",
+    "When in doubt, output unknown and request evidence — never force a label.",
+    "Compliance red flags override commercial classification."
+  ],
+  "stats": {
+    "rules": 15,
+    "conflict_cases": 5
+  }
+}

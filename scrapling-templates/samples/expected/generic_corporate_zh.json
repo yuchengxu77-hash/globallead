@@ -1,0 +1,21 @@
+{
+  "company.legal_name": "星驰工业集团股份有限公司",
+  "company.website": "https://www.xingchi-group.example",
+  "company.founded_year": 2005,
+  "company.employee_count": 3200,
+  "company.address.city": "上海市",
+  "company.address.country": "CN",
+  "company.contacts.general_email": "contact@xingchi-group.example",
+  "company.brand_names": [
+    "星驰",
+    "驰远"
+  ],
+  "company.certifications": [
+    "ISO 9001:2015",
+    "IATF 16949:2016"
+  ],
+  "company.business.segments": [
+    "自动化装备",
+    "流体控制"
+  ]
+}

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "globallead-scrapling-templates"
+version = "1.0.0"
+description = "Declarative, evidence-backed company-website extraction templates built on Scrapling and Trafilatura"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "GlobalLead AI" }]
+dependencies = [
+  "scrapling>=0.4,<0.6",
+  "trafilatura>=2.0,<3",
+  "pydantic>=2.7,<3",
+  "PyYAML>=6.0,<7",
+  "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "jsonschema>=4.20",
+]
+
+[project.scripts]
+glt = "globallead_templates.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+globallead_templates = ["templates/*.yaml", "schema/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+  "ignore::UserWarning",
+  "ignore:SOCKS support in urllib3.*",
+]

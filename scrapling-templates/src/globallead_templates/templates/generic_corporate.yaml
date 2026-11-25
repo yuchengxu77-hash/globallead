@@ -1,0 +1,128 @@
+api_version: globallead.templates/v1
+extends: _base_company.yaml
+
+template:
+  id: generic_corporate_v1
+  version: 1.0.0
+  kind: generic_corporate
+  title: 通用企业官网
+  title_en: Generic corporate website
+  status: stable
+  fallback: true
+  locales: [en, zh, de, fr, es, ja]
+  updated_at: "2026-11-24"
+  description: >
+    Baseline for any company website: identity, address, contacts, brands and
+    certifications, plus the business segments and products most corporate
+    "About us" pages publish.
+  changelog:
+    - "1.0.0: first release; JSON-LD, microdata, label/value and Trafilatura fallbacks"
+  sources: [synthetic]
+
+match:
+  any_of:
+    - { source: css_present, value: "footer" }
+    - { source: jsonld_type, value: Organization }
+  min_score: 0.2
+
+output:
+  mode: single
+
+fields:
+  - key: company.business.segments
+    label: 业务板块
+    type: list[string]
+    weight: 1.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Segments, Business segments, Divisions, Business areas]
+          zh: [业务板块, 业务领域, 主要业务]
+          de: [Geschäftsbereiche, Segmente]
+          fr: [Segments, Activités]
+          es: [Segmentos, Áreas de negocio]
+        confidence: 0.85
+      - source: css
+        selector: "[class*='segment'] li, [class*='division'] li, [class*='business-area'] li"
+        all: true
+        confidence: 0.7
+
+  - key: company.business.products
+    label: 产品线
+    type: list[string]
+    weight: 1.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Products, Product range, Product portfolio, Solutions]
+          zh: [产品, 产品线, 主营产品, 产品与服务]
+          de: [Produkte, Produktportfolio]
+          fr: [Produits, Gamme]
+          es: [Productos]
+          ja: [製品, 商品]
+        confidence: 0.85
+      - source: css
+        selector: "[class*='product'] li, [class*='solution'] li"
+        all: true
+        confidence: 0.65
+
+  - key: company.business.industries_served
+    label: 服务行业
+    type: list[string]
+    weight: 0.8
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Industries, Industries served, Sectors, Markets]
+          zh: [服务行业, 应用行业, 行业, 应用领域]
+          de: [Branchen, Märkte]
+          fr: [Secteurs, Marchés]
+          es: [Sectores, Mercados]
+        confidence: 0.85
+
+  - key: company.contacts.press_email
+    label: 媒体联络邮箱
+    type: email
+    weight: 0.6
+    normalize: [email_clean]
+    strategies:
+      - source: css
+        selector: "a[href^='mailto:'][href*='press'], a[href^='mailto:'][href*='media'], a[href^='mailto:'][href*='presse']"
+        extract: attr
+        attribute: href
+        confidence: 0.8
+      - source: table
+        labels:
+          default: [Press, Press contact, Media contact, Press office]
+          zh: [媒体联络, 媒体联系, 新闻联络]
+          de: [Presse, Pressekontakt]
+        confidence: 0.7
+
+  - key: company.memberships
+    label: 协会会员
+    type: list[string]
+    weight: 0.6
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Memberships, Member of, Associations, Industry associations]
+          zh: [协会会员, 加入协会, 行业组织, 会员单位]
+          de: [Mitgliedschaften, Verbände]
+        confidence: 0.8
+
+  - key: company.events
+    label: 参展展会
+    type: list[string]
+    weight: 0.6
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Trade fairs, Exhibitions, Events, Shows]
+          zh: [展会, 参展, 展览会]
+          de: [Messen, Ausstellungen]
+        confidence: 0.8

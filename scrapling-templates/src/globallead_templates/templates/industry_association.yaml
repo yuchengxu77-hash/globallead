@@ -1,0 +1,128 @@
+api_version: globallead.templates/v1
+extends: _base_company.yaml
+
+template:
+  id: industry_association_v1
+  version: 1.0.0
+  kind: association
+  title: 行业协会 / 商会
+  title_en: Industry association
+  status: stable
+  locales: [en, zh, de, fr, es]
+  updated_at: "2026-11-24"
+  description: >
+    Associations describe membership, scope and services rather than products.
+    This template keeps the shared identity block and adds the membership facts
+    that make an association record useful for lead scoring.
+  changelog:
+    - "1.0.0: first release"
+  sources: [synthetic]
+
+match:
+  any_of:
+    - { source: text_contains, value: "industry association" }
+    - { source: text_contains, value: "trade association" }
+    - { source: text_contains, value: "行业协会" }
+    - { source: text_contains, value: "行业组织" }
+  min_score: 0.2
+
+output:
+  mode: single
+
+fields:
+  - key: company.legal_name
+    label: 协会名称
+    strategies:
+      - source: table
+        labels:
+          default: [Association, Association name, Organisation, Organization]
+          zh: [协会名称, 学会名称, 组织名称, 商会名称]
+          de: [Verband, Verbandsname]
+        confidence: 0.9
+
+  - key: company.association.member_count
+    label: 会员数量
+    type: integer
+    weight: 2.0
+    normalize: [number_normalize, integer]
+    validate: { min_value: 1, max_value: 1000000 }
+    strategies:
+      - source: table
+        labels:
+          default: [Members, Member companies, Number of members, Membership]
+          zh: [会员数量, 会员单位, 会员数, 会员企业]
+          de: [Mitglieder, Mitgliedsunternehmen]
+          fr: [Membres, Adhérents]
+        confidence: 0.9
+      - source: regex_text
+        pattern: "(\\d[\\d,.]{0,7})\\s*(?:member companies|members|家会员单位|家会员企业|会员单位)"
+        confidence: 0.7
+
+  - key: company.association.scope
+    label: 协会范围
+    type: string
+    weight: 1.2
+    validate: { min_length: 2, max_length: 200 }
+    strategies:
+      - source: table
+        labels:
+          default: [Scope, Coverage, Remit, Region]
+          zh: [协会范围, 覆盖范围, 业务范围, 区域]
+          de: [Geltungsbereich, Region]
+        confidence: 0.85
+
+  - key: company.association.member_types
+    label: 会员类型
+    type: list[string]
+    weight: 1.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Member types, Membership categories, Who can join]
+          zh: [会员类型, 会员类别, 入会条件]
+          de: [Mitgliedsarten, Mitgliedschaften]
+        confidence: 0.85
+
+  - key: company.association.services
+    label: 协会服务
+    type: list[string]
+    weight: 1.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Services, Member services, Activities, What we do]
+          zh: [服务内容, 协会服务, 主要职能, 业务范围]
+          de: [Leistungen, Angebote]
+        confidence: 0.85
+      - source: css
+        selector: "[class*='service'] li, [class*='activity'] li"
+        all: true
+        confidence: 0.7
+
+  - key: company.memberships
+    label: 所属联合会
+    type: list[string]
+    weight: 0.8
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Part of, Member of, Umbrella organisation, Federations]
+          zh: [所属组织, 上级协会, 联合会]
+          de: [Dachverband, Mitglied von]
+        confidence: 0.8
+
+  - key: company.events
+    label: 协会活动
+    type: list[string]
+    weight: 0.6
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Events, Trade fairs, Conferences, Exhibitions]
+          zh: [活动, 展会, 会议, 论坛]
+          de: [Veranstaltungen, Messen]
+        confidence: 0.8

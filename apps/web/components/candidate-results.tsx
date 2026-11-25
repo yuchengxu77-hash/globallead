@@ -170,6 +170,8 @@ export function CandidateResults({ jobId, progress }: { jobId: string; progress:
       {row.source_type === "wikidata" && <OpenReferenceDetail endpoint={path + "/" + row.id}
         source={row.assessment?.source_url} />}
       {row.assessment?.explanation && <p>{row.assessment.explanation}</p>}
+      {row.source_type === "deepseek_search" && <a className="underline" href={row.website_url}
+        target="_blank" rel="noreferrer noopener">打开搜索来源</a>}
       {row.relationships.length > 0 && <p>疑似相关网址 {row.relationships.length} 条</p>}
       {row.review?.potential_duplicate && <p>人工标记疑似重复</p>}
       <ul>{row.sources.map(source => <li key={source.query_id}>来源关键词 · {source.query_text}</li>)}</ul>

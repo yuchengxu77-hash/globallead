@@ -12,6 +12,7 @@ import { Input } from "./ui/input";
 import { useProfile } from "./workspace";
 import { SaaSSettings } from "./saas-settings";
 import { CandidateResults } from "./candidate-results";
+import { ExtractionTemplates } from "./extraction-templates";
 
 export function Dashboard() {
   const router = useRouter();
@@ -183,6 +184,7 @@ function SearchPage() {
   }
   return <>
     <PageHeader title="AI 客户搜索" summary="填写产品和目标市场条件。" />
+    <AutomotiveProductLookup />
     <section className="panel" aria-label="开放企业数据">
       <h2>德国汽车零部件 · 真实企业候选</h2>
       <p>使用 Wikidata CC0 结构化数据发现企业。官网和行业归属需核验，资料不足时仍可查看来源。</p>
@@ -201,6 +203,7 @@ function SearchPage() {
         }
       }}>发现真实企业</Button>
     </section>
+    <DeepSeekSearch openJob={openJob} />
     <Notice>下方模拟搜索用于演示。</Notice>
     <form className="panel grid gap-4 max-w-3xl" onSubmit={validate} onChange={() => setFeedback(null)}>
       <label>产品关键词<Input name="keyword" required minLength={2} maxLength={120} placeholder="例如：工业阀门" /></label>
@@ -246,19 +249,67 @@ function SearchPage() {
       {activeJob(job.status) && <Button variant="outline" disabled={cancelling} onClick={() => void cancel(job.id)}>取消任务</Button>}
     </section>}
     {job && <CandidateResults key={job.id} jobId={job.id} progress={job.progress} />}
-    <DeepSeekSearch />
   </>;
 }
 
 type SearchSource = { url: string; title: string; snippet: string };
 type SearchLead = { domain: string; sources: SearchSource[] };
 
-function DeepSeekSearch() {
+type ProductReference = {
+  version: string;
+  hs_disclaimer: string;
+  items: {
+    id: string; name_zh: string; name_en: string; category_name: string;
+    search_terms: Record<string, string>; buyer_archetypes: { id: string; name_zh: string; entry_offer: string }[];
+    hs_candidates: { id: string; code_display: string; description_zh: string }[];
+  }[];
+};
+
+function AutomotiveProductLookup() {
+  const [result, setResult] = useState<ProductReference>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  return <section className="panel" aria-label="汽车零部件知识库">
+    <h2>汽车零部件知识库</h2>
+    <form className="flex flex-wrap items-end gap-2" onSubmit={async event => {
+      event.preventDefault();
+      const keyword = String(new FormData(event.currentTarget).get("product") ?? "").trim();
+      if (busy || !keyword) return;
+      setBusy(true);
+      setError("");
+      setResult(undefined);
+      try {
+        setResult(await api<ProductReference>("/automotive-knowledge/products?" + new URLSearchParams({ keyword })));
+      } catch {
+        setError("无法查询汽车零部件知识库。");
+      } finally {
+        setBusy(false);
+      }
+    }}>
+      <label>产品名称<Input name="product" required maxLength={120} placeholder="例如：气缸体" /></label>
+      <Button disabled={busy}>{busy ? "查询中…" : "查找产品术语"}</Button>
+    </form>
+    {error && <p role="alert">{error}</p>}
+    {result && <p role="status">知识库 {result.version} · {result.items.length} 个匹配产品</p>}
+    {result?.items.map(item => <details key={item.id} open>
+      <summary>{item.name_zh} · {item.name_en} · {item.category_name}</summary>
+      <dl className="detail-grid">{Object.entries(item.search_terms).map(([language, term]) =>
+        <div key={language}><dt>{language}</dt><dd>{term}</dd></div>
+      )}</dl>
+      <ul>{item.buyer_archetypes.map(buyer => <li key={buyer.id}>{buyer.name_zh} · {buyer.entry_offer}</li>)}</ul>
+      <ul>{item.hs_candidates.map(code => <li key={code.id}>{code.code_display} · {code.description_zh}</li>)}</ul>
+    </details>)}
+    {!!result?.items.length && <p className="muted">{result.hs_disclaimer}</p>}
+  </section>;
+}
+
+function DeepSeekSearch({ openJob }: { openJob: (id: string) => void }) {
   const profile = useProfile();
   const [enabled, setEnabled] = useState(false);
   const [results, setResults] = useState<SearchLead[]>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false);
   useEffect(() => {
     if (profile?.role !== "admin") return;
     const controller = new AbortController();
@@ -276,20 +327,24 @@ function DeepSeekSearch() {
     {!enabled && <p>联网搜索尚未启用。请在系统设置检查连接及商业数据使用授权。</p>}
     <form onSubmit={async event => {
       event.preventDefault();
-      if (!enabled || busy) return;
+      if (!enabled || sending.current) return;
       const fields = new FormData(event.currentTarget);
+      sending.current = true;
       setBusy(true);
       setError("");
       setResults(undefined);
       try {
-        const response = await api<{ candidates: SearchLead[] }>("/deepseek/search", {
-          method: "POST", body: JSON.stringify({ query: fields.get("query"), count: Number(fields.get("count")) }),
+        const response = await api<{ candidates: SearchLead[]; job_id: string }>("/deepseek/search", {
+          method: "POST",
+          body: JSON.stringify({ query: fields.get("query"), count: Number(fields.get("count")), save_job: true }),
         });
         setResults(response.candidates);
+        openJob(response.job_id);
       } catch (problem) {
         setError(problem instanceof ApiError && problem.status === 429
           ? "供应商暂时限流，请稍后重试。" : "联网搜索未完成，请检查供应商权限与服务状态。");
       } finally {
+        sending.current = false;
         setBusy(false);
       }
     }}>
@@ -455,6 +510,7 @@ function DeepSeekSettings() {
 export function SectionPage({ section }: { section: Exclude<Section, "dashboard" | "companies"> }) {
   switch (section) {
     case "search": return <SearchPage />;
+    case "templates": return <ExtractionTemplates />;
     case "contacts":
     case "emails":
     case "tasks": return <SalesPage key={section} section={section} />;

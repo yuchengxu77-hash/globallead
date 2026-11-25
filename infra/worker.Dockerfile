@@ -6,6 +6,9 @@ COPY services/api/requirements.txt ./api-requirements.txt
 RUN pip install --no-cache-dir -r worker-requirements.txt -r api-requirements.txt
 COPY services/worker/requirements-extraction.txt ./
 RUN pip install --no-cache-dir -r requirements-extraction.txt
+COPY scrapling-templates/pyproject.toml scrapling-templates/README.md ./scrapling-templates/
+COPY scrapling-templates/src/ ./scrapling-templates/src/
+RUN pip install --no-cache-dir ./scrapling-templates
 COPY services/api/app/ ./api/app/
 COPY services/worker/*.py ./
 COPY licenses/Scrapling-BSD-3-Clause.txt /usr/share/doc/globallead/

@@ -1,0 +1,127 @@
+api_version: globallead.templates/v1
+extends: _base_company.yaml
+
+template:
+  id: industrial_manufacturing_v1
+  version: 1.0.0
+  kind: industrial_manufacturing
+  title: 工业制造企业
+  title_en: Industrial manufacturing company
+  status: stable
+  locales: [en, zh, de, fr, es, it, pt]
+  updated_at: "2026-11-24"
+  description: >
+    General industrial manufacturers describe capability rather than products:
+    the industries they serve, the processes they run, the certifications they
+    hold. This template captures that capability profile.
+  changelog:
+    - "1.0.0: first release"
+  sources: [synthetic]
+
+match:
+  any_of:
+    - { source: text_contains, value: "industrial manufacturing" }
+    - { source: text_contains, value: "工业制造" }
+    - { source: text_contains, value: "electronic manufacturing" }
+    - { source: text_contains, value: "contract manufacturer" }
+  min_score: 0.2
+
+output:
+  mode: single
+
+fields:
+  - key: company.business.industries_served
+    label: 服务行业
+    type: list[string]
+    weight: 2.0
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Industries served, Industries, Sectors, Markets served, Applications]
+          zh: [服务行业, 应用行业, 行业领域, 应用领域]
+          de: [Branchen, Märkte, Anwendungen]
+          fr: [Secteurs, Marchés]
+          it: [Settori]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='industry'] li, [class*='sector'] li, [class*='application'] li"
+        all: true
+        confidence: 0.75
+
+  - key: company.business.products
+    label: 产品
+    type: list[string]
+    weight: 1.8
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Products, Product range, Portfolio, Solutions]
+          zh: [产品, 产品系列, 主营产品, 解决方案]
+          de: [Produkte, Produktportfolio, Lösungen]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='product'] h3, [class*='product'] [itemprop='name']"
+        all: true
+        confidence: 0.7
+
+  - key: company.business.manufacturing_processes
+    label: 制造能力
+    type: list[string]
+    weight: 1.6
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Capabilities, Processes, Manufacturing processes, Technologies, Services]
+          zh: [生产能力, 工艺能力, 制造工艺, 核心能力, 加工能力, 工艺]
+          de: [Fertigung, Verfahren, Kompetenzen]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='capabilit'] li, [class*='process'] li"
+        all: true
+        confidence: 0.7
+
+  - key: company.business.service_regions
+    label: 服务区域
+    type: list[string]
+    weight: 0.9
+    normalize: [split_list, dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Regions served, Markets, Global presence, Locations]
+          zh: [服务区域, 业务区域, 全球布局]
+          de: [Regionen, Standorte]
+        confidence: 0.8
+
+  - key: company.certifications
+    label: 体系认证
+    type: list[string]
+    weight: 1.6
+    normalize: [dedupe_list, limit]
+    strategies:
+      - source: table
+        labels:
+          default: [Certifications, Certificates, Quality management, Standards]
+          zh: [认证, 资质, 体系认证]
+          de: [Zertifizierungen, Zertifikate]
+        confidence: 0.9
+      - source: css
+        selector: "[class*='certif'] li, [class*='award'] li"
+        all: true
+        confidence: 0.7
+
+  - key: company.employee_count
+    label: 员工人数
+    type: integer
+    weight: 1.2
+    normalize: [number_normalize, integer]
+    strategies:
+      - source: table
+        labels:
+          default: [Employees, Workforce, Staff, Headcount, Team]
+          zh: [员工, 员工人数, 职工]
+          de: [Mitarbeiter, Belegschaft]
+        confidence: 0.9
