@@ -17,3 +17,47 @@ def test_ted_keeps_only_allowed_notice_fields_and_corporate_candidates():
     assert not {"winner-email", "links"}.intersection(notice)
     assert NOTICE_PATH.fullmatch("/de/notice/120-2026/html")
     assert not NOTICE_PATH.fullmatch("/de/notice/120-2026/html/other")
+
+
+def test_ted_search_and_collection_keep_public_notices_out_of_crm(app_with_accounts, setup_database, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from uuid import uuid4
+
+    from sqlalchemy import select
+    from sqlalchemy.orm import Session
+
+    from app.autonomous_routes import PermissionInput, ProcurementSearchInput, collect_ted_notice, review_permission, ted_search
+    from app.candidate_import_routes import _preview
+    from app.fetch_models import FetchAuthorization
+    from app.fetch_state import eligible_candidate
+    from app.models import User
+    from app.search_models import SearchCandidate
+
+    monkeypatch.setenv("FETCH_APPROVED_PUBLIC_ENABLED", "true")
+    notices = parse_notices({"notices": [{"publication-number": "120-2026", "winner-name": "Teile GmbH"}]})
+    monkeypatch.setattr("app.autonomous_routes.search_notices", lambda _page: (notices, 1))
+    expires = datetime.now(timezone.utc) + timedelta(days=1)
+    with Session(setup_database) as db:
+        user = db.scalar(select(User).where(User.email == "alpha@example.com"))
+        review_permission(PermissionInput(
+            domain="api.ted.europa.eu", status="approved", terms_url="https://docs.ted.europa.eu/api/latest/search.html",
+            usage_basis="TED public QA test", expires_at=expires, allowed_paths=["/v3/notices/search"],
+        ), user, db)
+        website = PermissionInput(
+            domain="ted.europa.eu", status="approved", terms_url="https://ted.europa.eu/en/legal-notice",
+            usage_basis="TED public QA test", expires_at=expires, allowed_patterns=["/en/notice/*/html"],
+        )
+        review_permission(website, user, db)
+        request = ProcurementSearchInput(request_id=uuid4())
+        result = ted_search(request, user, db)
+        candidate = db.scalar(select(SearchCandidate).where(SearchCandidate.job_id == result["job_id"]))
+        assert result["count"] == 1
+        assert ted_search(request, user, db)["reused"]
+        assert not _preview(db, user, candidate)["eligible"]
+        queued = collect_ted_notice(candidate.id, user, db)
+        assert queued["status"] == "queued"
+        approval = db.scalar(select(FetchAuthorization).where(FetchAuthorization.candidate_id == candidate.id))
+        assert approval.paths == ["/en/notice/120-2026/html"]
+        assert eligible_candidate(db, approval).id == candidate.id
+        review_permission(website.model_copy(update={"status": "rejected"}), user, db)
+        assert eligible_candidate(db, approval) is None

@@ -5,6 +5,8 @@ services:
       FETCH_APPROVED_PUBLIC_ENABLED: "${FETCH_APPROVED_PUBLIC_ENABLED:-false}"
   fetch-test-dispatcher:
     image: globallead-mvp-worker:${GLOBALLEAD_QA_IMAGE_TAG:-v43}
+    user: "10001:10002"
+    group_add: ["10001"]
     environment:
       FETCH_APPROVED_PUBLIC_ENABLED: "${FETCH_APPROVED_PUBLIC_ENABLED:-false}"
   fetch-authority:
