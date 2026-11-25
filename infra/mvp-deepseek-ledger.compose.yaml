@@ -1,0 +1,5 @@
+services:
+  api:
+    image: globallead-mvp-api:deepseek-live
+  web:
+    image: globallead-mvp-web:deepseek-live

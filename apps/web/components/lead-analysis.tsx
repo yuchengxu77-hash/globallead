@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "@/lib/api";
 import { Button } from "./ui/button";
+import { useProfile } from "./workspace";
 
 const labels: Record<string, string> = {
   manufacturer: "制造商", distributor: "经销商", importer: "进口商", wholesaler: "批发商",
@@ -37,11 +38,26 @@ type Report = {
   feedback?: Feedback[];
 };
 
-export function LeadAnalysis({ path, revision }: { path: string; revision: string }) {
+export function LeadAnalysis({ path, revision, fixture = true }: { path: string; revision: string; fixture?: boolean }) {
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const profile = useProfile();
+  const [modelEnabled, setModelEnabled] = useState(false);
+  const [modelBusy, setModelBusy] = useState(false);
+  const [modelResult, setModelResult] = useState<{ model: string; analysis: NonNullable<Report["analysis"]>;
+    usage: Record<string, number> }>();
   const sources = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    if (profile?.role !== "admin") return;
+    const controller = new AbortController();
+    api<{ enabled: boolean; key_configured: boolean }>("/deepseek/status", {signal: controller.signal})
+      .then(status => {
+        if (!controller.signal.aborted) setModelEnabled(status.enabled && status.key_configured);
+      }, () => {});
+    return () => controller.abort();
+  }, [profile?.role]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -83,8 +99,34 @@ export function LeadAnalysis({ path, revision }: { path: string; revision: strin
   const claimRefs = (kind: string, label?: string) => refs((analysis?.claims ?? [])
     .filter(claim => claim.kind === kind && (label === undefined || claim.label === label))
     .map(claim => claim.evidence_id));
-  return <section aria-label="模拟分析报告" className="mt-3 space-y-3 rounded-md border p-4">
-    <h4 className="font-semibold">模拟分析 · Fixture</h4>
+  return <section aria-label={fixture ? "模拟分析报告" : "企业分析报告"} className="mt-3 space-y-3 rounded-md border p-4">
+    <h4 className="font-semibold">{fixture ? "模拟分析 · Fixture" : "开放数据 · 企业分析"}</h4>
+    {modelEnabled && profile?.role === "admin" && <form onSubmit={async event => {
+      event.preventDefault();
+      const values = new FormData(event.currentTarget);
+      setModelBusy(true);
+      setModelResult(undefined);
+      setError("");
+      try {
+        const result = await api<NonNullable<typeof modelResult>>(path + "/deepseek-preview", {
+          method: "POST", body: JSON.stringify({ model: values.get("model"), thinking: values.has("thinking") }),
+        });
+        setModelResult(result);
+      } catch {
+        setError("DeepSeek 分析未完成，请检查权限、证据与服务器配置。");
+      } finally {
+        setModelBusy(false);
+      }
+    }}>
+      <label>分析模型 <select name="model" className="field">
+        <option value="deepseek-flash">DeepSeek Flash</option>
+        <option value="deepseek-v4-pro">DeepSeek V4 Pro</option>
+      </select></label>
+      <label><input name="thinking" type="checkbox" /> 开启思考</label>
+      <Button disabled={modelBusy}>{fixture ? "试算合成证据评分" : "分析开放数据证据"}</Button>
+    </form>}
+    {modelResult && <p role="status">{modelResult.model} · {fixture ? "合成证据" : "开放数据"}匹配评分 {modelResult.analysis.total_score}/100
+      {modelResult.usage.total_tokens !== undefined && ` · ${modelResult.usage.total_tokens} Token`}</p>}
     {error && <p role="alert">{error}</p>}
     {!report && !error && <p role="status">正在读取分析报告…</p>}
     {report?.model_version && <p>模型 {report.model_version} · 提示词 {report.prompt_version} · 规则 {report.rule_version}</p>}

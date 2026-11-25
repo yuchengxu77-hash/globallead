@@ -183,7 +183,25 @@ function SearchPage() {
   }
   return <>
     <PageHeader title="AI 客户搜索" summary="填写产品和目标市场条件。" />
-    <Notice>当前使用模拟搜索数据，不代表已发现真实海外客户。</Notice>
+    <section className="panel" aria-label="开放企业数据">
+      <h2>德国汽车零部件 · 真实企业候选</h2>
+      <p>使用 Wikidata CC0 结构化数据发现企业。官网和行业归属需核验，资料不足时仍可查看来源。</p>
+      <Button type="button" disabled={submitting} onClick={async () => {
+        setSubmitting(true);
+        setFeedback(null);
+        try {
+          const open = await api<{id: string; count: number}>("/open-reference/german-auto-parts", {method:"POST"});
+          window.history.replaceState(null, "", "?job=" + open.id);
+          setJobId(open.id);
+          setFeedback({error: false, text: `发现 ${open.count} 家开放数据候选`});
+        } catch {
+          setFeedback({error: true, text: "无法获取开放数据候选，请确认管理员权限及数据源状态。"});
+        } finally {
+          setSubmitting(false);
+        }
+      }}>发现真实企业</Button>
+    </section>
+    <Notice>下方模拟搜索用于演示。</Notice>
     <form className="panel grid gap-4 max-w-3xl" onSubmit={validate} onChange={() => setFeedback(null)}>
       <label>产品关键词<Input name="keyword" required minLength={2} maxLength={120} placeholder="例如：工业阀门" /></label>
       <div className="detail-grid">
@@ -206,7 +224,7 @@ function SearchPage() {
       <ul className="activity">{history?.items.map(item => <li key={item.id} className="flex-wrap">
         <div><strong>{item.product_keyword}</strong>
           <p>{item.target_countries.join("、")} · {item.target_customer_types.join("、")} · {new Date(item.created_at).toLocaleString()}</p>
-          <p>模拟搜索 · {stateLabel[item.status]}（{item.progress}%） · {item.query_count ?? 0} 条查询 · {item.candidate_count ?? 0} 条候选</p>
+          <p>{item.external_call_count ? "外部数据" : "模拟搜索"} · {stateLabel[item.status]}（{item.progress}%） · {item.query_count ?? 0} 条查询 · {item.candidate_count ?? 0} 条候选</p>
           <p>USD {item.actual_cost} · 模拟调用 {item.fixture_call_count} 次 · 外部调用 {item.external_call_count} 次</p>
         </div>
         <Button variant="outline" disabled={submitting || cancelling} onClick={() => openJob(item.id, item)}>查看任务结果</Button>
@@ -215,7 +233,7 @@ function SearchPage() {
     </section>
     {pollError && <p role="alert">{pollError}</p>}
     {job && <section className="panel mt-4 max-w-3xl">
-      <h2>模拟任务</h2>
+      <h2>{job.external_call_count ? "开放数据任务" : "模拟任务"}</h2>
       <p>{job.product_keyword} · {job.target_countries.join("、")} · {job.target_customer_types.join("、")}</p>
       <p>{stateLabel[job.status] ?? job.status} · {job.progress}% {job.error_summary && <span> · {job.error_summary}</span>}</p>
       <p>阶段 · {stageLabel[job.current_stage] ?? job.current_stage} · 预算 USD {job.budget_limit} · 已用 USD {job.actual_cost}</p>
@@ -228,7 +246,68 @@ function SearchPage() {
       {activeJob(job.status) && <Button variant="outline" disabled={cancelling} onClick={() => void cancel(job.id)}>取消任务</Button>}
     </section>}
     {job && <CandidateResults key={job.id} jobId={job.id} progress={job.progress} />}
+    <DeepSeekSearch />
   </>;
+}
+
+type SearchSource = { url: string; title: string; snippet: string };
+type SearchLead = { domain: string; sources: SearchSource[] };
+
+function DeepSeekSearch() {
+  const profile = useProfile();
+  const [enabled, setEnabled] = useState(false);
+  const [results, setResults] = useState<SearchLead[]>();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (profile?.role !== "admin") return;
+    const controller = new AbortController();
+    api<{ enabled: boolean; key_configured: boolean; search_enabled: boolean }>(
+      "/deepseek/status", { signal: controller.signal },
+    ).then(status => {
+      if (!controller.signal.aborted) setEnabled(status.enabled && status.key_configured && status.search_enabled);
+    }, () => {});
+    return () => controller.abort();
+  }, [profile?.role]);
+  if (profile?.role !== "admin") return null;
+  return <section className="panel mt-4" aria-label="DeepSeek 联网搜索">
+    <h2>DeepSeek 联网搜索</h2>
+    <p>候选按来源域名分组。搜索摘要和来源链接供人工核验。</p>
+    {!enabled && <p>联网搜索尚未启用。请在系统设置检查连接及商业数据使用授权。</p>}
+    <form onSubmit={async event => {
+      event.preventDefault();
+      if (!enabled || busy) return;
+      const fields = new FormData(event.currentTarget);
+      setBusy(true);
+      setError("");
+      setResults(undefined);
+      try {
+        const response = await api<{ candidates: SearchLead[] }>("/deepseek/search", {
+          method: "POST", body: JSON.stringify({ query: fields.get("query"), count: Number(fields.get("count")) }),
+        });
+        setResults(response.candidates);
+      } catch (problem) {
+        setError(problem instanceof ApiError && problem.status === 429
+          ? "供应商暂时限流，请稍后重试。" : "联网搜索未完成，请检查供应商权限与服务状态。");
+      } finally {
+        setBusy(false);
+      }
+    }}>
+      <label>搜索词<Input name="query" required maxLength={128} disabled={!enabled}
+        placeholder="例如：automotive brake parts distributor Germany" /></label>
+      <label>期望结果数<Input name="count" type="number" min={1} max={50} defaultValue={10} disabled={!enabled} /></label>
+      <Button disabled={!enabled || busy}>{busy ? "正在查询…" : "运行联网搜索"}</Button>
+    </form>
+    {error && <p role="alert">{error}</p>}
+    {results && <p role="status">{results.length} 个候选域名</p>}
+    {results?.map(lead => <details key={lead.domain}>
+      <summary>{lead.domain} · {lead.sources.length} 个来源</summary>
+      <ul>{lead.sources.map(source => <li key={source.url}>
+        <a className="underline" href={source.url} target="_blank" rel="noreferrer noopener">{source.title || source.url}</a>
+        <p>{source.snippet}</p>
+      </li>)}</ul>
+    </details>)}
+  </section>;
 }
 
 function Analytics() {
@@ -259,8 +338,118 @@ function Settings() {
         <div><dt>界面语言</dt><dd>简体中文</dd></div>
       </dl>
     </section>
+    {profile?.role === "admin" && <><DeepSeekSettings /><DeepSeekUsage /></>}
     <SaaSSettings />
   </>;
+}
+
+type UsageEstimate = { off_peak: string; peak: string };
+
+type DeepSeekUsageData = {
+  model_calls: number;
+  search_calls: number;
+  prompt_tokens: number;
+  completion_tokens: number;
+  reasoning_tokens?: number | null;
+  known_cache_hit_ratio: number | null;
+  estimated_cny: UsageEstimate;
+  estimated_cache_savings_cny: UsageEstimate;
+  period_estimates_cny?: Record<"today" | "month", UsageEstimate>;
+  by_model?: Record<string, { calls: number; estimated_cny: UsageEstimate }>;
+};
+
+function DeepSeekUsage() {
+  const [usage, setUsage] = useState<DeepSeekUsageData>();
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    api<DeepSeekUsageData>("/deepseek/usage", { signal: controller.signal }).then(setUsage, () => {
+      if (!controller.signal.aborted) setError(true);
+    });
+    return () => controller.abort();
+  }, []);
+  const range = (value: UsageEstimate | undefined) =>
+    value ? `¥${value.off_peak}–¥${value.peak}` : "暂无记录";
+  return <section className="panel mb-4" aria-label="DeepSeek 用量">
+    <h2>DeepSeek 用量</h2>
+    {error && <p role="alert">用量暂时无法读取。</p>}
+    {!error && !usage && <p role="status">正在读取用量…</p>}
+    {usage && <>
+      <dl className="detail-grid">
+        <div><dt>模型调用</dt><dd>{usage.model_calls}</dd></div>
+        <div><dt>搜索调用</dt><dd>{usage.search_calls}</dd></div>
+        <div><dt>输入 Token</dt><dd>{usage.prompt_tokens}</dd></div>
+        <div><dt>输出 Token</dt><dd>{usage.completion_tokens}</dd></div>
+        <div><dt>已报告思考 Token</dt><dd>{usage.reasoning_tokens ?? "暂无记录"}</dd></div>
+        <div><dt>已报告缓存命中率</dt><dd>{usage.known_cache_hit_ratio === null ? "暂无记录" :
+          new Intl.NumberFormat("zh-CN", { style: "percent", maximumFractionDigits: 2 }).format(usage.known_cache_hit_ratio)}</dd></div>
+        <div><dt>估算缓存节省</dt><dd>{range(usage.estimated_cache_savings_cny)}</dd></div>
+        <div><dt>今日模型费用估算</dt><dd>{range(usage.period_estimates_cny?.today)}</dd></div>
+        <div><dt>本月模型费用估算</dt><dd>{range(usage.period_estimates_cny?.month)}</dd></div>
+        <div><dt>累计模型费用估算</dt><dd>{range(usage.estimated_cny)}</dd></div>
+      </dl>
+      {Object.entries(usage.by_model ?? {}).map(([model, value]) =>
+        <p key={model}>{model} · {value.calls} 次 · {range(value.estimated_cny)}</p>)}
+      <p>今日和本月按北京时间统计。金额为已记录用量按配置的空闲及高峰单价估算。</p>
+    </>}
+  </section>;
+}
+
+function DeepSeekSettings() {
+  const [config, setConfig] = useState<{ enabled: boolean; key_configured: boolean;
+    base_url: string; default_model: string; deep_model: string; search_enabled: boolean;
+    can_configure_key: boolean }>();
+  const [feedback, setFeedback] = useState("");
+  const [checking, setChecking] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    api<NonNullable<typeof config>>("/deepseek/status", { signal: controller.signal }).then(setConfig, () => {
+      if (!controller.signal.aborted) setFeedback("暂时无法读取 DeepSeek 配置。");
+    });
+    return () => controller.abort();
+  }, []);
+  return <section className="panel mb-4" aria-label="DeepSeek 配置">
+    <h2>DeepSeek 配置</h2>
+    {config && <>
+      <p>{config.enabled && config.key_configured ? "已配置，等待连接测试" : "真实模型未启用"}</p>
+      <p>{config.base_url} · {config.default_model} / {config.deep_model}</p>
+      <p>应用额度默认为不限。已保存的密钥不会回显。</p>
+      {config.can_configure_key && <form onSubmit={async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const key = new FormData(form).get("key");
+        form.reset();
+        setChecking(true);
+        try {
+          await api("/deepseek/credential", {method: "PUT", body: JSON.stringify({key})});
+          setConfig(current => current && {...current, key_configured: true});
+          setFeedback("密钥已保存。可以测试 API 连接。");
+        } catch {
+          setFeedback("无法保存密钥，请检查格式后重试。");
+        } finally {
+          setChecking(false);
+        }
+      }}>
+        <label>新 DeepSeek API Key<Input name="key" type="password" required minLength={19} maxLength={243}
+          autoComplete="off" spellCheck={false} /></label>
+        <Button disabled={checking}>{config.key_configured ? "更换密钥" : "保存密钥"}</Button>
+      </form>}
+      <p>联网搜索 {config.search_enabled ? "已获授权并启用" : "关闭，等待数据使用授权"}</p>
+      <Button disabled={checking || !config.enabled || !config.key_configured}
+        onClick={async () => {
+          setChecking(true);
+          try {
+            const result = await api<{ models: string[] }>("/deepseek/check", { method: "POST" });
+            setFeedback(result.models.length ? "账户返回模型：" + result.models.join("、") : "账户未返回受支持的模型。");
+          } catch {
+            setFeedback("连接测试失败，请检查服务器凭据或网络。");
+          } finally {
+            setChecking(false);
+          }
+        }}>测试 API 连接</Button>
+    </>}
+    {feedback && <p role="status">{feedback}</p>}
+  </section>;
 }
 
 export function SectionPage({ section }: { section: Exclude<Section, "dashboard" | "companies"> }) {

@@ -1,7 +1,8 @@
-"""Transport-neutral policy harness. Production has no network transport binding."""
+"""Policy checks shared by the fixture harness and isolated transport."""
+from contextlib import nullcontext
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from ipaddress import IPv6Address, ip_address
+from ipaddress import IPv6Address, ip_address, ip_network
 import re
 from time import monotonic
 from typing import Protocol
@@ -11,6 +12,7 @@ from site_access import Authorization, SiteAccessPolicy, authority
 
 USER_AGENT = "GlobalLeadFixtureBot"
 REDIRECTS = {301, 302, 303, 307, 308}
+NAT64_PREFIXES = (ip_network("64:ff9b::/96"), ip_network("64:ff9b:1::/48"))
 UNRESERVED = frozenset(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
 
 
@@ -52,7 +54,8 @@ def public_address(raw):
     if (not address.is_global or address.is_multicast or address.is_reserved or "%" in raw
             or (isinstance(address, IPv6Address) and
                 (address.is_site_local or address.ipv4_mapped is not None
-                 or address.sixtofour is not None or address.teredo is not None))):
+                 or address.sixtofour is not None or address.teredo is not None
+                 or any(address in prefix for prefix in NAT64_PREFIXES)))):
         raise FetchError("non_public_address")
     return str(address)
 
@@ -118,28 +121,40 @@ class BoundConnection(Protocol):
     tls_verified: bool
 
     def get(self, target: str, *, host: str, user_agent: str, max_decoded_bytes: int,
-            read_timeout: float) -> Response: ...
+            read_timeout: float, cancelled) -> Response: ...
     def close(self) -> None: ...
 
 
 class SecureWebFetcher:
     """Use only a pinned test connection and validate the actual peer before sending HTTP."""
     def __init__(self, resolver, connector, *, clock=monotonic, max_bytes=2_097_152,
-                 max_total=8_388_608, min_interval=1.0):
+                 max_total=8_388_608, min_interval=1.0, max_duration=10, max_requests=8,
+                 request_scope=None, address_policy=public_address):
         self.resolver, self.connector = resolver, connector
         self.clock = clock
         self.max_bytes, self.remaining = max_bytes, max_total
         self.min_interval = min_interval
+        self.max_duration = max_duration
+        self.requests_left = max_requests
+        self.request_scope = request_scope or (lambda _url: nullcontext())
+        self.address_policy = address_policy
         self.next_page = {}
         self.robots_cache = {}
         self.policy = SiteAccessPolicy()
 
     def _get(self, url, deadline, cancel, *, cap):
+        with self.request_scope(url):
+            return self._get_admitted(url, deadline, cancel, cap=cap)
+
+    def _get_admitted(self, url, deadline, cancel, *, cap):
         if cancel():
             raise FetchError("cancelled")
+        if self.requests_left <= 0:
+            raise FetchError("request_budget_exhausted")
+        self.requests_left -= 1
         host, port = validated_target(url)
         try:
-            addresses = frozenset(public_address(ip) for ip in self.resolver(host))
+            addresses = frozenset(self.address_policy(ip) for ip in self.resolver(host))
         except OSError as error:
             raise FetchError("dns_failed") from error
         if not addresses:
@@ -149,13 +164,16 @@ class SecureWebFetcher:
             raise FetchError("total_timeout")
         parts = urlsplit(url)
         tls_hostname = host if parts.scheme == "https" else None
+        if cancel():
+            raise FetchError("cancelled")
         try:
-            connection = self.connector(sorted(addresses)[0], port, tls_hostname=tls_hostname,
-                                        connect_timeout=min(3.0, remaining))
+            pinned = sorted(addresses)[0]
+            connection = self.connector(pinned, port, tls_hostname=tls_hostname,
+                                        connect_timeout=min(3.0, remaining), cancelled=cancel)
         except TimeoutError as error:
             raise FetchError("connect_timeout") from error
         try:
-            if public_address(connection.peer_ip) not in addresses:
+            if self.address_policy(connection.peer_ip) != pinned:
                 raise FetchError("peer_mismatch")
             if tls_hostname and (not connection.tls_verified or connection.tls_hostname != tls_hostname):
                 raise FetchError("tls_unverified")
@@ -168,7 +186,7 @@ class SecureWebFetcher:
                 raise FetchError("body_too_large")
             try:
                 response = connection.get(target, host=host, user_agent=USER_AGENT, max_decoded_bytes=bound,
-                                          read_timeout=min(4.0, remaining))
+                                          read_timeout=min(4.0, remaining), cancelled=cancel)
             except TimeoutError as error:
                 raise FetchError("read_timeout") from error
             if self.clock() > deadline:
@@ -204,7 +222,7 @@ class SecureWebFetcher:
         return "missing" if entry[1] is None else "allowed"
 
     def fetch(self, url: str, approval: Authorization | None, cancel=lambda: False):
-        deadline = self.clock() + 10
+        deadline = self.clock() + self.max_duration
         chain = []
         for _ in range(4):
             host, _ = validated_target(url)

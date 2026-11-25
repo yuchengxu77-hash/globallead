@@ -1,0 +1,9 @@
+services:
+  api:
+    image: globallead-mvp-api:hybrid-v3-reference
+  web:
+    image: globallead-mvp-web:hybrid-v3-ui
+  worker:
+    image: globallead-mvp-worker:hybrid
+  dispatcher:
+    image: globallead-mvp-worker:hybrid

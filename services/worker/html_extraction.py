@@ -8,7 +8,9 @@ from urllib.parse import urljoin, urlsplit
 from lxml import etree, html
 from trafilatura import extract
 
-EXTRACTOR_VERSION = f"trafilatura-{version('trafilatura')}/observed-1"
+from crawl_templates import GENERAL, PARSER_ERRORS, structured_observations, template_observations
+
+EXTRACTOR_VERSION = f"trafilatura-{version('trafilatura')}/scrapling-{version('scrapling')}/observed-2"
 MAX_BODY = 2 * 1024 * 1024
 PAGE_WORDS = {
     "about": ("about", "company", "company profile", "über uns", "unternehmen", "关于", "acerca", "empresa"),
@@ -74,9 +76,10 @@ class ExtractedPage:
     render_required: bool
     observations: tuple[Observation, ...]
     quality: tuple[str, ...]
+    template_version: str | None = None
 
 
-def extract_page(data: bytes, page_type: str) -> ExtractedPage:
+def extract_page(data: bytes, page_type: str, *, template=GENERAL) -> ExtractedPage:
     digest = sha256(data).hexdigest()
     try:
         root = parse(data)
@@ -86,11 +89,13 @@ def extract_page(data: bytes, page_type: str) -> ExtractedPage:
     language = clean(root.get("lang")).lower()[:20] or None
     if language and not re.fullmatch(r"[a-z]{2,3}(?:-[a-z0-9]{2,8})*", language):
         language = None
+    structured = tuple(structured_observations(root, page_type))
     # Exclude navigational, executable and embedded nodes before body and evidence extraction.
     for element in root.xpath("//script|//style|//nav|//footer|//aside|//noscript|//iframe|//form|//template"):
         element.drop_tree()
     try:
-        body = extract(html.tostring(root, encoding="unicode"), include_comments=False,
+        markup = html.tostring(root, encoding="unicode")
+        body = extract(markup, include_comments=False,
                        include_tables=True, include_links=False, favor_precision=True) or ""
     except (ValueError, RuntimeError, etree.Error):
         return ExtractedPage(digest, len(data), "failed", language, False, (), ("extractor_error",))
@@ -137,6 +142,13 @@ def extract_page(data: bytes, page_type: str) -> ExtractedPage:
                     "ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' services ')]"
                 ) else "product_category_observed"
                 add(field, item, "visible_product_block_exact")
+    try:
+        for field, value, locator in template_observations(markup, page_type, template):
+            add(field, value, locator)
+    except PARSER_ERRORS:
+        quality.append("template_fallback")
+    for field, value, locator in structured:
+        add(field, value, locator)
     if not body.strip() and not observations:
         status = "empty"
     elif quality or (page_type in ("about", "products") and not any(
@@ -146,4 +158,4 @@ def extract_page(data: bytes, page_type: str) -> ExtractedPage:
     else:
         status = "success"
     return ExtractedPage(digest, len(data), status, language, "render_required" in quality,
-                         tuple(observations), tuple(quality))
+                         tuple(observations), tuple(quality), template.identifier)

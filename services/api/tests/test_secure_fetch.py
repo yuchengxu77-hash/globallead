@@ -58,11 +58,27 @@ def test_unsafe_urls_stop_before_dns(url):
     assert not transport.connects
 
 
+def test_cancellation_during_dns_prevents_the_next_tcp_connection():
+    transport = Transport()
+    revoked = False
+
+    def resolve_then_revoke(_host):
+        nonlocal revoked
+        revoked = True
+        return [IP]
+
+    with pytest.raises(FetchError, match="cancelled"):
+        SecureWebFetcher(resolve_then_revoke, transport.connect).fetch(URL, grant(), cancel=lambda: revoked)
+    assert not transport.connects
+
+
 @pytest.mark.parametrize(("addresses", "peer", "tls", "error"), [
     ([IP, "10.0.0.1"], IP, True, "non_public_address"),
     (["::1"], IP, True, "non_public_address"),
     ([IP], "10.0.0.1", True, "non_public_address"),
     ([IP], "1.1.1.1", True, "peer_mismatch"),
+    ([IP, "1.1.1.1"], IP, True, "peer_mismatch"),
+    (["64:ff9b::a9fe:a9fe"], IP, True, "non_public_address"),
     ([IP], IP, False, "tls_unverified"),
     ([], IP, True, "dns_failed"),
 ])

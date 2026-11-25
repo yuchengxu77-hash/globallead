@@ -1,0 +1,19 @@
+services:
+  fetch-worker:
+    build:
+      context: ..
+      dockerfile: infra/fetch.Dockerfile
+    network_mode: none
+    user: "10002:10002"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+    cpus: 0.5
+    pids_limit: 24
+    tmpfs:
+      - /tmp:size=8m,noexec,nosuid,nodev,mode=1777
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+

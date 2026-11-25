@@ -1,0 +1,15 @@
+# Isolated QA only. Apply after the MVP image overlay.
+services:
+  api:
+    image: globallead-mvp-api:deepseek-admin
+    environment:
+      DEEPSEEK_ENABLED: "true"
+      DEEPSEEK_CONFIG_OWNER: "mvp-admin@example.com"
+      DEEPSEEK_API_KEY_FILE: /run/model-credentials/deepseek.key
+    networks: [default, model_egress]
+    volumes:
+      - ./secrets/web-model:/run/model-credentials
+  web:
+    image: globallead-mvp-web:deepseek-admin
+networks:
+  model_egress: {}

@@ -1,0 +1,21 @@
+# Apply after the existing QA fixture overrides. Requires the locally built
+# and scanned R5 image tags. Start with --no-build and --pull never.
+services:
+  api:
+    image: globallead-5b-r5-api:qa
+  migrate:
+    image: globallead-5b-r5-api:qa
+  worker:
+    image: globallead-5b-r5-worker:qa
+  dispatcher:
+    image: globallead-5b-r5-worker:qa
+  fetch-test-dispatcher:
+    image: globallead-5b-r5-worker:qa
+  fetch-authority:
+    image: globallead-5b-r5-worker:qa
+  fetch-spool-init:
+    image: globallead-5b-r5-fetch-gateway:qa
+  approved-test-fetch:
+    image: globallead-5b-r5-fetch-gateway:qa
+  fetch-gateway:
+    image: globallead-5b-r5-fetch-gateway:qa

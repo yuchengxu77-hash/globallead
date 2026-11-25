@@ -21,6 +21,7 @@ from query_planner import RuleBasedQueryPlanner
 from query_provider import ProviderFailure, QuerySearchInput, normalize_url
 from search_runner import SearchRunner
 from website_identity import WebsiteClassifier, name_key
+from crawl_templates import template_for_product
 from fixture_extraction import analyze, ingest_key
 from html_extraction import EXTRACTOR_VERSION
 from analysis_runner import run_analysis
@@ -135,6 +136,7 @@ class QuerySearchRunner(SearchRunner):
             if job is None or job.cancel_requested:
                 return
             ids = [row.id for row in db.scalars(self._candidates(job))]
+            template = template_for_product(job.product_keyword)
         for candidate_id in ids:
             if not self.checkpoint(work):
                 return
@@ -148,7 +150,7 @@ class QuerySearchRunner(SearchRunner):
                 reviewed = self._latest_review(db, candidate)
                 db.expunge(candidate)
             if WEBSITE_EXTRACTION_ENABLED:
-                summary, pages = analyze(candidate, reviewed, lambda: not self.checkpoint(work))
+                summary, pages = analyze(candidate, reviewed, lambda: not self.checkpoint(work), template=template)
             else:
                 summary, pages = {"status": "not_collected", "decision": "denied", "reason": "disabled"}, []
             if summary is None:
@@ -173,6 +175,7 @@ class QuerySearchRunner(SearchRunner):
                         ingest_key=ingest_key(url, page.sha256), page_details={
                             "requested_url": url, "final_url": url, "redirect_chain": [],
                             "page_type": kind, "status": page.status, "language": page.language,
+                            "template_version": page.template_version,
                             "content_type": "text/html", "http_status": None, "content_length": page.length,
                             "policy_version": summary["policy_version"], "robots_decision": summary["robots_decision"],
                             "render_required": page.render_required, "quality": page.quality,

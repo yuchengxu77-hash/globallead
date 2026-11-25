@@ -2,3 +2,4 @@
 -r ../worker/requirements.txt
 pytest>=8,<10
 httpx>=0.28,<1
+-r ../worker/requirements-extraction.txt

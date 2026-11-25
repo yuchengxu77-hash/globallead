@@ -19,6 +19,8 @@ from .outreach_routes import router as outreach_routes
 from .followup_routes import router as followup_routes
 from .mail_routes import router as mail_routes
 from .saas_routes import router as saas_routes
+from .fetch_routes import router as fetch_routes
+from .open_reference_routes import router as open_reference_routes
 
 PREFIX = "/api/v1"
 logger = logging.getLogger(__name__)
@@ -30,6 +32,7 @@ app = FastAPI(
     openapi_url=f"{PREFIX}/openapi.json",
     swagger_ui_oauth2_redirect_url=None,
 )
+app.include_router(open_reference_routes, prefix=PREFIX)
 app.include_router(auth, prefix=PREFIX)
 app.include_router(companies, prefix=PREFIX)
 app.include_router(search_jobs, prefix=PREFIX)
@@ -42,6 +45,7 @@ app.include_router(outreach_routes, prefix=PREFIX)
 app.include_router(followup_routes, prefix=PREFIX)
 app.include_router(mail_routes, prefix=PREFIX)
 app.include_router(saas_routes, prefix=PREFIX)
+app.include_router(fetch_routes, prefix=PREFIX)
 
 
 @app.middleware("http")

@@ -229,12 +229,19 @@ function DraftForm({ companyId, templateRevision, saved }: {
 }) {
   const [company, setCompany] = useState(companyId ?? "");
   const [preview, setPreview] = useState<Draft>();
+  const profile = useProfile();
+  const deepseek = useRead<{ enabled: boolean; key_configured: boolean }>(
+    profile?.role === "admin" ? "/deepseek/status" : null,
+  );
   const [selectedEvidence, setSelectedEvidence] = useState<string[]>([]);
   const templates = useRead<Page<Template>>("/email-templates?page_size=100", templateRevision);
   const evidence = useRead<{ id: string; url: string; excerpt: string }[]>(company ? "/companies/" + company + "/outreach-evidence" : null);
   return <Editor text="生成并保存草稿" extras={<Button type="submit" variant="outline" value="preview">生成预览</Button>}
     submit={async (values, action) => {
-      const body = { ...values, contact_id: values.contact_id || null, selected_evidence_ids: selectedEvidence };
+      const { ai_model, ai_thinking, ai_use_evidence, ...draftValues } = values;
+      const body = { ...draftValues, contact_id: values.contact_id || null, selected_evidence_ids: selectedEvidence,
+        ...(ai_model ? { ai_model, ai_thinking: ai_thinking === "enabled",
+          ai_use_evidence: ai_use_evidence === "on" } : {}) };
       const row = await write<Draft>("/outreach-drafts/generate" + (action === "preview" ? "?preview=true" : ""), body);
       if (action === "preview") setPreview(row);
       else saved(row.id);
@@ -252,6 +259,13 @@ function DraftForm({ companyId, templateRevision, saved }: {
       <Select name="tone" label="语气" options={{ professional: "商务", concise: "简洁" }} />
     </div>
     <TextBox name="product_description" label="已确认产品说明" max={2000} />
+    {deepseek?.data?.enabled && deepseek.data.key_configured && <>
+      <Select name="ai_model" label="草稿生成模型" empty="本地规则模板"
+        options={{ "deepseek-flash": "DeepSeek Flash", "deepseek-v4-pro": "DeepSeek V4 Pro" }} />
+      <Select name="ai_thinking" label="思考模式" options={{ disabled: "关闭", enabled: "开启" }} />
+      <label><input type="checkbox" name="ai_use_evidence" /> 我确认所选企业证据允许发送给 DeepSeek</label>
+      <p>选择 DeepSeek 后，生成并保存会发送已填写的产品名称、说明与语气，以及你确认获准的证据摘录。</p>
+    </>}
     {company && <details><summary>选择已授权的企业证据</summary>
       {!evidence && <p role="status">正在核对证据用途…</p>}
       {evidence?.error && <p role="alert">{evidence.error}</p>}

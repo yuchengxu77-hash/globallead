@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 
-from .analysis_evidence import BLOCKED, LOCATORS
+from .analysis_evidence import BLOCKED, LOCATORS, wikidata_source
 from .auth import CurrentUser, Db
 from .candidate_import_models import CandidateImport
 from .candidate_review_models import CandidateReview
@@ -57,18 +57,21 @@ def _allowed_host(website, url):
 def _preview(db, user, candidate, *, lock=False):
     org = user.organization_id
     fixture = candidate.source_type == "fixture"
+    open_data = candidate.source_type == "wikidata"
     review = db.scalar(_reviews(db, org, candidate.job_id).where(CandidateReview.candidate_id == candidate.id)
                        .order_by(CandidateReview.created_at.desc(), CandidateReview.id.desc()).limit(1))
     query = select(FetchSnapshot).where(
         FetchSnapshot.organization_id == org, FetchSnapshot.candidate_id == candidate.id,
         FetchSnapshot.retain_until > database_now(db), FetchSnapshot.ingest_key.is_not(None),
-        FetchSnapshot.source_type == ("fixture_html" if fixture else "authorized_html"),
-        FetchSnapshot.permission_basis == ("bundled_fixture_license" if fixture else "crm_import_authorized"),
+        wikidata_source() if open_data else (
+            (FetchSnapshot.source_type == ("fixture_html" if fixture else "authorized_html"))
+            & (FetchSnapshot.permission_basis == ("bundled_fixture_license" if fixture else "crm_import_authorized"))
+        ),
     ).order_by(FetchSnapshot.id)
     pages = {page.id: page for page in db.scalars(query.with_for_update() if lock else query)
              if (page.page_details or {}).get("status") in ("success", "partial")
              and re.fullmatch(r"[a-f0-9]{64}", page.content_sha256)
-             and _allowed_host(candidate.website_url, page.source_url)} if candidate.source_type in ("fixture", "authorized") else {}
+             and (open_data or _allowed_host(candidate.website_url, page.source_url))} if candidate.source_type in ("fixture", "authorized", "wikidata") else {}
     query = select(CompanyEvidence).where(
         CompanyEvidence.organization_id == org, CompanyEvidence.candidate_id == candidate.id,
         CompanyEvidence.snapshot_id.in_(pages), CompanyEvidence.field_name.in_(IMPORT_FIELDS),
@@ -91,7 +94,7 @@ def _preview(db, user, candidate, *, lock=False):
     name = next(iter(names)) if len(names) == 1 else None
     try:
         domain = CompanyInput.normalize_domain(candidate.website_url)
-        fields = CompanyInput(name=name, domain=domain).model_dump() if name else None
+        fields = CompanyInput(name=name, domain=domain, **({"country": "DE"} if open_data else {})).model_dump() if name else None
     except (ValidationError, ValueError):
         fields, domain = None, None
     same_url = select(SearchCandidate.company_id).where(
@@ -109,7 +112,7 @@ def _preview(db, user, candidate, *, lock=False):
     reasons = []
     if fixture:
         reasons.append("fixture_only")
-    elif candidate.source_type != "authorized" or not pages:
+    elif candidate.source_type not in ("authorized", "wikidata") or not pages:
         reasons.append("source_unapproved_or_expired")
     if not review or review.decision != "confirmed" or candidate.candidate_type != "official_candidate":
         reasons.append("review_required")
@@ -124,7 +127,7 @@ def _preview(db, user, candidate, *, lock=False):
         reasons.append("already_imported")
     data = {"fixture": fixture, "eligible": not reasons, "reasons": reasons, "duplicates": duplicates,
             "fields": fields, "evidence": refs, "website": candidate.website_url,
-            "source_permission": "fixture" if fixture else "authorized" if pages else "unavailable",
+            "source_permission": "fixture" if fixture else "wikidata_cc0" if open_data and pages else "authorized" if pages else "unavailable",
             "review_id": str(review.id) if review else None, "company_id": candidate.company_id}
     data["preview_hash"] = sha256(json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()
     return data

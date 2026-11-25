@@ -1,0 +1,66 @@
+# Optional offline-only profile. The collector has no network interface or business credentials.
+services:
+  api:
+    environment:
+      FETCH_APPROVED_TEST_ENABLED: "true"
+  fetch-spool-init:
+    build:
+      context: .
+      dockerfile: infra/fetch.Dockerfile
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    entrypoint: ["sh", "-ec"]
+    command: ["chown 10001:10002 /run/fetch/in; chown 10002:10001 /run/fetch/out; chmod 2750 /run/fetch/in /run/fetch/out"]
+    volumes:
+      - fetch_in:/run/fetch/in
+      - fetch_out:/run/fetch/out
+  fetch-test-dispatcher:
+    image: globallead-worker:local
+    command: ["python", "-m", "fetch_dispatcher"]
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://globallead:${POSTGRES_PASSWORD}@db:5432/globallead
+      CELERY_BROKER_URL: redis://redis:6379/0
+      FETCH_CHANNEL_KEY_FILE: /run/secrets/fetch_channel
+      FETCH_APPROVED_TEST_ENABLED: "true"
+    secrets: [fetch_channel]
+    depends_on:
+      fetch-spool-init: {condition: service_completed_successfully}
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    volumes:
+      - fetch_in:/run/fetch/in
+      - fetch_out:/run/fetch/out:ro
+  approved-test-fetch:
+    build:
+      context: .
+      dockerfile: infra/fetch.Dockerfile
+    entrypoint: ["python", "-m", "offline_channel_worker"]
+    network_mode: none
+    user: "10002:10002"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+    cpus: 0.5
+    pids_limit: 24
+    tmpfs:
+      - /tmp:size=8m,noexec,nosuid,nodev,mode=1777
+    environment:
+      FETCH_CHANNEL_KEY_FILE: /run/secrets/fetch_channel
+    secrets: [fetch_channel]
+    depends_on:
+      fetch-spool-init: {condition: service_completed_successfully}
+    volumes:
+      - fetch_in:/run/fetch/in:ro
+      - fetch_out:/run/fetch/out
+volumes:
+  fetch_in:
+  fetch_out:
+secrets:
+  fetch_channel:
+    file: ${FETCH_CHANNEL_KEY_PATH:?Set FETCH_CHANNEL_KEY_PATH to a 64 byte local file}

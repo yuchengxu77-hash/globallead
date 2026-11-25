@@ -8,6 +8,7 @@ from uuid import UUID
 from sqlalchemy import select
 
 from .candidate_review_models import CandidateReview
+from .fetch_models import FetchAuthorization, FetchJob
 from .search_models import CompanyEvidence, FetchSnapshot, SearchCandidate
 from .search_state import database_now
 
@@ -16,7 +17,8 @@ ALLOWED_FIELDS = frozenset({
     "location_statement_observed", "product_category_observed", "service_category_observed",
     "procurement_statement_observed",
 })
-LOCATORS = frozenset({"visible_heading_exact", "extracted_text_exact", "visible_product_block_exact"})
+LOCATORS = frozenset({"visible_heading_exact", "extracted_text_exact", "visible_product_block_exact",
+                      "template_selector_exact", "json_ld_org_exact", "structured_reference_exact"})
 BLOCKED = re.compile(
     r"ignore.{0,50}instructions|system\s*(prompt|secrets?|:)|api[_ -]?key|"
     r"score.{0,20}\b100\b|evidence_id|delete.{0,30}organi[zs]ation|"
@@ -24,6 +26,26 @@ BLOCKED = re.compile(
     re.I,
 )
 MAX_EVIDENCE = 32
+
+
+def wikidata_source():
+    return ((FetchSnapshot.source_type == "wikidata_cc0")
+            & (FetchSnapshot.permission_basis == "wikidata_cc0_structured_data")
+            & FetchSnapshot.source_url.like("https://www.wikidata.org/wiki/Q%"))
+
+
+def admitted_fixture_source(now):
+    approved = select(FetchJob.id).join(FetchAuthorization, FetchJob.authorization_id == FetchAuthorization.id).where(
+        FetchJob.snapshot_id == FetchSnapshot.id, FetchJob.organization_id == FetchSnapshot.organization_id,
+        FetchJob.candidate_id == FetchSnapshot.candidate_id, FetchJob.status == "completed",
+        FetchAuthorization.status == "approved", FetchAuthorization.expires_at > now,
+        FetchAuthorization.retain_until > now,
+    ).exists()
+    return ((FetchSnapshot.source_type == "fixture_html")
+            & (FetchSnapshot.permission_basis == "bundled_fixture_license")) | (
+        (FetchSnapshot.source_type == "approved_test_html")
+        & (FetchSnapshot.permission_basis == "approved_test_fixture") & approved
+    ) | wikidata_source()
 
 
 @dataclass(frozen=True)
@@ -61,7 +83,7 @@ class EvidenceBundle:
 
 class EvidenceBundleBuilder:
     def build_many(self, db, organization_id, candidates, reviews):
-        ids = [row.id for row in candidates if row.source_type == "fixture"
+        ids = [row.id for row in candidates if row.source_type in ("fixture", "wikidata")
                and (reviews.get(row.id) or {}).get("decision") != "rejected"]
         if not ids:
             return {}
@@ -72,7 +94,7 @@ class EvidenceBundleBuilder:
     def build(self, db, candidate: SearchCandidate, *, lock=False):
         org, candidate_id = candidate.organization_id, candidate.id
         bundle = EvidenceBundle(org, candidate_id, ())
-        if candidate.source_type != "fixture":
+        if candidate.source_type not in ("fixture", "wikidata"):
             return bundle
         review = db.scalar(select(CandidateReview.decision).where(
             CandidateReview.organization_id == org, CandidateReview.job_id == candidate.job_id,
@@ -100,7 +122,7 @@ class EvidenceBundleBuilder:
             CompanyEvidence.verification_status.in_(("observed", "verified")),
             CompanyEvidence.field_name.in_(ALLOWED_FIELDS), CompanyEvidence.source_locator.in_(LOCATORS),
             FetchSnapshot.retain_until > now,
-            FetchSnapshot.source_type == "fixture_html", FetchSnapshot.permission_basis == "bundled_fixture_license",
+            admitted_fixture_source(now),
             FetchSnapshot.ingest_key.is_not(None),
         ).order_by(CompanyEvidence.id)
     @staticmethod

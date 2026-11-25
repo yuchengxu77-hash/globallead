@@ -73,10 +73,11 @@ export function ImportPreview({ path, revision, onSaved }: { path: string; revis
     {!data && !error && <p role="status">正在读取来源许可与重复企业…</p>}
     {data && <>
       <p>来源许可 · {data.source_permission === "fixture" ? "仅供模拟演示" :
+        data.source_permission === "wikidata_cc0" ? "Wikidata CC0 · 允许 CRM 保存" :
         data.source_permission === "authorized" ? "允许 CRM 保存" : "暂无有效许可"}</p>
       <p>网站 · {data.website}</p>
       <p>可写入字段 · 企业名称 {data.fields?.name ?? "暂无证据"} · 域名 {data.fields?.domain ?? "未确定"}</p>
-      <p>国家、经营类型、产品和业务描述仅供来源核查。联系人与采购记录不在此流程内。</p>
+      <p>{data.source_permission === "wikidata_cc0" ? "德国国家字段随企业保存。经营类型、产品和业务描述供来源核查。" : "国家、经营类型、产品和业务描述仅供来源核查。"}</p>
       <ul>{data.reasons.map(reason => <li key={reason}>{reasons[reason] ?? reason}</li>)}</ul>
       <details><summary>入库参考证据 · {data.evidence.length} 条</summary>
         <ul>{data.evidence.map(item => <li key={item.id} className="py-1">

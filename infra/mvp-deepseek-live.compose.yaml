@@ -1,0 +1,15 @@
+# Optional. Apply only to the isolated MVP after credential provisioning.
+services:
+  api:
+    environment:
+      DEEPSEEK_ENABLED: "true"
+      DEEPSEEK_API_KEY_FILE: /run/secrets/mvp_deepseek
+      DEEPSEEK_SEARCH_ENABLED: "${DEEPSEEK_SEARCH_ENABLED:-false}"
+      DEEPSEEK_SEARCH_USE_APPROVED: "${DEEPSEEK_SEARCH_USE_APPROVED:-false}"
+    networks: [default, model_egress]
+    secrets: [mvp_deepseek]
+networks:
+  model_egress: {}
+secrets:
+  mvp_deepseek:
+    file: ${MVP_DEEPSEEK_SECRET_FILE:?Set the absolute path to the new QA credential file}

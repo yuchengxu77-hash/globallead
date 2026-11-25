@@ -18,9 +18,9 @@ type EvidenceResponse = {
   status: string;
   missing?: Record<string, string>;
   pages: {
-    id: string; source_url: string; fetched_at: string; retain_until: string;
+    id: string; source_url: string; source_type: string; fetched_at: string; retain_until: string;
     content_sha256: string; extractor_version: string;
-    details: { status: string; page_type: string; language: string | null; render_required: boolean };
+    details: { status: string; page_type: string; language: string | null; render_required: boolean; template_version?: string };
     evidence: { id: string; field_name: string; source_excerpt: string; verification_status: string }[];
   }[];
 };
@@ -47,9 +47,10 @@ export function WebsiteEvidence({ path, revision }: { path: string; revision: st
     ))}
     {result.pages.map(page => <div key={page.id} className="border-t py-2">
       <h4>{labels[page.details.page_type] ?? page.details.page_type} · {labels[page.details.status] ?? page.details.status}</h4>
+      {page.source_type === "approved_test_html" && <p>批准测试来源 · 模拟网页</p>}
       <p>{page.source_url}</p>
       <p>语言 {page.details.language ?? "未知"} · 提取于 {new Date(page.fetched_at).toLocaleString()}</p>
-      <p>{page.extractor_version} · 保留至 {new Date(page.retain_until).toLocaleDateString()}</p>
+      <p>{page.extractor_version}{page.details.template_version && ` · 模板 ${page.details.template_version}`} · 保留至 {new Date(page.retain_until).toLocaleDateString()}</p>
       <details><summary>快照校验信息</summary><p className="break-all">{page.content_sha256}</p></details>
       {page.details.render_required && <p>静态内容不足，可能需要动态渲染。</p>}
       <dl>{page.evidence.map(item => <div key={item.id} className="mt-2">

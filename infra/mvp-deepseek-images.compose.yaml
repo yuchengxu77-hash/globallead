@@ -1,0 +1,8 @@
+# Apply after compose.yaml and mvp-qa.compose.yaml. Real model access stays off.
+services:
+  api:
+    image: globallead-mvp-api:deepseek-search
+    environment:
+      DEEPSEEK_ENABLED: "false"
+  web:
+    image: globallead-mvp-web:deepseek-search

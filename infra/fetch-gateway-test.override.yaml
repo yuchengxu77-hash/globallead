@@ -1,0 +1,62 @@
+# Optional approved fixture path. Use after compose.yaml and fetch-test.override.yaml.
+services:
+  fetch-spool-init:
+    command:
+      - chown 10001:10002 /run/fetch/in; chown 10002:10001 /run/fetch/out; chmod 2750 /run/fetch/in /run/fetch/out; chown 10002:10002 /run/gateway /run/authority; chmod 2750 /run/gateway; chmod 2770 /run/authority
+    volumes:
+      - fetch_gateway_socket:/run/gateway
+      - fetch_authority_socket:/run/authority
+  approved-test-fetch:
+    environment:
+      FETCH_GATEWAY_SOCKET: /run/gateway/egress.sock
+    volumes:
+      - fetch_gateway_socket:/run/gateway:ro
+    depends_on:
+      fetch-gateway: {condition: service_started}
+  fetch-gateway:
+    build:
+      context: .
+      dockerfile: infra/fetch.Dockerfile
+    entrypoint: ["python", "-m", "gateway_service"]
+    user: "10002:10002"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 24
+    mem_limit: 96m
+    environment:
+      FETCH_GATEWAY_APPROVED_TEST: "true"
+      FETCH_CHANNEL_KEY_FILE: /run/secrets/fetch_channel
+      FETCH_GATEWAY_SOCKET: /run/gateway/egress.sock
+      FETCH_AUTHORITY_SOCKET: /run/authority/authority.sock
+    secrets: [fetch_channel]
+    volumes:
+      - fetch_gateway_socket:/run/gateway
+      - fetch_authority_socket:/run/authority:ro
+    depends_on:
+      fetch-spool-init: {condition: service_completed_successfully}
+      fetch-authority: {condition: service_started}
+  fetch-authority:
+    image: globallead-worker:local
+    command: ["python", "-m", "fetch_authority"]
+    user: "10001:10002"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://globallead:${POSTGRES_PASSWORD}@db:5432/globallead
+      CELERY_BROKER_URL: redis://redis:6379/0
+      FETCH_GATEWAY_APPROVED_TEST: "true"
+      FETCH_CHANNEL_KEY_FILE: /run/secrets/fetch_channel
+      FETCH_AUTHORITY_SOCKET: /run/authority/authority.sock
+    secrets: [fetch_channel]
+    volumes:
+      - fetch_authority_socket:/run/authority
+    depends_on:
+      fetch-spool-init: {condition: service_completed_successfully}
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+volumes:
+  fetch_gateway_socket:
+  fetch_authority_socket:

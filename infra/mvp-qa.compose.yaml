@@ -1,0 +1,55 @@
+# Apply after compose.yaml on the independent QA host. Use --no-build --pull never.
+x-qa: &qa
+  pids_limit: 64
+  logging:
+    driver: local
+    options: {max-size: "3m", max-file: "2"}
+services:
+  db:
+    <<: *qa
+    image: public.ecr.aws/docker/library/postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    mem_limit: 256m
+    cpus: 0.5
+  redis:
+    <<: *qa
+    image: public.ecr.aws/docker/library/redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    mem_limit: 96m
+    cpus: 0.25
+  migrate:
+    <<: *qa
+    image: globallead-5b-r5-api:qa
+    mem_limit: 256m
+    cpus: 0.5
+  api:
+    <<: *qa
+    image: globallead-5b-r5-api:qa
+    ports: !reset []
+    environment:
+      MOCK_EMAIL_PAUSED: "true"
+      FETCH_APPROVED_TEST_ENABLED: "false"
+    mem_limit: 320m
+    cpus: 0.65
+  worker:
+    <<: *qa
+    image: globallead-5b-qa-worker:r4
+    command: ["celery", "-A", "worker", "worker", "--loglevel=INFO", "--concurrency=1"]
+    environment:
+      MOCK_EMAIL_PAUSED: "true"
+    mem_limit: 384m
+    cpus: 0.65
+  dispatcher:
+    <<: *qa
+    image: globallead-5b-qa-worker:r4
+    environment:
+      MOCK_EMAIL_PAUSED: "true"
+    mem_limit: 256m
+    cpus: 0.25
+  web:
+    <<: *qa
+    image: globallead02b4s2-web:final-qa
+    ports: !reset []
+    mem_limit: 384m
+    cpus: 0.65
+networks:
+  default:
+    internal: true

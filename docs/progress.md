@@ -100,3 +100,35 @@
 - pytest 188 项、Compose 环境 Playwright 5 项通过。生产构建、类型检查、`0009` 至 `0010` 升级及 Redis 中断恢复通过。真实支付、邮件、外部搜索、网页采集与 AI 调用均为零。
 
 [实施](03c-implementation.md) · [接口](03c-api-contract.md) · [测试](03c-test-report.md) · [安全](03c-security-report.md) · [用户指南](03c-user-guide.md) · [交接](03c-handoff.md) · [计费启用计划](03c-billing-activation-plan.md)
+
+# 02B-4S · 真实采集安全基础的离线验证
+
+- 03C 最终重建镜像和隔离空库验收通过。全量 pytest 188 项、Playwright 5 项。PostgreSQL 空库就绪探测改用 TCP。
+- 独立 Worktree 新增无网络采集容器、签名任务和结果校验、数值地址拨号及本地 TLS 检查。pytest 回归 190 项，采集容器测试 8 项通过。运行中容器无法访问 QA PostgreSQL、Redis 和 API。
+- **No-Go**。采集任务调度与授权、正式 Linux 出口、跨 Worker 限流、证据授权及撤销、SaaS 接入和漏洞审查仍待完成。数据库保持 0010，真实采集关闭。
+
+[实施](02b-4s-implementation.md) · [安全审计](02b-4s-security-audit.md) · [测试](02b-4s-test-report.md) · [试点草案](02b-4s-pilot-runbook.md) · [交接](02b-4s-handoff.md) · [合并计划](02b-4s-changes-and-merge-plan.md)
+
+# 02B-4S-2 · 批准测试采集链路
+
+- 批准测试模式接通组织授权、持久任务租约、签名文件通道、独立无网络采集器、证据和模拟分析。撤销授权使相关证据及报告失效。迁移 `0011` 保留历史迁移。
+- 复跑基线 pytest 190 项，接入后 pytest 195 项与 Playwright 6 项通过。空库及 0010 增量迁移和 Alembic 检查通过。
+- **No-Go**。公网出口、生产 DNS 安全、请求级限流及即时撤销、正式漏洞扫描及试点授权仍待验收。真实访问保持关闭。
+
+[实施](02b-4s-2-implementation.md) · [测试](02b-4s-2-test-report.md) · [安全审计](02b-4s-2-security-audit.md) · [API](02b-4s-2-api-contract.md) · [交接](02b-4s-2-handoff.md) · [合并计划](02b-4s-2-merge-plan.md)
+
+# 02B-4S-3 · 采集传输和签名通道加固
+
+增加默认拒绝的出口策略原型、DNS 等待与并发界限、拨号前和 TLS 握手中取消，以及暂存消息文件与尺寸检查。原 Worktree 和迁移 0011 保留。复跑 pytest 196、Playwright 6、采集专项 15 项通过。
+
+**No-Go**。独立公网网关、生产动态授权和共享限流、正式 Linux 网络实测及 CVE 扫描仍未完成。真实采集继续关闭。
+
+[实施](02b-4s-3-implementation.md) · [测试](02b-4s-3-test-report.md) · [安全](02b-4s-3-security-audit.md) · [供应链](02b-4s-3-supply-chain-audit.md) · [网络手册](02b-4s-3-network-runbook.md) · [交接](02b-4s-3-handoff.md) · [合并计划](02b-4s-3-merge-plan.md)
+
+# 02B-4S-4 · 独立批准测试网关
+
+批准测试路径接入独立网关与权威授权进程，使用现有审批与已预留额度。Redis 原子消费每任务请求额度并拒绝重复 URL。隔离 Docker 已联动验证两次实际许可、证据入库及撤销。采集器和网关仅有回环接口，公网出口保持关闭。
+
+生产请求级全局和域名限流、正式 Linux 出口、实际重绑定和绕行测试、生产凭证隔离及 CVE 扫描仍待验收。当前为 No-Go。
+
+[实施](02b-4s-4-implementation.md) · [测试](02b-4s-4-test-report.md) · [安全](02b-4s-4-security-audit.md) · [部署](02b-4s-4-network-deployment.md) · [供应链](02b-4s-4-supply-chain-audit.md) · [交接](02b-4s-4-handoff.md) · [合并](02b-4s-4-merge-plan.md)

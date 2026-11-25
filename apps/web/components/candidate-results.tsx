@@ -29,9 +29,9 @@ const typeLabels = {
 type Decision = keyof typeof decisions;
 type Review = { id: string; decision: Decision; note: string; reviewer_id: string; reviewed_at: string; potential_duplicate: boolean };
 type Candidate = {
-  id: string; website_url: string; normalized_host: string; registrable_domain: string | null;
+  id: string; company_name?: string | null; website_url: string; normalized_host: string; registrable_domain: string | null;
   website_type: string; fixture: boolean; source_type: string;
-  assessment: { status: string; confidence_score?: number; explanation?: string; review_required?: boolean } | null;
+  assessment: { status: string; confidence_score?: number; explanation?: string; source_url?: string; review_required?: boolean } | null;
   relationships: { candidate_id: string; kind: string }[];
   sources: { query_id: string; query_text: string }[];
   review: Review | null;
@@ -154,8 +154,9 @@ export function CandidateResults({ jobId, progress }: { jobId: string; progress:
     {!rows && !error && <p role="status">正在读取候选网站…</p>}
     {rows?.length === 0 && <p>暂无候选网站。</p>}
     {rows?.map(row => <article key={row.id} className="border-t py-3 break-words">
-      <h3 className="font-medium">{row.website_url}</h3>
-      <p>{row.fixture ? "Fixture / 模拟数据 · " : row.source_type === "authorized" ? "授权来源 · " : "来源待核查 · "}
+      <h3 className="font-medium">{row.company_name ?? row.website_url}</h3>
+      {row.company_name && <p>{row.website_url}</p>}
+      <p>{row.fixture ? "Fixture / 模拟数据 · " : row.source_type === "authorized" ? "授权来源 · " : row.source_type === "wikidata" ? "Wikidata CC0 · " : "来源待核查 · "}
         {names[row.website_type] ?? row.website_type}</p>
       <p>{row.normalized_host}{row.registrable_domain && ` · 可注册域 ${row.registrable_domain}`}</p>
       <p>{row.assessment?.status === "completed" ? `官网候选置信度 ${row.assessment.confidence_score}/100` :
@@ -166,6 +167,8 @@ export function CandidateResults({ jobId, progress }: { jobId: string; progress:
         <p className="muted">{row.id}</p>
         {row.relationships.map(link => <p key={link.candidate_id}>{link.kind} · {link.candidate_id}</p>)}
       </details>
+      {row.source_type === "wikidata" && <OpenReferenceDetail endpoint={path + "/" + row.id}
+        source={row.assessment?.source_url} />}
       {row.assessment?.explanation && <p>{row.assessment.explanation}</p>}
       {row.relationships.length > 0 && <p>疑似相关网址 {row.relationships.length} 条</p>}
       {row.review?.potential_duplicate && <p>人工标记疑似重复</p>}
@@ -176,8 +179,8 @@ export function CandidateResults({ jobId, progress }: { jobId: string; progress:
         path={path + "/" + row.id + "/website-evidence"}
         revision={progress + ":" + (row.review?.decision ?? "pending")} />}
       <Button variant="outline" className="ml-2" aria-expanded={analysis === row.id}
-        onClick={() => setAnalysis(analysis === row.id ? null : row.id)}>模拟分析报告</Button>
-      {analysis === row.id && <LeadAnalysis path={path + "/" + row.id + "/analysis"}
+        onClick={() => setAnalysis(analysis === row.id ? null : row.id)}>{row.fixture ? "模拟分析报告" : "企业分析报告"}</Button>
+      {analysis === row.id && <LeadAnalysis fixture={row.fixture} path={path + "/" + row.id + "/analysis"}
         revision={progress + ":" + (row.review?.decision ?? "pending")} />}
       <div className="my-2 flex flex-wrap gap-2">
         <Button variant="outline" onClick={() => void readHistory(row.id)}>审核历史</Button>
@@ -207,4 +210,30 @@ export function CandidateResults({ jobId, progress }: { jobId: string; progress:
     </article>)}
     {workbench && <Pagination page={page} pages={Math.max(1, Math.ceil(workbench.total / workbench.page_size))} move={setPage} />}
   </section>;
+}
+
+function OpenReferenceDetail({ endpoint, source }: { endpoint: string; source?: string }) {
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [match, setMatch] = useState<{ legal_name: string; lei: string; source: string; registered_address: string; status: string }>();
+  return <div className="my-2">
+    {source && <a className="underline" href={source} target="_blank" rel="noreferrer">Wikidata CC0 原始记录</a>}
+    <Button variant="outline" className="ml-2" disabled={busy} onClick={async () => {
+      setBusy(true);
+      setMatch(undefined);
+      setStatus("");
+      try {
+        const result = await api<{ match: typeof match | null }>(endpoint + "/gleif", {method: "POST"});
+        setMatch(result.match ?? undefined);
+        if (!result.match) setStatus("GLEIF 未返回唯一的德国法定名称精确匹配。");
+      } catch {
+        setStatus("暂时无法核验 GLEIF。");
+      } finally {
+        setBusy(false);
+      }
+    }}>核验 GLEIF</Button>
+    {status && <p role="status">{status}</p>}
+    {match && <p><a className="underline" href={match.source} target="_blank" rel="noreferrer">{match.legal_name} · LEI {match.lei}</a>
+      {" · "}{match.status}{" · "}{match.registered_address}</p>}
+  </div>;
 }

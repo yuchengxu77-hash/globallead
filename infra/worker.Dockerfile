@@ -8,5 +8,7 @@ COPY services/worker/requirements-extraction.txt ./
 RUN pip install --no-cache-dir -r requirements-extraction.txt
 COPY services/api/app/ ./api/app/
 COPY services/worker/*.py ./
+COPY licenses/Scrapling-BSD-3-Clause.txt /usr/share/doc/globallead/
+COPY services/fetch/contract.py services/fetch/channel.py services/fetch/gateway_rpc.py ./
 USER 10001
 CMD ["celery", "-A", "worker", "worker", "--loglevel=INFO", "--concurrency=2"]

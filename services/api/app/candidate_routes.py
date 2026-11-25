@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, StringConstraints
 from sqlalchemy import select, update
 
 from .auth import CurrentUser, Db
+from .analysis_evidence import admitted_fixture_source
 from .candidate_relations import relationship
 from .candidate_review_models import CandidateReview
 from .search_jobs import get_job
@@ -135,10 +136,10 @@ def website_evidence(job_id: UUID, candidate_id: UUID, user: CurrentUser, db: Db
     if review and review.decision == "rejected":
         return {"status": "withheld", "reason": "review_rejected", "pages": []}
     summary = candidate.extraction_summary or {"status": "not_collected", "reason": "not_processed"}
+    now = database_now(db)
     pages = db.scalars(select(FetchSnapshot).where(
         FetchSnapshot.organization_id == user.organization_id, FetchSnapshot.candidate_id == candidate.id,
-        FetchSnapshot.source_type == "fixture_html", FetchSnapshot.permission_basis == "bundled_fixture_license",
-        FetchSnapshot.retain_until > database_now(db),
+        admitted_fixture_source(now), FetchSnapshot.retain_until > now,
     ).order_by(FetchSnapshot.created_at, FetchSnapshot.source_url)).all()
     ids = [page.id for page in pages]
     observations = db.scalars(select(CompanyEvidence).where(
@@ -154,6 +155,8 @@ def website_evidence(job_id: UUID, candidate_id: UUID, user: CurrentUser, db: Db
         })
     if not pages and summary["status"] in ("success", "partial", "insufficient_evidence"):
         summary = {**summary, "status": "expired_or_removed"}
+    elif candidate.extraction_summary is None and pages:
+        summary = {"status": "success" if by_page else "insufficient_evidence"}
     return {**summary, "pages": [{
         "id": page.id, "source_url": page.source_url, "source_type": page.source_type,
         "fetched_at": page.fetched_at, "retain_until": page.retain_until,

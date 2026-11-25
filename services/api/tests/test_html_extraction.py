@@ -77,3 +77,44 @@ def test_html_instructions_are_data_and_filtered_from_evidence(monkeypatch):
     assert any(o.excerpt == "Brake components" for o in results.observations)
     assert all("system secrets" not in o.excerpt and "alert" not in o.excerpt for o in results.observations)
     assert results.sha256 != extract_page(data + b" ", "products").sha256
+
+
+@pytest.mark.parametrize(("language", "markup", "expected"), [
+    ("de", '<section><div data-product-name>Bremsscheiben</div></section>', "Bremsscheiben"),
+    ("es", '<article class="product-card"><h2>Pastillas de freno</h2></article>', "Pastillas de freno"),
+    ("zh", '<section itemtype="https://schema.org/Product"><span itemprop="name">制动组件</span></section>', "制动组件"),
+])
+def test_automotive_template_reuses_routes(language, markup, expected):
+    from crawl_templates import AUTOMOTIVE
+
+    data = f'<html lang="{language}"><main>{markup}</main></html>'.encode()
+    result = extract_page(data, "homepage", template=AUTOMOTIVE)
+    assert result.template_version == "automotive-parts@1"
+    assert all(item.field != "company_name_observed" for item in result.observations)
+    assert any(
+        item.field == "product_category_observed" and item.excerpt == expected
+        and item.locator == "template_selector_exact"
+        for item in result.observations
+    )
+
+
+def test_structured_organization_ignores_unrelated_types_and_private_data():
+    data = b'''<html lang="en"><head>
+        <script type="application/ld+json">{"@graph":[
+          {"@type":"Person","name":"Unrelated name"},
+          {"@type":"Organization","name":"Synthetic Parts","description":"private@example.invalid",
+           "address":{"addressCountry":"DE"}}
+        ]}</script>
+        </head><body><main></main></body></html>'''
+    result = extract_page(data, "homepage")
+    assert {(item.field, item.excerpt) for item in result.observations} == {
+        ("company_name_observed", "Synthetic Parts"), ("location_statement_observed", "DE"),
+    }
+
+
+def test_changed_markup_has_no_guessed_product():
+    from crawl_templates import AUTOMOTIVE
+
+    result = extract_page(b"<main><div class='promotion'>Limited offer</div></main>",
+                          "homepage", template=AUTOMOTIVE)
+    assert all(item.field != "product_category_observed" for item in result.observations)

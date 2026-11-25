@@ -1,6 +1,7 @@
 from hashlib import sha256
 from urllib.parse import urlsplit
 
+from crawl_templates import GENERAL
 from fixture_html import PAGES
 from html_extraction import EXTRACTOR_VERSION, discover, extract_page, parse
 from lxml import etree
@@ -10,7 +11,7 @@ FIXTURE_HOME = "https://globallead-fixture.invalid/"
 FIXTURE_TOTAL = 8 * 1024 * 1024
 
 
-def analyze(candidate, review, cancelled):
+def analyze(candidate, review, cancelled, *, template=GENERAL):
     decision = SiteAccessPolicy().fixture(candidate, review)
     if decision.decision != "allowed":
         return {"status": "not_collected", "decision": decision.decision, "reason": decision.reason,
@@ -42,7 +43,7 @@ def analyze(candidate, review, cancelled):
         if total > FIXTURE_TOTAL:
             missing[kind] = "total_byte_limit"
             break
-        pages.append((kind, url, extract_page(data, kind)))
+        pages.append((kind, url, extract_page(data, kind, template=template)))
     good = any(obs.field not in ("page_heading_observed",) for _, _, page in pages for obs in page.observations)
     status = "success" if good and not missing and all(page.status == "success" for _, _, page in pages) else (
         "partial" if good else "insufficient_evidence"
