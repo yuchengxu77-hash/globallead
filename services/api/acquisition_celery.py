@@ -20,9 +20,12 @@ def run_query():
 
     from app.catalog_import import run_catalog_import
 
+    from app.trade_import import run_trade_import
+
+    trade_imported = run_trade_import(engine)
     imported = run_catalog_import(engine)
     acquired = run_next(engine)
-    return acquired or imported
+    return acquired or imported or trade_imported
 
 
 if __name__ == "__main__":

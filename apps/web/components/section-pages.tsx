@@ -1,5 +1,6 @@
 "use client";
 
+import { TradeCenter } from "@/components/trade-center";
 import { Building2, ContactRound, ListTodo } from "lucide-react";
 import Link from "next/link";
 import { Catalog } from "./catalog";
@@ -517,12 +518,12 @@ function CommercialPage({ section }: { section: Section }) {
   const t = useCopy();
   const profile = useProfile();
   const descriptions = {
-    customs: t("计划在 V5 提供。", "Planned for V5."),
-    "supply-chain": t("关系图谱尚未接入。", "The supply-chain graph is unavailable."),
+
+
     products: t("产品资料管理尚未接入。", "Product library management is unavailable."),
   } as const;
   const labels = {
-    customs: t("海关数据中心", "Customs data"), "supply-chain": t("供应链关系图谱", "Supply chain"),
+
     products: t("产品资料", "Products"), crawlers: t("授权采集", "Approved collection"), usage: t("用量与成本", "Usage and costs"),
   } as const;
   return <>
@@ -541,11 +542,16 @@ export function SectionPage({ section }: { section: Exclude<Section, "dashboard"
     case "emails":
     case "tasks": return <SalesPage key={section} section={section} />;
     case "scoring": return <Catalog scoring />;
-    case "crawlers":
-    case "customs":
-    case "supply-chain":
+    case "crawlers": return <CommercialPage section={section} />;
+    case "customs": return <CustomsPage />;
+    case "supply-chain": return <TradeCenter graph />;
     case "products":
     case "usage": return <CommercialPage section={section} />;
     case "settings": return <Settings />;
   }
+}
+
+function CustomsPage() {
+  const profile = useProfile();
+  return <TradeCenter admin={profile?.role === 'admin'} />;
 }
