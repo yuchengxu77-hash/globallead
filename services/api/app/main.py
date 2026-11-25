@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from .catalog_routes import router as catalog_routes
 from .auth import router as auth
 from .companies import router as companies
 from .db import engine
@@ -39,6 +40,7 @@ app.include_router(template_routes, prefix=PREFIX)
 app.include_router(autonomous_routes, prefix=PREFIX)
 app.include_router(auth, prefix=PREFIX)
 app.include_router(companies, prefix=PREFIX)
+app.include_router(catalog_routes, prefix=PREFIX)
 app.include_router(search_jobs, prefix=PREFIX)
 app.include_router(candidate_routes, prefix=PREFIX)
 app.include_router(analysis_routes, prefix=PREFIX)

@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .autonomous_models import AcquisitionTask
-from .autonomous_search import discover_query, publish_candidates, search_plan, translate_product
+from .autonomous_search import discover_query, product_match_sources, proposed_identity, publish_candidates, search_plan, translate_product
 from .deepseek import DEFAULT_MODEL, DeepSeekError, credential_owner
 from .deepseek_usage import record_usage
 from .models import User
@@ -117,12 +117,14 @@ def run_next(engine):
                     **found, "collection_status": "permission_pending", "query_keys": [],
                 })
                 item["query_keys"] = list(dict.fromkeys([*item["query_keys"], queries[index]["key"]]))
-                if not item["company_name"]:
-                    item["company_name"] = found["company_name"]
                 sources = {source["url"]: source for source in item["sources"]}
                 sources.update({source["url"]: source for source in found["sources"]})
                 item["sources"] = list(sources.values())
-            task.candidates = list(candidates.values())
+                item["company_name"] = proposed_identity(item["domain"], item["sources"])
+                item["product_match_sources"] = product_match_sources(task.request["product"], item["sources"])
+            task.candidates = sorted(candidates.values(), key=lambda item: (
+                not bool(item.get("product_match_sources")), not bool(item["company_name"]), item["domain"],
+            ))
             target = task.request.get("candidate_target")
             if target is not None and sum(bool(item["company_name"]) for item in task.candidates) >= target:
                 for pending in queries:

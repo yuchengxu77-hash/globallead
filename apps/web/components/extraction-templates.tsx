@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "@/lib/api";
 import { Button } from "./ui/button";
+import { useCopy } from "@/lib/preferences";
 import { PageHeader } from "./page-ui";
 
 type Template = { id: string; title: string; version: string; description?: string; locales: string[] };
@@ -10,6 +11,7 @@ type Preview = { template: { title: string; version: string }; evidence: Record<
 type Revision = { template_id: string; version: number; published_at?: string | null };
 
 export function ExtractionTemplates() {
+  const t = useCopy();
   const [templates, setTemplates] = useState<Template[]>();
   const [listError, setListError] = useState("");
   const [error, setError] = useState("");
@@ -85,7 +87,7 @@ export function ExtractionTemplates() {
   }
 
   return <>
-    <PageHeader title="采集模板" summary="查看内置模板版本，用已获准使用的 HTML 测试提取效果。" />
+    <PageHeader title={t("采集模板", "Extraction templates")} summary={t("查看内置模板版本，用已获准使用的 HTML 测试提取。", "Browse template versions and test extraction on authorized HTML.")} />
     {listError && <p role="alert">{listError}</p>}
     {!templates && !listError && <p role="status">正在读取模板目录…</p>}
     {templates && <>

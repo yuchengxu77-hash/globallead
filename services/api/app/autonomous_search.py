@@ -92,6 +92,36 @@ def translate_product(product, on_usage):
     return [term.strip() for term in terms]
 
 
+def proposed_identity(domain, sources):
+    host_labels = set(re.findall(r"[a-z0-9]+", domain.casefold()))
+    names = {}
+    for source in sources:
+        title = re.split(r"\s+[|–—-]\s+", source["title"], maxsplit=1)[0]
+        name = re.fullmatch(r"(.{2,148})\s+(?:GmbH(?: & Co\. KG)?|AG|SE|KG|SAS|SARL|Ltd\.?|Inc\.?|LLC|BV)", title, re.I)
+        if name is None:
+            continue
+        words = re.findall(r"[^\W_]{4,}", name[1].casefold())
+        if any(word in host_labels for word in words
+               if word not in {"automotive", "group", "holding", "system", "systems", "engineering"}):
+            names.setdefault(" ".join(title.casefold().rstrip(".").split()), title)
+    return next(iter(names.values())) if len(names) == 1 else None
+
+
+def product_match_sources(product, sources):
+    terms = {product, *SEAT_FRAMES} if product in ("汽车座椅骨架", "座椅骨架") else {product}
+    if product == "汽车焊接总成":
+        terms.update(WELDED_ASSEMBLIES)
+    reference = product_reference(PRODUCT_ALIASES.get(product, product))
+    for item in reference["items"]:
+        terms.update(item["search_terms"].values())
+    def normalize(value):
+        return " ".join(re.findall(r"[^\W_]+", value.casefold()))
+    phrases = [f" {normalize(term)} " for term in terms if normalize(term)]
+    return [source["url"] for source in sources if any(
+        phrase in " " + normalize(source["title"] + " " + source["snippet"]) + " " for phrase in phrases
+    )]
+
+
 def discover_query(query, *, transport=search_sources):
     response = transport(query, 50)
     candidates = {}
@@ -103,17 +133,7 @@ def discover_query(query, *, transport=search_sources):
         })
         known = {source["url"] for source in row["sources"]}
         row["sources"].extend(source for source in group["sources"] if source["url"] not in known)
-        host_labels = set(re.findall(r"[a-z0-9]+", domain.casefold()))
-        for source in row["sources"]:
-            title = re.split(r"\s+[|–—-]\s+", source["title"], maxsplit=1)[0]
-            name = re.fullmatch(r"(.{2,148})\s+(?:GmbH(?: & Co\. KG)?|AG|SE|KG)", title, re.I)
-            if name is None:
-                continue
-            words = re.findall(r"[a-z0-9]{4,}", name[1].casefold())
-            if any(word in host_labels for word in words
-                   if word not in {"automotive", "group", "holding", "system", "systems", "engineering"}):
-                row["company_name"] = title
-                break
+        row["company_name"] = proposed_identity(domain, row["sources"])
     return {
         "candidates": list(candidates.values()),
         "supplier_reported_results": response["supplier_reported_results"],
@@ -159,6 +179,7 @@ def publish_candidates(db, task, now):
             "explanation": "DeepSeek 搜索来源，企业身份及官网待核验",
             "source_urls": [source["url"] for source in item["sources"]],
             "query_keys": item["query_keys"],
+            "product_match_sources": item.get("product_match_sources", []),
         }
         db.flush()
         known = set(db.scalars(select(FetchSnapshot.ingest_key).where(

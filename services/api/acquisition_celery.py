@@ -18,7 +18,11 @@ def run_query():
     from app.acquisition_runner import run_next
     from app.db import engine
 
-    return run_next(engine)
+    from app.catalog_import import run_catalog_import
+
+    imported = run_catalog_import(engine)
+    acquired = run_next(engine)
+    return acquired or imported
 
 
 if __name__ == "__main__":

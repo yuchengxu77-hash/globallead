@@ -1,6 +1,9 @@
 "use client";
 
 import { Building2, ContactRound, ListTodo } from "lucide-react";
+import Link from "next/link";
+import { Catalog } from "./catalog";
+import { useCopy } from "@/lib/preferences";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "@/lib/api";
@@ -16,6 +19,7 @@ import { ExtractionTemplates } from "./extraction-templates";
 import { Acquisition } from "./acquisition";
 
 export function Dashboard() {
+  const t = useCopy();
   const router = useRouter();
   const [counts, setCounts] = useState<number[]>();
   const [error, setError] = useState(false);
@@ -35,9 +39,9 @@ export function Dashboard() {
       });
     return () => controller.abort();
   }, [router, attempt]);
-  const metrics = [["企业总数", Building2], ["联系人总数", ContactRound], ["待处理任务", ListTodo]] as const;
+  const metrics = [[t("CRM 企业", "CRM companies"), Building2], [t("联系人总数", "Contacts"), ContactRound], [t("待处理任务", "Open tasks"), ListTodo]] as const;
   return <>
-    <PageHeader title="工作台" summary="查看当前组织的企业库和客户开发进度。" />
+    <PageHeader title={t("工作台", "Overview")} summary={t("查看当前组织的企业和客户开发进度。", "Track companies and sales work in your organization.")} />
     {error && <div><p role="alert">无法读取工作台统计。</p><Button variant="outline" onClick={() => setAttempt(value => value + 1)}>重试</Button></div>}
     <div className="metric-grid">{metrics.map(([label, Icon], index) => <div className="panel" key={label}>
       <div className="metric-label">{label}<span className="metric-icon"><Icon size={18} aria-hidden /></span></div>
@@ -64,6 +68,7 @@ const stageLabel: Record<string, string> = {
 };
 
 function SearchPage() {
+  const t = useCopy();
   const [feedback, setFeedback] = useState<{ error: boolean; text: string } | null>(null);
   const [job, setJob] = useState<FixtureJob | null>(null);
   const [queries, setQueries] = useState<FixtureQuery[]>([]);
@@ -184,7 +189,8 @@ function SearchPage() {
     }
   }
   return <>
-    <PageHeader title="AI 客户搜索" summary="填写产品和目标市场条件。" />
+    <PageHeader title={t("AI 智能获客", "AI acquisition")} summary={t("填写产品和目标市场。", "Enter a product and target market.")} />
+    <Link className="inline-block underline mb-4" href="/scoring">{t("企业库获客", "Database acquisition")}</Link>
     <Acquisition openJob={openJob} />
     <AutomotiveProductLookup />
     <section className="panel" aria-label="开放企业数据">
@@ -367,32 +373,18 @@ function DeepSeekSearch({ openJob }: { openJob: (id: string) => void }) {
   </section>;
 }
 
-function Analytics() {
-  const distribution = [["德国", 16], ["加拿大", 10], ["日本", 6]] as const;
-  return <>
-    <PageHeader title="数据分析" summary="查看未来的市场分布统计版式。" />
-    <Notice>演示数据。以下统计未使用组织企业库。</Notice>
-    <section className="panel max-w-3xl">
-      <h2>企业市场分布</h2>
-      <ul className="grid gap-4 mt-4">{distribution.map(([country, total]) => <li key={country}>
-        <div className="flex justify-between mb-1"><span>{country}</span><span>{total} 家</span></div>
-        <div className="bar-track" aria-hidden><div className="bar-fill" style={{ width: `${total / 32 * 100}%` }} /></div>
-      </li>)}</ul>
-    </section>
-  </>;
-}
-
 function Settings() {
+  const t = useCopy();
   const profile = useProfile();
   return <>
-    <PageHeader title="系统设置" summary="查看当前组织、账户与平台配置。" />
+    <PageHeader title={t("系统设置", "Settings")} summary={t("查看当前组织、账户与平台配置。", "Manage the current organization, account and platform settings.")} />
     <section className="panel mb-4">
       <h2 className="mb-4">基础配置</h2>
       <dl className="detail-grid">
         <div><dt>组织名称</dt><dd>{profile?.organization}</dd></div>
         <div><dt>登录邮箱</dt><dd>{profile?.email}</dd></div>
         <div><dt>账户角色</dt><dd>{profile?.role === "admin" ? "管理员" : profile?.role}</dd></div>
-        <div><dt>界面语言</dt><dd>简体中文</dd></div>
+        <div><dt>{t("界面语言", "Interface language")}</dt><dd>{t("简体中文", "English")}</dd></div>
       </dl>
     </section>
     {profile?.role === "admin" && <><DeepSeekSettings /><DeepSeekUsage /></>}
@@ -404,6 +396,12 @@ type UsageEstimate = { off_peak: string; peak: string };
 
 type DeepSeekUsageData = {
   model_calls: number;
+  model_calls_without_cost: number;
+  reported_search_cost_cny: string | null;
+  search_calls_without_cost: number;
+  cache_hit_tokens: number;
+  cache_miss_tokens: number;
+  application_analysis_cache_hits: number;
   search_calls: number;
   prompt_tokens: number;
   completion_tokens: number;
@@ -416,6 +414,7 @@ type DeepSeekUsageData = {
 };
 
 function DeepSeekUsage() {
+  const t = useCopy();
   const [usage, setUsage] = useState<DeepSeekUsageData>();
   const [error, setError] = useState(false);
   useEffect(() => {
@@ -428,26 +427,31 @@ function DeepSeekUsage() {
   const range = (value: UsageEstimate | undefined) =>
     value ? `¥${value.off_peak}–¥${value.peak}` : "暂无记录";
   return <section className="panel mb-4" aria-label="DeepSeek 用量">
-    <h2>DeepSeek 用量</h2>
+    <h2>{t("DeepSeek 用量", "DeepSeek usage")}</h2>
     {error && <p role="alert">用量暂时无法读取。</p>}
     {!error && !usage && <p role="status">正在读取用量…</p>}
     {usage && <>
       <dl className="detail-grid">
-        <div><dt>模型调用</dt><dd>{usage.model_calls}</dd></div>
-        <div><dt>搜索调用</dt><dd>{usage.search_calls}</dd></div>
-        <div><dt>输入 Token</dt><dd>{usage.prompt_tokens}</dd></div>
-        <div><dt>输出 Token</dt><dd>{usage.completion_tokens}</dd></div>
-        <div><dt>已报告思考 Token</dt><dd>{usage.reasoning_tokens ?? "暂无记录"}</dd></div>
-        <div><dt>已报告缓存命中率</dt><dd>{usage.known_cache_hit_ratio === null ? "暂无记录" :
+        <div><dt>{t("模型调用", "Model calls")}</dt><dd>{usage.model_calls}</dd></div>
+        <div><dt>{t("搜索调用", "Search calls")}</dt><dd>{usage.search_calls}</dd></div>
+        <div><dt>{t("已报告搜索费用", "Reported search fees")}</dt><dd>{usage.reported_search_cost_cny === null ? "—" : "¥" + usage.reported_search_cost_cny}</dd></div>
+        <div><dt>{t("未报告费用的搜索调用", "Search calls with unknown fees")}</dt><dd>{usage.search_calls_without_cost}</dd></div>
+        <div><dt>{t("无法估算费用的模型调用", "Model calls without an estimate")}</dt><dd>{usage.model_calls_without_cost}</dd></div>
+        <div><dt>{t("Token 缓存命中 / 未命中", "Token cache hits / misses")}</dt><dd>{usage.cache_hit_tokens} / {usage.cache_miss_tokens}</dd></div>
+        <div><dt>{t("应用分析缓存命中", "Application analysis cache hits")}</dt><dd>{usage.application_analysis_cache_hits}</dd></div>
+        <div><dt>{t("输入 Token", "Input tokens")}</dt><dd>{usage.prompt_tokens}</dd></div>
+        <div><dt>{t("输出 Token", "Output tokens")}</dt><dd>{usage.completion_tokens}</dd></div>
+        <div><dt>{t("已报告思考 Token", "Reported reasoning tokens")}</dt><dd>{usage.reasoning_tokens ?? "暂无记录"}</dd></div>
+        <div><dt>{t("已报告缓存命中率", "Reported token cache hit rate")}</dt><dd>{usage.known_cache_hit_ratio === null ? "暂无记录" :
           new Intl.NumberFormat("zh-CN", { style: "percent", maximumFractionDigits: 2 }).format(usage.known_cache_hit_ratio)}</dd></div>
-        <div><dt>估算缓存节省</dt><dd>{range(usage.estimated_cache_savings_cny)}</dd></div>
-        <div><dt>今日模型费用估算</dt><dd>{range(usage.period_estimates_cny?.today)}</dd></div>
-        <div><dt>本月模型费用估算</dt><dd>{range(usage.period_estimates_cny?.month)}</dd></div>
-        <div><dt>累计模型费用估算</dt><dd>{range(usage.estimated_cny)}</dd></div>
+        <div><dt>{t("估算缓存节省", "Estimated token cache savings")}</dt><dd>{range(usage.estimated_cache_savings_cny)}</dd></div>
+        <div><dt>{t("今日模型费用估算", "Estimated model fees today")}</dt><dd>{range(usage.period_estimates_cny?.today)}</dd></div>
+        <div><dt>{t("本月模型费用估算", "Estimated model fees this month")}</dt><dd>{range(usage.period_estimates_cny?.month)}</dd></div>
+        <div><dt>{t("累计模型费用估算", "Total estimated model fees")}</dt><dd>{range(usage.estimated_cny)}</dd></div>
       </dl>
       {Object.entries(usage.by_model ?? {}).map(([model, value]) =>
         <p key={model}>{model} · {value.calls} 次 · {range(value.estimated_cny)}</p>)}
-      <p>今日和本月按北京时间统计。金额为已记录用量按配置的空闲及高峰单价估算。</p>
+      <p>{t("模型金额按空闲及高峰单价估算，统计使用北京时间。应用缓存从 V4.4 开始计数。", "Model estimates use off-peak and peak rates and Beijing time. Application cache counting starts in V4.4.")}</p>
     </>}
   </section>;
 }
@@ -509,14 +513,39 @@ function DeepSeekSettings() {
   </section>;
 }
 
-export function SectionPage({ section }: { section: Exclude<Section, "dashboard" | "companies"> }) {
+function CommercialPage({ section }: { section: Section }) {
+  const t = useCopy();
+  const profile = useProfile();
+  const descriptions = {
+    customs: t("计划在 V5 提供。", "Planned for V5."),
+    "supply-chain": t("关系图谱尚未接入。", "The supply-chain graph is unavailable."),
+    products: t("产品资料管理尚未接入。", "Product library management is unavailable."),
+  } as const;
+  const labels = {
+    customs: t("海关数据中心", "Customs data"), "supply-chain": t("供应链关系图谱", "Supply chain"),
+    products: t("产品资料", "Products"), crawlers: t("授权采集", "Approved collection"), usage: t("用量与成本", "Usage and costs"),
+  } as const;
+  return <>
+    <PageHeader title={labels[section as keyof typeof labels] ?? ""} />
+    {section === "usage" ? (profile?.role === "admin" ? <DeepSeekUsage /> : <Notice>{t("仅组织管理员可查看。", "Available to organization administrators.")}</Notice>)
+      : section === "crawlers" ? <Acquisition openJob={id => window.location.assign("/search?job=" + id)} />
+        : <Notice>{descriptions[section as keyof typeof descriptions]}</Notice>}
+  </>;
+}
+
+export function SectionPage({ section }: { section: Exclude<Section, "dashboard" | "companies" | "crm"> }) {
   switch (section) {
     case "search": return <SearchPage />;
     case "templates": return <ExtractionTemplates />;
     case "contacts":
     case "emails":
     case "tasks": return <SalesPage key={section} section={section} />;
-    case "analytics": return <Analytics />;
+    case "scoring": return <Catalog scoring />;
+    case "crawlers":
+    case "customs":
+    case "supply-chain":
+    case "products":
+    case "usage": return <CommercialPage section={section} />;
     case "settings": return <Settings />;
   }
 }

@@ -1,0 +1,50 @@
+from uuid import UUID
+
+from sqlalchemy import ForeignKey, ForeignKeyConstraint, Index, Integer, JSON, String, Text, UniqueConstraint
+from sqlalchemy.orm import Mapped, mapped_column
+
+from .models import Base, Record
+
+
+class CatalogImport(Record, Base):
+    __tablename__ = "catalog_imports"
+    __table_args__ = (
+        UniqueConstraint("organization_id", "id"),
+        UniqueConstraint("organization_id", "request_id"),
+        ForeignKeyConstraint(["organization_id", "actor_id"], ["users.organization_id", "users.id"]),
+        ForeignKeyConstraint(["organization_id", "reviewer_id"], ["users.organization_id", "users.id"]),
+        Index("ix_catalog_import_queue", "status", "created_at"),
+    )
+
+    organization_id: Mapped[UUID] = mapped_column(ForeignKey("organizations.id"))
+    actor_id: Mapped[UUID] = mapped_column()
+    reviewer_id: Mapped[UUID | None] = mapped_column()
+    request_id: Mapped[UUID] = mapped_column()
+    source: Mapped[dict] = mapped_column(JSON)
+    payload: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20))
+    summary: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class CatalogCompany(Record, Base):
+    __tablename__ = "catalog_companies"
+    __table_args__ = (
+        UniqueConstraint("organization_id", "import_id", "line"),
+        ForeignKeyConstraint(["organization_id", "import_id"], ["catalog_imports.organization_id", "catalog_imports.id"]),
+        ForeignKeyConstraint(["organization_id", "canonical_id"], ["catalog_companies.organization_id", "catalog_companies.id"]),
+        UniqueConstraint("organization_id", "id"),
+        Index("ix_catalog_company_filters", "organization_id", "country", "industry"),
+        Index("ix_catalog_company_domain", "organization_id", "domain"),
+    )
+
+    organization_id: Mapped[UUID] = mapped_column()
+    import_id: Mapped[UUID] = mapped_column()
+    line: Mapped[int] = mapped_column(Integer)
+    name: Mapped[str] = mapped_column(String(160), default="")
+    domain: Mapped[str | None] = mapped_column(String(253))
+    country: Mapped[str] = mapped_column(String(80), default="")
+    industry: Mapped[str] = mapped_column(String(100), default="")
+    notes: Mapped[str] = mapped_column(Text, default="")
+    error: Mapped[str | None] = mapped_column(String(120))
+    canonical_id: Mapped[UUID | None] = mapped_column()
+    identity_review: Mapped[dict | None] = mapped_column(JSON)

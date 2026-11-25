@@ -5,7 +5,7 @@ from decimal import Decimal
 from zoneinfo import ZoneInfo
 from uuid import uuid4
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .deepseek import PRICE_PER_MILLION, cost_estimates
@@ -89,6 +89,9 @@ def totals(db, organization_id):
     for entry in by_model.values():
         entry["estimated_cny"] = {key: str(value) for key, value in entry["estimated_cny"].items()}
     return {
+        "application_analysis_cache_hits": db.scalar(select(func.count()).select_from(SaaSAudit).where(
+            SaaSAudit.organization_id == organization_id, SaaSAudit.action == "analysis_cache_hit",
+        )),
         "reasoning_tokens": reasoning if reasoning_reports else None,
         "reasoning_token_reports": reasoning_reports,
         "by_model": by_model,

@@ -1,6 +1,8 @@
 "use client";
 
 import { Building2, Plus, Search } from "lucide-react";
+import Link from "next/link";
+import { useCopy } from "@/lib/preferences";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
 import { api, ApiError, type Company, type CompanyInput, type CompanyPage } from "@/lib/api";
@@ -18,6 +20,7 @@ const fields = [
 const pageSize = 10;
 
 export function Companies() {
+  const t = useCopy();
   const router = useRouter();
   const [list, setList] = useState<CompanyPage | null>(null);
   const [filter, setFilter] = useState({ q: "", page: 1, version: 0 });
@@ -90,8 +93,9 @@ export function Companies() {
   }
 
   return <>
-    <PageHeader title="企业客户库" summary="维护组织内的企业档案。"
+    <PageHeader title={t("CRM 企业客户库", "CRM companies")} summary={t("维护组织内的正式客户档案。", "Manage your organization’s CRM records.")}
       action={<Button disabled={detailPending} onClick={() => setEditor({ mode: "create" })}><Plus size={17} />新增企业</Button>} />
+    <div className="flex gap-4 mb-4"><Link className="underline" href="/contacts">{t("联系人", "Contacts")}</Link><Link className="underline" href="/tasks">{t("跟进任务", "Follow-up tasks")}</Link></div>
     {editor && <CompanyEditor key={editor.mode} editor={editor} change={setEditor} onSaved={refresh} />}
     <section className="table-panel" aria-label="企业列表">
       <div className="table-toolbar">

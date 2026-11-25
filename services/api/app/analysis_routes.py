@@ -1,6 +1,6 @@
 import json
 from typing import Annotated, Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, StringConstraints
@@ -17,6 +17,7 @@ from .deepseek import DEFAULT_MODEL, DEEP_MODEL, DeepSeekError, Model, complete_
 from .deepseek_usage import usage_recorder
 from .industry_scoring import industry_assessment
 from .sales_common import admin
+from .saas_models import SaaSAudit
 from .search_jobs import get_job
 from .search_models import AssessmentEvidence, LeadAssessment
 from .search_state import database_now, lock_job
@@ -72,6 +73,9 @@ def preview_deepseek(job_id: UUID, candidate_id: UUID, body: ModelAnalysisInput,
             LeadAssessment.invalidated_at.is_(None),
         ))
         if cached is not None and _has_complete_links(db, cached, request):
+            db.add(SaaSAudit(organization_id=user.organization_id, actor_id=user.id, operation_id=uuid4(),
+                             action="analysis_cache_hit", details={"assessment_id": str(cached.id)}))
+            db.commit()
             return {"model": model, "analysis": cached.inference, "usage": {},
                     "source_mode": candidate.source_type, "estimated_cny": None, "cached": True}
     instruction = ('Select relevant claims from the input. Return JSON {"indices":[0]} with unique '

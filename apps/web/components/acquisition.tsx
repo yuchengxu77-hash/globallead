@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useCopy } from "@/lib/preferences";
 import { api } from "@/lib/api";
 import { useProfile } from "./workspace";
 import { Button } from "./ui/button";
@@ -12,7 +14,7 @@ type Task = {
   request: { product: string };
   queries: { key: string; query: string; status: string; error_code?: string;
     supplier_reported_results?: number; search_cost_cny?: string | null }[];
-  candidates: { domain: string; collection_status: string; sources: {url: string; title: string; snippet: string}[] }[];
+  candidates: { domain: string; collection_status: string; product_match_sources?: string[]; sources: {url: string; title: string; snippet: string}[] }[];
 };
 
 type Permission = { domain: string; status: string; terms: {
@@ -20,7 +22,10 @@ type Permission = { domain: string; status: string; terms: {
 } };
 
 export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
+  const t = useCopy();
   const profile = useProfile();
+  const [matches, setMatches] = useState<{id: string; name: string; score: number}[]>();
+
   const [tasks, setTasks] = useState<Task[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,8 +60,8 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
     }
   }
 
-  return <section className="panel space-y-4" aria-label="自主联网获客">
-    <h2>自主联网获客</h2>
+  return <section className="panel space-y-4" aria-label={t("自主获客", "Acquisition")}>
+    <h2>{t("自主获客", "Acquisition")}</h2>
     <form className="grid gap-3" onSubmit={async event => {
       event.preventDefault();
       if (busy) return;
@@ -64,6 +69,14 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
       setBusy(true);
       setError("");
       try {
+        const submitter = (event.nativeEvent as SubmitEvent).submitter;
+        if (submitter?.getAttribute("value") !== "online") {
+          setMatches(undefined);
+          setMatches(await api<NonNullable<typeof matches>>("/catalog/match", {
+            method: "POST", body: JSON.stringify({ product: data.get("product"), country: data.get("market") }),
+          }));
+          return;
+        }
         const task = await api<Task>("/acquisition/tasks", {
           method: "POST", body: JSON.stringify({
             request_id: crypto.randomUUID(), product: data.get("product"),
@@ -73,18 +86,26 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
         });
         setTasks(rows => [task, ...rows]);
       } catch {
-        setError("任务创建失败，请检查管理员权限及搜索服务配置。");
+        setError(t("获客请求失败，请检查输入和服务状态。", "Acquisition failed. Check the inputs and service status."));
       } finally {
         setBusy(false);
       }
     }}>
-      <label>产品<Input name="product" required minLength={2} maxLength={120} /></label>
-      <label>目标市场<Input name="market" defaultValue="Germany" required /></label>
-      <label>客户类型<Input name="buyer" defaultValue="automotive manufacturer" required /></label>
-      <label>名称与域名初步匹配的候选目标（可选）<Input name="candidate_target" type="number" min={1} /></label>
-      <Button disabled={busy}>启动自主获客</Button>
+      <label>{t("产品", "Product")}<Input name="product" required minLength={2} maxLength={120} /></label>
+      <label>{t("目标市场", "Target market")}<Input name="market" defaultValue="DE" maxLength={80} required /></label>
+      <label>{t("客户类型", "Buyer type")}<Input name="buyer" defaultValue="automotive manufacturer" required /></label>
+      <label>{t("目标候选数（按名称与域名初筛，可选）", "Candidate target (preliminary name/domain matches, optional)")}<Input name="candidate_target" type="number" min={1} /></label>
+      <div className="flex flex-wrap gap-2">
+        <Button disabled={busy} type="submit" value="database">{t("先查企业库", "Search company database")}</Button>
+        <Button disabled={busy} type="submit" value="online" variant="outline">{t("启动联网获客", "Start online acquisition")}</Button>
+      </div>
     </form>
     {error && <p role="alert">{error}</p>}
+    {matches && <div role="status"><h3>{t("企业库匹配", "Company database matches")}</h3>
+      {matches.length ? <ul className="activity">{matches.map(row => <li key={row.id}>
+        <Link className="underline" href={"/companies/" + row.id}>{row.name}</Link><span>{row.score}/100</span>
+      </li>)}</ul> : <p>{t("企业库暂无关键词匹配。", "No keyword matches in the company database.")}</p>}
+    </div>}
     {tasks.map(task => <details key={task.id} className="border-t py-3">
       <summary>{task.request.product} · {task.status} · {task.candidates.length} 个来源域名</summary>
       {task.candidates.length > 0 && <Button variant="outline" onClick={() => openJob(task.id)}>审核候选与证据</Button>}
@@ -99,7 +120,9 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
           {query.search_cost_cny == null ? " 费用未知" : " ¥" + query.search_cost_cny}</>}
       </li>)}</ul>
       {task.candidates.map(candidate => <details key={candidate.domain}>
-        <summary>{candidate.domain} · {candidate.collection_status}</summary>
+        <summary>{candidate.domain} · {candidate.collection_status}
+          {!!candidate.product_match_sources?.length && <> · {t("含产品词的来源", "Sources mentioning the product")} {candidate.product_match_sources.length}</>}
+        </summary>
         {candidate.sources.map(source => <p key={source.url}>
           <a href={source.url} target="_blank" rel="noreferrer" className="underline">{source.title || source.url}</a>
           <span className="block">{source.snippet}</span>

@@ -12,6 +12,7 @@ from app import mail_models  # noqa: F401
 from app import saas_models  # noqa: F401
 from app import fetch_models  # noqa: F401
 from app import template_models  # noqa: F401
+from app import catalog_models  # noqa: F401
 from app import autonomous_models  # noqa: F401
 
 if context.is_offline_mode():
