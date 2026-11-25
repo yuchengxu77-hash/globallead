@@ -12,12 +12,12 @@ from .catalog_models import CatalogCompany as Entry, CatalogImport as Batch
 from .companies import lock_company_writes
 from .models import Company
 from .saas_models import SaaSAudit
+from .search_models import SearchCandidate
 from .security import require_write_header
 
 router = APIRouter(prefix="/catalog", tags=["Company catalog"])
 WRITE = [Depends(require_write_header)]
 FIELDS = {"name", "domain", "country", "industry", "notes"}
-FTS = literal_column("to_tsvector('simple'::regconfig, name || ' ' || coalesce(domain, '') || ' ' || country || ' ' || industry || ' ' || notes)")
 CONFIG = literal_column("'simple'::regconfig")
 
 
@@ -180,7 +180,7 @@ def companies(user: CurrentUser, db: Db, q: str = Query("", max_length=160, patt
               page: int = Query(1, ge=1, le=100000)):
     query = visible(user).where(Entry.canonical_id.is_(None))
     if q.strip():
-        query = query.where(or_(FTS.op("@@")(func.websearch_to_tsquery(CONFIG, q)),
+        query = query.where(or_(Entry.search_vector.op("@@")(func.websearch_to_tsquery(CONFIG, q)),
                                 Entry.name.icontains(q.strip(), autoescape=True),
                                 Entry.domain.icontains(q.strip(), autoescape=True)))
     if country:
@@ -202,7 +202,7 @@ def match(body: MatchInput, user: CurrentUser, db: Db):
     if body.ids:
         query = query.where(Entry.id.in_(body.ids))
     else:
-        query = query.where(FTS.op("@@")(func.plainto_tsquery(CONFIG, body.product)))
+        query = query.where(Entry.search_vector.op("@@")(func.plainto_tsquery(CONFIG, body.product)))
     rows = db.scalars(query.order_by(Entry.id).limit(100))
     return sorted((local_score(row, body.product) for row in rows), key=lambda row: -row["score"])
 
@@ -223,7 +223,14 @@ def detail(identity: UUID, user: CurrentUser, db: Db):
         possible.append(Entry.domain == row.domain)
     matches = db.scalars(query.where(Entry.id != root, Entry.canonical_id.is_(None), or_(*possible))
                          .order_by(Entry.id).limit(25))
+    domains = {item["domain"] for item in entries if item["domain"]}
+    research = db.execute(select(SearchCandidate.job_id, SearchCandidate.normalized_host).where(
+        SearchCandidate.organization_id == user.organization_id,
+        SearchCandidate.normalized_host.in_(domains),
+        SearchCandidate.source_type.in_(("authorized", "wikidata", "deepseek_search")),
+    ).distinct().order_by(SearchCandidate.normalized_host, SearchCandidate.job_id).limit(25)).mappings()
     return {**entry_data(row), "identity_records": entries, "possible_duplicates": [entry_data(item) for item in matches],
+            "research_jobs": [dict(candidate) for candidate in research],
             "sources": [{"id": batch.id, **batch.source} for batch in batches]}
 
 

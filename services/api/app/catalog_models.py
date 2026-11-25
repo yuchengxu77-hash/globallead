@@ -1,6 +1,7 @@
 from uuid import UUID
 
-from sqlalchemy import ForeignKey, ForeignKeyConstraint, Index, Integer, JSON, String, Text, UniqueConstraint
+from sqlalchemy import Computed, ForeignKey, ForeignKeyConstraint, Index, Integer, JSON, String, Text, UniqueConstraint
+from sqlalchemy.dialects.postgresql import TSVECTOR
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .models import Base, Record
@@ -35,6 +36,7 @@ class CatalogCompany(Record, Base):
         UniqueConstraint("organization_id", "id"),
         Index("ix_catalog_company_filters", "organization_id", "country", "industry"),
         Index("ix_catalog_company_domain", "organization_id", "domain"),
+        Index("ix_catalog_company_fts", "search_vector", postgresql_using="gin"),
     )
 
     organization_id: Mapped[UUID] = mapped_column()
@@ -45,6 +47,10 @@ class CatalogCompany(Record, Base):
     country: Mapped[str] = mapped_column(String(80), default="")
     industry: Mapped[str] = mapped_column(String(100), default="")
     notes: Mapped[str] = mapped_column(Text, default="")
+    search_vector: Mapped[str] = mapped_column(TSVECTOR, Computed(
+        "to_tsvector('simple'::regconfig, name || ' ' || coalesce(domain, '') || ' ' || "
+        "country || ' ' || industry || ' ' || notes)", persisted=True,
+    ), deferred=True, nullable=True)
     error: Mapped[str | None] = mapped_column(String(120))
     canonical_id: Mapped[UUID | None] = mapped_column()
     identity_review: Mapped[dict | None] = mapped_column(JSON)

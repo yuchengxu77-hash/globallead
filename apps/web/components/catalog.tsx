@@ -113,7 +113,8 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
 export function CatalogProfile({ id }: { id: string }) {
   const t = useCopy();
   const profile = useProfile();
-  const [record, setRecord] = useState<Entry & { identity_records: Entry[]; possible_duplicates: Entry[]; sources: Batch["source"][] }>();
+  const [record, setRecord] = useState<Entry & { identity_records: Entry[]; possible_duplicates: Entry[]; sources: Batch["source"][];
+    research_jobs: {job_id: string; normalized_host: string}[] }>();
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(false);
   const [crm, setCrm] = useState("");
@@ -138,6 +139,12 @@ export function CatalogProfile({ id }: { id: string }) {
           <Link href={"/companies/" + row.id} className="underline">{row.name} {row.domain}</Link>
           <span className="catalog-source">{row.identity_review?.evidence || row.id}</span>
         </li>)}</ul>
+        {!!record.research_jobs.length && <div className="mt-3">
+          <h3>{t("已有获客证据与分析", "Existing acquisition evidence and analysis")}</h3>
+          <ul className="activity">{record.research_jobs.map(job => <li key={job.job_id + job.normalized_host}>
+            <Link className="underline" href={"/search?job=" + job.job_id}>{job.normalized_host} · {t("查看任务并按需分析", "Open research and analyze on demand")}</Link>
+          </li>)}</ul>
+        </div>}
         {record.sources.map(source => <p className="catalog-source" key={source.sha256}>{source.label} · SHA-256 {source.sha256}</p>)}
       </section>
       {profile?.role === "admin" && !record.canonical_id && <form className="panel catalog-controls" onSubmit={async event => {
