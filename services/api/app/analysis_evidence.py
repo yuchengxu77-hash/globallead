@@ -34,18 +34,26 @@ def wikidata_source():
             & FetchSnapshot.source_url.like("https://www.wikidata.org/wiki/Q%"))
 
 
-def admitted_fixture_source(now):
-    approved = select(FetchJob.id).join(FetchAuthorization, FetchJob.authorization_id == FetchAuthorization.id).where(
+def admitted_fetch(now):
+    return select(FetchJob.id).join(FetchAuthorization, FetchJob.authorization_id == FetchAuthorization.id).where(
         FetchJob.snapshot_id == FetchSnapshot.id, FetchJob.organization_id == FetchSnapshot.organization_id,
         FetchJob.candidate_id == FetchSnapshot.candidate_id, FetchJob.status == "completed",
         FetchAuthorization.status == "approved", FetchAuthorization.expires_at > now,
         FetchAuthorization.retain_until > now,
     ).exists()
+
+
+def approved_public_source(now):
+    return ((FetchSnapshot.source_type == "approved_public_html")
+            & FetchSnapshot.permission_basis.like("website_permission:%") & admitted_fetch(now))
+
+
+def admitted_fixture_source(now):
     return ((FetchSnapshot.source_type == "fixture_html")
             & (FetchSnapshot.permission_basis == "bundled_fixture_license")) | (
         (FetchSnapshot.source_type == "approved_test_html")
-        & (FetchSnapshot.permission_basis == "approved_test_fixture") & approved
-    ) | wikidata_source()
+        & (FetchSnapshot.permission_basis == "approved_test_fixture") & admitted_fetch(now)
+    ) | approved_public_source(now) | wikidata_source()
 
 
 @dataclass(frozen=True)

@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from app.db import engine
 from app.fetch_models import FetchAuthorization, FetchJob, FetchRequestReservation
-from app.fetch_state import approval_valid, eligible_candidate, org_approval
+from app.fetch_state import FIXTURE_ORIGIN, approval_valid, eligible_candidate, org_approval, public_collection_enabled
 from app.saas import decision, lock_organization
 from app.search_state import database_now
 from channel import signing_keys
@@ -61,8 +61,12 @@ def permit(payload, key, redis):
         approval = org_approval(db, task.organization_id, task.authorization_id)
         row = db.get(FetchJob, task.task_id, with_for_update=True)
         now = database_now(db)
-        if environ.get("FETCH_GATEWAY_APPROVED_TEST") != "true" or not approval_valid(approval, now):
+        if not approval_valid(approval, now):
             logger.warning("gateway request denied by approval")
+            return False
+        public = approval.origin != FIXTURE_ORIGIN
+        enabled = public_collection_enabled() if public else environ.get("FETCH_GATEWAY_APPROVED_TEST") == "true"
+        if not enabled:
             return False
         if (row is None or row.organization_id != task.organization_id
                 or row.authorization_id != approval.id or row.candidate_id != approval.candidate_id
@@ -84,7 +88,7 @@ def permit(payload, key, redis):
         if db.get(ledger, (row.id, digest)) is not None:
             return False
         count = select(func.count()).select_from(ledger)
-        qa = environ.get("FETCH_GATEWAY_QA_SOCKET") == "true"
+        qa = not public and environ.get("FETCH_GATEWAY_QA_SOCKET") == "true"
         if db.scalar(count.where(ledger.job_id == row.id)) >= row.request_limit:
             return False
         authorization_limit = min(approval.request_budget, 4) if qa else approval.request_budget
@@ -95,7 +99,7 @@ def permit(payload, key, redis):
                                          ledger.reserved_at > now - window))
         if org_count >= (8 if qa else 20):
             return False
-        if qa:
+        if qa or public:
             now = reserve_domain_slot(db, redis, approval.origin, task.approved_host)
             if now is None:
                 return "wait"

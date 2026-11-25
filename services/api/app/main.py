@@ -22,6 +22,7 @@ from .saas_routes import router as saas_routes
 from .fetch_routes import router as fetch_routes
 from .open_reference_routes import router as open_reference_routes
 from .template_routes import router as template_routes
+from .autonomous_routes import router as autonomous_routes
 
 PREFIX = "/api/v1"
 logger = logging.getLogger(__name__)
@@ -35,6 +36,7 @@ app = FastAPI(
 )
 app.include_router(open_reference_routes, prefix=PREFIX)
 app.include_router(template_routes, prefix=PREFIX)
+app.include_router(autonomous_routes, prefix=PREFIX)
 app.include_router(auth, prefix=PREFIX)
 app.include_router(companies, prefix=PREFIX)
 app.include_router(search_jobs, prefix=PREFIX)

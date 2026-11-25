@@ -12,6 +12,8 @@ from .deepseek import DEFAULT_MODEL, DeepSeekError, complete_json
 from .deepseek_usage import usage_recorder
 from .outreach_routes import deepseek_admin
 from .sales_common import WRITE, admin
+from .saas import lock_organization
+from .search_state import database_now
 from .template_models import ExtractionTemplateRevision
 
 router = APIRouter(tags=["Extraction templates"])
@@ -49,7 +51,8 @@ def list_revisions(user: CurrentUser, db: Db):
     model = ExtractionTemplateRevision
     rows = db.scalars(select(model).where(model.organization_id == user.organization_id)
                       .order_by(model.template_id, model.version.desc()).limit(100))
-    return {"items": [{"template_id": row.template_id, "version": row.version} for row in rows]}
+    return {"items": [{"template_id": row.template_id, "version": row.version,
+                       "published_at": row.published_at} for row in rows]}
 
 
 @router.get("/extraction-templates/revisions/{template_id}/{version}")
@@ -58,7 +61,28 @@ def get_revision(template_id: str, version: int, user: CurrentUser, db: Db):
     row = db.get(ExtractionTemplateRevision, (user.organization_id, template_id, version))
     if row is None:
         raise HTTPException(404, "草稿版本不存在")
-    return {"template_id": row.template_id, "version": row.version, "draft": row.draft}
+    return {"template_id": row.template_id, "version": row.version, "draft": row.draft,
+            "published_at": row.published_at}
+
+
+@router.post("/extraction-templates/revisions/{template_id}/{version}/publish", dependencies=WRITE)
+def publish_revision(template_id: str, version: int, user: CurrentUser, db: Db):
+    admin(user)
+    lock_organization(db, user.organization_id)
+    model = ExtractionTemplateRevision
+    selected = db.get(model, (user.organization_id, template_id, version))
+    if selected is None:
+        raise HTTPException(404, "草稿版本不存在")
+    for row in db.scalars(select(model).where(
+        model.organization_id == user.organization_id, model.template_id == template_id,
+        model.published_at.is_not(None), model.version != version,
+    )):
+        row.published_at = None
+    if selected.published_at is None:
+        selected.published_at = database_now(db)
+    published_at = selected.published_at
+    db.commit()
+    return {"template_id": template_id, "version": version, "published_at": published_at}
 
 
 @router.post("/extraction-templates/revisions", dependencies=WRITE, status_code=201)

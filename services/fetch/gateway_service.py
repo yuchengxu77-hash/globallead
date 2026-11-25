@@ -1,4 +1,4 @@
-"""Independent gateway for signed fixture tasks."""
+"""Independent gateway for signed and authorized web requests."""
 from contextlib import contextmanager
 from ipaddress import ip_address
 import json
@@ -37,7 +37,8 @@ def socket_profile():
 
 def run(envelope, task_key, result_key, authority_path, transport=None):
     task = Task.verify(envelope, task_key)
-    if task.approved_host != HOST:
+    public = task.approved_host != HOST
+    if public and environ.get("FETCH_APPROVED_PUBLIC_ENABLED") != "true":
         raise FetchError("egress_denied")
 
     def check(action, url):
@@ -55,13 +56,15 @@ def run(envelope, task_key, result_key, authority_path, transport=None):
             raise FetchError("request_denied")
         yield
 
-    if transport is None:
+    if public:
+        transport = {}
+    elif transport is None:
         transport = dict(resolver=lambda host, **_kwargs: [ADDRESS] if host == HOST else [],
                          connector=lambda *_args, **_kwargs: BundledConnection())
     gateway = EgressGateway(
         authorized=lambda _task, url: check("check", url) == b"yes",
         reserve=reserve,
-        enabled=lambda: environ.get("FETCH_GATEWAY_APPROVED_TEST") == "true",
+        enabled=lambda: public or environ.get("FETCH_GATEWAY_APPROVED_TEST") == "true",
         **transport,
     )
     try:
@@ -69,7 +72,8 @@ def run(envelope, task_key, result_key, authority_path, transport=None):
         body = response.body
         metadata = result_metadata(task, final_url=final, status_code=response.status,
                                    content_type=response.content_type, body=body,
-                                   redirect_chain=redirects, decision=robots, fetch_status="approved_test")
+                                   redirect_chain=redirects, decision=robots,
+                                   fetch_status="approved_public" if public else "approved_test")
     except (FetchError, OSError):
         body = b""
         metadata = result_metadata(task, final_url=None, status_code=None, content_type=None,

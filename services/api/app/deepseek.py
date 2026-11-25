@@ -1,7 +1,7 @@
 """Server-side DeepSeek transport for explicitly requested model operations."""
 
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import json
 import re
 from tempfile import NamedTemporaryFile
@@ -151,11 +151,22 @@ def search_sources(query, count):
         source = {"url": address._replace(fragment="").geturl()}
         for field, limit in (("title", 240), ("snippet", 500)):
             value = entry.get(field)
+            if field == "snippet":
+                value = entry.get("summary") or value
             source[field] = value[:limit] if isinstance(value, str) else ""
         group = grouped.setdefault(host, {"domain": host, "sources": []})
         if not any(value["url"] == source["url"] for value in group["sources"]):
             group["sources"].append(source)
-    return {"candidates": list(grouped.values()), "supplier_reported_results": len(response["results"])}
+    # Only accept an explicitly denominated amount. A result count is not a price.
+    reported_cost = None
+    try:
+        amount = Decimal(str(response.get("search_cost_cny")))
+        if amount.is_finite() and amount >= 0:
+            reported_cost = str(amount)
+    except InvalidOperation:
+        pass
+    return {"candidates": list(grouped.values()), "supplier_reported_results": len(response["results"]),
+            "search_cost_cny": reported_cost}
 
 
 def complete_json(system, data, *, model: Model = DEFAULT_MODEL, thinking=False, output_tokens, on_usage=None):

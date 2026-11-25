@@ -80,7 +80,7 @@ class ExtractedPage:
     template_review_fields: tuple[str, ...] = ()
 
 
-def extract_page(data: bytes, page_type: str, *, template=GENERAL, source_url=None) -> ExtractedPage:
+def extract_page(data: bytes, page_type: str, *, template=GENERAL, source_url=None, revision=None) -> ExtractedPage:
     digest = sha256(data).hexdigest()
     try:
         root = parse(data)
@@ -128,7 +128,7 @@ def extract_page(data: bytes, page_type: str, *, template=GENERAL, source_url=No
         from industry_extraction import extract_industry
 
         try:
-            selected, industry_values, review = extract_industry(data, source_url)
+            selected, industry_values, review = extract_industry(data, source_url, revision)
             template_version = selected or template_version
             review_fields = tuple(review)
             for field, value, locator in industry_values:

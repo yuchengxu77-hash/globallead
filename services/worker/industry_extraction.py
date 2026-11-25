@@ -24,13 +24,20 @@ def engine(template_id):
     return TemplateEngine(registry().get(template_id))
 
 
-def extract_industry(data, source_url):
+def extract_industry(data, source_url, revision=None):
     document = HtmlDocument(data, source_url)
-    selected = registry().select(document)
+    if revision is not None:
+        from globallead_templates.ai.constraints import draft_to_template, validate_draft
+
+        selected = draft_to_template(validate_draft(revision.draft), version=f"0.0.{revision.version}")
+        selected_engine = TemplateEngine(selected)
+    else:
+        selected = registry().select(document)
+        selected_engine = engine(selected.template.id) if selected is not None else None
     if selected is None or selected.output.mode != "single":
         return None, (), ()
     metadata = selected.template
-    result = engine(metadata.id).run(document)
+    result = selected_engine.run(document)
     observations = []
     review = []
     for key, field in FIELDS.items():

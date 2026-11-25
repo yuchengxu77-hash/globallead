@@ -1,0 +1,41 @@
+services:
+  migrate:
+    image: globallead-mvp-api:${GLOBALLEAD_QA_IMAGE_TAG:-v43}
+  web:
+    image: globallead-mvp-web:${GLOBALLEAD_QA_IMAGE_TAG:-v43}
+  worker:
+    image: globallead-mvp-worker:${GLOBALLEAD_QA_IMAGE_TAG:-v43}
+  dispatcher:
+    image: globallead-mvp-worker:${GLOBALLEAD_QA_IMAGE_TAG:-v43}
+  api:
+    image: globallead-mvp-api:${GLOBALLEAD_QA_IMAGE_TAG:-v43}
+    environment: &acquisition_model
+      DEEPSEEK_ENABLED: "true"
+      DEEPSEEK_SEARCH_ENABLED: "${DEEPSEEK_SEARCH_ENABLED:-false}"
+      DEEPSEEK_SEARCH_USE_APPROVED: "${DEEPSEEK_SEARCH_USE_APPROVED:-false}"
+      DEEPSEEK_CONFIG_OWNER: "${DEEPSEEK_CONFIG_OWNER:-mvp-admin@example.com}"
+      DEEPSEEK_API_KEY_FILE: /run/model-credentials/deepseek.key
+  acquisition-worker:
+    image: globallead-mvp-worker:${GLOBALLEAD_QA_IMAGE_TAG:-v43}
+    working_dir: /app
+    command: ["celery", "-A", "acquisition_celery", "worker", "--loglevel=INFO", "--concurrency=1", "--queues=acquisition"]
+    environment:
+      <<: *acquisition_model
+      DATABASE_URL: postgresql+psycopg://globallead:${POSTGRES_PASSWORD}@db:5432/globallead
+      CELERY_BROKER_URL: redis://redis:6379/0
+    volumes:
+      - ./secrets/web-model:/run/model-credentials:ro
+    networks: [default, model_egress]
+    mem_limit: 384m
+    cpus: 0.5
+    restart: unless-stopped
+  acquisition-dispatcher:
+    image: globallead-mvp-worker:${GLOBALLEAD_QA_IMAGE_TAG:-v43}
+    working_dir: /app
+    command: ["python", "-m", "acquisition_celery"]
+    environment:
+      CELERY_BROKER_URL: redis://redis:6379/0
+    networks: [default]
+    mem_limit: 128m
+    cpus: 0.15
+    restart: unless-stopped

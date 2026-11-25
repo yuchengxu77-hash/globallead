@@ -7,7 +7,7 @@ import { PageHeader } from "./page-ui";
 
 type Template = { id: string; title: string; version: string; description?: string; locales: string[] };
 type Preview = { template: { title: string; version: string }; evidence: Record<string, unknown> };
-type Revision = { template_id: string; version: number };
+type Revision = { template_id: string; version: number; published_at?: string | null };
 
 export function ExtractionTemplates() {
   const [templates, setTemplates] = useState<Template[]>();
@@ -127,7 +127,7 @@ export function ExtractionTemplates() {
         }}>
           <option value="">新草稿</option>
           {revisions.map(item => <option key={item.template_id + "/" + item.version}
-            value={item.template_id + "/" + item.version}>{item.template_id} · v{item.version}</option>)}
+            value={item.template_id + "/" + item.version}>{item.template_id} · v{item.version}{item.published_at ? " · 已发布" : ""}</option>)}
         </select></label>
         <label>自定义草稿 JSON<textarea className="field block w-full font-mono" rows={6} maxLength={50000}
           value={draftText} onChange={event => setDraftText(event.target.value)} /></label>
@@ -135,6 +135,25 @@ export function ExtractionTemplates() {
           <Button type="submit" disabled={busy}>运行测试</Button>
           <Button type="submit" value="propose" variant="outline" disabled={busy}>将 HTML 发送至 DeepSeek 生成草稿</Button>
           <Button type="submit" value="save" formNoValidate variant="outline" disabled={busy || !draftText.trim()}>保存草稿版本</Button>
+          <Button type="button" variant="outline" disabled={busy || !selectedRevision || !!selectedRevision.published_at}
+            onClick={async () => {
+              if (!selectedRevision || busy) return;
+              setBusy(true);
+              setError("");
+              setNotice("");
+              try {
+                const key = encodeURIComponent(selectedRevision.template_id) + "/" + selectedRevision.version;
+                const published = await api<Revision>("/extraction-templates/revisions/" + key + "/publish", { method: "POST" });
+                setSelectedRevision(published);
+                setRevisions(rows => rows.map(row => row.template_id !== published.template_id ? row
+                  : row.version === published.version ? published : { ...row, published_at: null }));
+                setNotice(`已发布保存的版本 ${published.version}。`);
+              } catch {
+                setError("发布失败，请重新读取草稿版本。");
+              } finally {
+                setBusy(false);
+              }
+            }}>发布所选版本</Button>
         </div>
         {busy && <p role="status">正在处理…</p>}
         {notice && <p role="status">{notice}</p>}

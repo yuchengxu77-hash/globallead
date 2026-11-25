@@ -1,5 +1,7 @@
 """Durable fetch delivery state. A committed handoff is never automatically replayed."""
 from datetime import timedelta
+from os import getenv
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 from sqlalchemy import func, select
@@ -13,6 +15,11 @@ from .search_state import database_now, lock_job
 
 OPEN = ("queued", "leased", "running")
 LEASE_DURATION = timedelta(seconds=30)
+FIXTURE_ORIGIN = "https://globallead-fixture.invalid"
+
+
+def public_collection_enabled():
+    return getenv("FETCH_APPROVED_PUBLIC_ENABLED") == "true"
 
 
 class FetchConflict(Exception):
@@ -41,7 +48,13 @@ def eligible_candidate(db, approval):
         SearchCandidate.organization_id == approval.organization_id,
         SearchCandidate.id == approval.candidate_id,
     ))
-    if candidate is None or candidate.source_type != "fixture":
+    if candidate is None:
+        return None
+    if approval.origin == FIXTURE_ORIGIN:
+        if candidate.source_type != "fixture":
+            return None
+    elif (not public_collection_enabled() or candidate.source_type != "deepseek_search"
+          or urlsplit(approval.origin).hostname.removeprefix("www.") != candidate.normalized_host):
         return None
     search = lock_job(db, approval.organization_id, candidate.job_id)
     if search is None or search.cancel_requested or search.status == "cancelled":

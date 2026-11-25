@@ -1,0 +1,138 @@
+"""One durable paid query per invocation, with no blind replay of uncertain calls."""
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from .autonomous_models import AcquisitionTask
+from .autonomous_search import discover_query, publish_candidates, search_plan, translate_product
+from .deepseek import DEFAULT_MODEL, DeepSeekError, credential_owner
+from .deepseek_usage import record_usage
+from .models import User
+from .saas import decision, lock_organization
+
+
+def ready_index(queries, now):
+    for index, query in enumerate(queries):
+        if query["status"] == "pending":
+            if not query.get("retry_after") or datetime.fromisoformat(query["retry_after"]) <= now:
+                return index
+            return None
+    return None
+
+
+def run_next(engine):
+    with Session(engine) as db, db.begin():
+        now = datetime.now(timezone.utc)
+        stale = db.scalars(select(AcquisitionTask).where(
+            AcquisitionTask.status.in_(("running", "paused", "cancelled")),
+            AcquisitionTask.updated_at < now - timedelta(minutes=3),
+        ).with_for_update(skip_locked=True)).all()
+        for abandoned in stale:
+            queries = deepcopy(abandoned.queries)
+            if not any(item["status"] == "running" for item in queries):
+                continue
+            for item in queries:
+                if item["status"] == "running":
+                    item["status"], item["error_code"] = "outcome_unknown", "worker_interrupted"
+            abandoned.queries = queries
+            if abandoned.status == "running":
+                abandoned.status = "queued" if any(item["status"] == "pending" for item in queries) else "needs_review"
+        tasks = db.scalars(select(AcquisitionTask).where(
+            AcquisitionTask.status == "queued",
+        ).order_by(AcquisitionTask.updated_at, AcquisitionTask.id).with_for_update(skip_locked=True))
+        task = next((row for row in tasks if ready_index(row.queries, now) is not None), None)
+        if task is None:
+            return False
+        if decision(db, task.organization_id, "search"):
+            task.status, task.error_code = "blocked", "feature_unavailable"
+            return True
+        user = db.get(User, task.created_by)
+        if (user is None or not user.active or user.organization_id != task.organization_id
+                or user.role != "admin" or (credential_owner() and user.email != credential_owner())):
+            task.status, task.error_code = "blocked", "actor_inactive"
+            return True
+        queries = deepcopy(task.queries)
+        index = ready_index(queries, now)
+        queries[index]["status"] = "running"
+        queries[index]["started_at"] = now.isoformat()
+        queries[index]["attempts"] = queries[index].get("attempts", 0) + 1
+        task.queries, task.status = queries, "running"
+        identity, organization_id = task.id, task.organization_id
+        query = queries[index]["query"]
+        translating = queries[index].get("kind") == "translation"
+        db.expunge(user)
+
+    def save_translation_usage(usage):
+        with Session(engine) as db, db.begin():
+            record_usage(db, user, "product_translation", model=DEFAULT_MODEL, usage=usage)
+
+    terms = None
+    try:
+        if translating:
+            terms = translate_product(query, save_translation_usage)
+            result = None
+        else:
+            result = discover_query(query)
+        error = None
+    except DeepSeekError as exc:
+        result, error = None, str(exc)
+    with Session(engine) as db, db.begin():
+        lock_organization(db, organization_id)
+        task = db.scalar(select(AcquisitionTask).where(
+            AcquisitionTask.id == identity, AcquisitionTask.organization_id == organization_id,
+        ).with_for_update())
+        queries = deepcopy(task.queries)
+        if result is not None:
+            user = db.get(User, task.created_by)
+            if user is not None:
+                record_usage(db, user, "search", billable_search=bool(result["supplier_reported_results"]),
+                             usage={"supplier_reported_results": result["supplier_reported_results"],
+                                    "search_cost_cny": result["search_cost_cny"]})
+        if queries[index]["status"] != "running":
+            return True
+        now = datetime.now(timezone.utc)
+        queries[index]["status"] = "completed" if result is not None or terms is not None else "outcome_unknown"
+        if error == "upstream_429":
+            queries[index]["status"] = "rate_limited"
+            if queries[index]["attempts"] < 3 and task.status != "cancelled":
+                queries[index]["status"] = "pending"
+                queries[index]["retry_after"] = (now + timedelta(seconds=15 * queries[index]["attempts"])).isoformat()
+        queries[index]["finished_at"] = now.isoformat()
+        queries[index]["error_code"] = error
+        if terms is not None and task.status != "cancelled":
+            queries[index]["translated_terms"] = terms
+            queries = queries[:index + 1] + search_plan(
+                task.request["product"], task.request["markets"], task.request["buyer_types"], translations=terms,
+            )
+        if result is not None:
+            queries[index]["supplier_reported_results"] = result["supplier_reported_results"]
+            queries[index]["search_cost_cny"] = result["search_cost_cny"]
+            queries[index]["cost_status"] = result["cost_status"]
+            queries[index]["content_hash"] = result["content_hash"]
+            candidates = {item["domain"]: item for item in deepcopy(task.candidates)}
+            for found in result["candidates"] if task.status != "cancelled" else ():
+                item = candidates.setdefault(found["domain"], {
+                    **found, "collection_status": "permission_pending", "query_keys": [],
+                })
+                item["query_keys"] = list(dict.fromkeys([*item["query_keys"], queries[index]["key"]]))
+                if not item["company_name"]:
+                    item["company_name"] = found["company_name"]
+                sources = {source["url"]: source for source in item["sources"]}
+                sources.update({source["url"]: source for source in found["sources"]})
+                item["sources"] = list(sources.values())
+            task.candidates = list(candidates.values())
+            target = task.request.get("candidate_target")
+            if target is not None and sum(bool(item["company_name"]) for item in task.candidates) >= target:
+                for pending in queries:
+                    if pending["status"] == "pending":
+                        pending["status"] = "skipped"
+                        pending["error_code"] = "candidate_target_reached"
+        task.queries = queries
+        if task.status == "running":
+            task.status = "queued" if any(item["status"] == "pending" for item in queries) else "needs_review"
+        task.error_code = error
+        if result is not None and task.status != "cancelled":
+            publish_candidates(db, task, now)
+    return True

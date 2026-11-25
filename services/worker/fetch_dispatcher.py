@@ -4,27 +4,33 @@ import logging
 from os import environ
 from threading import Event
 from signal import SIGINT, SIGTERM, signal
-from uuid import UUID
+from urllib.parse import urlsplit
+from uuid import UUID, uuid5
 
 from redis import Redis
 from redis.exceptions import RedisError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from lxml import etree
 
 from app.analysis_evidence import EvidenceBundleBuilder
 from app.analysis_provider import AnalysisInput, MockModelProvider, PROMPT_VERSION, build_report, validate_output
 from app.analysis_rules import RULE_VERSION
+from app.autonomous_models import WebsitePermission
 from app.db import engine
 from app.fetch_models import FetchAuthorization, FetchJob
 from app.fetch_routes import invalidate_approval
-from app.fetch_state import FetchConflict, approval_valid, eligible_candidate, finish, handoff, lease, lock_delivery, recover
-from app.saas import decision
+from app.fetch_state import (FIXTURE_ORIGIN, FetchConflict, approval_valid, eligible_candidate, enqueue, finish,
+                             handoff, lease, lock_delivery, public_collection_enabled, recover)
+from app.industry_scoring import industry_assessment
+from app.saas import decision, lock_organization
 from app.search_models import AssessmentEvidence, CompanyEvidence, FetchSnapshot, LeadAssessment, SearchJob
 from app.search_state import database_now
+from app.template_models import ExtractionTemplateRevision
 from channel import INBOX, OUTBOX, PAYLOAD_LIMIT, discard_stale_temporary_files, read_message, signing_keys, unpack, write_message
 from contract import Task, seal, timestamp, verify_result
 from crawl_templates import template_for_product
-from html_extraction import EXTRACTOR_VERSION, extract_page
+from html_extraction import EXTRACTOR_VERSION, discover, extract_page, parse
 from secure_fetch import FetchError
 from site_access import POLICY_VERSION
 
@@ -36,7 +42,7 @@ def message(job, approval, key):
     return seal({
         "task_id": str(job.id), "organization_id": str(job.organization_id),
         "candidate_id": str(job.candidate_id), "authorization_id": str(approval.id),
-        "policy_version": POLICY_VERSION, "approved_url": job.url, "approved_host": "globallead-fixture.invalid",
+        "policy_version": POLICY_VERSION, "approved_url": job.url, "approved_host": urlsplit(approval.origin).hostname,
         "allowed_paths": approval.paths, "authorization_basis": approval.basis,
         "approved_by": str(approval.reviewer_id), "approved_at": approval.approved_at.isoformat(),
         "approval_expires_at": approval.expires_at.isoformat(), "expires_at": expires.isoformat(),
@@ -80,7 +86,11 @@ def persist_mock(db, row, candidate):
 
 
 def settle(db, identity, token, input_bytes, signed, body, task_key, result_key):
+    previous = db.get(FetchJob, identity)
+    if previous is not None and urlsplit(previous.url).hostname != urlsplit(FIXTURE_ORIGIN).hostname:
+        lock_organization(db, previous.organization_id)
     row, approval, now = lock_delivery(db, identity, token, "running")
+    public = approval is not None and approval.origin != FIXTURE_ORIGIN
     if not approval_valid(approval, now) or decision(db, row.organization_id, "search"):
         finish(row, "outcome_unknown", now, "eligibility_changed")
         return
@@ -95,8 +105,8 @@ def settle(db, identity, token, input_bytes, signed, body, task_key, result_key)
         if result["fetch_status"] in ("blocked", "failed"):
             finish(row, result["fetch_status"], now, "collector_refused")
             return
-        if result["fetch_status"] != "approved_test":
-            raise FetchError("no_approved_test_html")
+        if result["fetch_status"] != ("approved_public" if public else "approved_test"):
+            raise FetchError("unexpected_source_profile")
     except (FetchError, ValueError, TypeError, KeyError):
         finish(row, "outcome_unknown", now, "result_refused")
         return
@@ -106,15 +116,45 @@ def settle(db, identity, token, input_bytes, signed, body, task_key, result_key)
         return
     search = db.get(SearchJob, candidate.job_id)
     template = template_for_product(search.product_keyword if search else "")
-    page = extract_page(body, "homepage", template=template, source_url=result["final_url"])
+    home = approval.origin + approval.paths[0]
+    page_type = "homepage"
+    links = {}
+    if public and row.url == home:
+        try:
+            links = discover(result["final_url"], parse(body))
+        except (ValueError, etree.Error):
+            pass
+    elif public:
+        initial = db.scalar(select(FetchSnapshot).join(FetchJob, FetchJob.snapshot_id == FetchSnapshot.id).where(
+            FetchJob.authorization_id == approval.id, FetchJob.organization_id == row.organization_id,
+            FetchJob.url == home,
+        ))
+        if initial is not None:
+            page_type = next((kind for kind, url in initial.page_details.get("discovered_pages", {}).items()
+                              if url == row.url), "about")
+    revision = None
+    if public:
+        permission = db.scalar(select(WebsitePermission).where(
+            WebsitePermission.organization_id == row.organization_id,
+            WebsitePermission.domain == candidate.normalized_host,
+        ))
+        if permission and (template_id := permission.terms.get("template_id")):
+            revision = db.scalar(select(ExtractionTemplateRevision).where(
+                ExtractionTemplateRevision.organization_id == row.organization_id,
+                ExtractionTemplateRevision.template_id == template_id,
+                ExtractionTemplateRevision.published_at.is_not(None),
+            ))
+    page = extract_page(body, page_type, template=template, source_url=result["final_url"], revision=revision)
     snapshot = FetchSnapshot(
         organization_id=row.organization_id, candidate_id=row.candidate_id, source_url=result["final_url"],
-        source_type="approved_test_html", permission_basis="approved_test_fixture",
+        source_type="approved_public_html" if public else "approved_test_html",
+        permission_basis=approval.basis if public else "approved_test_fixture",
         fetched_at=at, retain_until=min(approval.retain_until, approval.expires_at), content_sha256=page.sha256,
         extractor_version=EXTRACTOR_VERSION, ingest_key=str(row.id),
-        page_details={"status": page.status, "page_type": "homepage", "language": page.language,
+        page_details={"status": page.status, "page_type": page_type, "language": page.language,
                       "template_version": page.template_version,
-                      "template_review_fields": page.template_review_fields},
+                      "template_review_fields": page.template_review_fields,
+                      **({"discovered_pages": links} if links else {})},
     )
     db.add(snapshot)
     db.flush()
@@ -125,7 +165,21 @@ def settle(db, identity, token, input_bytes, signed, body, task_key, result_key)
     ) for item in page.observations if item.field in approval.fields)
     finish(row, "completed", now)
     db.flush()
-    persist_mock(db, row, candidate)
+    if not public:
+        persist_mock(db, row, candidate)
+        return
+    bundle = EvidenceBundleBuilder().build(db, candidate)
+    if search and any(item.field == "company_name_observed" for item in bundle.items):
+        request = AnalysisInput(bundle, search.product_keyword, tuple(search.target_countries),
+                                tuple(search.target_customer_types))
+        industry_assessment(db, request, save=True)
+    for url in links.values():
+        path = urlsplit(url).path
+        if path in approval.paths and url == approval.origin + path:
+            try:
+                enqueue(db, approval, uuid5(approval.id, path), url)
+            except FetchConflict as error:
+                logger.info("Website follow-up was not enqueued (%s)", str(error))
 
 
 def cycle(task_key, result_key, redis):
@@ -174,8 +228,8 @@ def cycle(task_key, result_key, redis):
 
 
 def main():
-    if environ.get("FETCH_APPROVED_TEST_ENABLED") != "true":
-        raise SystemExit("approved test mode disabled")
+    if environ.get("FETCH_APPROVED_TEST_ENABLED") != "true" and not public_collection_enabled():
+        raise SystemExit("approved collection disabled")
     keys = signing_keys()
     redis = Redis.from_url(environ["CELERY_BROKER_URL"], socket_timeout=1, socket_connect_timeout=1)
     stop = Event()

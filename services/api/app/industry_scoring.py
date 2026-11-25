@@ -1,5 +1,11 @@
 from functools import lru_cache
 
+from sqlalchemy import select
+
+from .search_models import AssessmentEvidence, LeadAssessment
+
+SCORING_VERSION = "globallead-scoring-1.0.0:v43"
+
 
 EVIDENCE_FIELDS = {
     "company_name_observed": "company_name",
@@ -69,3 +75,30 @@ def industry_score(request):
         "evidence": [{"id": str(item.evidence_id), "source_url": item.source_url, "excerpt": item.excerpt}
                      for item in items],
     }
+
+
+def industry_assessment(db, request, *, save=False):
+    bundle = request.bundle
+    digest = request.digest(SCORING_VERSION)
+    existing = db.scalar(select(LeadAssessment).where(
+        LeadAssessment.organization_id == bundle.organization_id,
+        LeadAssessment.candidate_id == bundle.candidate_id,
+        LeadAssessment.provider == "industry", LeadAssessment.input_hash == digest,
+        LeadAssessment.invalidated_at.is_(None),
+    ))
+    if existing is not None:
+        return existing.inference
+    report = industry_score(request)
+    if save:
+        row = LeadAssessment(
+            organization_id=bundle.organization_id, candidate_id=bundle.candidate_id, provider="industry",
+            model_version=SCORING_VERSION, rules_version=SCORING_VERSION, input_hash=digest,
+            analysis_status="completed", total_score=round(report["scores"]["priority"]), inference=report,
+        )
+        db.add(row)
+        db.flush()
+        db.add_all(AssessmentEvidence(
+            organization_id=bundle.organization_id, candidate_id=bundle.candidate_id,
+            assessment_id=row.id, evidence_id=item.evidence_id,
+        ) for item in bundle.items)
+    return report

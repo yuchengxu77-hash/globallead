@@ -32,7 +32,9 @@ class BundledConnection:
 def consume(path, task_key, result_key, stopped):
     message = read_message(path, MAX_MESSAGE_BYTES)
     task = Task.verify(message, task_key)
-    if str(task.task_id) != path.stem or task.approved_host != HOST:
+    gateway = environ.get("FETCH_GATEWAY_SOCKET")
+    if (str(task.task_id) != path.stem or
+            (task.approved_host != HOST and not (gateway and environ.get("FETCH_APPROVED_PUBLIC_ENABLED") == "true"))):
         return
     # The dispatcher retains input only until settlement or lease expiry.
     marker = OUTBOX / (path.stem + ".started")
@@ -41,7 +43,6 @@ def consume(path, task_key, result_key, stopped):
             pass
     except FileExistsError:
         return
-    gateway = environ.get("FETCH_GATEWAY_SOCKET")
     if gateway:
         response = call(gateway, message, peer_uid=10002)
         if response:

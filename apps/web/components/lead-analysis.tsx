@@ -62,7 +62,7 @@ export function LeadAnalysis({ path, revision, fixture = true }: { path: string;
   const [industry, setIndustry] = useState<IndustryScore>();
   const [industryBusy, setIndustryBusy] = useState(false);
   const [modelResult, setModelResult] = useState<{ model: string; analysis: NonNullable<Report["analysis"]>;
-    usage: Record<string, number> }>();
+    usage: Record<string, number>; cached?: boolean }>();
   const sources = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -116,7 +116,7 @@ export function LeadAnalysis({ path, revision, fixture = true }: { path: string;
     .filter(claim => claim.kind === kind && (label === undefined || claim.label === label))
     .map(claim => claim.evidence_id));
   return <section aria-label={fixture ? "模拟分析报告" : "企业分析报告"} className="mt-3 space-y-3 rounded-md border p-4">
-    <h4 className="font-semibold">{fixture ? "模拟分析 · Fixture" : "开放数据 · 企业分析"}</h4>
+    <h4 className="font-semibold">{fixture ? "模拟分析 · Fixture" : "企业商业画像"}</h4>
     {!fixture && <Button variant="outline" disabled={industryBusy} onClick={async () => {
       setIndustryBusy(true);
       setError("");
@@ -171,9 +171,10 @@ export function LeadAnalysis({ path, revision, fixture = true }: { path: string;
         <option value="deepseek-v4-pro">DeepSeek V4 Pro</option>
       </select></label>
       <label><input name="thinking" type="checkbox" /> 开启思考</label>
-      <Button disabled={modelBusy}>{fixture ? "试算合成证据评分" : "分析开放数据证据"}</Button>
+      <Button disabled={modelBusy}>{fixture ? "试算合成证据评分" : "分析企业证据"}</Button>
     </form>}
-    {modelResult && <p role="status">{modelResult.model} · {fixture ? "合成证据" : "开放数据"}匹配评分 {modelResult.analysis.total_score}/100
+    {modelResult && <p role="status">{modelResult.model} · {fixture ? "合成证据" : "企业证据"}匹配评分 {modelResult.analysis.total_score}/100
+      {modelResult.cached && " · 复用历史分析"}
       {modelResult.usage.total_tokens !== undefined && ` · ${modelResult.usage.total_tokens} Token`}</p>}
     {error && <p role="alert">{error}</p>}
     {!report && !error && <p role="status">正在读取分析报告…</p>}

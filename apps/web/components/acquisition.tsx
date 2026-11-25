@@ -1,0 +1,207 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { api } from "@/lib/api";
+import { useProfile } from "./workspace";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+
+type Task = {
+  id: string;
+  status: string;
+  request: { product: string };
+  queries: { key: string; query: string; status: string; error_code?: string;
+    supplier_reported_results?: number; search_cost_cny?: string | null }[];
+  candidates: { domain: string; collection_status: string; sources: {url: string; title: string; snippet: string}[] }[];
+};
+
+type Permission = { domain: string; status: string; terms: {
+  expires_at: string; collection_status?: string; fetch_job_id?: string;
+} };
+
+export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
+  const profile = useProfile();
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    let disposed = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const controller = new AbortController();
+    async function refresh() {
+      try {
+        const rows = await api<Task[]>("/acquisition/tasks", { signal: controller.signal });
+        if (!disposed) setTasks(rows);
+      } catch {
+        if (!disposed) setError("无法读取自主获客任务。");
+      } finally {
+        if (!disposed) timer = setTimeout(refresh, 3000);
+      }
+    }
+    void refresh();
+    return () => { disposed = true; controller.abort(); clearTimeout(timer); };
+  }, []);
+
+  async function control(id: string, action: string) {
+    setBusy(true);
+    setError("");
+    try {
+      const updated = await api<Task>("/acquisition/tasks/" + id + "/" + action, { method: "POST" });
+      setTasks(rows => rows.map(item => item.id === updated.id ? updated : item));
+    } catch {
+      setError("任务操作失败，请刷新状态后重试。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <section className="panel space-y-4" aria-label="自主联网获客">
+    <h2>自主联网获客</h2>
+    <form className="grid gap-3" onSubmit={async event => {
+      event.preventDefault();
+      if (busy) return;
+      const data = new FormData(event.currentTarget);
+      setBusy(true);
+      setError("");
+      try {
+        const task = await api<Task>("/acquisition/tasks", {
+          method: "POST", body: JSON.stringify({
+            request_id: crypto.randomUUID(), product: data.get("product"),
+            markets: [data.get("market")], buyer_types: [data.get("buyer")],
+            candidate_target: data.get("candidate_target") ? Number(data.get("candidate_target")) : null,
+          }),
+        });
+        setTasks(rows => [task, ...rows]);
+      } catch {
+        setError("任务创建失败，请检查管理员权限及搜索服务配置。");
+      } finally {
+        setBusy(false);
+      }
+    }}>
+      <label>产品<Input name="product" required minLength={2} maxLength={120} /></label>
+      <label>目标市场<Input name="market" defaultValue="Germany" required /></label>
+      <label>客户类型<Input name="buyer" defaultValue="automotive manufacturer" required /></label>
+      <label>名称与域名初步匹配的候选目标（可选）<Input name="candidate_target" type="number" min={1} /></label>
+      <Button disabled={busy}>启动自主获客</Button>
+    </form>
+    {error && <p role="alert">{error}</p>}
+    {tasks.map(task => <details key={task.id} className="border-t py-3">
+      <summary>{task.request.product} · {task.status} · {task.candidates.length} 个来源域名</summary>
+      {task.candidates.length > 0 && <Button variant="outline" onClick={() => openJob(task.id)}>审核候选与证据</Button>}
+      <p>搜索进度 {task.queries.filter(query => query.status !== "pending" && query.status !== "running").length}/{task.queries.length}</p>
+      <div className="flex gap-2">
+        {["queued", "running"].includes(task.status) && <Button disabled={busy} variant="outline" onClick={() => void control(task.id,"pause")}>暂停</Button>}
+        {task.status === "paused" && <Button disabled={busy} variant="outline" onClick={() => void control(task.id,"resume")}>恢复</Button>}
+        {["queued", "running", "paused"].includes(task.status) && <Button disabled={busy} variant="outline" onClick={() => void control(task.id,"cancel")}>取消</Button>}
+      </div>
+      <ul>{task.queries.map(query => <li key={query.key}>{query.query} · {query.status} {query.error_code}
+        {query.supplier_reported_results !== undefined && <> · {query.supplier_reported_results} 条供应商结果 ·
+          {query.search_cost_cny == null ? " 费用未知" : " ¥" + query.search_cost_cny}</>}
+      </li>)}</ul>
+      {task.candidates.map(candidate => <details key={candidate.domain}>
+        <summary>{candidate.domain} · {candidate.collection_status}</summary>
+        {candidate.sources.map(source => <p key={source.url}>
+          <a href={source.url} target="_blank" rel="noreferrer" className="underline">{source.title || source.url}</a>
+          <span className="block">{source.snippet}</span>
+        </p>)}
+      </details>)}
+    </details>)}
+    <DiscoveryDirectory openJob={openJob} />
+    {profile?.role === "admin" && <PermissionReview />}
+  </section>;
+}
+
+type CompanyPage = {
+  items: { id: string; domain: string; company_name: string | null; job_id: string; batches: number }[];
+  next_after: string | null;
+};
+
+function DiscoveryDirectory({ openJob }: { openJob: (id: string) => void }) {
+  const [page, setPage] = useState<CompanyPage>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function load(after = "") {
+    setBusy(true);
+    setError("");
+    try {
+      setPage(await api<CompanyPage>("/acquisition/companies?after=" + encodeURIComponent(after)));
+    } catch {
+      setError("无法读取企业候选库。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <details className="border-t py-3" onToggle={event => {
+    if (event.currentTarget.open && !page && !busy) void load();
+  }}>
+    <summary>企业候选库</summary>
+    {busy && <p role="status">正在读取企业候选…</p>}
+    {error && <p role="alert">{error}</p>}
+    {page?.items.length === 0 && <p>当前组织暂无企业候选。</p>}
+    <ul>{page?.items.map(item => <li key={item.id} className="flex flex-wrap items-center gap-2">
+      <span>{item.company_name ? `${item.company_name} · ${item.domain}` : item.domain} · {item.batches} 个批次 · 待核验</span>
+      <Button variant="outline" onClick={() => openJob(item.job_id)}>查看证据</Button>
+    </li>)}</ul>
+    <Button variant="outline" disabled={busy} onClick={() => void load()}>刷新首页</Button>
+    {page?.next_after && <Button variant="outline" disabled={busy} onClick={() => void load(page.next_after ?? "")}>下一页</Button>}
+  </details>;
+}
+
+function PermissionReview() {
+  const [rows, setRows] = useState<Permission[]>([]);
+  const [feedback, setFeedback] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    api<Permission[]>("/acquisition/permissions", { signal: controller.signal })
+      .then(setRows, () => { if (!controller.signal.aborted) setFeedback("无法读取网站许可。"); });
+    return () => controller.abort();
+  }, []);
+
+  return <details className="border-t py-3">
+    <summary>网站许可审核</summary>
+    <form className="grid gap-3" onSubmit={async event => {
+      event.preventDefault();
+      if (busy) return;
+      const fields = new FormData(event.currentTarget);
+      setBusy(true);
+      setFeedback("");
+      try {
+        const saved = await api<Permission>("/acquisition/permissions", {
+          method: "POST", body: JSON.stringify({
+            domain: fields.get("domain"), status: fields.get("status"), terms_url: fields.get("terms_url"),
+            usage_basis: fields.get("usage_basis"), expires_at: new Date(String(fields.get("expires_at"))).toISOString(),
+            website_url: fields.get("website_url") || null,
+            allowed_paths: String(fields.get("allowed_paths")).split(",").map(path => path.trim()).filter(Boolean),
+            template_id: String(fields.get("template_id")).trim() || null,
+          }),
+        });
+        setRows(current => [...current.filter(row => row.domain !== saved.domain), saved]
+          .sort((left, right) => left.domain.localeCompare(right.domain)));
+        setFeedback("网站许可记录已保存。");
+      } catch {
+        setFeedback("保存失败，请核对域名、依据链接和有效期。");
+      } finally {
+        setBusy(false);
+      }
+    }}>
+      <label>域名<Input name="domain" required maxLength={253} /></label>
+      <label>审核状态<select name="status" defaultValue="pending">
+        <option value="pending">待审核</option><option value="approved">已批准</option><option value="rejected">已拒绝</option>
+      </select></label>
+      <label>许可依据链接<Input name="terms_url" type="url" required maxLength={2048} /></label>
+      <label>用途及授权范围<Input name="usage_basis" required maxLength={2000} /></label>
+      <label>已核验官网 URL<Input name="website_url" type="url" /></label>
+      <label>许可路径（英文逗号分隔）<Input name="allowed_paths" placeholder="/, /unternehmen, /produkte" /></label>
+      <label>已发布模板 ID（可选）<Input name="template_id" maxLength={80} /></label>
+      <label>有效期（本地时间）<Input name="expires_at" type="datetime-local" required /></label>
+      <Button disabled={busy}>{busy ? "正在保存…" : "保存审核"}</Button>
+    </form>
+    <p role="status">{feedback}</p>
+    <ul>{rows.map(row => <li key={row.domain}>{row.domain} · {row.status} · {new Date(row.terms.expires_at).toLocaleString()}
+      {row.terms.collection_status && <> · {row.terms.collection_status}</>}
+    </li>)}</ul>
+  </details>;
+}

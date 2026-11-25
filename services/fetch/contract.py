@@ -141,7 +141,7 @@ def verify_result(message, body, key, task):
             or result.get("content_hash") != sha256(body).hexdigest()):
         raise FetchError("result_mismatch")
     state = result.get("fetch_status")
-    if state in {"fixture", "approved_test"}:
+    if state in {"fixture", "approved_test", "approved_public"}:
         try:
             finished = timestamp(result["fetched_at"])
             final_url = result["final_url"]

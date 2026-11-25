@@ -1,0 +1,23 @@
+# Apply after fetch-test.override.yaml and fetch-gateway-test.override.yaml.
+services:
+  api:
+    environment:
+      FETCH_APPROVED_PUBLIC_ENABLED: "${FETCH_APPROVED_PUBLIC_ENABLED:-false}"
+  fetch-test-dispatcher:
+    image: globallead-mvp-worker:${GLOBALLEAD_QA_IMAGE_TAG:-v43}
+    environment:
+      FETCH_APPROVED_PUBLIC_ENABLED: "${FETCH_APPROVED_PUBLIC_ENABLED:-false}"
+  fetch-authority:
+    image: globallead-mvp-worker:${GLOBALLEAD_QA_IMAGE_TAG:-v43}
+    environment:
+      FETCH_APPROVED_PUBLIC_ENABLED: "${FETCH_APPROVED_PUBLIC_ENABLED:-false}"
+  approved-test-fetch:
+    environment:
+      FETCH_APPROVED_PUBLIC_ENABLED: "${FETCH_APPROVED_PUBLIC_ENABLED:-false}"
+  fetch-gateway:
+    network_mode: !reset null
+    networks: [website_egress]
+    environment:
+      FETCH_APPROVED_PUBLIC_ENABLED: "${FETCH_APPROVED_PUBLIC_ENABLED:-false}"
+networks:
+  website_egress: {}

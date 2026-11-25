@@ -43,6 +43,8 @@ def totals(db, organization_id):
         SaaSAudit.organization_id == organization_id, SaaSAudit.action == ACTION,
     ).execution_options(yield_per=200))
     hits = misses = input_tokens = output = models = searches = billable = unknown_cost = 0
+    search_cost = Decimal(0)
+    search_cost_reports = 0
     costs = {period: Decimal(0) for period in ("peak", "off_peak")}
     savings = costs.copy()
     zone = ZoneInfo("Asia/Shanghai")
@@ -54,6 +56,10 @@ def totals(db, organization_id):
         if row["operation"] == "search":
             searches += 1
             billable += int(row["billable_search_reported"])
+            reported = row["usage"].get("search_cost_cny")
+            if reported is not None:
+                search_cost += Decimal(reported)
+                search_cost_reports += 1
             continue
         models += 1
         usage = row["usage"]
@@ -89,6 +95,8 @@ def totals(db, organization_id):
         "period_estimates_cny": {name: {key: str(value) for key, value in amounts.items()}
                                  for name, amounts in periods.items()},
         "model_calls": models, "search_calls": searches, "billable_searches_reported": billable,
+        "reported_search_cost_cny": str(search_cost) if search_cost_reports else None,
+        "search_calls_without_cost": searches - search_cost_reports,
         "prompt_tokens": input_tokens, "completion_tokens": output,
         "cache_hit_tokens": hits, "cache_miss_tokens": misses,
         "known_cache_hit_ratio": hits / (hits + misses) if hits + misses else None,

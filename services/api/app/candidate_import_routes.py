@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 
-from .analysis_evidence import BLOCKED, LOCATORS, wikidata_source
+from .analysis_evidence import BLOCKED, LOCATORS, approved_public_source, wikidata_source
 from .auth import CurrentUser, Db
 from .candidate_import_models import CandidateImport
 from .candidate_review_models import CandidateReview
@@ -58,12 +58,14 @@ def _preview(db, user, candidate, *, lock=False):
     org = user.organization_id
     fixture = candidate.source_type == "fixture"
     open_data = candidate.source_type == "wikidata"
+    public = candidate.source_type == "deepseek_search"
+    now = database_now(db)
     review = db.scalar(_reviews(db, org, candidate.job_id).where(CandidateReview.candidate_id == candidate.id)
                        .order_by(CandidateReview.created_at.desc(), CandidateReview.id.desc()).limit(1))
     query = select(FetchSnapshot).where(
         FetchSnapshot.organization_id == org, FetchSnapshot.candidate_id == candidate.id,
-        FetchSnapshot.retain_until > database_now(db), FetchSnapshot.ingest_key.is_not(None),
-        wikidata_source() if open_data else (
+        FetchSnapshot.retain_until > now, FetchSnapshot.ingest_key.is_not(None),
+        approved_public_source(now) if public else wikidata_source() if open_data else (
             (FetchSnapshot.source_type == ("fixture_html" if fixture else "authorized_html"))
             & (FetchSnapshot.permission_basis == ("bundled_fixture_license" if fixture else "crm_import_authorized"))
         ),
@@ -71,7 +73,9 @@ def _preview(db, user, candidate, *, lock=False):
     pages = {page.id: page for page in db.scalars(query.with_for_update() if lock else query)
              if (page.page_details or {}).get("status") in ("success", "partial")
              and re.fullmatch(r"[a-f0-9]{64}", page.content_sha256)
-             and (open_data or _allowed_host(candidate.website_url, page.source_url))} if candidate.source_type in ("fixture", "authorized", "wikidata") else {}
+             and (open_data or _allowed_host(candidate.website_url, page.source_url))} if (
+                 public or candidate.source_type in ("fixture", "authorized", "wikidata")
+             ) else {}
     query = select(CompanyEvidence).where(
         CompanyEvidence.organization_id == org, CompanyEvidence.candidate_id == candidate.id,
         CompanyEvidence.snapshot_id.in_(pages), CompanyEvidence.field_name.in_(IMPORT_FIELDS),
@@ -85,6 +89,8 @@ def _preview(db, user, candidate, *, lock=False):
         for item in items:
             page = pages[item.snapshot_id]
             excerpt = item.excerpt.strip()
+            if public and item.verification_status != "verified":
+                continue
             if page.retain_until <= now or not excerpt or len(excerpt) > 500 or BLOCKED.search(excerpt):
                 continue
             refs.append({"id": str(item.id), "field": item.field_name, "excerpt": excerpt,
@@ -112,9 +118,11 @@ def _preview(db, user, candidate, *, lock=False):
     reasons = []
     if fixture:
         reasons.append("fixture_only")
-    elif candidate.source_type not in ("authorized", "wikidata") or not pages:
+    elif (candidate.source_type not in ("authorized", "wikidata") and not public) or not pages:
         reasons.append("source_unapproved_or_expired")
     if not review or review.decision != "confirmed" or candidate.candidate_type != "official_candidate":
+        reasons.append("review_required")
+    elif public and candidate.review_status != "verified":
         reasons.append("review_required")
     if fields is None or not domain or (not fixture and (
         urlsplit(candidate.website_url).scheme not in ("https", "http")

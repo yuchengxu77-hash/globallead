@@ -9,7 +9,10 @@ RUN pip install --no-cache-dir -r requirements-extraction.txt
 COPY scrapling-templates/pyproject.toml scrapling-templates/README.md ./scrapling-templates/
 COPY scrapling-templates/src/ ./scrapling-templates/src/
 RUN pip install --no-cache-dir ./scrapling-templates
+COPY scoring-engine/ ./scoring-engine/
+RUN pip install --no-cache-dir ./scoring-engine
 COPY services/api/app/ ./api/app/
+COPY services/api/acquisition_celery.py ./
 COPY services/worker/*.py ./
 COPY licenses/Scrapling-BSD-3-Clause.txt /usr/share/doc/globallead/
 COPY services/fetch/contract.py services/fetch/channel.py services/fetch/gateway_rpc.py ./

@@ -156,7 +156,9 @@ def deepseek_search(body: DeepSeekSearchInput, user: CurrentUser, db: Db):
     except DeepSeekError as error:
         status = 429 if str(error) == "upstream_429" else 503
         raise HTTPException(status, str(error)) from None
-    record_usage(db, user, "search", billable_search=bool(result["supplier_reported_results"]))
+    record_usage(db, user, "search", billable_search=bool(result["supplier_reported_results"]),
+                 usage={"supplier_reported_results": result["supplier_reported_results"],
+                        "search_cost_cny": result.get("search_cost_cny")})
     db.commit()
     if body.save_job:
         now = database_now(db)

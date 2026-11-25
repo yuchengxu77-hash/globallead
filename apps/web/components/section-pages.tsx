@@ -13,6 +13,7 @@ import { useProfile } from "./workspace";
 import { SaaSSettings } from "./saas-settings";
 import { CandidateResults } from "./candidate-results";
 import { ExtractionTemplates } from "./extraction-templates";
+import { Acquisition } from "./acquisition";
 
 export function Dashboard() {
   const router = useRouter();
@@ -184,6 +185,7 @@ function SearchPage() {
   }
   return <>
     <PageHeader title="AI 客户搜索" summary="填写产品和目标市场条件。" />
+    <Acquisition openJob={openJob} />
     <AutomotiveProductLookup />
     <section className="panel" aria-label="开放企业数据">
       <h2>德国汽车零部件 · 真实企业候选</h2>
