@@ -31,7 +31,7 @@
 
 - 2026-11-26（北京时间）通过既有 Workbench CLI 发布至独立 Compose 项目 `globallead-mvp`。首版部署标签为 `v5-75fd295-qa`。最终部署标签为 `v5-96b1e83-qa`，发布目录为 `/opt/globallead-mvp-releases/v5-96b1e83-qa`。仅切换 API、Web、获客 Worker 及其调度器。
 - 首版部署前的数据库与配置备份为 `/opt/globallead-mvp-backups/v5-pre-20261126T063212Z`，分页修复发布前备份为 `/opt/globallead-mvp-backups/v5-pre-20261126T063605Z`。已核对数据库归档目录清单及全部备份 SHA-256。Alembic 已由 `0015` 升至 `0016`。API、Web 和 Authority 健康检查通过。应用回退时可使用备份中的 Compose 清单及 `v44-751c442-qa` 镜像。数据库恢复需先在独立库验证备份并核对发布后写入。
-- V5 定向测试 2 项通过。API 全量回归 218 项通过、2 项跳过。V5 定向覆盖租户隔离、跨批去重与来源保留、企业图谱、订阅提醒、趋势、评分和统计分离。独立清洗模块测试集全部通过。TypeScript 和 QA Linux 生产构建均通过。
+- 首版 V5 API 全量回归 218 项通过、2 项跳过。分页修复后的 V5 定向测试 2 项通过，QA 浏览器分页及采购趋势复验通过。最终全量复跑到 98% 后继续输出测试进度，本地 PostgreSQL 停止超时，pytest 未生成最终计数。V5 定向覆盖租户隔离、跨批去重与来源保留、企业图谱、订阅提醒、趋势、评分和统计分离。独立清洗模块测试集全部通过。TypeScript 和 QA Linux 生产构建均通过。
 - QA 登录后通过应用 API 实时查询 UN Comtrade、Eurostat，分别返回 2,606,013,021.481 USD 和 4,413,886 EUR。Census 在 QA 缺少密钥，当前验收覆盖适配器字段和匿名响应。
 - QA 管理员明确选择合成范围，将 3 条交易经线上 Celery 导入。按 HS、产品、国家、方向和日期得到 3 条记录。图谱显示 2 条交易关系，并可按企业收窄。最终版通过浏览器筛选、分页请求和采购趋势页面复验。2025 年 2 月相对 1 月金额增加 3,900 EUR，新增记录产生站内提醒，来源 SHA-256 可查。行业评分返回优先级 5/100，DeepSeek 数值解读返回 `completed`。已授权企业范围在本次验收未导入真实舱单。
 - 实际浏览器截图见 [官方汇总](mvp-evidence/v5-official-statistics.png)、[供应链关系](mvp-evidence/v5-supply-chain.png)、[供应链移动端](mvp-evidence/v5-supply-chain-mobile.png)、[采购趋势](mvp-evidence/v5-purchase-trends.png)。
