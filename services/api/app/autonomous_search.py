@@ -88,13 +88,20 @@ def acquisition_plan(product, markets, buyer_types, *, translations=None):
         core_term = vocabulary[("en", "de", "fr", "es", "ja").index(language)]
         for application_number, (application, locales) in enumerate(applications):
             local_terms = [application[3][item] for item in locales.get(language, (0, 1))]
-            options = [
-                (f"{term} {portal} {market}", 1) for term in local_terms
-            ]
+            market_label = "Deutschland" if language == "de" and market.casefold() in {"de", "germany"} else market
+            focus = {
+                "de": ("Fahrzeugsitzhersteller", "Stanzteil Einkauf Fahrwerk", "Schweißbaugruppen Einkauf Karosserie",
+                       "Anlagenbau Gebläse Integration"),
+                "en": ("vehicle seat manufacturer", "metal stamping sourcing", "welded module procurement",
+                       "blower equipment integrator"),
+            }.get(language, ("",) * 4)[index]
+            options = [(f"{local_terms[0]} {core_term} {tender} {market_label}", 1)]
+            if focus:
+                options.append((f"{local_terms[0]} {focus} {market_label}", 1))
+            options += [(f"{term} {portal} {market_label}", 1) for term in local_terms]
             options += [
                 (f"{local_terms[0]} {role} {market}", 1),
                 (f"{local_terms[-1]} {locations} {market}", 1),
-                (f"{local_terms[0]} {core_term} {tender} {market}", 2),
             ]
             options += [(f"{local_terms[-1]} {core_term} {buyer} {market}", 2) for buyer in buyer_types]
             for variant, (query, round_number) in enumerate(options):
@@ -175,7 +182,7 @@ def proposed_identity(domain, sources):
     for source in sources:
         title = re.split(r"\s+[|–—-]\s+", source["title"], maxsplit=1)[0]
         name = re.fullmatch(r"(.{2,148})\s+(?:GmbH(?: & Co\. KG)?|AG|SE|KG|SAS|SARL|Ltd\.?|Inc\.?|LLC|BV)", title, re.I)
-        if name is None:
+        if name is None or len(title) > 85 or len(title.split()) > 9 or ":" in title:
             continue
         words = re.findall(r"[^\W_]{4,}", name[1].casefold())
         if any(word in host_labels for word in words

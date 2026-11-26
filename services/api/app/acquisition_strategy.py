@@ -51,6 +51,7 @@ DIRECTORY = re.compile(r"business directory|supplier directory|company directory
                        r"(?:top|list of) [0-9]+ .{0,65}(?:manufacturers|suppliers)|companies suppliers", re.I)
 MEDIA = re.compile(r"news agency|investment(?:s)? & news|媒体报道", re.I)
 SALES = re.compile(r"\b(?:we manufacture|we produce|we supply|our range of|buy online|online shop)\b|"
+                   r"zum Verkauf|for sale|gebraucht(?:e[rs]?)?|used equipment|venta de segunda mano|中古|二手|wird verkauft|"
                    r"wir (?:fertigen|produzieren|liefern)|我们生产|专注于.{0,45}(?:研发制造|研发与制造)|领先供应商", re.I)
 BUYING = re.compile(r"seeking suppliers|request for quotation|supplier tender|Lieferantensuche|Ausschreibung|采购招标", re.I)
 NON_COMPANY_HOSTS = {
@@ -60,7 +61,7 @@ NON_COMPANY_HOSTS = {
     "mp.weixin.qq.com": "media", "i.gasgoo.com": "media", "ted.europa.eu": "procurement_notice",
     "marklines.com": "directory", "app.implisense.com": "directory", "cphi-online.com": "directory",
     "firmendata.com": "directory", "ensun.io": "directory", "bulkinside.com": "media",
-    "autocarpro.in": "media", "amz-sachsen.de": "directory", "foundrylexicon.com": "directory",
+    "autocarpro.in": "media", "amz-sachsen.de": "directory", "foundrylexicon.com": "directory", "portal-nord.de": "directory",
 }
 
 
@@ -100,7 +101,7 @@ def source_kind(domain, source, identity, product_hit):
     for pattern, label in ((REPORT, "market_report"), (DIRECTORY, "directory"), (MEDIA, "media")):
         if pattern.search(text):
             return label
-    if product_hit and SALES.search(text):
+    if product_hit and SALES.search(normalize(text)):
         return "supplier_page"
     return "possible_official_site" if identity else "unresolved"
 

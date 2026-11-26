@@ -184,6 +184,15 @@ def test_precision_assessment_keeps_source_observations_and_role_inference_separ
     assert directory["company_name"] is None
     assert directory["inference"]["classification"] == "unrelated"
     assert unresolved["inference"]["classification"] == "needs_validation"
+    listing = evaluate("permasale.de",
+                       "Gebraucht Gardner Denver Seitenkanalverdichter zum Verkauf bei Permasale GmbH",
+                       "Pneumatic conveying systems and used equipment")
+    assert listing["observations"][0]["source_kind"] == "supplier_page"
+    assert listing["inference"]["classification"] != "high_potential"
+    directory = evaluate("portal-nord.de", "PORTAL-NORD.de: Wagner GmbH & Co. KG",
+                         "Wastewater aeration systems")
+    assert directory["company_name"] is None
+    assert directory["inference"]["classification"] == "unrelated"
 
 
 def test_precision_task_preflights_then_reuses_same_actor_search(app_with_accounts, setup_database, monkeypatch):

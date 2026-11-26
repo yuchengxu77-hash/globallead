@@ -41,7 +41,8 @@ class TaskInput(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     request_id: UUID
     product: str = Field(min_length=2, max_length=120, pattern=r"^[^\x00]+$")
-    markets: list[SearchLabel] = Field(min_length=1, max_length=8)
+    markets: list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80,
+                                                  pattern=r"^[^\x00]+$")]] = Field(min_length=1, max_length=8)
     buyer_types: list[SearchLabel] = Field(min_length=1, max_length=8)
     candidate_target: int | None = Field(default=None, ge=1)
 
