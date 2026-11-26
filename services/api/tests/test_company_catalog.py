@@ -24,7 +24,7 @@ def payload(content, kind="authorized_dataset"):
                         "industry": "Sector", "notes": "Description"}}
 
 
-def test_catalog_review_scoring_identity_and_crm(app_with_accounts, setup_database):
+def test_catalog_review_scoring_identity_and_crm(app_with_accounts, setup_database, monkeypatch):
     with TestClient(app_with_accounts, base_url="https://testserver") as alpha, TestClient(
             app_with_accounts, base_url="https://testserver") as beta:
         login(alpha, "alpha")
@@ -91,15 +91,89 @@ def test_catalog_review_scoring_identity_and_crm(app_with_accounts, setup_databa
         assert match.status_code == 200, match.text
         assert [row["id"] for row in match.json()[0]["trade_history"]] == [record["id"]]
 
+        job, candidate, evidence = reviewed_fixture_research(setup_database)
+        linked = alpha.post(ROOT + "/companies/" + first + "/research", headers=WRITE, json={
+            "candidate_id": candidate, "evidence_id": evidence, "rationale": "Same name and country in the fixture evidence",
+        })
+        assert linked.status_code == 200, linked.text
+        from app.deepseek import Completion
+
+        monkeypatch.setattr("app.analysis_routes.credential_owner", lambda: None)
+        monkeypatch.setattr("app.analysis_routes.complete_json", lambda *_args, **_kw: Completion('{"indices":[0]}', {}))
+        analysis = alpha.post(f"/api/v1/search-jobs/{job}/candidates/{candidate}/analysis/deepseek-preview",
+                              headers=WRITE, json={})
+        assert analysis.status_code == 200, analysis.text
+        assert analysis.json()["analysis"]["total_score"] is not None
+
         crm_path = ROOT + "/companies/" + first + "/crm"
         assert alpha.get("/api/v1/companies").json()["total"] == 0
-        review = {"request_id": str(uuid4()), "confirmation": True}
-        response = alpha.post(crm_path, headers=WRITE, json=review)
+        template = alpha.post("/api/v1/email-templates", headers=WRITE, json={
+            "name": "Catalog test", "category": "first_contact", "subject_template": "About {{ product_name }}",
+            "body_template": "Hello {{ company_name }},\n\n{{ sender_company }} makes {{ product_name }}.",
+        })
+        assert template.status_code == 201, template.text
+        outreach = ROOT + "/companies/" + first + "/outreach"
+        generated = alpha.post(outreach, headers=WRITE, json={
+            "product_id": product_id, "template_id": template.json()["id"],
+            "sender_name": "QA Sales", "sender_company": "QA Sender",
+        })
+        assert generated.status_code == 201, generated.text
+        message = generated.json()
+        assert "QA Manufacturing" in message["draft"]["body_text"]
+        assert alpha.get("/api/v1/companies").json()["total"] == 0
+        review_path = outreach + "/" + message["id"] + "/review"
+        assert beta.post(review_path, headers=WRITE, json={"decision": "approve"}).status_code == 404
+        response = alpha.post(review_path, headers=WRITE, json={"decision": "approve"})
         assert response.status_code == 200, response.text
-        company = response.json()["company_id"]
+        transfer = response.json()["result"]
+        company = transfer["company_id"]
+        draft = alpha.get("/api/v1/outreach-drafts/" + transfer["draft_id"]).json()["draft"]
+        assert draft["status"] == "draft" and draft["contact_id"] is None
+        assert alpha.post(review_path, headers=WRITE, json={"decision": "approve"}).json()["result"] == transfer
+        review = {"request_id": message["id"], "confirmation": True}
         assert alpha.post(crm_path, headers=WRITE, json=review).json()["company_id"] == company
         assert alpha.get("/api/v1/companies/" + company).json()["name"] == "QA Manufacturing"
         assert beta.get("/api/v1/companies/" + company).status_code == 404
+
+
+def reviewed_fixture_research(engine):
+    from datetime import timedelta
+
+    from sqlalchemy import select
+    from sqlalchemy.orm import Session
+
+    from app.candidate_review_models import CandidateReview
+    from app.models import User
+    from app.search_models import CompanyEvidence, FetchSnapshot, SearchCandidate, SearchJob
+    from app.search_state import database_now
+
+    with Session(engine) as db, db.begin():
+        owner = db.scalar(select(User).where(User.email == "alpha@example.com"))
+        org, now = owner.organization_id, database_now(db)
+        job = SearchJob(organization_id=org, created_by=owner.id, request_id=uuid4(), product_keyword="Seat frame",
+                        target_countries=["DE"], target_customer_types=[], status="completed",
+                        current_stage="result_processing", progress=100, budget_limit=0)
+        db.add(job)
+        db.flush()
+        url = "https://www.wikidata.org/wiki/Q657"
+        candidate = SearchCandidate(organization_id=org, job_id=job.id, website_url=url, normalized_host="www.wikidata.org",
+                                    source_type="wikidata", candidate_type="unknown", evaluated_at=now)
+        db.add(candidate)
+        db.flush()
+        db.add(CandidateReview(organization_id=org, job_id=job.id, candidate_id=candidate.id, reviewer_id=owner.id,
+                               decision="confirmed", note="Isolated fixture review", fixture=False))
+        snapshot = FetchSnapshot(organization_id=org, candidate_id=candidate.id, source_url=url, source_type="wikidata_cc0",
+                                 permission_basis="wikidata_cc0_structured_data", fetched_at=now, retain_until=now + timedelta(days=1),
+                                 content_sha256="a" * 64, ingest_key="a" * 64, extractor_version="test",
+                                 page_details={"status": "success"})
+        db.add(snapshot)
+        db.flush()
+        evidence = CompanyEvidence(organization_id=org, candidate_id=candidate.id, snapshot_id=snapshot.id,
+                                   field_name="company_name_observed", excerpt="QA Manufacturing",
+                                   source_locator="structured_reference_exact", verification_status="verified")
+        db.add(evidence)
+        db.flush()
+        return str(job.id), str(candidate.id), str(evidence.id)
 
 
 def test_synthetic_12000_import_stays_out_of_catalog(app_with_accounts, setup_database):

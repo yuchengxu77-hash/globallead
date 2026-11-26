@@ -10,7 +10,8 @@ import { PageHeader, Pagination } from "./page-ui";
 import { useProfile } from "./workspace";
 
 type Entry = { id: string; line: number; name: string; domain: string | null; country: string;
-  industry: string; notes: string; canonical_id?: string; error?: string; identity_review?: { evidence: string } };
+  industry: string; notes: string; canonical_id?: string; error?: string;
+  identity_review?: { evidence: string; conflicts?: Record<string, { canonical: string; source: string }> } };
 type Match = { id: string; name: string; matched_terms: string[]; scores: {
   priority: number; product_match: number; supply_chain_fit: number; data_confidence: number;
 }; trade_history: { id: string; product_desc: string; date: string; hs_code: string }[] };
@@ -232,6 +233,8 @@ type Overview = {
   trades: Record<string, number>;
   distributions: Record<"country" | "industry", { value: string; count: number }[]>;
   imports: Record<"catalog" | "trade", { scope: string; status: string; count: number }[]>;
+  sources: Record<"catalog" | "trade", { scope: string; label: string; batches: number }[]>;
+  pending_review_rows: number;
 };
 
 function CatalogOverview() {
@@ -256,6 +259,7 @@ function CatalogOverview() {
         <dd>{rate(data.complete_companies, data.company_count)}</dd></div>
       <div><dt>{t("已归并记录占比", "Share of company rows merged")}</dt>
         <dd>{rate(data.merged_duplicate_rows, data.company_rows)}</dd></div>
+      <div><dt>{t("待审核有效记录", "Valid rows pending review")}</dt><dd>{data.pending_review_rows.toLocaleString()}</dd></div>
     </dl></section>
     {(["country", "industry"] as const).map(field => <section key={field} className="panel mb-4">
       <h2>{field === "country" ? t("国家或地区", "Countries or regions") : t("行业", "Industries")}</h2>
@@ -263,11 +267,18 @@ function CatalogOverview() {
         <span>{row.value || t("未填写", "Missing")}</span><span>{row.count.toLocaleString()}</span>
       </li>)}</ul>
     </section>)}
-    <section className="panel"><h2>{t("导入批次", "Import batches")}</h2>
+    <section className="panel mb-4"><h2>{t("导入批次", "Import batches")}</h2>
       <ul className="activity">{(["catalog", "trade"] as const).flatMap(kind => data.imports[kind].map(row =>
         <li key={[kind, row.scope, row.status].join("/")}>
           <span>{kind === "catalog" ? t("企业", "Companies") : t("贸易", "Trade")} · {row.scope} · {row.status}</span>
           <span>{row.count.toLocaleString()}</span>
+        </li>))}</ul>
+    </section>
+    <section className="panel"><h2>{t("数据来源", "Data sources")}</h2>
+      <ul className="activity">{(["catalog", "trade"] as const).flatMap(kind => data.sources[kind].map(row =>
+        <li key={[kind, row.scope, row.label].join("/")}>
+          <span className="break-all">{row.label}</span>
+          <span>{row.scope === "synthetic" ? t("合成", "Synthetic") : t("授权", "Authorized")} · {row.batches}</span>
         </li>))}</ul>
     </section>
   </>;
@@ -312,6 +323,13 @@ export function CatalogProfile({ id }: { id: string }) {
         <ul className="activity">{record.identity_records.map(row => <li key={row.id}>
           <Link href={"/companies/" + row.id} className="underline">{row.name} {row.domain}</Link>
           <span className="catalog-source">{row.identity_review?.evidence || row.id}</span>
+          {row.identity_review?.conflicts && !!Object.keys(row.identity_review.conflicts).length && <details>
+            <summary>{t("归并时的字段差异", "Field differences at merge")}</summary>
+            <dl className="detail-grid">{Object.entries(row.identity_review.conflicts).map(([field, values]) =>
+              <div key={field}><dt>{labels[fields.indexOf(field as typeof fields[number])] ?? field}</dt>
+                <dd>{t("主记录", "Canonical")} {values.canonical}</dd><dd>{t("源记录", "Source")} {values.source}</dd>
+              </div>)}</dl>
+          </details>}
         </li>)}</ul>
         {!!record.reviewed_research?.length && <ul className="activity my-3">
           {record.reviewed_research.map(candidate => <li key={candidate.candidate_id}>
@@ -366,6 +384,7 @@ export function CatalogProfile({ id }: { id: string }) {
         <Button disabled={busy}>{t("确认跨域归并", "Confirm identity link")}</Button>
         {saved && <p role="status">{t("归并记录已保存。", "Identity link saved.")}</p>}
       </form>}
+      {profile?.role === "admin" && !record.canonical_id && <CatalogOutreachPanel id={id} />}
       {profile?.role === "admin" && !record.canonical_id && <form className="panel catalog-controls mt-4" onSubmit={async event => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
@@ -388,6 +407,79 @@ export function CatalogProfile({ id }: { id: string }) {
       </form>}
     </>}
   </>;
+}
+
+type CatalogDraft = {
+  id: string; status: string; draft: {subject: string; body_text: string};
+  result: {company_id: string; draft_id: string} | null;
+};
+
+function CatalogOutreachPanel({ id }: { id: string }) {
+  const t = useCopy();
+  const route = "/catalog/companies/" + id + "/outreach";
+  const [open, setOpen] = useState(false);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [templates, setTemplates] = useState<{ id: string; name: string }[]>([]);
+  const [drafts, setDrafts] = useState<CatalogDraft[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    if (!open) return;
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    Promise.all([api<{ items: Product[] }>("/catalog/products", options),
+      api<{ items: { id: string; name: string }[] }>("/email-templates?page_size=50", options),
+      api<CatalogDraft[]>(route, options)]).then(([items, choices, messages]) => {
+      setProducts(items.items); setTemplates(choices.items); setDrafts(messages);
+    }).catch(err => { if (!controller.signal.aborted) setError(err.message); });
+    return () => controller.abort();
+  }, [open, route]);
+  async function write(path: string, payload: Record<string, unknown>) {
+    setBusy(true); setError("");
+    try {
+      const saved = await api<CatalogDraft>(path, { method: "POST", body: JSON.stringify(payload) });
+      setDrafts(current => [saved, ...current.filter(row => row.id !== saved.id)]);
+    } catch (err) { setError((err as Error).message); }
+    finally { setBusy(false); }
+  }
+  return <details className="panel mt-4" onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>{t("开发信草稿与入库审核", "Outreach draft and CRM review")}</summary>
+    {open && <div className="mt-3">
+      <form className="catalog-controls" onSubmit={event => {
+        event.preventDefault();
+        void write(route, Object.fromEntries(new FormData(event.currentTarget)));
+      }}>
+        <label>{t("产品", "Product")}<select className="field" name="product_id" required>
+          <option value="">{t("选择产品", "Choose a product")}</option>
+          {products.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}
+        </select></label>
+        <label>{t("开发信模板", "Outreach template")}<select className="field" name="template_id" required>
+          <option value="">{t("选择模板", "Choose a template")}</option>
+          {templates.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}
+        </select></label>
+        <label>{t("发件人姓名", "Sender name")}<Input name="sender_name" maxLength={160} required /></label>
+        <label>{t("发件企业", "Sender company")}<Input name="sender_company" maxLength={160} required /></label>
+        <Button disabled={busy || !products.length || !templates.length}>{t("生成待审核草稿", "Generate draft for review")}</Button>
+      </form>
+      {error && <p className="error" role="alert">{error}</p>}
+      {drafts.map(row => <article key={row.id} className="mt-4 border-t pt-3">
+        <h3>{row.draft.subject}</h3><p className="whitespace-pre-wrap">{row.draft.body_text}</p>
+        {row.status === "review" && <form className="catalog-controls mt-3" onSubmit={event => {
+          event.preventDefault();
+          const form = new FormData(event.currentTarget);
+          void write(route + "/" + row.id + "/review", { decision: "approve", link_company_id: form.get("link_company_id") || null });
+        }}>
+          <label>{t("已有 CRM 记录 ID（匹配时填写）", "Existing CRM record ID, if matched")}<Input name="link_company_id" maxLength={36} /></label>
+          <label><input type="checkbox" required /> {t("我已复核草稿、企业身份及来源。", "I reviewed the draft, identity and sources.")}</label>
+          <Button disabled={busy}>{t("批准并写入 CRM", "Approve and save to CRM")}</Button>
+          <Button type="button" disabled={busy} variant="outline" onClick={() => void write(route + "/" + row.id + "/review",
+            { decision: "reject" })}>{t("拒绝草稿", "Reject draft")}</Button>
+        </form>}
+        {row.result && <Link className="underline" href={"/crm?company=" + row.result.company_id}>{t("查看 CRM 企业", "Open CRM company")}</Link>}
+        {row.status === "rejected" && <p>{t("已拒绝", "Rejected")}</p>}
+      </article>)}
+    </div>}
+  </details>;
 }
 
 function CatalogImports() {

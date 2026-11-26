@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
-from sqlalchemy import func, literal_column, or_, select, tuple_, union_all
+from sqlalchemy import Integer, cast, func, literal_column, or_, select, tuple_, union_all
 
 from .analysis_evidence import EvidenceBundleBuilder
 from .auth import CurrentUser, Db
@@ -233,14 +233,25 @@ def overview(user: CurrentUser, db: Db):
         distributions[field] = [dict(value=value, count=n) for value, n in db.execute(
             select(column, count).where(root).group_by(column).order_by(count.desc(), column).limit(20))]
     imports = {}
+    sources = {}
+    pending_review_rows = 0
     for label, model in (("catalog", Batch), ("trade", TradeBatch)):
         scope = model.source["type"].as_string()
         imports[label] = [dict(scope=source, status=status, count=n) for source, status, n in db.execute(
             select(scope, model.status, func.count()).where(model.organization_id == org)
             .group_by(scope, model.status))]
+        name = model.source["label"].as_string()
+        count = func.count()
+        sources[label] = [dict(scope=source, label=title, batches=n) for source, title, n in db.execute(
+            select(scope, name, count).where(model.organization_id == org)
+            .group_by(scope, name).order_by(count.desc(), name).limit(20))]
+        pending_review_rows += db.scalar(select(func.coalesce(func.sum(
+            cast(model.summary["valid"].as_string(), Integer)), 0)).where(
+                model.organization_id == org, model.status == "review"))
     return {"company_count": totals[1], "company_rows": totals[0],
             "complete_companies": totals[2], "merged_duplicate_rows": totals[0] - totals[1],
-            "trades": dict(trades), "distributions": distributions, "imports": imports}
+            "trades": dict(trades), "distributions": distributions, "imports": imports,
+            "sources": sources, "pending_review_rows": pending_review_rows}
 
 
 def product_query(user):
@@ -517,6 +528,12 @@ def link_research(identity: UUID, body: ResearchIdentityInput, user: CurrentUser
 
 @router.post("/companies/{identity}/crm", dependencies=WRITE)
 def publish_crm(identity: UUID, body: CrmInput, user: CurrentUser, db: Db):
+    result = record_crm_review(identity, body, user, db)
+    db.commit()
+    return result
+
+
+def record_crm_review(identity, body, user, db):
     from .saas import enforce
 
     admin(user)
@@ -562,5 +579,4 @@ def publish_crm(identity: UUID, body: CrmInput, user: CurrentUser, db: Db):
               "link_company_id": body.model_dump(mode="json")["link_company_id"]}
     db.add(SaaSAudit(organization_id=org, actor_id=user.id, operation_id=body.request_id,
                      action="catalog_crm_review", details=record))
-    db.commit()
     return record
