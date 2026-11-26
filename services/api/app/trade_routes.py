@@ -47,6 +47,10 @@ class Filters(BaseModel):
         return self
 
 
+class RecordFilters(Filters):
+    page: int = Field(1, ge=1, le=10000)
+
+
 class ImportInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     request_id: UUID
@@ -160,11 +164,10 @@ def imports(user: CurrentUser, db: Db):
 
 
 @router.get("/records")
-def records(user: CurrentUser, db: Db, filters: Annotated[Filters, Query()],
-            page: int = Query(1, ge=1, le=10000)):
+def records(user: CurrentUser, db: Db, filters: Annotated[RecordFilters, Query()]):
     stmt = query(user.organization_id, filters)
     rows = db.scalars(stmt.order_by(TradeRecord.trade_date.desc(), TradeRecord.id)
-                      .offset((page - 1) * 50).limit(51)).all()
+                      .offset((filters.page - 1) * 50).limit(51)).all()
     return {"items": [row_data(row) for row in rows[:50]], "has_more": len(rows) > 50}
 
 

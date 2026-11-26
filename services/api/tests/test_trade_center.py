@@ -52,10 +52,12 @@ def test_trade_workflow_and_isolation(app_with_accounts, setup_database, monkeyp
         assert beta.get(ROOT + "/imports").json() == []
         assert not run_trade_import(setup_database)
 
-        filtered = alpha.get(ROOT + "/records", params=filters)
+        filtered = alpha.get(ROOT + "/records", params={**filters, "page": 1})
         assert filtered.status_code == 200, filtered.text
         items = filtered.json()["items"]
         assert len(items) == 2
+        assert alpha.get(ROOT + "/records", params={**filters, "page": 2}).json() == {"items": [], "has_more": False}
+        assert alpha.get(ROOT + "/records", params={**filters, "page": 0}).status_code == 422
         assert alpha.get(ROOT + "/records").json()["items"] == []
         assert beta.get(ROOT + "/records", params=filters).json()["items"] == []
         assert alpha.get(ROOT + "/records", params={**filters, "direction": "export"}).json()["items"] == []
