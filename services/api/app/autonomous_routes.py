@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+from time import perf_counter
 from urllib.error import URLError
 from urllib.parse import urlsplit
 from uuid import UUID, uuid5
@@ -45,6 +46,8 @@ class TaskInput(BaseModel):
                                                   pattern=r"^[^\x00]+$")]] = Field(min_length=1, max_length=8)
     buyer_types: list[SearchLabel] = Field(min_length=1, max_length=8)
     candidate_target: int | None = Field(default=None, ge=1)
+    mode: Literal["database", "online"] = "database"
+    company_ids: list[UUID] = Field(default_factory=list, max_length=100)
 
 
 def owned_task(db, user, identity, *, lock=False):
@@ -61,10 +64,15 @@ def owned_task(db, user, identity, *, lock=False):
 def create_task(body: TaskInput, user: CurrentUser, db: Db):
     from .saas import enforce, lock_organization
 
-    deepseek_admin(user)
+    started = perf_counter()
+    if body.mode == "online":
+        deepseek_admin(user)
+    else:
+        admin(user)
     lock_organization(db, user.organization_id)
-    enforce(db, user.organization_id, "search")
-    if not configuration()["search_enabled"]:
+    if body.mode == "online":
+        enforce(db, user.organization_id, "search")
+    if body.mode == "online" and not configuration()["search_enabled"]:
         raise HTTPException(409, "DeepSeek 搜索尚未启用")
     existing = db.scalar(select(AcquisitionTask).where(
         AcquisitionTask.organization_id == user.organization_id,
@@ -80,13 +88,14 @@ def create_task(body: TaskInput, user: CurrentUser, db: Db):
     markets = list(dict.fromkeys(market_aliases.get(market.casefold(), market) for market in markets))
     local = {}
     for market in markets:
-        for result in catalog_match(MatchInput(product=body.product, country=market, include_applications=True), user, db):
+        for result in catalog_match(MatchInput(product=body.product, country=market, include_applications=True,
+                                              ids=body.company_ids), user, db):
             local[str(result["id"])] = {
                 "id": str(result["id"]), "name": result["name"], "summary": result["summary"],
-                "classification": "verified_buyer" if result["recommended"] else (
-                    "competitor" if result["relationship"] == "competitor" else "needs_validation"),
+                "classification": result["acquisition_classification"],
                 "purchase_record_ids": result["purchase_record_ids"],
                 "website_purchase_evidence": result["website_purchase_evidence"],
+                "identity_status": result["identity_status"], "evidence_layers": result["evidence_layers"],
             }
     now = database_now(db)
     notices = []
@@ -112,7 +121,7 @@ def create_task(body: TaskInput, user: CurrentUser, db: Db):
                 if url not in seen and contains_product(title, terms):
                     seen.add(url)
                     notices.append({"job_id": str(job_id), "notice_id": notice["publication-number"]})
-    plan = acquisition_plan(body.product, markets, body.buyer_types)
+    plan = acquisition_plan(body.product, markets, body.buyer_types) if body.mode == "online" else []
     enough = body.candidate_target is not None and sum(
         row["classification"] == "verified_buyer" for row in local.values()
     ) >= body.candidate_target
@@ -122,6 +131,19 @@ def create_task(body: TaskInput, user: CurrentUser, db: Db):
     preflight = {"key": "local-evidence", "kind": "local_evidence", "status": "completed",
                  "query": "企业库、授权贸易记录与已保存采购公告", "companies": list(local.values()),
                  "notices": notices}
+    if body.mode == "database":
+        preflight.update(search_cost_cny="0", cost_status="local_only",
+                         acceptance_blockers=[] if local else ["no_authorized_matching_companies"])
+        preflight["metrics"] = {
+            "database_hits": len(local), "bounded_to": 100 * len(markets),
+            "valid_enterprises": sum(row["identity_status"] == "confirmed" for row in local.values()),
+            "high_potential": sum(row["classification"] == "high_potential" for row in local.values()),
+            "verified_buyers": sum(row["classification"] == "verified_buyer" for row in local.values()),
+            "human_accuracy": None, "recall": None, "search_calls": 0,
+            "elapsed_ms": round((perf_counter() - started) * 1000, 2), "cost_cny": "0",
+            "cost_per_valid_enterprise_cny": "0" if any(
+                row["identity_status"] == "confirmed" for row in local.values()) else None,
+        }
     row = AcquisitionTask(
         organization_id=user.organization_id, created_by=user.id, request_id=body.request_id,
         request=request, queries=[preflight, *plan],
@@ -462,7 +484,7 @@ def review_permission(body: PermissionInput, user: CurrentUser, db: Db):
         elif origin:
             candidate = db.scalar(select(SearchCandidate).where(
                 SearchCandidate.organization_id == user.organization_id,
-                SearchCandidate.normalized_host == domain, SearchCandidate.source_type == "deepseek_search",
+                SearchCandidate.normalized_host == domain, SearchCandidate.source_type.in_(("deepseek_search", "catalog_seed")),
             ).order_by(SearchCandidate.created_at.desc(), SearchCandidate.id.desc()).limit(1))
             terms["collection_status"] = "candidate_missing"
             if candidate is not None:

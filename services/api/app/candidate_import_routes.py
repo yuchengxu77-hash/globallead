@@ -58,7 +58,7 @@ def _preview(db, user, candidate, *, lock=False):
     org = user.organization_id
     fixture = candidate.source_type == "fixture"
     open_data = candidate.source_type == "wikidata"
-    public = candidate.source_type == "deepseek_search"
+    public = candidate.source_type in ("deepseek_search", "catalog_seed")
     now = database_now(db)
     review = db.scalar(_reviews(db, org, candidate.job_id).where(CandidateReview.candidate_id == candidate.id)
                        .order_by(CandidateReview.created_at.desc(), CandidateReview.id.desc()).limit(1))

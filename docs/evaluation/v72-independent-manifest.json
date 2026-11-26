@@ -1,0 +1,11 @@
+{
+  "version": "7.2",
+  "status": "blocked",
+  "source_mode": "real_authorized_only",
+  "required_labels": ["verified_buyer", "potential", "competitor", "unrelated"],
+  "products": ["汽车座椅骨架", "汽车冲压件", "汽车焊接总成", "Ring Blower"],
+  "records": [],
+  "development_entity_keys": ["permasale.de", "portal-nord.de", "wa-tech.de", "adient.com", "lear.com", "toyota-boshoku.com", "bmwgroup.com", "mercedes-benz.com", "volkswagen-newsroom.com", "azo.com", "coperion.com", "schenckprocess.com"],
+  "blockers": ["current_completed_shard_manifest_missing", "dataset_usage_and_transfer_permission_missing", "independent_human_labels_missing", "real_purchase_positive_missing"],
+  "record_contract": ["entity_key", "product", "label", "reviewer", "source_locator", "purchase_evidence_locator"]
+}

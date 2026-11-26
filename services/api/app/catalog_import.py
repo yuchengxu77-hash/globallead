@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session
 
 from .catalog_models import CatalogCompany, CatalogImport, CatalogSourceRow
 from .schemas import CompanyInput
+from .catalog_quality import identity_quality
+from .catalog_quality import DatasetPermission
 
 
 def csv_rows(content):
@@ -21,12 +23,22 @@ def csv_rows(content):
 
 
 def normalize_row(row, mapping):
-    if None in row or any(row.get(column) is None for column in mapping.values()):
+    if None in row or any(value is None for value in row.values()):
         raise ValueError("column_count_mismatch")
-    return CompanyInput.model_validate({field: row[column] for field, column in mapping.items()}).model_dump()
+    values = CompanyInput.model_validate({field: row[column] for field, column in mapping.items()}).model_dump()
+    details = {key: row.get(key, "").strip() for key in (
+        "identity_status", "registration_id", "address", "is_branch", "source_record_id", "quality_score")}
+    if any(len(value) > 1000 for value in details.values()):
+        raise ValueError("invalid_quality_metadata")
+    if details["identity_status"] not in {"", "confirmed", "candidate", "lead"}:
+        raise ValueError("invalid_identity_status")
+    values.update(identity_status=identity_quality(values["name"], values["domain"], values["country"], details),
+                  quality_details=details)
+    return values
 
 
 RELATED_FIELDS = {
+    "leads": ("lead_id", "name", "source_record_id", "identity_status"),
     "contacts": ("contact_id", "name", "title", "email", "phone", "source_record_id"),
     "products": ("product_id", "product_name", "evidence_count"),
 }
@@ -39,7 +51,7 @@ def source_row(raw, kind):
     fields = RELATED_FIELDS.get(kind, ())
     external_id = raw.get(fields[0], "").strip() if fields else company_id
     details = {key: raw[key].strip() for key in fields[1:]}
-    if not 1 <= len(company_id) <= 200 or not 1 <= len(external_id) <= 200 or any(
+    if (not company_id and kind not in {"contacts", "leads"}) or len(company_id) > 200 or not 1 <= len(external_id) <= 200 or any(
         len(value) > 500 for value in details.values()
     ):
         raise ValueError("invalid_cleaning_engine_source_row")
@@ -61,6 +73,8 @@ def run_catalog_import(engine):
         namespace = job.source.get("namespace")
         try:
             with db.begin_nested():
+                if job.source.get("permission") and not DatasetPermission.model_validate(job.source["permission"]).current():
+                    raise ValueError("dataset_permission_expired")
                 _, reader = csv_rows(job.payload)
                 pending = []
                 references = []

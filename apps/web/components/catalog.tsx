@@ -11,15 +11,17 @@ import { useProfile } from "./workspace";
 
 type Entry = { id: string; line: number; name: string; domain: string | null; country: string;
   industry: string; notes: string; favorite?: boolean; canonical_id?: string; error?: string;
+  identity_status: "confirmed" | "candidate" | "lead";
   identity_review?: { evidence: string; conflicts?: Record<string, { canonical: string; source: string }> } };
 type Match = { id: string; name: string; matched_terms: string[]; scores: {
   priority: number; product_match: number; supply_chain_fit: number; data_confidence: number; purchase_potential: number;
 }; relationship: string; recommended: boolean; summary: string; reviewed_evidence_count: number;
   website_purchase_evidence: boolean; purchase_record_ids: string[];
+  evidence_layers: {company_products: string[]; application_matches: string[]};
   trade_history: { id: string; product_desc: string; date: string; hs_code: string }[] };
 type Batch = { id: string; status: string; source: { label: string; type: string; sha256: string };
   summary: { valid?: number; failed?: number; error?: string } };
-type SourceImportRow = { id: string; line: number; kind: "contacts" | "products"; external_company_id: string;
+type SourceImportRow = { id: string; line: number; kind: "contacts" | "products" | "leads"; external_company_id: string;
   fields: Record<string, string>; error?: string };
 type BatchDetail = Batch & { rows: (Entry | SourceImportRow)[]; next: number | null };
 type CatalogPage = { items: Entry[]; total: number; page_size: number };
@@ -41,7 +43,7 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
   const [recommendedOnly, setRecommendedOnly] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [view, setView] = useState<"search" | "import" | "overview" | "products">("search");
+  const [view, setView] = useState<"search" | "import" | "overview" | "products" | "leads">("search");
   const [products, setProducts] = useState<Product[]>([]);
   const [productId, setProductId] = useState("");
   const failure = t("无法完成操作，请检查输入后重试。", "The request failed. Check your input and try again.");
@@ -82,7 +84,7 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
     try {
       setResults(await api<Match[]>("/catalog/match", { method: "POST", body: JSON.stringify({
         product: products.find(item => item.id === productId)?.name || form.get("product"),
-        product_id: productId || null, country: form.get("market"), ids: selected, language: t("zh", "en"),
+        product_id: productId || null, country: form.get("market"), ids: selected, language: t("zh", "en"), include_applications: true,
       }) }));
     } catch { setError(failure); }
     finally { setBusy(false); }
@@ -101,11 +103,12 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
     {!scoring && <div className="flex flex-wrap gap-2 mb-4">
       <Button variant={view === "search" ? "default" : "outline"} onClick={() => setView("search")}>{t("企业检索", "Search catalog")}</Button>
       <Button variant={view === "overview" ? "default" : "outline"} onClick={() => setView("overview")}>{t("数据总览", "Data overview")}</Button>
+      {profile?.role === "admin" && <Button variant={view === "leads" ? "default" : "outline"} onClick={() => setView("leads")}>{t("线索与联系人", "Leads and contacts")}</Button>}
       <Button variant={view === "products" ? "default" : "outline"} onClick={() => setView("products")}>{t("产品资料", "Product profiles")}</Button>
       {profile?.role === "admin" && <Button variant={view === "import" ? "default" : "outline"} onClick={() => setView("import")}>{t("导入与审核", "Import and review")}</Button>}
       <Link className="self-center underline" href="/crm">{t("正式 CRM", "CRM records")}</Link>
     </div>}
-    {view === "import" ? <CatalogImports /> : view === "overview" ? <CatalogOverview /> : view === "products"
+    {view === "leads" ? <QualityRecords /> : view === "import" ? <CatalogImports /> : view === "overview" ? <CatalogOverview /> : view === "products"
       ? <ProductProfiles items={products} onSave={item => setProducts(current => [...current.filter(row => row.id !== item.id), item])} /> : <>
       <section className="panel mb-4">
         <form className="catalog-controls" onSubmit={event => {
@@ -113,11 +116,17 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
           setError("");
           setPage(1);
           setSelected([]);
-          setFilters(new URLSearchParams(Array.from(new FormData(event.currentTarget), ([key, value]) => [key, String(value).trim()])).toString());
+          setFilters(new URLSearchParams(Array.from(new FormData(event.currentTarget), ([key, value]) => [key, String(value).trim()]).filter(([, value]) => value)).toString());
         }}>
           <label>{t("关键词", "Keywords")}<Input name="q" maxLength={160} /></label>
           <label>{t("国家或地区", "Country or region")}<Input name="country" maxLength={80} /></label>
           <label>{t("行业", "Industry")}<Input name="industry" maxLength={100} /></label>
+          <label>{t("企业身份", "Identity quality")}<select name="identity_status" className="filter-select">
+            <option value="">{t("企业与候选", "Companies and candidates")}</option>
+            <option value="confirmed">{t("身份可靠企业", "Reliable identity")}</option>
+            <option value="candidate">{t("待验证企业", "Candidate identity")}</option>
+            <option value="lead">{t("无企业身份线索", "Leads without company identity")}</option>
+          </select></label>
           <label>{t("域名", "Domain")}<Input name="domain" maxLength={253} /></label>
           <Button>{t("检索", "Search")}</Button>
         </form>
@@ -149,13 +158,18 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
             {" · "}{t("相关进口记录", "Relevant import records")} {row.purchase_record_ids.length}
             {" · "}{t("已关联研究证据", "Linked research evidence")} {row.reviewed_evidence_count}</span>
           {row.website_purchase_evidence && <small>{t("含已核验的官网采购声明", "Verified website procurement statement")}</small>}
-          <details><summary>{t("查看评分依据", "View scoring rationale")}</summary><p>{row.summary}</p></details>
+          <details><summary>{t("查看评分依据", "View scoring rationale")}</summary><p>{row.summary}</p>
+            <p>{t("企业产品记录", "Company product records")} · {row.evidence_layers.company_products.join(" · ") || "—"}</p>
+            <p>{t("下游应用匹配（推断）", "Application match (inference)")} · {row.evidence_layers.application_matches.join(" · ") || "—"}</p>
+            <p>{t("评分与关联产品本身不构成采购事实。", "Scores and related products alone do not establish procurement facts.")}</p>
+          </details>
           {!!row.trade_history.length && <small>{t("关联贸易记录", "Linked trade records")} {row.trade_history.length}
             {" · "}{row.trade_history[0].date} {row.trade_history[0].product_desc}</small>}
         </li>)}</ul> : <p>{recommendedOnly ? t("暂无符合采购证据要求的推荐。", "No matches meet the purchase evidence requirement.")
           : t("企业库暂无匹配。可调整产品、市场或在获客工作台补查。", "No catalog matches. Change the product or market, or continue in the acquisition workspace.")}</p>}
       </section>}
       <section className="table-panel">
+        {profile?.role === "admin" && <ListAnalysis ids={selected} />}
         <div className="table-toolbar">
           <span role="status">{list ? t("企业数", "Companies") + " " + list.total : t("正在读取企业…", "Loading companies…")}</span>
           <label className="ml-4"><input className="mr-2" type="checkbox" checked={favorites}
@@ -167,11 +181,13 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
             <th>{t("国家或地区", "Country or region")}</th><th>{t("行业", "Industry")}</th><th>{t("收藏", "Favorite")}</th></tr></thead>
           <tbody>{list.items.map(row => <tr key={row.id}><td>
             <input type="checkbox" aria-label={row.name} checked={selected.includes(row.id)}
-              disabled={selected.length >= 100 && !selected.includes(row.id)}
+              disabled={row.identity_status === "lead" || selected.length >= 100 && !selected.includes(row.id)}
               onChange={event => setSelected(event.target.checked ? [...selected, row.id] : selected.filter(id => id !== row.id))} />
-          </td><td><Link className="underline" href={"/companies/" + row.id}>{row.name}</Link></td>
+          </td><td><Link className="underline" href={"/companies/" + row.id}>{row.name}</Link>
+            <small className="block">{row.identity_status === "confirmed" ? t("身份可靠 · 采购待证", "Reliable identity · procurement unproven")
+              : row.identity_status === "lead" ? t("无企业身份", "No company identity") : t("身份待验证", "Identity pending")}</small></td>
             <td>{row.domain ?? "—"}</td><td>{row.country || "—"}</td><td>{row.industry || "—"}</td>
-            <td><Button variant="outline" disabled={savingId !== undefined} aria-pressed={!!row.favorite}
+            <td><Button variant="outline" disabled={savingId !== undefined || row.identity_status === "lead"} aria-pressed={!!row.favorite}
               onClick={() => void toggleFavorite(row)}>{row.favorite ? t("已收藏", "Favorited") : t("收藏", "Favorite")}</Button></td>
           </tr>)}</tbody>
         </table></div>}
@@ -181,6 +197,65 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
       </section>
     </>}
   </>;
+}
+
+function ListAnalysis({ ids }: { ids: string[] }) {
+  const t = useCopy();
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [items, setItems] = useState<{id: string; status: string; reason?: string; cached?: boolean}[]>([]);
+  const reasons: Record<string, string> = {
+    dataset_ai_permission_required: t("缺少有效的数据 AI 使用许可", "Current dataset AI permission required"),
+    reviewed_company_evidence_required: t("缺少已审核企业证据，请先补充并关联", "Link reviewed company evidence first"),
+  };
+  return <section className="p-4 space-y-2" aria-label={t("企业名单分析", "Company list analysis")}>
+    <p>{t("由所选企业的已审核证据进行 AI 分析，每批最多 20 家。", "Analyze reviewed evidence for up to 20 selected companies.")}</p>
+    <Button variant="outline" disabled={busy || !ids.length || ids.length > 20} onClick={async () => {
+      setBusy(true); setMessage(""); setItems([]);
+      try {
+        const result = await api<{items: typeof items}>("/catalog/analyze-list", {
+          method: "POST", body: JSON.stringify({ ids, model: "auto" }),
+        });
+        setItems(result.items);
+      } catch { setMessage(t("分析失败，请检查权限与证据。", "Analysis failed. Check permissions and evidence.")); }
+      finally { setBusy(false); }
+    }}>{busy ? t("分析中…", "Analyzing…") : t("分析所选企业", "Analyze selected companies")} ({ids.length}/20)</Button>
+    {message && <p role="alert">{message}</p>}
+    {!!items.length && <ul className="activity">{items.map(item => <li key={item.id}>
+      <Link className="underline" href={"/companies/" + item.id}>{t("企业画像", "Company profile")}</Link>
+      {item.status === "completed" ? t("分析完成", "Analysis complete") : reasons[item.reason ?? ""] ?? item.reason}
+      {item.cached && <span>{t("缓存命中", "Cache hit")}</span>}
+    </li>)}</ul>}
+  </section>;
+}
+
+function QualityRecords() {
+  const t = useCopy();
+  const [kind, setKind] = useState("leads");
+  const [page, setPage] = useState<{items: {id: string; namespace: string; line: number; company_id: string | null; details: Record<string, string>}[]; next: string | null}>();
+  const [after, setAfter] = useState("");
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    setPage(undefined); setError(false);
+    api<NonNullable<typeof page>>("/catalog/quality-records?kind=" + kind + (after ? "&after=" + after : ""), {signal: controller.signal})
+      .then(setPage, () => { if (!controller.signal.aborted) setError(true); });
+    return () => controller.abort();
+  }, [kind, after]);
+  return <section className="panel space-y-3">
+    <label>{t("记录类型", "Record type")}<select className="field" value={kind} onChange={event => {setKind(event.target.value); setAfter("");}}>
+      <option value="leads">{t("无企业身份线索", "Leads without company identity")}</option>
+      <option value="contacts">{t("联系人记录", "Contact records")}</option>
+    </select></label>
+    <p>{t("此处记录不计入有效企业或已核验采购商。", "These records do not count as valid companies or verified buyers.")}</p>
+    {error && <p role="alert">{t("无法读取记录。", "Could not load records.")}</p>}
+    {page && <ul className="activity">{page.items.map(row => <li key={row.id}>
+      <span>{row.details.name || row.id}</span><span>{row.namespace} · {t("来源行", "Source row")} {row.line}</span>
+      <span>{row.company_id || t("未关联企业", "No company identity")}</span>
+    </li>)}</ul>}
+    {page?.items.length === 0 && <p>{t("暂无已授权并审核的记录。", "No authorized and reviewed records.")}</p>}
+    {page?.next && <Button variant="outline" onClick={() => setAfter(page.next!)}>{t("下一页", "Next page")}</Button>}
+  </section>;
 }
 
 export function ProductCenter() {
@@ -276,6 +351,7 @@ function ProductProfiles({ items, onSave }: { items: Product[]; onSave: (row: Pr
 }
 
 type Overview = {
+  identity_tiers: Record<string, number>; valid_enterprises: number;
   company_count: number; company_rows: number; complete_companies: number; merged_duplicate_rows: number;
   trades: Record<string, number>;
   distributions: Record<"country" | "industry", { value: string; count: number }[]>;
@@ -299,6 +375,9 @@ function CatalogOverview() {
   const rate = (value: number, total: number) => total ? (100 * value / total).toFixed(1) + "%" : "—";
   return <>
     <section className="panel mb-4"><dl className="detail-grid">
+      <div><dt>{t("身份可靠企业", "Reliable company identity")}</dt><dd>{data.valid_enterprises}</dd></div>
+      <div><dt>{t("身份待验证", "Identity pending")}</dt><dd>{data.identity_tiers.candidate ?? 0}</dd></div>
+      <div><dt>{t("无企业身份行", "Rows without company identity")}</dt><dd>{data.identity_tiers.lead ?? 0}</dd></div>
       <div><dt>{t("已审核企业", "Reviewed companies")}</dt><dd>{data.company_count.toLocaleString()}</dd></div>
       <div><dt>{t("授权贸易记录", "Authorized trade records")}</dt><dd>{(data.trades.authorized_dataset ?? 0).toLocaleString()}</dd></div>
       <div><dt>{t("合成贸易记录", "Synthetic trade records")}</dt><dd>{(data.trades.synthetic ?? 0).toLocaleString()}</dd></div>
@@ -355,6 +434,21 @@ export function CatalogProfile({ id }: { id: string }) {
       action={<Link className="underline" href="/companies">{t("返回企业库", "Back to database")}</Link>} />
     {error && <p className="error" role="alert">{t("无法读取企业或保存归并。", "Could not load the company or save the identity decision.")}</p>}
     {record && <>
+      {profile?.role === "admin" && record.domain && record.identity_status !== "lead" && <form className="panel catalog-controls mb-4" onSubmit={async event => {
+        event.preventDefault(); setBusy(true); setError(false);
+        const data = new FormData(event.currentTarget);
+        try {
+          const result = await api<{job_id: string}>("/catalog/companies/" + id + "/research-seed", {
+            method: "POST", body: JSON.stringify({request_id: crypto.randomUUID(), product: data.get("product")}),
+          });
+          window.location.assign("/search?job=" + result.job_id);
+        } catch { setError(true); }
+        finally { setBusy(false); }
+      }}>
+        <label>{t("待核实采购产品", "Product to verify")}<Input name="product" minLength={2} maxLength={120} required /></label>
+        <Button disabled={busy}>{t("由此企业补充证据", "Research this company")}</Button>
+        <p>{t("创建企业调查记录；官网采集仍须来源许可及证据审核。", "Create a company research record; website collection requires permission and evidence review.")}</p>
+      </form>}
       <section className="panel mb-4"><dl className="detail-grid">{fields.map((field, index) =>
         <div key={field}><dt>{labels[index]}</dt><dd>{record[field] || "—"}</dd></div>)}</dl></section>
       {!!record.related_records?.length && <section className="panel mb-4">
@@ -531,6 +625,7 @@ function CatalogOutreachPanel({ id }: { id: string }) {
 
 function CatalogImports() {
   const t = useCopy();
+  const [kind, setKind] = useState("companies");
   const [file, setFile] = useState<File>();
   const [preview, setPreview] = useState<{ rows: { line: number; fields?: Partial<Entry>; error?: string }[] }>();
   const [pending, setPending] = useState("");
@@ -561,7 +656,11 @@ function CatalogImports() {
       if (!file || file.size > 4_000_000) throw new Error();
       const mapping = Object.fromEntries(fields.map(field => [field, data.get(field)]).filter(([, column]) => column));
       const body = JSON.stringify({ request_id: crypto.randomUUID(), source_label: data.get("source_label"),
-        source_type: data.get("source_type"), usage_authorized: data.has("usage_authorized"), mapping, content: new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer()) });
+        source_type: data.get("source_type"), usage_authorized: data.has("usage_authorized"), mapping: kind === "companies" ? mapping : {},
+        kind, source_namespace: data.get("source_namespace") || null,
+        permission: data.get("permission_reference") ? {reference: data.get("permission_reference"), source_locator: data.get("source_locator"),
+          expires_at: new Date(String(data.get("expires_at"))).toISOString(), ai_allowed: data.has("ai_allowed")} : null,
+        content: new TextDecoder("utf-8", { fatal: true }).decode(await file.arrayBuffer()) });
       setPreview(await api("/catalog/imports/preview", { method: "POST", body }));
       setPending(body);
     } catch { setError(failure); }
@@ -571,6 +670,17 @@ function CatalogImports() {
   return <>
     <form className="panel grid gap-4 mb-4" onSubmit={prepare} onChange={() => { setPending(""); setPreview(undefined); }}>
       <h2>{t("导入 UTF-8 CSV", "Import UTF-8 CSV")}</h2>
+      <label>{t("分片类型", "Shard type")}<select className="field" value={kind} onChange={event => setKind(event.target.value)}>
+        <option value="companies">{t("企业及候选", "Companies and candidates")}</option>
+        <option value="products">{t("企业产品", "Company products")}</option>
+        <option value="contacts">{t("联系人", "Contacts")}</option>
+        <option value="leads">{t("无企业身份线索", "Leads")}</option>
+      </select></label>
+      <label>{t("来源命名空间", "Source namespace")}<Input name="source_namespace" required={kind !== "companies"} maxLength={80} /></label>
+      <label>{t("许可引用或审核单", "Permission reference")}<Input name="permission_reference" minLength={12} maxLength={1000} /></label>
+      <label>{t("原始来源定位", "Original source locator")}<Input name="source_locator" maxLength={1000} /></label>
+      <label>{t("许可截止时间", "Permission expiry")}<Input name="expires_at" type="datetime-local" /></label>
+      <label><input name="ai_allowed" type="checkbox" />{t("许可明确包含 AI 使用", "Permission explicitly allows AI use")}</label>
       <p className="muted">{t("每批最多 4 MB、50,000 条。映射值须与 CSV 表头一致。", "Up to 4 MB and 50,000 rows per batch. Enter the CSV headers to map.")}</p>
       <label>{t("数据文件", "Data file")}<Input type="file" accept=".csv,text/csv" required onChange={event => setFile(event.target.files?.[0])} /></label>
       <label>{t("来源及使用依据", "Source and usage basis")}<Input name="source_label" required maxLength={200} /></label>
@@ -580,7 +690,7 @@ function CatalogImports() {
       </select></label>
       <div className="catalog-controls">{fields.map((key, index) => <label key={key}>
         {[t("企业名", "Company name"), t("域名", "Domain"), t("国家", "Country"), t("行业", "Industry"), t("资料", "Notes")][index]}
-        <Input name={key} placeholder={key} required={key === "name"} />
+        <Input name={key} placeholder={key} disabled={kind !== "companies"} required={kind === "companies" && key === "name"} />
       </label>)}</div>
       <label className="flex items-center"><input name="usage_authorized" type="checkbox" required />{t("我已确认该批数据的使用权限。", "I confirm permission to use this dataset.")}</label>
       <Button disabled={loading}>{t("清洗预览", "Preview normalized rows")}</Button>

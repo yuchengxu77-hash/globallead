@@ -36,6 +36,7 @@ class CatalogCompany(Record, Base):
         UniqueConstraint("organization_id", "id"),
         Index("ix_catalog_company_filters", "organization_id", "country", "industry"),
         Index("ix_catalog_company_domain", "organization_id", "domain"),
+        Index("ix_catalog_quality", "organization_id", "identity_status"),
         Index("ix_catalog_company_fts", "search_vector", postgresql_using="gin"),
     )
 
@@ -54,6 +55,8 @@ class CatalogCompany(Record, Base):
     error: Mapped[str | None] = mapped_column(String(120))
     canonical_id: Mapped[UUID | None] = mapped_column()
     identity_review: Mapped[dict | None] = mapped_column(JSON)
+    identity_status: Mapped[str] = mapped_column(String(16), default="candidate", server_default="candidate")
+    quality_details: Mapped[dict] = mapped_column(JSON, default=dict, server_default="{}")
 
 
 class CatalogSourceRow(Record, Base):

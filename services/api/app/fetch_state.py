@@ -57,8 +57,24 @@ def eligible_candidate(db, approval):
     else:
         host = urlsplit(approval.origin).hostname
         if (not public_collection_enabled() or not host or host.removeprefix("www.") != candidate.normalized_host
-                or candidate.source_type not in ("deepseek_search", "ted_notice", "qa_crawl_sandbox")):
+                or candidate.source_type not in ("deepseek_search", "catalog_seed", "ted_notice", "qa_crawl_sandbox")):
             return None
+        if candidate.source_type == "catalog_seed":
+            # Catalog identity does not grant website collection permission.
+            from .catalog_routes import Entry, visible
+            from types import SimpleNamespace
+            from uuid import UUID
+            locator = (candidate.identity_assessment or {}).get("catalog_id")
+            if not locator or db.scalar(visible(SimpleNamespace(organization_id=approval.organization_id)).where(
+                Entry.id == UUID(locator), Entry.domain == host.removeprefix("www."))) is None:
+                return None
+            scope = db.scalar(select(WebsitePermission).where(
+                WebsitePermission.organization_id == approval.organization_id,
+                WebsitePermission.domain == host.removeprefix("www."), WebsitePermission.status == "approved"))
+            if scope is None or datetime.fromisoformat(scope.terms["expires_at"]) <= database_now(db):
+                return None
+            if not set(approval.paths) <= set(scope.terms.get("allowed_paths", [])):
+                return None
         if candidate.source_type in ("ted_notice", "qa_crawl_sandbox"):
             scoped = db.scalar(select(WebsitePermission).where(
                 WebsitePermission.organization_id == approval.organization_id,

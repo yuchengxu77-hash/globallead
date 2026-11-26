@@ -27,6 +27,7 @@ from .fetch_routes import router as fetch_routes
 from .open_reference_routes import router as open_reference_routes
 from .template_routes import router as template_routes
 from .autonomous_routes import router as autonomous_routes
+from .catalog_analysis_routes import router as catalog_analysis_routes
 
 PREFIX = "/api/v1"
 logger = logging.getLogger(__name__)
@@ -44,6 +45,7 @@ app.include_router(autonomous_routes, prefix=PREFIX)
 app.include_router(auth, prefix=PREFIX)
 app.include_router(companies, prefix=PREFIX)
 app.include_router(catalog_routes, prefix=PREFIX)
+app.include_router(catalog_analysis_routes, prefix=PREFIX)
 app.include_router(catalog_outreach_routes, prefix=PREFIX)
 app.include_router(opportunity_routes, prefix=PREFIX)
 app.include_router(trade_routes, prefix=PREFIX)

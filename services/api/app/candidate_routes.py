@@ -81,7 +81,7 @@ def _data(db, user, job_id, rows):
         "registrable_domain": row.registrable_domain, "company_name": row.company_name,
         "website_type": row.candidate_type, "source_type": row.source_type, "fixture": row.source_type == "fixture",
         "evaluated_at": row.evaluated_at, "assessment": row.identity_assessment,
-        "identity_verified": row.source_type == "deepseek_search" and row.review_status == "verified",
+        "identity_verified": row.source_type in ("deepseek_search", "catalog_seed") and row.review_status == "verified",
         "review": reviews.get(row.id), "sources": sources.get(row.id, []),
         "relationships": [
             {"candidate_id": other.id, "kind": kind}
@@ -122,7 +122,7 @@ def review(job_id: UUID, candidate_id: UUID, body: ReviewInput, user: CurrentUse
         created_at=database_now(db), **body.model_dump(),
     )
     db.add(row)
-    if body.decision == "confirmed" and candidate.source_type == "deepseek_search":
+    if body.decision == "confirmed" and candidate.source_type in ("deepseek_search", "catalog_seed"):
         names = db.execute(select(CompanyEvidence.excerpt, FetchSnapshot.source_url).join(
             FetchSnapshot, FetchSnapshot.id == CompanyEvidence.snapshot_id,
         ).where(
@@ -133,7 +133,7 @@ def review(job_id: UUID, candidate_id: UUID, body: ReviewInput, user: CurrentUse
         if names and len({name for name, _ in names}) == 1:
             candidate.company_name = names[0][0][:160]
             candidate.candidate_type, candidate.review_status = "official_candidate", "verified"
-    elif candidate.source_type == "deepseek_search":
+    elif candidate.source_type in ("deepseek_search", "catalog_seed"):
         candidate.review_status = "rejected" if body.decision == "rejected" else "pending"
     if body.decision == "rejected":
         db.execute(update(LeadAssessment).where(

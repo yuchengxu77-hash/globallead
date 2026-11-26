@@ -13,8 +13,9 @@ from sqlalchemy import func, or_, select
 
 from .auth import CurrentUser, Db
 from .catalog_import import source_digest
+from .catalog_quality import DatasetPermission
 from .catalog_models import CatalogCompany, CatalogImport
-from .catalog_routes import admin
+from .catalog_routes import admin, usable_trade
 from .companies import lock_company_writes
 from .deepseek import DEFAULT_MODEL, DeepSeekError, complete_json
 from .deepseek_usage import usage_recorder
@@ -62,6 +63,7 @@ class ImportInput(BaseModel):
     require_review: bool = False
     content: str = Field(min_length=1, max_length=4_000_000)
     format: Literal["native", "cleaning_engine"] = "native"
+    permission: DatasetPermission | None = None
     hs_code: str | None = Field(None, pattern=HS)
     hs_version: str | None = Field(None, pattern=r"^[A-Z0-9._-]{1,24}$")
     direction: Direction | None = None
@@ -74,6 +76,11 @@ class ImportInput(BaseModel):
                 "format": self.format, "hs_code": self.hs_code, "hs_version": self.hs_version,
                 "direction": self.direction, "sha256": source_digest(self.content), "usage_authorized": True}
         if self.require_review:
+            source["require_review"] = True
+        if self.permission:
+            if not self.permission.current():
+                raise HTTPException(422, "Dataset permission expired")
+            source["permission"] = self.permission.model_dump(mode="json")
             source["require_review"] = True
         return source
 
@@ -96,6 +103,8 @@ class ScoreInput(BaseModel):
 def query(org, filters):
     row = TradeRecord
     stmt = select(row).where(row.organization_id == org, row.scope == filters.scope)
+    if filters.scope == "authorized_dataset":
+        stmt = stmt.where(usable_trade(org))
     if filters.hs_code:
         stmt = stmt.where(row.hs_code.startswith(filters.hs_code))
     if filters.hs_version:
@@ -159,8 +168,8 @@ def submit(body: ImportInput, user: CurrentUser, db: Db):
             TradeBatch.organization_id == org, TradeBatch.status == "queued")) >= 5:
         raise HTTPException(429, "Trade import queue is full")
     batch = TradeBatch(organization_id=org, actor_id=user.id, request_id=body.request_id,
-                       source=source, payload=body.content, status="review" if body.require_review else "queued",
-                       summary={"valid": len(rows)} if body.require_review else {})
+                       source=source, payload=body.content, status="review" if source.get("require_review") else "queued",
+                       summary={"valid": len(rows)} if source.get("require_review") else {})
     db.add(batch)
     db.commit()
     return batch_data(batch)

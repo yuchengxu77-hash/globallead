@@ -26,7 +26,7 @@ BLOCKED = re.compile(
     re.I,
 )
 MAX_EVIDENCE = 32
-WEBSITE_CANDIDATES = ("authorized", "deepseek_search")
+WEBSITE_CANDIDATES = ("authorized", "deepseek_search", "catalog_seed")
 
 
 def wikidata_source():

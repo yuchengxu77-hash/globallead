@@ -14,6 +14,7 @@ from .autonomous_search import application_terms, contains_product, product_term
 from .candidate_review_models import CandidateReview
 from .catalog_import import RELATED_FIELDS, csv_rows, local_score, normalize_row, source_digest, source_row
 from .catalog_models import CatalogCompany as Entry, CatalogFavorite, CatalogImport as Batch, CatalogSourceRow
+from .catalog_quality import DatasetPermission, permitted_source
 from .companies import lock_company_writes
 from .industry_scoring import EVIDENCE_FIELDS, scorer
 from .models import Company
@@ -21,7 +22,7 @@ from .product_models import ProductProfile
 from .saas_models import SaaSAudit
 from .search_models import SearchCandidate
 from .security import require_write_header
-from .trade_models import TradeBatch, TradeIdentity, TradeRecord
+from .trade_models import TradeBatch, TradeEvidence, TradeIdentity, TradeRecord
 
 router = APIRouter(prefix="/catalog", tags=["Company catalog"])
 WRITE = [Depends(require_write_header)]
@@ -38,7 +39,8 @@ class ImportInput(BaseModel):
     content: str = Field(min_length=1, max_length=4_000_000)
     mapping: dict[str, str] = Field(max_length=5)
     source_namespace: str | None = Field(None, pattern=r"^[a-z0-9][a-z0-9._-]{0,79}$")
-    kind: Literal["companies", "contacts", "products"] = "companies"
+    kind: Literal["companies", "contacts", "products", "leads"] = "companies"
+    permission: DatasetPermission | None = None
 
 
 class ReviewInput(BaseModel):
@@ -88,6 +90,13 @@ class ResearchIdentityInput(BaseModel):
     rationale: str = Field(min_length=12, max_length=1000, pattern=r"^[^\x00]+$")
 
 
+class QualityReviewInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    evidence: str = Field(min_length=12, max_length=1000, pattern=r"^[^\x00]+$")
+    registration_id: str = Field(default="", max_length=200)
+    address: str = Field(default="", max_length=1000)
+
+
 def admin(user):
     if user.role != "admin":
         raise HTTPException(403, "Administrator required")
@@ -98,6 +107,12 @@ def import_rows(body):
         if len(body.content.encode("utf-8")) > 4_000_000 or "\0" in body.content or not body.source_label.strip():
             raise ValueError
         columns, reader = csv_rows(body.content)
+        if body.source_type == "authorized_dataset" and (
+            body.kind == "leads" or "identity_status" in columns
+        ) and (body.permission is None or not body.permission.current()):
+            raise ValueError("Missing current dataset permission")
+        if body.permission and not body.permission.current():
+            raise ValueError("Expired dataset permission")
         if body.kind != "companies":
             if body.mapping or not body.source_namespace or not {"company_id", *RELATED_FIELDS[body.kind]} <= set(columns):
                 raise ValueError
@@ -120,7 +135,7 @@ def batch_data(batch):
 def entry_data(row):
     return {key: getattr(row, key) for key in
             ("id", "line", "import_id", "name", "domain", "country", "industry", "notes", "error",
-             "canonical_id", "identity_review", "updated_at")}
+             "canonical_id", "identity_review", "identity_status", "quality_details", "updated_at")}
 
 
 def owned_batch(db, user, identity, *, lock=False):
@@ -159,6 +174,8 @@ def submit(body: ImportInput, user: CurrentUser, db: Db):
               "mapping": body.mapping, "sha256": source_digest(body.content), "contract_version": 1}
     if body.source_namespace:
         source.update(kind=body.kind, namespace=body.source_namespace, contract_version=2)
+    if body.permission:
+        source["permission"] = body.permission.model_dump(mode="json")
     lock_company_writes(db, org)
     prior = db.scalar(select(Batch).where(Batch.organization_id == org, Batch.request_id == body.request_id))
     if prior:
@@ -222,11 +239,52 @@ def review(identity: UUID, body: ReviewInput, user: CurrentUser, db: Db):
     return batch_data(batch)
 
 
-def visible(user):
+def visible(user, *, include_leads=False):
     return select(Entry).join(Batch, (Entry.import_id == Batch.id) & (Entry.organization_id == Batch.organization_id)).where(
         Entry.organization_id == user.organization_id, Batch.status == "approved", Entry.error.is_(None),
         Batch.source["type"].as_string() == "authorized_dataset",
+        permitted_source(Batch.source),
+        *([] if include_leads else [Entry.identity_status != "lead"]),
     )
+
+
+@router.get("/quality-records")
+def quality_records(user: CurrentUser, db: Db, kind: Literal["leads", "contacts"] = "leads",
+                    after: UUID | None = None):
+    admin(user)
+    row = CatalogSourceRow
+    query = select(row).join(Batch, (Batch.id == row.import_id) & (Batch.organization_id == row.organization_id)).where(
+        row.organization_id == user.organization_id, row.kind == kind, row.scope == "authorized_dataset",
+        Batch.status == "approved", permitted_source(Batch.source),
+        row.details["validation_error"].as_string().is_(None))
+    if after:
+        query = query.where(row.id > after)
+    rows = db.scalars(query.order_by(row.id).limit(51)).all()
+    return {"items": [{"id": item.id, "import_id": item.import_id, "line": item.line,
+                       "namespace": item.namespace, "company_id": item.external_company_id or None,
+                       "details": item.details, "counts_as_company": False} for item in rows[:50]],
+            "next": rows[49].id if len(rows) > 50 else None}
+
+
+@router.post("/companies/{identity}/quality-review", dependencies=WRITE)
+def review_quality(identity: UUID, body: QualityReviewInput, user: CurrentUser, db: Db):
+    from .catalog_quality import identity_quality
+    admin(user)
+    lock_company_writes(db, user.organization_id)
+    row = db.scalar(visible(user).where(Entry.id == identity, Entry.canonical_id.is_(None)))
+    if row is None:
+        raise HTTPException(404, "Company not found")
+    details = {**row.quality_details, "registration_id": body.registration_id,
+               "address": body.address, "review_evidence": body.evidence, "reviewer_id": str(user.id)}
+    # Re-evaluate signals after human review, preserving branch restrictions.
+    status = identity_quality(row.name, row.domain, row.country, {**details, "identity_status": ""})
+    if status != "confirmed":
+        raise HTTPException(409, "Independent company identity signal required")
+    row.identity_status, row.quality_details = status, details
+    db.add(SaaSAudit(organization_id=user.organization_id, actor_id=user.id, operation_id=uuid4(),
+                     action="catalog_quality_review", details={"catalog_id": str(identity), **details}))
+    db.commit()
+    return entry_data(row)
 
 
 @router.get("/overview")
@@ -264,7 +322,11 @@ def overview(user: CurrentUser, db: Db):
         pending_review_rows += db.scalar(select(func.coalesce(func.sum(
             cast(model.summary["valid"].as_string(), Integer)), 0)).where(
                 model.organization_id == org, model.status == "review"))
-    return {"company_count": totals[1], "company_rows": totals[0],
+    tiers = visible(user, include_leads=True).with_only_columns(Entry.id, Entry.identity_status).where(
+        Entry.canonical_id.is_(None)).subquery()
+    identity_tiers = dict(db.execute(select(tiers.c.identity_status, func.count()).group_by(tiers.c.identity_status)).all())
+    return {"company_count": totals[1], "company_rows": totals[0], "identity_tiers": identity_tiers,
+            "valid_enterprises": identity_tiers.get("confirmed", 0),
             "complete_companies": totals[2], "merged_duplicate_rows": totals[0] - totals[1],
             "trades": dict(trades), "distributions": distributions, "imports": imports,
             "sources": sources, "pending_review_rows": pending_review_rows}
@@ -313,6 +375,14 @@ def update_product(product_id: UUID, body: ProductInput, user: CurrentUser, db: 
     return product_data(row)
 
 
+def usable_trade(org):
+    return select(TradeEvidence.id).join(TradeBatch, (TradeBatch.id == TradeEvidence.batch_id)
+        & (TradeBatch.organization_id == TradeEvidence.organization_id)).where(
+            TradeEvidence.organization_id == org, TradeEvidence.trade_id == TradeRecord.id,
+            TradeBatch.source["type"].as_string() == "authorized_dataset", TradeBatch.status == "completed",
+            permitted_source(TradeBatch.source)).correlate(TradeRecord).exists()
+
+
 def company_trades(db, org, companies):
     if not companies:
         return {}
@@ -327,6 +397,7 @@ def company_trades(db, org, companies):
         matches = select(TradeRecord.id, TradeRecord.hs_code, TradeRecord.product, TradeRecord.direction,
                          TradeRecord.origin, TradeRecord.trade_date, TradeRecord.details).where(
             TradeRecord.organization_id == org, TradeRecord.scope == "authorized_dataset",
+            usable_trade(org),
             TradeRecord.details.op("->>")(literal_column(f"'{role}_key'")) == keys.c.party_key,
         ).order_by(TradeRecord.trade_date.desc(), TradeRecord.id).limit(10).lateral()
         statements.append(select(keys.c.company_id, literal(role).label("party_role"), matches).join_from(
@@ -385,7 +456,7 @@ def company_products(db, org, ids):
     products = select(row.details["product_name"].as_string().label("name")).join(
         Batch, (Batch.id == row.import_id) & (Batch.organization_id == row.organization_id),
     ).where(row.organization_id == org, row.scope == "authorized_dataset", row.kind == "products",
-            Batch.status == "approved", row.namespace == keys.c.namespace,
+            Batch.status == "approved", permitted_source(Batch.source), row.namespace == keys.c.namespace,
             row.external_company_id == keys.c.external_company_id,
             row.details["product_name"].as_string().is_not(None),
     ).distinct().order_by("name").limit(20).lateral()
@@ -397,13 +468,36 @@ def company_products(db, org, ids):
     return result
 
 
+def related_product_match(org, terms):
+    """Correlate approved product occurrences to a canonical company before LIMIT."""
+    identity = aliased(CatalogSourceRow)
+    occurrence = aliased(CatalogSourceRow)
+    member = aliased(Entry)
+    source = aliased(Batch)
+    return select(occurrence.id).select_from(member).join(
+        identity, (identity.catalog_id == member.id) & (identity.organization_id == member.organization_id),
+    ).join(occurrence, (occurrence.namespace == identity.namespace)
+           & (occurrence.external_company_id == identity.external_company_id)
+           & (occurrence.organization_id == identity.organization_id)).join(
+        source, (source.id == occurrence.import_id) & (source.organization_id == occurrence.organization_id),
+    ).where(member.organization_id == org, func.coalesce(member.canonical_id, member.id) == Entry.id,
+            identity.kind == "companies", identity.scope == "authorized_dataset",
+            occurrence.kind == "products", occurrence.scope == "authorized_dataset", source.status == "approved",
+            permitted_source(source.source),
+            or_(*(occurrence.details["product_name"].as_string().icontains(term, autoescape=True)
+                  for term in terms))).correlate(Entry).exists()
+
+
 @router.get("/companies")
 def companies(user: CurrentUser, db: Db, q: str = Query("", max_length=160, pattern=r"^[^\x00]*$"),
               country: str = Query("", max_length=80, pattern=r"^[^\x00]*$"),
               industry: str = Query("", max_length=100, pattern=r"^[^\x00]*$"),
               domain: str = Query("", max_length=253, pattern=r"^[^\x00]*$"),
-              favorites: bool = False, page: int = Query(1, ge=1, le=100000)):
-    query = visible(user).where(Entry.canonical_id.is_(None))
+              favorites: bool = False, page: int = Query(1, ge=1, le=100000),
+              identity_status: Literal["confirmed", "candidate", "lead"] | None = None):
+    query = visible(user, include_leads=identity_status == "lead").where(Entry.canonical_id.is_(None))
+    if identity_status:
+        query = query.where(Entry.identity_status == identity_status)
     saved = select(func.coalesce(Entry.canonical_id, Entry.id)).join(
         CatalogFavorite, (CatalogFavorite.organization_id == Entry.organization_id)
         & (CatalogFavorite.company_id == Entry.id),
@@ -413,7 +507,8 @@ def companies(user: CurrentUser, db: Db, q: str = Query("", max_length=160, patt
     if q.strip():
         query = query.where(or_(Entry.search_vector.op("@@")(func.websearch_to_tsquery(CONFIG, q)),
                                 Entry.name.icontains(q.strip(), autoescape=True),
-                                Entry.domain.icontains(q.strip(), autoescape=True)))
+                                Entry.domain.icontains(q.strip(), autoescape=True),
+                                related_product_match(user.organization_id, [q.strip()])))
     if country:
         query = query.where(func.lower(Entry.country) == country.lower())
     if industry:
@@ -463,6 +558,7 @@ def match(body: MatchInput, user: CurrentUser, db: Db):
     else:
         searchable = (*terms, *(application_terms(product) if body.include_applications else ()))
         phrases = [Entry.search_vector.op("@@")(func.phraseto_tsquery(CONFIG, term)) for term in searchable]
+        phrases.append(related_product_match(user.organization_id, terms))
         if body.include_applications:
             party_company = aliased(Entry)
             descriptions = [func.to_tsvector(CONFIG, TradeRecord.product).op("@@")(
@@ -474,7 +570,7 @@ def match(body: MatchInput, user: CurrentUser, db: Db):
                 & (TradeRecord.details.op("->>")(literal_column("'importer_key'")) == TradeIdentity.party_key),
             ).where(party_company.organization_id == user.organization_id,
                     TradeIdentity.organization_id == user.organization_id,
-                    TradeRecord.scope == "authorized_dataset", or_(*descriptions))
+                    TradeRecord.scope == "authorized_dataset", usable_trade(user.organization_id), or_(*descriptions))
             phrases.insert(0, Entry.id.in_(trade_companies))
         query = query.where(or_(*phrases)).order_by(phrases[0].desc())
     rows = db.scalars(query.order_by(Entry.id).limit(100)).all()
@@ -518,10 +614,18 @@ def match(body: MatchInput, user: CurrentUser, db: Db):
         website_purchase = any(item.field == "procurement_statement_observed"
                                and item.verification_status == "verified" and contains_product(item.excerpt, terms)
                                for item in items)
-        recommended = (bool(purchasing_records) or website_purchase) and relationship not in {"competitor", "supplier"}
+        recommended = (row.identity_status == "confirmed" and (bool(purchasing_records) or website_purchase)
+                       and relationship not in {"competitor", "supplier"})
         if recommended and relationship in {"unrelated", "unknown"}:
             relationship = "customer"
+        applications = [term for term in application_terms(product)
+                        if contains_product(f"{row.industry} {row.notes}", [term])]
+        acquisition_classification = "verified_buyer" if recommended else (
+            "competitor" if relationship in {"competitor", "supplier"} else (
+                "high_potential" if row.identity_status == "confirmed" and applications
+                and relationship in {"customer", "channel_customer"} else "needs_validation"))
         results.append({**local, "scores": result["scores"], "trade_history": history,
+                        "acquisition_classification": acquisition_classification,
                         "classification": classification, "relationship": relationship,
                         "summary": result["explanation"]["summary"] if relationship == classification["relationship"] else (
                             "产品采购线索来自已关联进口记录或已核验的官网采购声明。"
@@ -530,13 +634,24 @@ def match(body: MatchInput, user: CurrentUser, db: Db):
                         ),
                         "recommended": recommended, "purchase_record_ids": purchasing_records,
                         "website_purchase_evidence": website_purchase, "reviewed_evidence_count": len(items),
+                        "identity_status": row.identity_status,
+                        "evidence_layers": {
+                            "purchase_facts": {"trade_record_ids": purchasing_records,
+                                               "website_evidence_ids": [str(item.evidence_id) for item in items
+                                                if item.field == "procurement_statement_observed"
+                                                and item.verification_status == "verified"
+                                                and contains_product(item.excerpt, terms)]},
+                            "company_products": sorted(products.get(row.id, ())),
+                            "application_matches": applications,
+                            "inference": {"relationship": relationship, "scores": result["scores"]},
+                        },
                         "target_market": target_country, "market_explicit": bool(body.country)})
     return sorted(results, key=lambda row: (not row["recommended"], -row["scores"]["priority"], str(row["id"])))
 
 
 @router.get("/companies/{identity}")
 def detail(identity: UUID, user: CurrentUser, db: Db):
-    query = visible(user)
+    query = visible(user, include_leads=True)
     row = db.scalar(query.where(Entry.id == identity))
     if row is None:
         raise HTTPException(404, "Company not found")
@@ -554,7 +669,7 @@ def detail(identity: UUID, user: CurrentUser, db: Db):
     research = db.execute(select(SearchCandidate.job_id, SearchCandidate.normalized_host).where(
         SearchCandidate.organization_id == user.organization_id,
         SearchCandidate.normalized_host.in_(domains),
-        SearchCandidate.source_type.in_(("authorized", "wikidata", "deepseek_search")),
+        SearchCandidate.source_type.in_(("authorized", "wikidata", "deepseek_search", "catalog_seed")),
     ).distinct().order_by(SearchCandidate.normalized_host, SearchCandidate.job_id).limit(25)).mappings()
     locator = CatalogSourceRow
     keys = select(locator.namespace, locator.external_company_id).where(
@@ -612,7 +727,7 @@ def link_research(identity: UUID, body: ResearchIdentityInput, user: CurrentUser
     catalog = db.scalar(visible(user).where(Entry.id == identity, Entry.canonical_id.is_(None)))
     candidate = db.scalar(select(SearchCandidate).where(
         SearchCandidate.organization_id == user.organization_id, SearchCandidate.id == body.candidate_id,
-        SearchCandidate.source_type.in_(("authorized", "wikidata", "deepseek_search")),
+        SearchCandidate.source_type.in_(("authorized", "wikidata", "deepseek_search", "catalog_seed")),
     ))
     if catalog is None or candidate is None:
         raise HTTPException(404, "Company or research candidate not found")
@@ -658,6 +773,8 @@ def record_crm_review(identity, body, user, db):
     row = db.scalar(visible(user).where(Entry.id == identity, Entry.canonical_id.is_(None)))
     if row is None:
         raise HTTPException(404, "Canonical company not found")
+    if row.identity_status != "confirmed":
+        raise HTTPException(409, "Reliable company identity required before CRM review")
     prior = db.scalar(select(SaaSAudit).where(
         SaaSAudit.organization_id == org, SaaSAudit.operation_id == body.request_id,
     ))

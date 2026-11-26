@@ -225,7 +225,7 @@ def test_precision_task_preflights_then_reuses_same_actor_search(app_with_accoun
         with Session(setup_database) as db:
             user = db.scalar(select(User).where(User.email == "alpha@example.com"))
             task = create_task(TaskInput(request_id=uuid4(), product="Ring Blower", markets=["Germany"],
-                                         buyer_types=["system integrator"], candidate_target=1), user, db)
+                                         buyer_types=["system integrator"], candidate_target=1, mode="online"), user, db)
             identity = task.id
             assert task.queries[0]["kind"] == "local_evidence"
         assert run_next(setup_database)

@@ -112,6 +112,7 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
           method: "POST", body: JSON.stringify({
             request_id: crypto.randomUUID(), product: data.get("product"),
             markets: [data.get("market")], buyer_types: [data.get("buyer")],
+            mode: "online",
             candidate_target: data.get("candidate_target") ? Number(data.get("candidate_target")) : null,
           }),
         });

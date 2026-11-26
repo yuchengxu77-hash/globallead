@@ -113,6 +113,9 @@ def trade_matches(row, filters):
 
 
 def process_batch(db, job):
+    from .catalog_quality import DatasetPermission
+    if job.source.get("permission") and not DatasetPermission.model_validate(job.source["permission"]).current():
+        raise ValueError("dataset_permission_expired")
     org = job.organization_id
     lock_company_writes(db, org)
     scope = job.source["type"]
