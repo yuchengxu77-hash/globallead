@@ -91,6 +91,33 @@ def test_trade_workflow_and_isolation(app_with_accounts, setup_database, monkeyp
         }, headers=WRITE).status_code == 422
 
 
+def test_trade_review_gate(app_with_accounts, setup_database):
+    with TestClient(app_with_accounts, base_url="https://testserver") as alpha, TestClient(
+            app_with_accounts, base_url="https://testserver") as beta:
+        login(alpha, "alpha")
+        login(beta, "beta")
+        body = {"request_id": str(uuid4()), "source_type": "synthetic", "source_label": "SYNTHETIC QA",
+                "source_namespace": "synthetic-review", "usage_authorized": True, "require_review": True,
+                "content": HEADER + FIRST + FIRST}
+        response = alpha.post(ROOT + "/imports", json=body, headers=WRITE)
+        assert response.status_code == 202, response.text
+        assert response.json()["status"] == "review"
+        endpoint = ROOT + "/imports/" + response.json()["id"]
+        assert len(alpha.get(endpoint).json()["sample"]) == 2
+        assert beta.get(endpoint).status_code == 404
+        decision = {"decision": "approve"}
+        assert beta.post(endpoint + "/review", json=decision, headers=WRITE).status_code == 404
+        assert not run_trade_import(setup_database)
+        assert alpha.post(endpoint + "/review", json=decision, headers=WRITE).json()["status"] == "queued"
+        assert run_trade_import(setup_database)
+        result = alpha.get(endpoint).json()
+        assert result["status"] == "completed"
+        assert result["summary"]["added"] == result["summary"]["duplicates"] == 1
+        assert result["summary"]["reviewer_id"]
+        assert alpha.get("/api/v1/catalog/overview").json()["trades"] == {"synthetic": 1}
+        assert beta.get("/api/v1/catalog/overview").json()["trades"] == {}
+
+
 def test_cleaner_trade_contract_and_official_shapes(monkeypatch):
     from app import trade_official
     from app.trade_import import read_rows

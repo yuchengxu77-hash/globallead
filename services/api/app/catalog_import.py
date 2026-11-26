@@ -2,12 +2,13 @@ import csv
 from hashlib import sha256
 from io import StringIO
 import re
+from uuid import uuid4
 
 from pydantic import ValidationError
 from sqlalchemy import insert, select
 from sqlalchemy.orm import Session
 
-from .catalog_models import CatalogCompany, CatalogImport
+from .catalog_models import CatalogCompany, CatalogImport, CatalogSourceRow
 from .schemas import CompanyInput
 
 
@@ -25,6 +26,30 @@ def normalize_row(row, mapping):
     return CompanyInput.model_validate({field: row[column] for field, column in mapping.items()}).model_dump()
 
 
+RELATED_FIELDS = {
+    "contacts": ("contact_id", "name", "title", "email", "phone", "source_record_id"),
+    "products": ("product_id", "product_name", "evidence_count"),
+}
+
+
+def source_row(raw, kind):
+    if None in raw or any(value is None for value in raw.values()):
+        raise ValueError("column_count_mismatch")
+    company_id = raw.get("company_id", "").strip()
+    fields = RELATED_FIELDS.get(kind, ())
+    external_id = raw.get(fields[0], "").strip() if fields else company_id
+    details = {key: raw[key].strip() for key in fields[1:]}
+    if not 1 <= len(company_id) <= 200 or not 1 <= len(external_id) <= 200 or any(
+        len(value) > 500 for value in details.values()
+    ):
+        raise ValueError("invalid_cleaning_engine_source_row")
+    if kind == "products" and not details["product_name"]:
+        raise ValueError("missing_product_name")
+    if kind == "contacts" and not any(details[key] for key in ("name", "email", "phone")):
+        raise ValueError("missing_contact_details")
+    return {"external_company_id": company_id, "external_id": external_id, "details": details}
+
+
 def run_catalog_import(engine):
     with Session(engine) as db, db.begin():
         job = db.scalar(select(CatalogImport).where(CatalogImport.status == "queued")
@@ -32,29 +57,54 @@ def run_catalog_import(engine):
         if job is None:
             return False
         accepted = failed = 0
+        kind = job.source.get("kind", "companies")
+        namespace = job.source.get("namespace")
+        errors = []
         try:
             with db.begin_nested():
                 _, reader = csv_rows(job.payload)
                 pending = []
+                references = []
                 for line, row in enumerate(reader, 2):
                     if line > 50001:
                         raise ValueError("row_limit_exceeded")
                     record = dict(organization_id=job.organization_id, import_id=job.id, line=line)
                     try:
-                        record.update(normalize_row(row, job.source["mapping"]))
+                        if kind == "companies":
+                            record.update(normalize_row(row, job.source["mapping"]))
+                        if namespace:
+                            reference = source_row(row, kind)
                     except (ValidationError, ValueError):
                         record["error"] = "invalid_company_fields"
                         failed += 1
+                        if kind != "companies" and len(errors) < 100:
+                            errors.append({"line": line, "error": "invalid_cleaning_engine_source_row"})
                     else:
                         accepted += 1
-                    pending.append(record)
-                    if len(pending) == 1000:
-                        db.execute(insert(CatalogCompany), pending)
+                        if namespace:
+                            catalog_id = uuid4() if kind == "companies" else None
+                            if catalog_id:
+                                record["id"] = catalog_id
+                            references.append(dict(organization_id=job.organization_id, import_id=job.id, line=line,
+                                                   kind=kind, namespace=namespace, scope=job.source["type"],
+                                                   catalog_id=catalog_id, **reference))
+                    if kind == "companies":
+                        pending.append(record)
+                    if line % 1000 == 0:
+                        if pending:
+                            db.execute(insert(CatalogCompany), pending)
+                        if references:
+                            db.execute(insert(CatalogSourceRow), references)
                         pending.clear()
+                        references.clear()
                 if pending:
                     db.execute(insert(CatalogCompany), pending)
+                if references:
+                    db.execute(insert(CatalogSourceRow), references)
             job.status = "review"
             job.summary = {"valid": accepted, "failed": failed}
+            if errors:
+                job.summary = {**job.summary, "errors": errors}
         except (csv.Error, ValueError) as error:
             job.status = "failed"
             job.summary = {"error": "malformed_csv" if isinstance(error, csv.Error) else str(error)}

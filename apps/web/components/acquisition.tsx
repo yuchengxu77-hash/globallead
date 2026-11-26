@@ -24,7 +24,7 @@ type Permission = { domain: string; status: string; terms: {
 export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
   const t = useCopy();
   const profile = useProfile();
-  const [matches, setMatches] = useState<{id: string; name: string; score: number}[]>();
+  const [matches, setMatches] = useState<{id: string; name: string; scores: {priority: number}}[]>();
 
   const [tasks, setTasks] = useState<Task[]>([]);
   const [error, setError] = useState("");
@@ -103,8 +103,8 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
     {error && <p role="alert">{error}</p>}
     {matches && <div role="status"><h3>{t("企业库匹配", "Company database matches")}</h3>
       {matches.length ? <ul className="activity">{matches.map(row => <li key={row.id}>
-        <Link className="underline" href={"/companies/" + row.id}>{row.name}</Link><span>{row.score}/100</span>
-      </li>)}</ul> : <p>{t("企业库暂无关键词匹配。", "No keyword matches in the company database.")}</p>}
+        <Link className="underline" href={"/companies/" + row.id}>{row.name}</Link><span>{row.scores.priority}/100</span>
+      </li>)}</ul> : <p>{t("企业库暂无匹配企业。", "No matches in the company database.")}</p>}
     </div>}
     {tasks.map(task => <details key={task.id} className="border-t py-3">
       <summary>{task.request.product} · {task.status} · {task.candidates.length} 个来源域名</summary>

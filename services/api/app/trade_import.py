@@ -5,8 +5,10 @@ import unicodedata
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
+from itertools import islice
+from uuid import uuid4
 
-from sqlalchemy import select
+from sqlalchemy import insert, select
 from sqlalchemy.orm import Session
 
 from .catalog_import import csv_rows
@@ -117,24 +119,36 @@ def process_batch(db, job):
     subscriptions = db.scalars(select(TradeSubscription).where(
         TradeSubscription.organization_id == org, TradeSubscription.scope == scope)).all()
     added = duplicates = 0
-    for line, (record_id, locator, fields) in read_rows(job.payload, job.source):
-        fingerprint = digest([job.source["namespace"], record_id, fields["direction"], fields["hs_code"],
-                              fields["hs_version"], fields["trade_date"].isoformat(),
-                              fields["origin"], fields["destination"],
-                              fields["details"]["importer_key"], fields["details"]["exporter_key"]])
-        trade = db.scalar(select(TradeRecord).where(
-            TradeRecord.organization_id == org, TradeRecord.scope == scope, TradeRecord.fingerprint == fingerprint))
-        if trade is None:
-            trade = TradeRecord(organization_id=org, scope=scope, fingerprint=fingerprint, **fields)
-            db.add(trade)
-            db.flush()
-            added += 1
-            db.add_all(TradeAlert(organization_id=org, subscription_id=sub.id, trade_id=trade.id)
-                       for sub in subscriptions if trade_matches(trade, sub.filters))
-        else:
-            duplicates += 1
-        db.add(TradeEvidence(organization_id=org, batch_id=job.id, trade_id=trade.id,
-                             line=line, locator=locator[:250]))
+    rows = read_rows(job.payload, job.source)
+    while chunk := list(islice(rows, 500)):
+        indexed = []
+        for line, (record_id, locator, fields) in chunk:
+            fingerprint = digest([job.source["namespace"], record_id, fields["direction"], fields["hs_code"],
+                                  fields["hs_version"], fields["trade_date"].isoformat(),
+                                  fields["origin"], fields["destination"],
+                                  fields["details"]["importer_key"], fields["details"]["exporter_key"]])
+            indexed.append((fingerprint, line, locator, fields))
+        existing = dict(db.execute(select(TradeRecord.fingerprint, TradeRecord.id).where(
+            TradeRecord.organization_id == org, TradeRecord.scope == scope,
+            TradeRecord.fingerprint.in_({row[0] for row in indexed}))).all())
+        records, evidence, alerts = [], [], []
+        for fingerprint, line, locator, fields in indexed:
+            trade_id = existing.get(fingerprint)
+            if trade_id is None:
+                trade_id = existing[fingerprint] = uuid4()
+                records.append(dict(id=trade_id, organization_id=org, scope=scope, fingerprint=fingerprint, **fields))
+                trade = TradeRecord(**records[-1])
+                alerts.extend(dict(organization_id=org, subscription_id=sub.id, trade_id=trade_id)
+                              for sub in subscriptions if trade_matches(trade, sub.filters))
+            evidence.append(dict(organization_id=org, batch_id=job.id, trade_id=trade_id,
+                                 line=line, locator=locator[:250]))
+        if records:
+            db.execute(insert(TradeRecord), records)
+        db.execute(insert(TradeEvidence), evidence)
+        if alerts:
+            db.execute(insert(TradeAlert), alerts)
+        added += len(records)
+        duplicates += len(evidence) - len(records)
     if not (added or duplicates):
         raise ValueError("empty_import")
     return {"added": added, "duplicates": duplicates}
@@ -151,8 +165,8 @@ def run_trade_import(engine):
                 summary = process_batch(db, job)
         except (ValueError, csv.Error) as exc:
             job.status = "failed"
-            job.summary = {"error": str(exc) if isinstance(exc, ValueError) else "malformed_csv"}
+            job.summary = {**job.summary, "error": str(exc) if isinstance(exc, ValueError) else "malformed_csv"}
         else:
-            job.status, job.summary = "completed", summary
+            job.status, job.summary = "completed", {**job.summary, **summary}
         job.payload = None
     return True

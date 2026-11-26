@@ -205,8 +205,63 @@ export function TradeCenter({ graph = false, admin = false }: { graph?: boolean;
         })}>{t("取消订阅", "Unsubscribe")}</Button></li>)}</ul>
     </section>}
     {current === "official" && <OfficialStatistics />}
+    {current === "alerts" && <SourceOpportunityAlerts />}
     {current === "imports" && admin && <TradeImports />}
   </>;
+}
+
+type SourceWatch = { id: string; keyword: string; sources: string[]; next_run: string };
+type SourceAlert = { id: string; excerpt: string; source: string; source_url: string; fetched_at: string; read_at: string | null };
+
+function SourceOpportunityAlerts() {
+  const t = useCopy();
+  const [watches, setWatches] = useState<SourceWatch[]>([]);
+  const [alerts, setAlerts] = useState<SourceAlert[]>([]);
+  const [error, setError] = useState("");
+  const [refresh, setRefresh] = useState(0);
+  const [working, setWorking] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    Promise.all([api<SourceWatch[]>("/opportunities/watches", options), api<SourceAlert[]>("/opportunities/alerts", options)])
+      .then(([rules, items]) => { setWatches(rules); setAlerts(items); })
+      .catch(err => { if (!controller.signal.aborted) setError(err.message); });
+    return () => controller.abort();
+  }, [refresh]);
+  const run = async (action: () => Promise<unknown>) => {
+    setError(""); setWorking(true);
+    try { await action(); setRefresh(value => value + 1); }
+    catch (err) { setError((err as Error).message); }
+    finally { setWorking(false); }
+  };
+  const label = (source: string) => source === "ted" ? "TED" : t("获准官网", "Approved websites");
+  return <section className="panel mt-4">
+    <h2>{t("采购公告与企业动态", "Procurement notices and company updates")}</h2>
+    <form className="catalog-controls mt-3" onSubmit={event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      void run(() => api("/opportunities/watches", post({ keyword: form.get("keyword"), sources: form.getAll("sources") })));
+    }}>
+      <label>{t("监控关键词", "Watch keyword")}<input className="field" name="keyword" required minLength={2} maxLength={160} /></label>
+      <label><input type="checkbox" name="sources" value="ted" defaultChecked /> TED</label>
+      <label><input type="checkbox" name="sources" value="website" defaultChecked /> {label("website")}</label>
+      <Button disabled={working}>{t("保存监控条件", "Save watch")}</Button>
+    </form>
+    {!!watches.length && <ul className="activity my-3">{watches.map(watch => <li key={watch.id}>
+      <span>{watch.keyword} · {watch.sources.map(label).join(" / ")}</span>
+      <span>{t("下次检查", "Next check")} {new Date(watch.next_run).toLocaleString()}</span>
+      <Button variant="outline" disabled={working} onClick={() => void run(() =>
+        api("/opportunities/watches/" + watch.id, { method: "DELETE" }))}>{t("移除", "Remove")}</Button>
+    </li>)}</ul>}
+    <Button className="my-3" variant="outline" onClick={() => setRefresh(value => value + 1)}>{t("刷新公告提醒", "Refresh notice alerts")}</Button>
+    {error && <p role="alert">{error}</p>}
+    <ul className="activity">{alerts.map(alert => <li key={alert.id}>
+      <a className="underline" href={alert.source_url} target="_blank" rel="noopener noreferrer">{alert.excerpt}</a>
+      <span>{label(alert.source)} · {new Date(alert.fetched_at).toLocaleDateString()}</span>
+      {!alert.read_at && <Button variant="outline" disabled={working} onClick={() => void run(() =>
+        api("/opportunities/alerts/" + alert.id + "/read", { method: "POST" }))}>{t("标为已读", "Mark read")}</Button>}
+    </li>)}</ul>
+  </section>;
 }
 
 function IdentityForm({ trade, onMessage }: { trade: Trade; onMessage: (value: string) => void }) {
@@ -312,7 +367,9 @@ function OfficialStatistics() {
   </section>;
 }
 
-type Batch = { id: string; status: string; source: { label: string; type: string }; summary: { added?: number; duplicates?: number; error?: string } };
+type Batch = { id: string; status: string; source: { label: string; type: string }; summary: { added?: number; duplicates?: number; error?: string; valid?: number } };
+type PreviewTrade = Pick<Trade, "trade_date" | "hs_code" | "product" | "origin" | "destination" | "direction">
+  & { details: Pick<Trade, "importer" | "exporter"> };
 function TradeImports() {
   const t = useCopy();
   const [items, setItems] = useState<Batch[]>([]);
@@ -320,6 +377,7 @@ function TradeImports() {
   const [busy, setBusy] = useState(false);
   const [mode, setMode] = useState("native");
   const [preview, setPreview] = useState<{ body: Record<string, unknown>; count: number }>();
+  const [review, setReview] = useState<{ id: string; sample: PreviewTrade[] }>();
   async function reload() {
     try { setItems(await api<Batch[]>("/trade/imports")); }
     catch (err) { setError((err as Error).message); }
@@ -335,7 +393,7 @@ function TradeImports() {
     setBusy(true); setError(""); setPreview(undefined);
     try {
       const body = { ...Object.fromEntries(data), file: undefined, request_id: crypto.randomUUID(),
-        usage_authorized: true, content: await file.text() };
+        usage_authorized: true, require_review: true, content: await file.text() };
       const result = await api<{ count: number }>("/trade/imports/preview", post(body));
       setPreview({ body, count: result.count });
     } catch (err) { setError((err as Error).message); }
@@ -346,6 +404,16 @@ function TradeImports() {
     setBusy(true); setError("");
     try { await api("/trade/imports", post(preview.body)); setPreview(undefined); await reload(); }
     catch (err) { setError((err as Error).message); }
+    finally { setBusy(false); }
+  }
+  async function decide(decision: "approve" | "reject") {
+    if (!review) return;
+    setBusy(true); setError("");
+    try {
+      await api("/trade/imports/" + review.id + "/review", post({ decision }));
+      setReview(undefined);
+      await reload();
+    } catch (err) { setError((err as Error).message); }
     finally { setBusy(false); }
   }
   return <section className="panel">
@@ -371,10 +439,26 @@ function TradeImports() {
     </form>
     {error && <p role="alert">{error}</p>}
     {preview && <div className="catalog-controls my-3"><span>{preview.count} {t("条通过校验", "validated rows")}</span>
-      <Button disabled={busy} onClick={enqueue}>{t("确认导入", "Confirm import")}</Button></div>}
+      <Button disabled={busy} onClick={enqueue}>{t("提交审核", "Submit for review")}</Button></div>}
     <Button className="my-3" variant="outline" disabled={busy} onClick={reload}>{t("刷新批次", "Refresh batches")}</Button>
     <ul>{items.map(item => <li key={item.id}>{item.source.label} · {item.source.type} · {item.status}
       {item.summary.added != null && ` · ${t("新增", "Added")} ${item.summary.added} · ${t("重复", "Duplicates")} ${item.summary.duplicates}`}
+      {item.status === "review" && <Button className="ml-2" variant="outline" disabled={busy} onClick={async () => {
+        setReview(undefined); setError("");
+        try { setReview(await api<{ id: string; sample: PreviewTrade[] }>("/trade/imports/" + item.id)); }
+        catch (err) { setError((err as Error).message); }
+      }}>{t("审核", "Review")} ({item.summary.valid})</Button>}
       {item.summary.error && " · " + item.summary.error}</li>)}</ul>
+    {review && <section className="mt-4">
+      <h2>{t("贸易记录样本", "Trade record sample")}</h2>
+      <ul>{review.sample.map((row, index) => <li key={index}>
+        {row.trade_date} · {row.hs_code} · {row.product} · {row.direction} · {row.details.exporter} ({row.origin})
+        {" → "}{row.details.importer} ({row.destination})
+      </li>)}</ul>
+      <div className="mt-2 flex gap-2">
+        <Button disabled={busy} onClick={() => void decide("approve")}>{t("批准导入", "Approve import")}</Button>
+        <Button variant="outline" disabled={busy} onClick={() => void decide("reject")}>{t("拒绝批次", "Reject batch")}</Button>
+      </div>
+    </section>}
   </section>;
 }

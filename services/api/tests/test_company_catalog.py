@@ -4,6 +4,7 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 
 from app.catalog_import import run_catalog_import
+from app.trade_import import run_trade_import
 
 WRITE = {"X-GlobalLead-Request": "1"}
 ROOT = "/api/v1/catalog"
@@ -60,6 +61,35 @@ def test_catalog_review_scoring_identity_and_crm(app_with_accounts, setup_databa
         assert beta.get(ROOT + "/companies/" + first).status_code == 404
         result = alpha.post(ROOT + "/match", json={"product": "seat frame", "country": "DE"}, headers=WRITE)
         assert [(score["id"], score["score"]) for score in result.json()] == [(first, 100)]
+        assert "supply_chain_fit" in result.json()[0]["scores"]
+
+        product = alpha.post(ROOT + "/products", headers=WRITE, json={
+            "name": "seat frame", "process": "stamping", "hs_candidates": [
+                {"code": "870829", "version": "HS2022", "conditions": "Review material and vehicle use",
+                 "source": "Local test reference"},
+            ],
+        })
+        assert product.status_code == 201, product.text
+        assert beta.get(ROOT + "/products").json()["items"] == []
+        product_id = product.json()["id"]
+        query = {"product": "seat frame", "product_id": product_id, "ids": [first]}
+        assert beta.post(ROOT + "/match", json=query, headers=WRITE).status_code == 404
+        trade_root = "/api/v1/trade"
+        trade = alpha.post(trade_root + "/imports", headers=WRITE, json={
+            "request_id": str(uuid4()), "source_type": "authorized_dataset", "source_label": "Isolated test fixture",
+            "source_namespace": "test", "usage_authorized": True,
+            "content": "record_id,hs_code,hs_version,product,origin,destination,direction,trade_date,importer,exporter\n"
+                       "t1,870829,HS2022,Seat frame,CN,DE,import,2025-01-02,QA Manufacturing,Fixture supplier\n",
+        })
+        assert trade.status_code == 202, trade.text
+        assert run_trade_import(setup_database)
+        record = alpha.get(trade_root + "/records").json()["items"][0]
+        linked = alpha.post(trade_root + "/records/" + record["id"] + "/identity/importer", headers=WRITE,
+                            json={"catalog_id": second, "evidence": "Reviewed trade identity in test fixture"})
+        assert linked.status_code == 200, linked.text
+        match = alpha.post(ROOT + "/match", json=query, headers=WRITE)
+        assert match.status_code == 200, match.text
+        assert [row["id"] for row in match.json()[0]["trade_history"]] == [record["id"]]
 
         crm_path = ROOT + "/companies/" + first + "/crm"
         assert alpha.get("/api/v1/companies").json()["total"] == 0
@@ -87,3 +117,35 @@ def test_synthetic_12000_import_stays_out_of_catalog(app_with_accounts, setup_da
         assert client.get(ROOT + "/companies").json()["total"] == 0
         assert client.get("/api/v1/companies").json()["total"] == 0
         print(f"synthetic import: 12,000 rows in {elapsed:.2f}s")
+
+
+def test_cleaned_company_contact_and_product_share_reviewed_source_key(app_with_accounts, setup_database):
+    with TestClient(app_with_accounts, base_url="https://testserver") as client:
+        login(client, "alpha")
+        company = payload("company_id,LegalName,Host,Market,Sector,Description\n"
+                          "cmp_1,Fixture Buyer,fixture.example,DE,Automotive,Seat frame\n")
+        company.update(source_namespace="isolated-fixture")
+        inputs = {
+            "companies": company,
+            "contacts": {"content": "company_id,contact_id,name,title,email,phone,source_record_id\n"
+                                    "cmp_1,c_1,Fixture Liaison,Buyer,buyer@example.test,,src_1\n"},
+            "products": {"content": "company_id,product_id,product_name,evidence_count\n"
+                                    "cmp_1,p_1,Fixture seat frame,1\n"},
+        }
+        for kind, body in inputs.items():
+            if kind != "companies":
+                body.update(kind=kind, source_namespace="isolated-fixture", request_id=str(uuid4()),
+                            source_label="Isolated fixture " + kind, source_type="authorized_dataset",
+                            usage_authorized=True, mapping={})
+            preview = client.post(ROOT + "/imports/preview", json=body, headers=WRITE)
+            assert preview.status_code == 200, preview.text
+            assert "fields" in preview.json()["rows"][0]
+            job = client.post(ROOT + "/imports", json=body, headers=WRITE)
+            assert job.status_code == 202, job.text
+            assert run_catalog_import(setup_database)
+            review = "/imports/" + job.json()["id"] + "/review"
+            assert client.post(ROOT + review, json={"decision": "approve"}, headers=WRITE).status_code == 200
+        item = client.get(ROOT + "/companies").json()["items"][0]
+        related = client.get(ROOT + "/companies/" + item["id"]).json()["related_records"]
+        assert {row["external_id"] for row in related} == {"c_1", "p_1"}
+        assert all(row["source"]["sha256"] and row["line"] == 2 for row in related)

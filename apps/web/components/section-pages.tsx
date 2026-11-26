@@ -3,7 +3,7 @@
 import { TradeCenter } from "@/components/trade-center";
 import { Building2, ContactRound, ListTodo } from "lucide-react";
 import Link from "next/link";
-import { Catalog } from "./catalog";
+import { Catalog, ProductCenter } from "./catalog";
 import { useCopy } from "@/lib/preferences";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState } from "react";
@@ -517,20 +517,13 @@ function DeepSeekSettings() {
 function CommercialPage({ section }: { section: Section }) {
   const t = useCopy();
   const profile = useProfile();
-  const descriptions = {
-
-
-    products: t("产品资料管理尚未接入。", "Product library management is unavailable."),
-  } as const;
   const labels = {
-
-    products: t("产品资料", "Products"), crawlers: t("授权采集", "Approved collection"), usage: t("用量与成本", "Usage and costs"),
+    crawlers: t("授权采集", "Approved collection"), usage: t("用量与成本", "Usage and costs"),
   } as const;
   return <>
     <PageHeader title={labels[section as keyof typeof labels] ?? ""} />
     {section === "usage" ? (profile?.role === "admin" ? <DeepSeekUsage /> : <Notice>{t("仅组织管理员可查看。", "Available to organization administrators.")}</Notice>)
-      : section === "crawlers" ? <Acquisition openJob={id => window.location.assign("/search?job=" + id)} />
-        : <Notice>{descriptions[section as keyof typeof descriptions]}</Notice>}
+      : <Acquisition openJob={id => window.location.assign("/search?job=" + id)} />}
   </>;
 }
 
@@ -545,7 +538,7 @@ export function SectionPage({ section }: { section: Exclude<Section, "dashboard"
     case "crawlers": return <CommercialPage section={section} />;
     case "customs": return <CustomsPage />;
     case "supply-chain": return <TradeCenter graph />;
-    case "products":
+    case "products": return <ProductCenter />;
     case "usage": return <CommercialPage section={section} />;
     case "settings": return <Settings />;
   }

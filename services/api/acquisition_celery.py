@@ -21,11 +21,13 @@ def run_query():
     from app.catalog_import import run_catalog_import
 
     from app.trade_import import run_trade_import
+    from app.opportunity_routes import run_watch
 
     trade_imported = run_trade_import(engine)
     imported = run_catalog_import(engine)
     acquired = run_next(engine)
-    return acquired or imported or trade_imported
+    alerted = run_watch(engine, refresh_remote=True)
+    return acquired or imported or trade_imported or alerted
 
 
 if __name__ == "__main__":

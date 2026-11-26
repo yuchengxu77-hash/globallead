@@ -18,6 +18,58 @@ from test_search_worker import due_now, expire_lease, message
 from test_website_evidence import prepare
 
 
+def test_deepseek_claim_selection_reuses_unchanged_content_across_jobs(
+        app_with_accounts, setup_database, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.deepseek import Completion
+    from app.models import User
+    from app.search_models import SearchCandidate, SearchJob
+    from test_company_catalog import WRITE, login
+
+    calls = []
+    monkeypatch.setattr("app.analysis_routes.credential_owner", lambda: None)
+
+    def complete(instruction, payload, **kwargs):
+        calls.append(payload)
+        return Completion('{"indices":[0]}', {})
+
+    monkeypatch.setattr("app.analysis_routes.complete_json", complete)
+    paths = []
+    with Session(setup_database) as db, db.begin():
+        alpha = db.scalar(select(User).where(User.email == "alpha@example.com"))
+        now = database_now(db)
+        for content in ("a" * 64, "a" * 64, "b" * 64):
+            job = SearchJob(organization_id=alpha.organization_id, created_by=alpha.id, request_id=uuid4(),
+                            product_keyword="Seat frame", target_countries=["DE"], target_customer_types=[],
+                            status="completed", current_stage="result_processing", progress=100,
+                            budget_limit=0, started_at=now, completed_at=now)
+            db.add(job)
+            db.flush()
+            candidate = SearchCandidate(organization_id=alpha.organization_id, job_id=job.id,
+                                        website_url="https://www.wikidata.org/wiki/Q657", normalized_host="www.wikidata.org",
+                                        candidate_type="unknown", source_type="wikidata", evaluated_at=now)
+            db.add(candidate)
+            db.flush()
+            page = FetchSnapshot(organization_id=alpha.organization_id, candidate_id=candidate.id,
+                                 source_url=candidate.website_url, source_type="wikidata_cc0",
+                                 permission_basis="wikidata_cc0_structured_data", fetched_at=now,
+                                 retain_until=now + timedelta(days=1), content_sha256=content, extractor_version="test",
+                                 ingest_key=content, page_details={"status": "success"})
+            db.add(page)
+            db.flush()
+            db.add(CompanyEvidence(organization_id=alpha.organization_id, candidate_id=candidate.id,
+                                   snapshot_id=page.id, field_name="company_name_observed", excerpt="Fixture Company",
+                                   source_locator="structured_reference_exact", verification_status="verified"))
+            paths.append(f"/api/v1/search-jobs/{job.id}/candidates/{candidate.id}/analysis/deepseek-preview")
+    with TestClient(app_with_accounts, base_url="https://testserver") as client:
+        login(client, "alpha")
+        results = [client.post(path, json={}, headers=WRITE) for path in paths]
+    assert all(result.status_code == 200 for result in results), [result.text for result in results]
+    assert [result.json()["cached"] for result in results] == [False, True, False]
+    assert len(calls) == 2
+
+
 def analysis_input(*rows, product="制动部件"):
     now = datetime.now(timezone.utc)
     items = tuple(EvidenceItem(

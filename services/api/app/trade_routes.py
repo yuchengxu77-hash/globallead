@@ -3,6 +3,7 @@ import json
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from decimal import Decimal
+from itertools import islice
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -58,6 +59,7 @@ class ImportInput(BaseModel):
     source_label: str = Field(min_length=1, max_length=200, pattern=r"^[^\x00]+$")
     source_namespace: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]{0,79}$")
     usage_authorized: Literal[True]
+    require_review: bool = False
     content: str = Field(min_length=1, max_length=4_000_000)
     format: Literal["native", "cleaning_engine"] = "native"
     hs_code: str | None = Field(None, pattern=HS)
@@ -68,9 +70,16 @@ class ImportInput(BaseModel):
         if not self.source_label.strip() or (self.format == "cleaning_engine" and
                 not all((self.hs_code, self.hs_version, self.direction))):
             raise HTTPException(422, "Source label and cleaning-engine classification are required")
-        return {"type": self.source_type, "label": self.source_label.strip(), "namespace": self.source_namespace,
+        source = {"type": self.source_type, "label": self.source_label.strip(), "namespace": self.source_namespace,
                 "format": self.format, "hs_code": self.hs_code, "hs_version": self.hs_version,
                 "direction": self.direction, "sha256": source_digest(self.content), "usage_authorized": True}
+        if self.require_review:
+            source["require_review"] = True
+        return source
+
+
+class TradeReview(BaseModel):
+    decision: Literal["approve", "reject"]
 
 
 class IdentityInput(BaseModel):
@@ -138,7 +147,7 @@ def preview(body: ImportInput, user: CurrentUser):
 @router.post("/imports", dependencies=WRITE, status_code=202)
 def submit(body: ImportInput, user: CurrentUser, db: Db):
     admin(user)
-    source, _ = inspect_import(body)
+    source, rows = inspect_import(body)
     org = user.organization_id
     lock_company_writes(db, org)
     old = db.scalar(select(TradeBatch).where(TradeBatch.organization_id == org, TradeBatch.request_id == body.request_id))
@@ -150,7 +159,8 @@ def submit(body: ImportInput, user: CurrentUser, db: Db):
             TradeBatch.organization_id == org, TradeBatch.status == "queued")) >= 5:
         raise HTTPException(429, "Trade import queue is full")
     batch = TradeBatch(organization_id=org, actor_id=user.id, request_id=body.request_id,
-                       source=source, payload=body.content, status="queued")
+                       source=source, payload=body.content, status="review" if body.require_review else "queued",
+                       summary={"valid": len(rows)} if body.require_review else {})
     db.add(batch)
     db.commit()
     return batch_data(batch)
@@ -161,6 +171,48 @@ def imports(user: CurrentUser, db: Db):
     admin(user)
     return [batch_data(row) for row in db.scalars(select(TradeBatch).where(
         TradeBatch.organization_id == user.organization_id).order_by(TradeBatch.created_at.desc()).limit(50))]
+
+
+def owned_import(db, user, import_id):
+    statement = select(TradeBatch).where(TradeBatch.organization_id == user.organization_id,
+                                        TradeBatch.id == import_id)
+    row = db.scalar(statement)
+    if row is None:
+        raise HTTPException(404, "Import not found")
+    return row
+
+
+@router.get("/imports/{import_id}")
+def import_detail(import_id: UUID, user: CurrentUser, db: Db):
+    admin(user)
+    row = owned_import(db, user, import_id)
+    sample = []
+    if row.status == "review" and row.payload:
+        sample = [fields for _, (_, _, fields) in islice(read_rows(row.payload, row.source), 10)]
+    return {**batch_data(row), "sample": sample}
+
+
+@router.post("/imports/{import_id}/review", dependencies=WRITE)
+def review_import(import_id: UUID, body: TradeReview, user: CurrentUser, db: Db):
+    admin(user)
+    if owned_import(db, user, import_id).status != "review":
+        raise HTTPException(409, "Import is not awaiting review")
+    lock_company_writes(db, user.organization_id)
+    row = db.scalar(select(TradeBatch).where(TradeBatch.organization_id == user.organization_id,
+                                            TradeBatch.id == import_id, TradeBatch.status == "review")
+                    .with_for_update().execution_options(populate_existing=True))
+    if row is None:
+        raise HTTPException(409, "Import is not awaiting review")
+    if body.decision == "approve":
+        if db.scalar(select(func.count()).select_from(TradeBatch).where(
+                TradeBatch.organization_id == user.organization_id, TradeBatch.status == "queued")) >= 5:
+            raise HTTPException(429, "Trade import queue is full")
+        row.status = "queued"
+    else:
+        row.status, row.payload = "rejected", None
+    row.summary = {**row.summary, "reviewer_id": str(user.id), "decision": body.decision}
+    db.commit()
+    return batch_data(row)
 
 
 @router.get("/records")

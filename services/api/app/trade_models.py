@@ -2,7 +2,7 @@
 from datetime import date, datetime
 from uuid import UUID
 
-from sqlalchemy import Date, DateTime, ForeignKey, ForeignKeyConstraint, Index, JSON, String, Text, UniqueConstraint
+from sqlalchemy import Date, DateTime, ForeignKey, ForeignKeyConstraint, Index, JSON, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .models import Base, Record
@@ -31,6 +31,10 @@ class TradeRecord(Record, Base):
         UniqueConstraint("organization_id", "id"),
         UniqueConstraint("organization_id", "scope", "fingerprint"),
         Index("ix_trade_filters", "organization_id", "scope", "hs_code", "trade_date"),
+        Index("ix_trade_importer_date", "organization_id", "scope", text("(details ->> 'importer_key')"),
+              text("trade_date DESC"), "id"),
+        Index("ix_trade_exporter_date", "organization_id", "scope", text("(details ->> 'exporter_key')"),
+              text("trade_date DESC"), "id"),
     )
     organization_id: Mapped[UUID] = mapped_column(ForeignKey("organizations.id"))
     scope: Mapped[str] = mapped_column(String(20))

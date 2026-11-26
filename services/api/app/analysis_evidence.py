@@ -26,6 +26,7 @@ BLOCKED = re.compile(
     re.I,
 )
 MAX_EVIDENCE = 32
+WEBSITE_CANDIDATES = ("authorized", "deepseek_search")
 
 
 def wikidata_source():
@@ -91,7 +92,7 @@ class EvidenceBundle:
 
 class EvidenceBundleBuilder:
     def build_many(self, db, organization_id, candidates, reviews):
-        ids = [row.id for row in candidates if row.source_type in ("fixture", "wikidata")
+        ids = [row.id for row in candidates if row.source_type in ("fixture", "wikidata", *WEBSITE_CANDIDATES)
                and (reviews.get(row.id) or {}).get("decision") != "rejected"]
         if not ids:
             return {}
@@ -102,7 +103,7 @@ class EvidenceBundleBuilder:
     def build(self, db, candidate: SearchCandidate, *, lock=False):
         org, candidate_id = candidate.organization_id, candidate.id
         bundle = EvidenceBundle(org, candidate_id, ())
-        if candidate.source_type not in ("fixture", "wikidata"):
+        if candidate.source_type not in ("fixture", "wikidata", *WEBSITE_CANDIDATES):
             return bundle
         review = db.scalar(select(CandidateReview.decision).where(
             CandidateReview.organization_id == org, CandidateReview.job_id == candidate.job_id,
@@ -125,12 +126,14 @@ class EvidenceBundleBuilder:
             (CompanyEvidence.snapshot_id == FetchSnapshot.id)
             & (CompanyEvidence.organization_id == FetchSnapshot.organization_id)
             & (CompanyEvidence.candidate_id == FetchSnapshot.candidate_id)
-        )).where(
+        )).join(SearchCandidate, (SearchCandidate.organization_id == CompanyEvidence.organization_id)
+                & (SearchCandidate.id == CompanyEvidence.candidate_id)).where(
             CompanyEvidence.organization_id == org, CompanyEvidence.candidate_id.in_(ids),
             CompanyEvidence.verification_status.in_(("observed", "verified")),
             CompanyEvidence.field_name.in_(ALLOWED_FIELDS), CompanyEvidence.source_locator.in_(LOCATORS),
             FetchSnapshot.retain_until > now,
             admitted_fixture_source(now),
+            (~SearchCandidate.source_type.in_(WEBSITE_CANDIDATES) | approved_public_source(now)),
             FetchSnapshot.ingest_key.is_not(None),
         ).order_by(CompanyEvidence.id)
     @staticmethod

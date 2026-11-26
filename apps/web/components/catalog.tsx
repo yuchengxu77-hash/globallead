@@ -11,11 +11,15 @@ import { useProfile } from "./workspace";
 
 type Entry = { id: string; line: number; name: string; domain: string | null; country: string;
   industry: string; notes: string; canonical_id?: string; error?: string; identity_review?: { evidence: string } };
-type Match = { id: string; name: string; score: number; matched_terms: string[] };
+type Match = { id: string; name: string; matched_terms: string[]; scores: {
+  priority: number; product_match: number; supply_chain_fit: number; data_confidence: number;
+}; trade_history: { id: string; product_desc: string; date: string; hs_code: string }[] };
 type Batch = { id: string; status: string; source: { label: string; type: string; sha256: string };
   summary: { valid?: number; failed?: number; error?: string } };
 type BatchDetail = Batch & { rows: Entry[]; next: number | null };
 type CatalogPage = { items: Entry[]; total: number; page_size: number };
+type Product = { id: string; name: string; specifications: string; applications: string; process: string;
+  category: string; hs_candidates: { code: string; version: string; conditions: string; source: string }[] };
 const fields = ["name", "domain", "country", "industry", "notes"] as const;
 
 export function Catalog({ scoring = false }: { scoring?: boolean }) {
@@ -28,10 +32,20 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
   const [results, setResults] = useState<Match[]>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [view, setView] = useState<"search" | "import">("search");
+  const [view, setView] = useState<"search" | "import" | "overview" | "products">("search");
+  const [products, setProducts] = useState<Product[]>([]);
+  const [productId, setProductId] = useState("");
   const failure = t("无法完成操作，请检查输入后重试。", "The request failed. Check your input and try again.");
 
   useEffect(() => {
+    const controller = new AbortController();
+    api<{ items: Product[] }>("/catalog/products", { signal: controller.signal })
+      .then(result => setProducts(result.items), () => { if (!controller.signal.aborted) setError(failure); });
+    return () => controller.abort();
+  }, [view, failure]);
+
+  useEffect(() => {
+    if (view !== "search") return;
     const controller = new AbortController();
     api<CatalogPage>("/catalog/companies?page=" + page + "&" + filters, { signal: controller.signal })
       .then(setList, () => { if (!controller.signal.aborted) setError(failure); });
@@ -46,7 +60,8 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
     const form = new FormData(event.currentTarget);
     try {
       setResults(await api<Match[]>("/catalog/match", { method: "POST", body: JSON.stringify({
-        product: form.get("product"), country: form.get("market"), ids: selected,
+        product: products.find(item => item.id === productId)?.name || form.get("product"),
+        product_id: productId || null, country: form.get("market"), ids: selected,
       }) }));
     } catch { setError(failure); }
     finally { setBusy(false); }
@@ -57,10 +72,13 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
       summary={t("检索本组织已审核的企业来源，按产品关键词筛选目标企业。", "Search your organization’s reviewed records and shortlist companies by product.")} />
     {!scoring && <div className="flex flex-wrap gap-2 mb-4">
       <Button variant={view === "search" ? "default" : "outline"} onClick={() => setView("search")}>{t("企业检索", "Search catalog")}</Button>
+      <Button variant={view === "overview" ? "default" : "outline"} onClick={() => setView("overview")}>{t("数据总览", "Data overview")}</Button>
+      <Button variant={view === "products" ? "default" : "outline"} onClick={() => setView("products")}>{t("产品资料", "Product profiles")}</Button>
       {profile?.role === "admin" && <Button variant={view === "import" ? "default" : "outline"} onClick={() => setView("import")}>{t("导入与审核", "Import and review")}</Button>}
       <Link className="self-center underline" href="/crm">{t("正式 CRM", "CRM records")}</Link>
     </div>}
-    {view === "import" ? <CatalogImports /> : <>
+    {view === "import" ? <CatalogImports /> : view === "overview" ? <CatalogOverview /> : view === "products"
+      ? <ProductProfiles items={products} onSave={item => setProducts(current => [...current.filter(row => row.id !== item.id), item])} /> : <>
       <section className="panel mb-4">
         <form className="catalog-controls" onSubmit={event => {
           event.preventDefault();
@@ -76,20 +94,27 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
           <Button>{t("检索", "Search")}</Button>
         </form>
         <form className="catalog-controls mt-4" onSubmit={score}>
-          <label>{t("产品关键词", "Product keywords")}<Input name="product" required maxLength={160} /></label>
+          <label>{t("产品资料", "Product profile")}<select className="field" value={productId} onChange={event => setProductId(event.target.value)}>
+            <option value="">{t("手动输入", "Enter product")}</option>
+            {products.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+          </select></label>
+          {!productId && <label>{t("产品名称", "Product name")}<Input name="product" required maxLength={160} /></label>}
           <label>{t("目标市场", "Target market")}<Input name="market" maxLength={80} /></label>
           <Button variant="outline" disabled={busy}>{selected.length
             ? t("评分所选企业", "Score selected companies") + " (" + selected.length + ")"
             : t("匹配企业库", "Find matches in catalog")}</Button>
         </form>
-        {scoring && <p className="muted mt-2">{t("评分依据为关键词覆盖率。", "Scores reflect product keyword coverage.")}</p>}
       </section>
       {error && <p role="alert" className="error">{error}</p>}
       {results && <section className="panel mb-4">
         <h2>{t("本地匹配结果", "Local match results")}</h2>
         {results.length ? <ul className="activity">{results.map(row => <li key={row.id}>
           <Link className="underline" href={"/companies/" + row.id}>{row.name}</Link>
-          <span>{row.score}/100 {row.matched_terms.join(", ")}</span>
+          <span>{t("优先级", "Priority")} {row.scores.priority}/100 · {t("产品", "Product")} {row.scores.product_match}
+            {" · "}{t("供应链", "Supply chain")} {row.scores.supply_chain_fit}
+            {" · "}{t("可信度", "Confidence")} {row.scores.data_confidence}</span>
+          {!!row.trade_history.length && <small>{t("关联贸易记录", "Linked trade records")} {row.trade_history.length}
+            {" · "}{row.trade_history[0].date} {row.trade_history[0].product_desc}</small>}
         </li>)}</ul> : <p>{t("没有匹配记录。", "No matching companies.")}</p>}
       </section>}
       <section className="table-panel">
@@ -110,11 +135,151 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
   </>;
 }
 
+export function ProductCenter() {
+  const t = useCopy();
+  const [items, setItems] = useState<Product[]>([]);
+  const [next, setNext] = useState<string | null>(null);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    api<{ items: Product[]; next: string | null }>("/catalog/products", { signal: controller.signal })
+      .then(result => { setItems(result.items); setNext(result.next); }, () => {
+        if (!controller.signal.aborted) setError(true);
+      });
+    return () => controller.abort();
+  }, []);
+  return <>
+    <PageHeader title={t("产品资料", "Product profiles")}
+      action={<Link className="underline" href="/scoring">{t("匹配采购商", "Find buyers")}</Link>} />
+    <ProductProfiles items={items} onSave={item => setItems(current => [...current.filter(row => row.id !== item.id), item])} />
+    {next && <Button className="mt-3" variant="outline" onClick={async () => {
+      setError(false);
+      try {
+        const page = await api<{ items: Product[]; next: string | null }>("/catalog/products?after=" + next);
+        setItems(current => [...current, ...page.items.filter(item => !current.some(row => row.id === item.id))]);
+        setNext(page.next);
+      } catch { setError(true); }
+    }}>{t("显示更多产品", "Show more products")}</Button>}
+    {error && <p role="alert">{t("无法读取产品资料。", "Could not load product profiles.")}</p>}
+  </>;
+}
+
+function ProductProfiles({ items, onSave }: { items: Product[]; onSave: (row: Product) => void }) {
+  const t = useCopy();
+  const [editing, setEditing] = useState<Product>();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [formVersion, setFormVersion] = useState(0);
+  const [candidates, setCandidates] = useState<Product["hs_candidates"]>([]);
+  function edit(item?: Product) {
+    setEditing(item);
+    setCandidates(item?.hs_candidates ?? []);
+    setFormVersion(current => current + 1);
+  }
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true); setError("");
+    try {
+      const body = Object.fromEntries(new FormData(event.currentTarget));
+      const saved = await api<Product>("/catalog/products" + (editing ? "/" + editing.id : ""), {
+        method: editing ? "PUT" : "POST", body: JSON.stringify({ ...body, hs_candidates: candidates }),
+      });
+      onSave(saved); edit();
+    } catch { setError(t("无法保存产品资料。", "Could not save the product profile.")); }
+    finally { setBusy(false); }
+  }
+  const labels = {
+    name: t("名称", "Name"), category: t("分类", "Category"), specifications: t("技术参数", "Specifications"),
+    applications: t("应用场景", "Applications"), process: t("制造工艺", "Manufacturing process"),
+  };
+  return <section className="panel">
+    <h2>{t("我的产品资料", "My product profiles")}</h2>
+    <ul className="activity my-3">{items.map(item => <li key={item.id}>
+      <span>{item.name}</span><Button variant="outline" onClick={() => edit(item)}>{t("编辑", "Edit")}</Button>
+    </li>)}</ul>
+    {editing && <Button className="my-2" variant="outline" onClick={() => edit()}>{t("新增产品", "New product")}</Button>}
+    <form key={formVersion} className="grid gap-3" onSubmit={save}>
+      {(["name", "category"] as const).map(field => <label key={field}>{labels[field]}
+        <Input name={field} required={field === "name"} maxLength={160} defaultValue={editing?.[field]} />
+      </label>)}
+      {(["specifications", "applications", "process"] as const).map((field, index) => <label key={field}>{labels[field]}
+        <textarea className="field" name={field} maxLength={[2000, 1000, 600][index]} defaultValue={editing?.[field]} />
+      </label>)}
+      <h3>{t("HS 编码候选", "HS code candidates")}</h3>
+      {candidates.map((candidate, index) => <div key={index} className="catalog-controls">
+        {(["code", "version", "conditions", "source"] as const).map((field, column) => <label key={field}>
+          {[t("编码", "Code"), t("版本", "Version"), t("适用条件", "Conditions"), t("来源", "Source")][column]}
+          <Input required value={candidate[field]} maxLength={[10, 24, 500, 500][column]}
+            onChange={event => setCandidates(list => list.map((row, i) => i === index
+              ? { ...row, [field]: event.target.value } : row))} />
+        </label>)}
+        <Button type="button" variant="outline" onClick={() => setCandidates(list => list.filter((_, i) => i !== index))}>
+          {t("移除", "Remove")}
+        </Button>
+      </div>)}
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline" disabled={candidates.length === 20} onClick={() => setCandidates(list =>
+          [...list, { code: "", version: "", conditions: "", source: "" }])}>{t("添加 HS 候选", "Add HS candidate")}</Button>
+        <Button disabled={busy}>{t("保存产品", "Save product")}</Button>
+      </div>
+      {error && <p role="alert">{error}</p>}
+    </form>
+  </section>;
+}
+
+type Overview = {
+  company_count: number; company_rows: number; complete_companies: number; merged_duplicate_rows: number;
+  trades: Record<string, number>;
+  distributions: Record<"country" | "industry", { value: string; count: number }[]>;
+  imports: Record<"catalog" | "trade", { scope: string; status: string; count: number }[]>;
+};
+
+function CatalogOverview() {
+  const t = useCopy();
+  const [data, setData] = useState<Overview>();
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    api<Overview>("/catalog/overview", { signal: controller.signal })
+      .then(setData, () => { if (!controller.signal.aborted) setError(true); });
+    return () => controller.abort();
+  }, []);
+  if (error) return <p role="alert">{t("无法读取数据总览。", "Could not load the data overview.")}</p>;
+  if (!data) return <p>{t("正在读取数据总览…", "Loading data overview…")}</p>;
+  const rate = (value: number, total: number) => total ? (100 * value / total).toFixed(1) + "%" : "—";
+  return <>
+    <section className="panel mb-4"><dl className="detail-grid">
+      <div><dt>{t("已审核企业", "Reviewed companies")}</dt><dd>{data.company_count.toLocaleString()}</dd></div>
+      <div><dt>{t("授权贸易记录", "Authorized trade records")}</dt><dd>{(data.trades.authorized_dataset ?? 0).toLocaleString()}</dd></div>
+      <div><dt>{t("合成贸易记录", "Synthetic trade records")}</dt><dd>{(data.trades.synthetic ?? 0).toLocaleString()}</dd></div>
+      <div><dt>{t("域名、国家及行业完整率", "Domain, country and industry completeness")}</dt>
+        <dd>{rate(data.complete_companies, data.company_count)}</dd></div>
+      <div><dt>{t("已归并记录占比", "Share of company rows merged")}</dt>
+        <dd>{rate(data.merged_duplicate_rows, data.company_rows)}</dd></div>
+    </dl></section>
+    {(["country", "industry"] as const).map(field => <section key={field} className="panel mb-4">
+      <h2>{field === "country" ? t("国家或地区", "Countries or regions") : t("行业", "Industries")}</h2>
+      <ul className="activity">{data.distributions[field].map(row => <li key={row.value}>
+        <span>{row.value || t("未填写", "Missing")}</span><span>{row.count.toLocaleString()}</span>
+      </li>)}</ul>
+    </section>)}
+    <section className="panel"><h2>{t("导入批次", "Import batches")}</h2>
+      <ul className="activity">{(["catalog", "trade"] as const).flatMap(kind => data.imports[kind].map(row =>
+        <li key={[kind, row.scope, row.status].join("/")}>
+          <span>{kind === "catalog" ? t("企业", "Companies") : t("贸易", "Trade")} · {row.scope} · {row.status}</span>
+          <span>{row.count.toLocaleString()}</span>
+        </li>))}</ul>
+    </section>
+  </>;
+}
+
 export function CatalogProfile({ id }: { id: string }) {
   const t = useCopy();
   const profile = useProfile();
   const [record, setRecord] = useState<Entry & { identity_records: Entry[]; possible_duplicates: Entry[]; sources: Batch["source"][];
-    research_jobs: {job_id: string; normalized_host: string}[] }>();
+    research_jobs: {job_id: string; normalized_host: string}[];
+    reviewed_research: {job_id: string; candidate_id: string; normalized_host: string}[];
+    related_records: { id: string; kind: string; line: number; source: Batch["source"]; fields: Record<string, string> }[] }>();
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(false);
   const [crm, setCrm] = useState("");
@@ -134,11 +299,44 @@ export function CatalogProfile({ id }: { id: string }) {
     {record && <>
       <section className="panel mb-4"><dl className="detail-grid">{fields.map((field, index) =>
         <div key={field}><dt>{labels[index]}</dt><dd>{record[field] || "—"}</dd></div>)}</dl></section>
+      {!!record.related_records?.length && <section className="panel mb-4">
+        <h2>{t("已审核联系人与产品", "Reviewed contacts and products")}</h2>
+        <ul className="activity">{record.related_records.map(row => <li key={row.id}>
+          <span>{row.kind === "contacts"
+            ? [row.fields.name, row.fields.title, row.fields.email, row.fields.phone].filter(Boolean).join(" · ")
+            : row.fields.product_name}</span>
+          <small>{row.source.label} · {t("分片行号", "Shard row")} {row.line}</small>
+        </li>)}</ul>
+      </section>}
       <section className="panel mb-4"><h2>{t("身份与来源", "Identity and sources")}</h2>
         <ul className="activity">{record.identity_records.map(row => <li key={row.id}>
           <Link href={"/companies/" + row.id} className="underline">{row.name} {row.domain}</Link>
           <span className="catalog-source">{row.identity_review?.evidence || row.id}</span>
         </li>)}</ul>
+        {!!record.reviewed_research?.length && <ul className="activity my-3">
+          {record.reviewed_research.map(candidate => <li key={candidate.candidate_id}>
+            <Link className="underline" href={"/search?job=" + candidate.job_id}>{candidate.normalized_host}</Link>
+            <span>{t("已审核关联", "Reviewed identity link")}</span>
+          </li>)}
+        </ul>}
+        {profile?.role === "admin" && !record.canonical_id && <details className="my-3">
+          <summary>{t("关联已确认的调查候选", "Link a confirmed research candidate")}</summary>
+          <form className="catalog-controls mt-3" onSubmit={async event => {
+            event.preventDefault();
+            setBusy(true); setError(false);
+            const body = Object.fromEntries(new FormData(event.currentTarget));
+            try {
+              await api("/catalog/companies/" + id + "/research", { method: "POST", body: JSON.stringify(body) });
+              setRecord(await api<NonNullable<typeof record>>("/catalog/companies/" + id));
+            } catch { setError(true); }
+            finally { setBusy(false); }
+          }}>
+            <label>{t("候选 ID", "Candidate ID")}<Input name="candidate_id" maxLength={36} required /></label>
+            <label>{t("有效企业名称证据 ID", "Current company name evidence ID")}<Input name="evidence_id" maxLength={36} required /></label>
+            <label>{t("同一企业的核对依据", "Evidence for shared company identity")}<Input name="rationale" minLength={12} maxLength={1000} required /></label>
+            <Button disabled={busy}>{t("保存关联", "Save link")}</Button>
+          </form>
+        </details>}
         {!!record.research_jobs.length && <div className="mt-3">
           <h3>{t("已有获客证据与分析", "Existing acquisition evidence and analysis")}</h3>
           <ul className="activity">{record.research_jobs.map(job => <li key={job.job_id + job.normalized_host}>

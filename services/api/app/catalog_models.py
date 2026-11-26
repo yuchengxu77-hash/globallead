@@ -54,3 +54,25 @@ class CatalogCompany(Record, Base):
     error: Mapped[str | None] = mapped_column(String(120))
     canonical_id: Mapped[UUID | None] = mapped_column()
     identity_review: Mapped[dict | None] = mapped_column(JSON)
+
+
+class CatalogSourceRow(Record, Base):
+    __tablename__ = "catalog_source_rows"
+    __table_args__ = (
+        ForeignKeyConstraint(["organization_id", "import_id"], ["catalog_imports.organization_id", "catalog_imports.id"]),
+        ForeignKeyConstraint(["organization_id", "catalog_id"], ["catalog_companies.organization_id", "catalog_companies.id"]),
+        UniqueConstraint("organization_id", "import_id", "line"),
+        Index("ix_catalog_source_identity", "organization_id", "scope", "namespace", "external_company_id"),
+        Index("ix_catalog_source_company", "organization_id", "catalog_id"),
+    )
+
+    organization_id: Mapped[UUID] = mapped_column()
+    import_id: Mapped[UUID] = mapped_column()
+    catalog_id: Mapped[UUID | None] = mapped_column()
+    line: Mapped[int] = mapped_column()
+    scope: Mapped[str] = mapped_column(String(20))
+    namespace: Mapped[str] = mapped_column(String(80))
+    kind: Mapped[str] = mapped_column(String(12))
+    external_company_id: Mapped[str] = mapped_column(String(200))
+    external_id: Mapped[str] = mapped_column(String(200))
+    details: Mapped[dict] = mapped_column(JSON)

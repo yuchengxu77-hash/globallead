@@ -34,7 +34,10 @@ def test_ted_search_and_collection_keep_public_notices_out_of_crm(app_with_accou
     from app.search_models import SearchCandidate
 
     monkeypatch.setenv("FETCH_APPROVED_PUBLIC_ENABLED", "true")
-    notices = parse_notices({"notices": [{"publication-number": "120-2026", "winner-name": "Teile GmbH"}]})
+    from app.opportunity_routes import WatchInput, add_watch, alerts, run_watch
+
+    notices = parse_notices({"notices": [{"publication-number": "120-2026", "winner-name": "Teile GmbH",
+                                        "notice-title": "Synthetic seat frame contract"}]})
     monkeypatch.setattr("app.autonomous_routes.search_notices", lambda _page: (notices, 1))
     expires = datetime.now(timezone.utc) + timedelta(days=1)
     with Session(setup_database) as db:
@@ -48,11 +51,17 @@ def test_ted_search_and_collection_keep_public_notices_out_of_crm(app_with_accou
             usage_basis="TED public QA test", expires_at=expires, allowed_patterns=["/en/notice/*/html"],
         )
         review_permission(website, user, db)
+        add_watch(WatchInput(keyword="seat frame", sources={"ted"}), user, db)
         request = ProcurementSearchInput(request_id=uuid4())
         result = ted_search(request, user, db)
         candidate = db.scalar(select(SearchCandidate).where(SearchCandidate.job_id == result["job_id"]))
         assert result["count"] == 1
         assert ted_search(request, user, db)["reused"]
+        assert run_watch(setup_database)
+        assert len(alerts(user, db)) == 1
+        assert not run_watch(setup_database)
+        other = db.scalar(select(User).where(User.email == "beta@example.com"))
+        assert alerts(other, db) == []
         assert not _preview(db, user, candidate)["eligible"]
         queued = collect_ted_notice(candidate.id, user, db)
         assert queued["status"] == "queued"
