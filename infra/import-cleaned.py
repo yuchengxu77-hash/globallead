@@ -1,5 +1,6 @@
 """Stream a reviewed DCE CSV export into tenant-scoped GlobalLead import APIs."""
 import argparse
+from base64 import b64encode
 import csv
 import getpass
 import hashlib
@@ -11,10 +12,7 @@ import sys
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import (
-    HTTPBasicAuthHandler, HTTPCookieProcessor, HTTPPasswordMgrWithDefaultRealm,
-    HTTPRedirectHandler, Request, build_opener,
-)
+from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, Request, build_opener
 from uuid import NAMESPACE_URL, uuid5
 
 
@@ -90,13 +88,14 @@ def import_file(args):
             or (url.scheme != "https" and (url.scheme != "http" or url.hostname not in
                                            {"localhost", "127.0.0.1", "::1"}))):
         raise ValueError("Provide an HTTPS origin or local loopback origin")
-    handlers = [NoRedirect(), HTTPCookieProcessor()]
+    client = build_opener(NoRedirect(), HTTPCookieProcessor())
     if args.gateway_user:
+        if ":" in args.gateway_user:
+            raise ValueError("Gateway username cannot contain a colon")
         gateway_password = os.environ.get("GLOBALLEAD_GATEWAY_PASSWORD") or getpass.getpass("Gateway password: ")
-        manager = HTTPPasswordMgrWithDefaultRealm()
-        manager.add_password(None, base, args.gateway_user, gateway_password)
-        handlers.append(HTTPBasicAuthHandler(manager))
-    client = build_opener(*handlers)
+        credentials = b64encode(f"{args.gateway_user}:{gateway_password}".encode()).decode("ascii")
+        # All requests use the checked origin and redirects are disabled.
+        client.addheaders.append(("Authorization", "Basic " + credentials))
     password = os.environ.get("GLOBALLEAD_IMPORT_PASSWORD") or getpass.getpass()
     call(client, base, "/auth/login", {"email": args.email, "password": password})
     catalog = args.kind != "trade_records"
