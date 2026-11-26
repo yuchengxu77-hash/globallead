@@ -202,7 +202,8 @@ def test_cleaned_company_contact_and_product_share_reviewed_source_key(app_with_
         inputs = {
             "companies": company,
             "contacts": {"content": "company_id,contact_id,name,title,email,phone,source_record_id\n"
-                                    "cmp_1,c_1,Fixture Liaison,Buyer,buyer@example.test,,src_1\n"},
+                                    "cmp_1,c_1,Fixture Liaison,Buyer,buyer@example.test,,src_1\n"
+                                    "cmp_1,,,,,,src_2\n"},
             "products": {"content": "company_id,product_id,product_name,evidence_count\n"
                                     "cmp_1,p_1,Fixture seat frame,1\n"},
         }
@@ -217,6 +218,11 @@ def test_cleaned_company_contact_and_product_share_reviewed_source_key(app_with_
             job = client.post(ROOT + "/imports", json=body, headers=WRITE)
             assert job.status_code == 202, job.text
             assert run_catalog_import(setup_database)
+            if kind == "contacts":
+                detail = ROOT + "/imports/" + job.json()["id"]
+                assert client.get(detail).json()["rows"][0]["fields"]["name"] == "Fixture Liaison"
+                failed = client.get(detail + "?failed=true").json()["rows"]
+                assert [(row["line"], row["error"]) for row in failed] == [(3, "invalid_cleaning_engine_source_row")]
             review = "/imports/" + job.json()["id"] + "/review"
             assert client.post(ROOT + review, json={"decision": "approve"}, headers=WRITE).status_code == 200
         item = client.get(ROOT + "/companies").json()["items"][0]

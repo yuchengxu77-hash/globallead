@@ -59,7 +59,6 @@ def run_catalog_import(engine):
         accepted = failed = 0
         kind = job.source.get("kind", "companies")
         namespace = job.source.get("namespace")
-        errors = []
         try:
             with db.begin_nested():
                 _, reader = csv_rows(job.payload)
@@ -77,8 +76,11 @@ def run_catalog_import(engine):
                     except (ValidationError, ValueError):
                         record["error"] = "invalid_company_fields"
                         failed += 1
-                        if kind != "companies" and len(errors) < 100:
-                            errors.append({"line": line, "error": "invalid_cleaning_engine_source_row"})
+                        if kind != "companies":
+                            references.append(dict(organization_id=job.organization_id, import_id=job.id,
+                                                   line=line, kind=kind, namespace=namespace, scope=job.source["type"],
+                                                   catalog_id=None, external_company_id="", external_id="",
+                                                   details={"validation_error": "invalid_cleaning_engine_source_row"}))
                     else:
                         accepted += 1
                         if namespace:
@@ -103,8 +105,6 @@ def run_catalog_import(engine):
                     db.execute(insert(CatalogSourceRow), references)
             job.status = "review"
             job.summary = {"valid": accepted, "failed": failed}
-            if errors:
-                job.summary = {**job.summary, "errors": errors}
         except (csv.Error, ValueError) as error:
             job.status = "failed"
             job.summary = {"error": "malformed_csv" if isinstance(error, csv.Error) else str(error)}

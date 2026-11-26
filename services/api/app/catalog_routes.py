@@ -183,6 +183,17 @@ def import_detail(identity: UUID, user: CurrentUser, db: Db, failed: bool = Fals
                   after: int = Query(0, ge=0)):
     admin(user)
     batch = owned_batch(db, user, identity)
+    kind = batch.source.get("kind", "companies")
+    if kind != "companies":
+        statement = select(CatalogSourceRow).where(CatalogSourceRow.organization_id == user.organization_id,
+                                                     CatalogSourceRow.import_id == identity, CatalogSourceRow.line > after)
+        if failed:
+            statement = statement.where(CatalogSourceRow.details["validation_error"].as_string().is_not(None))
+        rows = db.scalars(statement.order_by(CatalogSourceRow.line).limit(101)).all()
+        return {**batch_data(batch), "rows": [
+            {"id": row.id, "line": row.line, "kind": kind, "fields": row.details,
+             "external_company_id": row.external_company_id, "error": row.details.get("validation_error")}
+            for row in rows[:100]], "next": rows[99].line if len(rows) > 100 else None}
     query = select(Entry).where(Entry.organization_id == user.organization_id,
                                 Entry.import_id == identity, Entry.line > after)
     if failed:

@@ -17,7 +17,9 @@ type Match = { id: string; name: string; matched_terms: string[]; scores: {
 }; trade_history: { id: string; product_desc: string; date: string; hs_code: string }[] };
 type Batch = { id: string; status: string; source: { label: string; type: string; sha256: string };
   summary: { valid?: number; failed?: number; error?: string } };
-type BatchDetail = Batch & { rows: Entry[]; next: number | null };
+type SourceImportRow = { id: string; line: number; kind: "contacts" | "products"; external_company_id: string;
+  fields: Record<string, string>; error?: string };
+type BatchDetail = Batch & { rows: (Entry | SourceImportRow)[]; next: number | null };
 type CatalogPage = { items: Entry[]; total: number; page_size: number };
 type Product = { id: string; name: string; specifications: string; applications: string; process: string;
   category: string; hs_candidates: { code: string; version: string; conditions: string; source: string }[] };
@@ -576,7 +578,16 @@ function CatalogImports() {
         setFailedOnly(event.target.checked);
         void open(detail.id, 0, event.target.checked);
       }} />{t("仅显示失败行", "Failed rows only")}</label>
-      <ul className="activity">{detail.rows.map(row => <li key={row.id}><span>{row.line} · {row.name || row.error}</span><span>{row.domain}</span></li>)}</ul>
+      <ul className="activity">{detail.rows.map(row => {
+        if ("kind" in row) {
+          const value = row.kind === "contacts"
+            ? [row.fields.name, row.fields.title, row.fields.email, row.fields.phone].filter(Boolean).join(" · ")
+            : row.fields.product_name;
+          return <li key={row.id}><span>{row.line} · {row.error ? t("附属资料字段无效", "Invalid related record") : value}</span>
+            <span>{row.external_company_id}</span></li>;
+        }
+        return <li key={row.id}><span>{row.line} · {row.name || row.error}</span><span>{row.domain}</span></li>;
+      })}</ul>
       {detail.next && <Button variant="outline" onClick={() => open(detail.id, detail.next!)}>{t("下一页", "Next page")}</Button>}
       {detail.status === "review" && <div className="flex gap-2 mt-4">{(["approve", "reject"] as const).map(decision =>
         <Button key={decision} variant="outline" disabled={loading} onClick={async () => {
