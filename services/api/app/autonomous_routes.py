@@ -12,7 +12,8 @@ from sqlalchemy import func, select
 
 from .auth import CurrentUser, Db
 from .autonomous_models import AcquisitionTask, WebsitePermission
-from .autonomous_search import search_plan
+from .autonomous_search import acquisition_plan, contains_product, product_terms
+from .catalog_routes import MatchInput, match as catalog_match
 from .deepseek import configuration
 from .fetch_models import FetchAuthorization, FetchJob
 from .fetch_routes import invalidate_approval
@@ -39,9 +40,9 @@ COLLECTION_FIELDS = [
 class TaskInput(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     request_id: UUID
-    product: str = Field(min_length=2, max_length=120)
-    markets: list[SearchLabel] = Field(min_length=1)
-    buyer_types: list[SearchLabel] = Field(min_length=1)
+    product: str = Field(min_length=2, max_length=120, pattern=r"^[^\x00]+$")
+    markets: list[SearchLabel] = Field(min_length=1, max_length=8)
+    buyer_types: list[SearchLabel] = Field(min_length=1, max_length=8)
     candidate_target: int | None = Field(default=None, ge=1)
 
 
@@ -73,9 +74,57 @@ def create_task(body: TaskInput, user: CurrentUser, db: Db):
         if existing.request != request:
             raise HTTPException(409, "请求编号已用于其他任务")
         return existing
+    markets = list(dict.fromkeys(body.markets))
+    market_aliases = {"de": "DE", "germany": "DE", "deutschland": "DE", "德国": "DE"}
+    markets = list(dict.fromkeys(market_aliases.get(market.casefold(), market) for market in markets))
+    local = {}
+    for market in markets:
+        for result in catalog_match(MatchInput(product=body.product, country=market, include_applications=True), user, db):
+            local[str(result["id"])] = {
+                "id": str(result["id"]), "name": result["name"], "summary": result["summary"],
+                "classification": "verified_buyer" if result["recommended"] else (
+                    "competitor" if result["relationship"] == "competitor" else "needs_validation"),
+                "purchase_record_ids": result["purchase_record_ids"],
+                "website_purchase_evidence": result["website_purchase_evidence"],
+            }
+    now = database_now(db)
+    notices = []
+    if "DE" in markets:
+        try:
+            scope = current_scope(db, user.organization_id, "api.ted.europa.eu", now)
+        except HTTPException:
+            scope = None
+        if scope and "/v3/notices/search" in scope.terms.get("allowed_paths", []):
+            rows = db.execute(select(SearchCandidate.identity_assessment, FetchSnapshot.source_url, SearchCandidate.job_id).join(
+                FetchSnapshot, (FetchSnapshot.candidate_id == SearchCandidate.id)
+                & (FetchSnapshot.organization_id == SearchCandidate.organization_id),
+            ).where(SearchCandidate.organization_id == user.organization_id,
+                    FetchSnapshot.source_type == "ted_notice_metadata",
+                    FetchSnapshot.permission_basis == "ted_public_procurement_reuse",
+                    FetchSnapshot.retain_until > now,
+            ).order_by(FetchSnapshot.fetched_at.desc()).limit(250))
+            seen = set()
+            terms = product_terms(body.product)
+            for assessment, url, job_id in rows:
+                notice = (assessment or {}).get("notice", {})
+                title = " ".join(notice.get("notice-title", []))
+                if url not in seen and contains_product(title, terms):
+                    seen.add(url)
+                    notices.append({"job_id": str(job_id), "notice_id": notice["publication-number"]})
+    plan = acquisition_plan(body.product, markets, body.buyer_types)
+    enough = body.candidate_target is not None and sum(
+        row["classification"] == "verified_buyer" for row in local.values()
+    ) >= body.candidate_target
+    if enough:
+        for query in plan:
+            query.update(status="skipped", error_code="local_verified_target_reached")
+    preflight = {"key": "local-evidence", "kind": "local_evidence", "status": "completed",
+                 "query": "企业库、授权贸易记录与已保存采购公告", "companies": list(local.values()),
+                 "notices": notices}
     row = AcquisitionTask(
         organization_id=user.organization_id, created_by=user.id, request_id=body.request_id,
-        request=request, queries=search_plan(body.product, body.markets, body.buyer_types),
+        request=request, queries=[preflight, *plan],
+        status="needs_review" if enough or not plan else "queued",
         candidates=[],
     )
     db.add(row)

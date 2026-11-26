@@ -6,7 +6,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .autonomous_models import AcquisitionTask
-from .autonomous_search import discover_query, product_match_sources, proposed_identity, publish_candidates, search_plan, translate_product
+from .autonomous_search import (
+    acquisition_plan, candidate_assessment, discover_query, product_match_sources,
+    proposed_identity, publish_candidates, translate_product,
+)
 from .deepseek import DEFAULT_MODEL, DeepSeekError, credential_owner
 from .deepseek_usage import record_usage
 from .models import User
@@ -63,6 +66,34 @@ def run_next(engine):
         query = queries[index]["query"]
         translating = queries[index].get("kind") == "translation"
         cached_terms = None
+        cached_result = None
+        strategy = queries[index].get("strategy_version")
+        if strategy and not translating:
+            previous = db.execute(select(AcquisitionTask.queries, AcquisitionTask.candidates).where(
+                AcquisitionTask.organization_id == organization_id, AcquisitionTask.created_by == user.id,
+                AcquisitionTask.id != identity, AcquisitionTask.updated_at >= now - timedelta(days=1),
+            ).order_by(AcquisitionTask.updated_at.desc()).limit(12))
+            key = queries[index]["key"]
+            for plan, prior_candidates in previous:
+                entry = next((entry for entry in plan if entry["key"] == key
+                              and entry.get("strategy_version") == strategy and entry.get("finished_at")
+                              and entry["status"] == "completed" and not entry.get("search_cache_hit")
+                              and datetime.fromisoformat(entry["finished_at"]) >= now - timedelta(days=1)), None)
+                if entry is None:
+                    continue
+                cached_candidates = []
+                for item in prior_candidates:
+                    sources = [source for source in item["sources"]
+                               if key in item.get("source_query_keys", {}).get(source["url"], [])]
+                    if sources:
+                        cached_candidates.append({"domain": item["domain"], "sources": sources, "company_name": None})
+                if not cached_candidates and entry["supplier_reported_results"]:
+                    continue
+                cached_result = {
+                    "candidates": cached_candidates, "supplier_reported_results": entry["supplier_reported_results"],
+                    "search_cost_cny": "0", "cost_status": "cache_hit", "content_hash": entry["content_hash"],
+                }
+                break
         if translating:
             previous = db.scalars(select(AcquisitionTask.queries).where(
                 AcquisitionTask.organization_id == organization_id, AcquisitionTask.created_by == user.id,
@@ -84,7 +115,7 @@ def run_next(engine):
             terms = cached_terms or translate_product(query, save_translation_usage)
             result = None
         else:
-            result = discover_query(query)
+            result = cached_result if cached_result is not None else discover_query(query)
         error = None
     except DeepSeekError as exc:
         result, error = None, str(exc)
@@ -94,7 +125,7 @@ def run_next(engine):
             AcquisitionTask.id == identity, AcquisitionTask.organization_id == organization_id,
         ).with_for_update())
         queries = deepcopy(task.queries)
-        if result is not None:
+        if result is not None and cached_result is None:
             user = db.get(User, task.created_by)
             if user is not None:
                 record_usage(db, user, "search", billable_search=bool(result["supplier_reported_results"]),
@@ -114,7 +145,7 @@ def run_next(engine):
         if terms is not None and task.status != "cancelled":
             queries[index]["translated_terms"] = terms
             queries[index]["translation_cache_hit"] = cached_terms is not None
-            queries = queries[:index + 1] + search_plan(
+            queries = queries[:index + 1] + acquisition_plan(
                 task.request["product"], task.request["markets"], task.request["buyer_types"], translations=terms,
             )
         if result is not None:
@@ -122,6 +153,9 @@ def run_next(engine):
             queries[index]["search_cost_cny"] = result["search_cost_cny"]
             queries[index]["cost_status"] = result["cost_status"]
             queries[index]["content_hash"] = result["content_hash"]
+            queries[index]["search_cache_hit"] = cached_result is not None
+            domains_before = {item["domain"] for item in task.candidates
+                              if item.get("inference", {}).get("classification") == "high_potential"}
             candidates = {item["domain"]: item for item in deepcopy(task.candidates)}
             for found in result["candidates"] if task.status != "cancelled" else ():
                 item = candidates.setdefault(found["domain"], {
@@ -131,19 +165,47 @@ def run_next(engine):
                 sources = {source["url"]: source for source in item["sources"]}
                 sources.update({source["url"]: source for source in found["sources"]})
                 item["sources"] = list(sources.values())
-                item["company_name"] = proposed_identity(item["domain"], item["sources"])
+                if strategy:
+                    attribution = item.setdefault("source_query_keys", {})
+                    for source in found["sources"]:
+                        keys = attribution.setdefault(source["url"], [])
+                        if queries[index]["key"] not in keys:
+                            keys.append(queries[index]["key"])
+                    item.update(candidate_assessment(task.request["product"], item["domain"], item["sources"]))
+                else:
+                    item["company_name"] = proposed_identity(item["domain"], item["sources"])
                 item["product_match_sources"] = product_match_sources(task.request["product"], item["sources"])
             task.candidates = sorted(candidates.values(), key=lambda item: (
+                {"high_potential": 0, "needs_validation": 1, "competitor": 2, "unrelated": 3}.get(
+                    item.get("inference", {}).get("classification"), 1),
                 not bool(item.get("product_match_sources")), not bool(item["company_name"]), item["domain"],
             ))
             target = task.request.get("candidate_target")
-            if target is not None and sum(
+            stop = None
+            if strategy:
+                supported = {item["domain"] for item in task.candidates
+                             if item.get("inference", {}).get("classification") == "high_potential"}
+                new_count = len(supported - domains_before)
+                queries[index]["new_potential_companies"] = new_count
+                queries[index]["quality_status"] = "useful" if new_count else (
+                    "empty" if not result["candidates"] else "no_new_potential_companies")
+                completed = [row for row in queries if row.get("quality_status")]
+                if target is not None and len(supported) >= target:
+                    stop = "candidate_target_reached"
+                elif len(completed) >= 5 and all(not row["new_potential_companies"] for row in completed[-4:]):
+                    # Give each application one attempt before stopping for low yield.
+                    if {row.get("application") for row in completed} >= {
+                        row.get("application") for row in queries if row.get("round") and row.get("kind") != "translation"
+                    }:
+                        stop = "low_yield"
+            elif target is not None and sum(
                 bool(item["company_name"] and item.get("product_match_sources")) for item in task.candidates
             ) >= target:
+                stop = "candidate_target_reached"
+            if stop:
                 for pending in queries:
                     if pending["status"] == "pending":
-                        pending["status"] = "skipped"
-                        pending["error_code"] = "candidate_target_reached"
+                        pending.update(status="skipped", error_code=stop)
         task.queries = queries
         if task.status == "running":
             task.status = "queued" if any(item["status"] == "pending" for item in queries) else "needs_review"

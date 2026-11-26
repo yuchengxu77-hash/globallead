@@ -8,13 +8,44 @@ import { useProfile } from "./workspace";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 
+const classifications: Record<string, [string, string]> = {
+  verified_buyer: ["已核验采购商", "Verified buyer"],
+  high_potential: ["高潜力客户", "High-potential company"],
+  needs_validation: ["待验证线索", "Needs validation"],
+  competitor: ["竞争对手候选", "Potential competitor"],
+  unrelated: ["无关来源或企业", "Unrelated source or company"],
+};
+
+const qualityLabels: Record<string, [string, string]> = {
+  useful: ["发现潜在企业", "Potential company found"],
+  empty: ["无可用结果", "No usable results"],
+  no_new_potential_companies: ["无新增潜在企业", "No new potential companies"],
+};
+
+const sourceKinds: Record<string, [string, string]> = {
+  market_report: ["市场报告", "Market report"],
+  directory: ["目录", "Directory"],
+  media: ["媒体", "Media"],
+  supplier_page: ["供应商页面", "Supplier page"],
+  possible_official_site: ["疑似官网", "Possible official site"],
+  procurement_notice: ["采购公告", "Procurement notice"],
+  unresolved: ["来源类型待核验", "Source type unconfirmed"],
+};
+
 type Task = {
   id: string;
   status: string;
   request: { product: string };
   queries: { key: string; query: string; status: string; error_code?: string;
+    kind?: string; search_cache_hit?: boolean; quality_status?: string;
+    companies?: {id: string; name: string; classification: string; summary: string}[];
+    notices?: {job_id: string; notice_id: string}[];
     supplier_reported_results?: number; search_cost_cny?: string | null }[];
-  candidates: { domain: string; collection_status: string; product_match_sources?: string[]; sources: {url: string; title: string; snippet: string}[] }[];
+  candidates: { domain: string; company_name?: string; collection_status: string;
+    observations?: {url: string; source_kind: string; product_mention: boolean}[];
+    inference?: {classification: string; confidence: string; reason: string; applications: string[];
+      purchase_potential: string};
+    product_match_sources?: string[]; sources: {url: string; title: string; snippet: string}[] }[];
 };
 
 type Permission = { domain: string; status: string; terms: {
@@ -73,7 +104,7 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
         if (submitter?.getAttribute("value") !== "online") {
           setMatches(undefined);
           setMatches(await api<NonNullable<typeof matches>>("/catalog/match", {
-            method: "POST", body: JSON.stringify({ product: data.get("product"), country: data.get("market"), language: t("zh", "en") }),
+            method: "POST", body: JSON.stringify({ product: data.get("product"), country: data.get("market"), language: t("zh", "en"), include_applications: true }),
           }));
           return;
         }
@@ -94,7 +125,7 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
       <label>{t("产品", "Product")}<Input name="product" required minLength={2} maxLength={120} /></label>
       <label>{t("目标市场", "Target market")}<Input name="market" defaultValue="DE" maxLength={80} required /></label>
       <label>{t("客户类型", "Buyer type")}<Input name="buyer" defaultValue="manufacturer" required /></label>
-      <label>{t("目标候选数（具备初步企业身份及产品线索，可选）", "Candidate target (preliminary company identity and product evidence, optional)")}<Input name="candidate_target" type="number" min={1} /></label>
+      <label>{t("潜在企业目标数（可选）", "Potential company target (optional)")}<Input name="candidate_target" type="number" min={1} /></label>
       <div className="flex flex-wrap gap-2">
         <Button disabled={busy} type="submit" value="database">{busy ? t("正在处理…", "Working…") : t("先查企业库", "Search company database")}</Button>
         {profile?.role === "admin" && <Button disabled={busy} type="submit" value="online" variant="outline">{t("启动联网获客", "Start online acquisition")}</Button>}
@@ -116,15 +147,43 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
         {task.status === "paused" && <Button disabled={busy} variant="outline" onClick={() => void control(task.id,"resume")}>恢复</Button>}
         {["queued", "running", "paused"].includes(task.status) && <Button disabled={busy} variant="outline" onClick={() => void control(task.id,"cancel")}>取消</Button>}
       </div>
-      <ul>{task.queries.map(query => <li key={query.key}>{query.query} · {query.status} {query.error_code}
+      {task.queries.filter(query => query.kind === "local_evidence").map(query => <section key={query.key} className="my-3 border-s-2 ps-3">
+        <h3>{t("企业库与采购证据", "Company database and procurement evidence")}</h3>
+        {!query.companies?.length && !query.notices?.length && <p>{t("本地来源暂无匹配。", "No matching local evidence.")}</p>}
+        {query.companies?.map(company => <p key={company.id}>
+          <Link className="underline" href={"/companies/" + company.id}>{company.name}</Link>
+          {" · "}{t(...classifications[company.classification])} · {company.summary}
+        </p>)}
+        {query.notices?.map(notice => <p key={notice.notice_id}>
+          <Button variant="outline" onClick={() => openJob(notice.job_id)}>TED {notice.notice_id}</Button>
+        </p>)}
+      </section>)}
+      <details>
+      <summary>{t("查询记录与费用", "Queries and costs")}</summary>
+      <ul>{task.queries.filter(query => query.kind !== "local_evidence").map(query => <li key={query.key}>{query.query} · {query.status} {query.error_code}
+        {query.search_cache_hit && <> · {t("缓存命中", "Cache hit")}</>}
+        {query.quality_status && <> · {t(...qualityLabels[query.quality_status])}</>}
         {query.supplier_reported_results !== undefined && <> · {query.supplier_reported_results} 条供应商结果 ·
           {query.search_cost_cny == null ? " 费用未知" : " ¥" + query.search_cost_cny}</>}
       </li>)}</ul>
-      {task.candidates.map(candidate => <details key={candidate.domain}>
-        <summary>{candidate.domain} · {candidate.collection_status}
+      </details>
+      {task.candidates.map(candidate => <details key={candidate.domain} className="border-t py-2">
+        <summary>{candidate.company_name || candidate.domain} · {candidate.inference
+          ? t(...classifications[candidate.inference.classification])
+          : candidate.collection_status}
           {!!candidate.product_match_sources?.length && <> · {t("含产品词的来源", "Sources mentioning the product")} {candidate.product_match_sources.length}</>}
         </summary>
-        {candidate.sources.map(source => <p key={source.url}>
+        {candidate.inference && <dl className="my-3 grid gap-x-4 gap-y-1 sm:grid-cols-[max-content_1fr]">
+          <dt>{t("来源域名", "Source domain")}</dt><dd>{candidate.domain}</dd>
+          <dt>{t("下游应用", "Downstream applications")}</dt><dd>{candidate.inference.applications.join("、") || "—"}</dd>
+          <dt>{t("采购潜力", "Purchase potential")}</dt><dd>{candidate.inference.purchase_potential === "possible"
+            ? t("应用相关，待核验", "Application fit, pending validation") : t("待确认", "Unconfirmed")}</dd>
+          <dt>{t("推断置信度", "Inference confidence")}</dt><dd>{candidate.inference.confidence === "medium" ? t("中", "Medium") : t("低", "Low")}</dd>
+          <dt>{t("筛选理由", "Screening rationale")}</dt><dd>{candidate.inference.reason}</dd>
+        </dl>}
+        {candidate.sources.map(source => <p key={source.url} className="my-2 break-words">
+          {candidate.observations?.filter(observation => observation.url === source.url).map(observation =>
+            <span key={observation.url} className="block text-sm">{t(...sourceKinds[observation.source_kind])}</span>)}
           <a href={source.url} target="_blank" rel="noreferrer" className="underline">{source.title || source.url}</a>
           <span className="block">{source.snippet}</span>
         </p>)}

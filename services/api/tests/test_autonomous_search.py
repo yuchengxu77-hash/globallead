@@ -152,3 +152,78 @@ def test_public_approval_is_scoped_idempotent_and_revocable(app_with_accounts, s
         review_permission(permission.model_copy(update={"status": "rejected"}), owner, db)
         assert auth.status == "revoked"
         assert queued.status == "cancelled"
+
+
+def test_precision_plan_uses_equipment_and_local_procurement_language():
+    from app.autonomous_search import acquisition_plan
+
+    plan = acquisition_plan("Ring Blower", ["Germany", "France"], ["system integrator"])
+    assert {row["application"] for row in plan} == {"vacuum_handling", "aeration"}
+    assert len({row["key"] for row in plan}) == len(plan) <= 12
+    assert any("Lieferantenportal" in row["query"] for row in plan)
+    assert any("portail fournisseurs" in row["query"] for row in plan)
+    assert all("Automobilzulieferer" not in row["query"] for row in plan)
+
+
+def test_precision_assessment_keeps_source_observations_and_role_inference_separate():
+    from app.autonomous_search import candidate_assessment
+
+    def evaluate(domain, title, snippet):
+        return candidate_assessment("Ring Blower", domain, [
+            {"url": "https://" + domain + "/", "title": title, "snippet": snippet},
+        ])
+
+    supplier = evaluate("boreal.example.com", "Boreal GmbH", "We manufacture ring blower units.")
+    integrator = evaluate("boreal.example.com", "Boreal GmbH", "Vacuum lifting systems for heavy loads.")
+    directory = evaluate("boreal.example.com", "Boreal GmbH", "Business directory for vacuum lifting systems.")
+    unresolved = evaluate("boreal.example.com", "Boreal GmbH", "Logistics")
+    assert supplier["inference"]["classification"] == "competitor"
+    assert integrator["inference"]["classification"] == "high_potential"
+    assert integrator["inference"]["direct_product_match"] is False
+    assert integrator["observations"][0]["source_kind"] == "possible_official_site"
+    assert directory["company_name"] is None
+    assert directory["inference"]["classification"] == "unrelated"
+    assert unresolved["inference"]["classification"] == "needs_validation"
+
+
+def test_precision_task_preflights_then_reuses_same_actor_search(app_with_accounts, setup_database, monkeypatch):
+    from uuid import uuid4
+
+    from sqlalchemy import select
+    from sqlalchemy.orm import Session
+
+    from app.acquisition_runner import run_next
+    from app.autonomous_models import AcquisitionTask
+    from app.autonomous_routes import TaskInput, create_task
+    from app.models import User
+
+    monkeypatch.delenv("DEEPSEEK_CONFIG_OWNER", raising=False)
+    monkeypatch.setattr("app.autonomous_routes.configuration", lambda: {"search_enabled": True})
+    calls = []
+
+    def search(query):
+        calls.append(query)
+        return discover_query(query, transport=lambda *_: {
+            "candidates": [{"domain": "boreal.example.com", "sources": [{
+                "url": "https://boreal.example.com/", "title": "Boreal GmbH",
+                "snippet": "Vacuum lifting systems for heavy loads.",
+            }]}],
+            "supplier_reported_results": 1,
+        })
+
+    monkeypatch.setattr("app.acquisition_runner.discover_query", search)
+    for _ in range(2):
+        with Session(setup_database) as db:
+            user = db.scalar(select(User).where(User.email == "alpha@example.com"))
+            task = create_task(TaskInput(request_id=uuid4(), product="Ring Blower", markets=["Germany"],
+                                         buyer_types=["system integrator"], candidate_target=1), user, db)
+            identity = task.id
+            assert task.queries[0]["kind"] == "local_evidence"
+        assert run_next(setup_database)
+        with Session(setup_database) as db:
+            task = db.get(AcquisitionTask, identity)
+            assert task.status == "needs_review"
+            assert task.candidates[0]["inference"]["classification"] == "high_potential"
+            assert task.queries[1]["search_cache_hit"] == (_ == 1)
+            assert all(item["status"] == "skipped" for item in task.queries[2:])
+    assert len(calls) == 1

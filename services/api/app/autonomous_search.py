@@ -1,11 +1,13 @@
 """Deterministic search plans and source-preserving DeepSeek discovery."""
 from datetime import timedelta
+from functools import lru_cache
 from hashlib import sha256
 import json
 import re
 
 from sqlalchemy import select
 
+from .acquisition_strategy import MARKET_LANGUAGES, QUERY_LANGUAGE, assess, profile
 from .automotive_knowledge import product_reference
 from .deepseek import DeepSeekError, complete_json, search_sources
 from .search_models import CompanyEvidence, FetchSnapshot, SearchCandidate, SearchJob
@@ -36,21 +38,77 @@ RING_BLOWERS = (
 PRODUCT_GROUPS = (
     ("汽车座椅骨架", "座椅骨架", *SEAT_FRAMES, "seat frame", "automotive seat frame"),
     ("汽车冲压件", "冲压件", *STAMPINGS),
-    ("汽车焊接总成", *WELDED_ASSEMBLIES),
+    ("汽车焊接总成", "焊接总成", "welded assembly", "welded assemblies", *WELDED_ASSEMBLIES),
     RING_BLOWERS,
 )
 
 
+@lru_cache(maxsize=4096)
 def normalized_phrase(value):
     return " ".join(re.findall(r"[^\W_]+", value.casefold()))
 
 
+@lru_cache(maxsize=256)
 def product_terms(product):
     key = normalized_phrase(product)
     group = next((group for group in PRODUCT_GROUPS if key in map(normalized_phrase, group)), ())
     reference = product_reference(PRODUCT_ALIASES.get(group[0] if group else product, product))
     translations = (term for item in reference["items"] for term in item["search_terms"].values())
     return tuple(dict.fromkeys((product, *group, *translations)))
+
+
+@lru_cache(maxsize=256)
+def profile_index(product):
+    key = normalized_phrase(product)
+    return next((index for index, group in enumerate(PRODUCT_GROUPS) if key in map(normalized_phrase, group)), None)
+
+
+def candidate_assessment(product, domain, sources):
+    return assess(domain, sources, profile_index(product),
+                  identity_for=proposed_identity, matches=contains_product, terms=product_terms(product))
+
+
+def application_terms(product):
+    index = profile_index(product)
+    return tuple(term for item, _ in profile(index)[0] for term in item[3]) if index is not None else ()
+
+
+def acquisition_plan(product, markets, buyer_types, *, translations=None):
+    index = profile_index(product)
+    if index is None:
+        rows = search_plan(product, markets, buyer_types, translations=translations)
+        return [{**row, "strategy_version": 1} for row in rows[:12]]
+    applications, german_role, english_role, tier = profile(index)
+    queries = {}
+    for market in dict.fromkeys(markets):
+        language = MARKET_LANGUAGES.get(market.casefold(), "en")
+        portal, locations, tender = QUERY_LANGUAGE[language]
+        role = german_role if language == "de" else english_role
+        vocabulary = (SEAT_FRAMES, STAMPINGS, WELDED_ASSEMBLIES, RING_BLOWERS)[index]
+        core_term = vocabulary[("en", "de", "fr", "es", "ja").index(language)]
+        for application_number, (application, locales) in enumerate(applications):
+            local_terms = [application[3][item] for item in locales.get(language, (0, 1))]
+            options = [
+                (f"{term} {portal} {market}", 1) for term in local_terms
+            ]
+            options += [
+                (f"{local_terms[0]} {role} {market}", 1),
+                (f"{local_terms[-1]} {locations} {market}", 1),
+                (f"{local_terms[0]} {core_term} {tender} {market}", 2),
+            ]
+            options += [(f"{local_terms[-1]} {core_term} {buyer} {market}", 2) for buyer in buyer_types]
+            for variant, (query, round_number) in enumerate(options):
+                query = " ".join(query.split())
+                if len(query) > 128:
+                    continue
+                key = sha256(normalized_phrase(query).encode()).hexdigest()
+                queries.setdefault(key, {
+                    "query": query, "key": key, "status": "pending", "round": round_number,
+                    "strategy_version": 1, "application": application[0],
+                    "buyer_role": role, "supply_chain_tier": tier["id"],
+                    "variant": variant, "application_order": application_number,
+                })
+    return sorted(queries.values(), key=lambda row: (row["round"], row["variant"], row["application_order"]))[:max(12, len(markets) * len(applications))]
 
 
 def search_plan(product, markets, buyer_types, *, translations=None):
@@ -183,7 +241,8 @@ def publish_candidates(db, task, now):
         )
         db.add(job)
         db.flush()
-    job.external_call_count = sum(bool(query.get("started_at")) for query in task.queries)
+    job.external_call_count = sum(bool(query.get("started_at") and not query.get("search_cache_hit")
+                                       and not query.get("translation_cache_hit")) for query in task.queries)
     rows = {row.normalized_host: row for row in db.scalars(select(SearchCandidate).where(
         SearchCandidate.organization_id == task.organization_id, SearchCandidate.job_id == task.id,
     ))}
@@ -204,6 +263,8 @@ def publish_candidates(db, task, now):
             "source_urls": [source["url"] for source in item["sources"]],
             "query_keys": item["query_keys"],
             "product_match_sources": item.get("product_match_sources", []),
+            "observations": item.get("observations", []),
+            "inference": item.get("inference"),
         }
         db.flush()
         known = set(db.scalars(select(FetchSnapshot.ingest_key).where(

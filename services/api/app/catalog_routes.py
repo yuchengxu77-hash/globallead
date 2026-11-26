@@ -6,10 +6,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import Integer, cast, delete, func, literal, literal_column, or_, select, tuple_, union_all
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.orm import aliased
 
 from .analysis_evidence import EvidenceBundleBuilder
 from .auth import CurrentUser, Db
-from .autonomous_search import contains_product, product_terms
+from .autonomous_search import application_terms, contains_product, product_terms
 from .candidate_review_models import CandidateReview
 from .catalog_import import RELATED_FIELDS, csv_rows, local_score, normalize_row, source_digest, source_row
 from .catalog_models import CatalogCompany as Entry, CatalogFavorite, CatalogImport as Batch, CatalogSourceRow
@@ -46,6 +47,7 @@ class ReviewInput(BaseModel):
 
 class MatchInput(BaseModel):
     product: str = Field(min_length=1, max_length=160, pattern=r"^[^\x00]+$")
+    include_applications: bool = False
     ids: list[UUID] = Field(default_factory=list, max_length=100)
     country: str = Field(default="", max_length=80, pattern=r"^[^\x00]*$")
     product_id: UUID | None = None
@@ -459,7 +461,21 @@ def match(body: MatchInput, user: CurrentUser, db: Db):
     if body.ids:
         query = query.where(Entry.id.in_(body.ids))
     else:
-        phrases = [Entry.search_vector.op("@@")(func.phraseto_tsquery(CONFIG, term)) for term in terms]
+        searchable = (*terms, *(application_terms(product) if body.include_applications else ()))
+        phrases = [Entry.search_vector.op("@@")(func.phraseto_tsquery(CONFIG, term)) for term in searchable]
+        if body.include_applications:
+            party_company = aliased(Entry)
+            descriptions = [func.to_tsvector(CONFIG, TradeRecord.product).op("@@")(
+                func.phraseto_tsquery(CONFIG, term)) for term in terms]
+            trade_companies = select(func.coalesce(party_company.canonical_id, party_company.id)).join(
+                TradeIdentity, TradeIdentity.catalog_id == party_company.id,
+            ).join(
+                TradeRecord, (TradeRecord.organization_id == TradeIdentity.organization_id)
+                & (TradeRecord.details.op("->>")(literal_column("'importer_key'")) == TradeIdentity.party_key),
+            ).where(party_company.organization_id == user.organization_id,
+                    TradeIdentity.organization_id == user.organization_id,
+                    TradeRecord.scope == "authorized_dataset", or_(*descriptions))
+            phrases.insert(0, Entry.id.in_(trade_companies))
         query = query.where(or_(*phrases)).order_by(phrases[0].desc())
     rows = db.scalars(query.order_by(Entry.id).limit(100)).all()
     trade = company_trades(db, user.organization_id, [row.id for row in rows])
