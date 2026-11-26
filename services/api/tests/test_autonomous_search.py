@@ -1,4 +1,4 @@
-from app.autonomous_search import discover_query, search_plan
+from app.autonomous_search import discover_query, product_match_sources, search_plan
 
 
 def test_multilingual_queries_are_unique_and_include_buyer_market():
@@ -27,8 +27,19 @@ def test_search_sources_are_retained_without_inventing_company_or_cost():
 
 
 def test_pilot_products_have_multilingual_plans():
-    for product in ("汽车座椅骨架", "汽车冲压件", "汽车焊接总成"):
-        assert len(search_plan(product, ["Germany"], ["supplier"])) >= 6
+    for product, german in (
+        ("汽车座椅骨架", "Autositzgestelle"), ("汽车冲压件", "Automobil-Stanzteile"),
+        ("汽车焊接总成", "Schweißbaugruppen Automobilindustrie"), ("Ring Blower", "Seitenkanalverdichter"),
+    ):
+        plan = search_plan(product, ["Germany"], ["importer"])
+        assert len(plan) >= 6
+        assert not any(row.get("kind") == "translation" for row in plan)
+        assert any(german in row["query"] for row in plan)
+        sources = [{"url": "relevant", "title": german, "snippet": ""},
+                   {"url": "irrelevant", "title": "Restaurant", "snippet": ""}]
+        assert product_match_sources(product, sources) == ["relevant"]
+    assert all("Automobilzulieferer" not in row["query"]
+               for row in search_plan("Ring Blower", ["Germany"], ["importer"]))
 
 
 def test_worker_does_not_double_claim_on_resume(app_with_accounts, setup_database, monkeypatch):

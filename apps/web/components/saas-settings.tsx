@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { api } from "@/lib/api";
+import { useCopy } from "@/lib/preferences";
 import { Button } from "./ui/button";
 import { useProfile } from "./workspace";
 
@@ -27,6 +28,7 @@ const write = <T,>(path: string, data?: object, method = "POST") =>
   api<T>(path, { method, body: data ? JSON.stringify(data) : undefined });
 
 export function SaaSSettings() {
+  const t = useCopy();
   const profile = useProfile();
   const isAdmin = profile?.role === "admin";
   const [data, setData] = useState<{ org: Org; plans: Plan[]; usage: Usage }>();
@@ -39,6 +41,7 @@ export function SaaSSettings() {
   const [overview, setOverview] = useState<{
     organization_count: number; subscription_statuses: Record<string, number>;
     usage: Record<string, { used: number; reserved: number }>; failures: Record<string, number>;
+    acquisition_statuses: Record<string, number>; live_billing_enabled: boolean;
   }>();
   const [platformOrgs, setPlatformOrgs] = useState<{ id: string; name: string }[]>([]);
   const [platformAudit, setPlatformAudit] = useState<Audit[]>([]);
@@ -155,20 +158,29 @@ export function SaaSSettings() {
         <ul className="activity">{team.audit.map(row => <li key={row.id}>{row.action} · {row.details.billing?.status ?? ""}
           {" · " + new Date(row.created_at).toLocaleString()}</li>)}</ul>
       </>}
-      {data.org.platform_admin && <section aria-label="平台运营" className="space-y-3 border-t pt-3">
-        <h3>平台运营</h3>
+      {data.org.platform_admin && <section aria-label={t("平台运营", "Platform operations")} className="space-y-3 border-t pt-3">
+        <h3>{t("平台运营", "Platform operations")}</h3>
         <Button variant="outline" disabled={busy} onClick={() => void run(async () => {
           const [stats, orgs, logs] = await Promise.all([api<NonNullable<typeof overview>>("/platform-admin/overview"),
             api<Page<{ id: string; name: string }>>("/platform-admin/organizations"),
             api<Page<Audit>>("/platform-admin/audit-logs")]);
           setOverview(stats); setPlatformOrgs(orgs.items); setPlatformAudit(logs.items);
-        })}>读取运营概览</Button>
+        })}>{busy ? t("正在处理…", "Working…") : t("读取运营概览", "Load platform overview")}</Button>
         {overview && <p>组织 {overview.organization_count} · {Object.entries(overview.subscription_statuses).map(([status, count]) =>
           status + " " + count).join(" · ")}</p>}
         {overview && <ul className="activity">{Object.entries(overview.usage).map(([metric, value]) =>
           <li key={metric}>{metricLabels[metric]} · 已用 {value.used} · 预留 {value.reserved}</li>)}
           <li>搜索失败 {overview.failures.search} · 模拟邮件失败或未知 {overview.failures.mock_mail}</li>
         </ul>}
+        {overview && <div>
+          <h4>{t("当期联网获客任务", "Online acquisition this period")}</h4>
+          <ul className="activity">
+            <li>{t("排队或执行中", "Queued or running")} {(overview.acquisition_statuses.queued ?? 0) + (overview.acquisition_statuses.running ?? 0)}</li>
+            <li>{t("待审核", "Awaiting review")} {overview.acquisition_statuses.needs_review ?? 0}</li>
+            <li>{t("执行受阻", "Blocked")} {overview.acquisition_statuses.blocked ?? 0}</li>
+          </ul>
+          {!overview.live_billing_enabled && <p>{t("内测期间使用模拟计费。", "This pilot uses simulated billing.")}</p>}
+        </div>}
         <ul className="activity">{platformOrgs.map(org => <li key={org.id}>{org.name}
           <Button variant="outline" disabled={busy} onClick={() => void run(async () => {
             setSelection(await api<Org & { usage: Usage }>("/platform-admin/organizations/" + org.id));

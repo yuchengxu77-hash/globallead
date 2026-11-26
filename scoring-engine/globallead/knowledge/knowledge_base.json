@@ -152,9 +152,39 @@
       "layer": "component",
       "sector": "cross",
       "hs_prefixes": ["7326", "7616", "8708"],
-      "aliases": ["stampings", "metal stamping", "pressed parts", "sheet metal parts", "冲压件", "金属冲压", "钣金件", "stanzteile", "blechteile"],
+      "aliases": ["stampings", "automotive stampings", "metal stamping", "pressed parts", "sheet metal parts", "汽车冲压件", "冲压件", "金属冲压", "钣金件", "stanzteile", "blechteile", "Automobil-Stanzteile", "pièces embouties automobiles", "piezas estampadas para automoción", "自動車用プレス部品"],
       "applications": ["automotive", "industrial"],
       "downstream": ["body_structures", "brake_systems", "industrial_equipment"]
+    },
+    "seat_frames": {
+      "label_en": "Automotive seat frames",
+      "label_zh": "汽车座椅骨架",
+      "layer": "component",
+      "sector": "automotive",
+      "hs_prefixes": [],
+      "aliases": ["seat frame", "automotive seat frames", "汽车座椅骨架", "座椅骨架", "Autositzgestelle", "armatures de sièges automobiles", "estructuras de asientos de automóvil", "自動車用シートフレーム"],
+      "applications": ["automotive"],
+      "downstream": ["interior_systems"]
+    },
+    "welded_assemblies": {
+      "label_en": "Automotive welded assemblies",
+      "label_zh": "汽车焊接总成",
+      "layer": "component",
+      "sector": "automotive",
+      "hs_prefixes": [],
+      "aliases": ["automotive welded assemblies", "汽车焊接总成", "Schweißbaugruppen Automobilindustrie", "ensembles soudés automobiles", "conjuntos soldados para automoción", "自動車用溶接アセンブリ"],
+      "applications": ["automotive"],
+      "downstream": ["body_structures", "automotive_modules"]
+    },
+    "ring_blowers": {
+      "label_en": "Ring blowers",
+      "label_zh": "环形鼓风机",
+      "layer": "component",
+      "sector": "industrial",
+      "hs_prefixes": [],
+      "aliases": ["ring blower", "side channel blower", "Seitenkanalverdichter", "soufflante à canal latéral", "soplador de canal lateral", "リングブロワ", "环形鼓风机"],
+      "applications": ["industrial", "automation"],
+      "downstream": ["industrial_equipment"]
     },
     "machined_components": {
       "label_en": "Precision machined components",

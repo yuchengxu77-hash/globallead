@@ -25,19 +25,38 @@ SEAT_FRAMES = (
     "automotive seat frames", "Autositzgestelle",
     "armatures de sièges automobiles", "estructuras de asientos de automóvil", "自動車用シートフレーム",
 )
+STAMPINGS = (
+    "automotive stampings", "Automobil-Stanzteile", "pièces embouties automobiles",
+    "piezas estampadas para automoción", "自動車用プレス部品",
+)
+RING_BLOWERS = (
+    "ring blower", "Seitenkanalverdichter", "soufflante à canal latéral",
+    "soplador de canal lateral", "リングブロワ", "环形鼓风机", "side channel blower",
+)
+PRODUCT_GROUPS = (
+    ("汽车座椅骨架", "座椅骨架", *SEAT_FRAMES, "seat frame", "automotive seat frame"),
+    ("汽车冲压件", "冲压件", *STAMPINGS),
+    ("汽车焊接总成", *WELDED_ASSEMBLIES),
+    RING_BLOWERS,
+)
+
+
+def normalized_phrase(value):
+    return " ".join(re.findall(r"[^\W_]+", value.casefold()))
+
+
+def product_terms(product):
+    key = normalized_phrase(product)
+    group = next((group for group in PRODUCT_GROUPS if key in map(normalized_phrase, group)), ())
+    reference = product_reference(PRODUCT_ALIASES.get(group[0] if group else product, product))
+    translations = (term for item in reference["items"] for term in item["search_terms"].values())
+    return tuple(dict.fromkeys((product, *group, *translations)))
 
 
 def search_plan(product, markets, buyer_types, *, translations=None):
-    reference = product_reference(PRODUCT_ALIASES.get(product, product))
-    terms = [product]
-    if product == "汽车焊接总成":
-        terms.extend(WELDED_ASSEMBLIES)
-    if product in ("汽车座椅骨架", "座椅骨架"):
-        terms.extend(SEAT_FRAMES)
-    for item in reference["items"]:
-        terms.extend(item["search_terms"].values())
-    if translations is not None:
-        terms.extend(translations)
+    known_terms = product_terms(product)
+    terms = (*known_terms, *(translations or ()))
+    blower = bool(set(known_terms).intersection(RING_BLOWERS))
     queries = []
     seen = set()
     for term in dict.fromkeys(terms):
@@ -46,19 +65,19 @@ def search_plan(product, markets, buyer_types, *, translations=None):
                 query = " ".join(f"{term} {buyer} {market}".split())
                 if len(query) > 128:
                     query = " ".join((term[:64], buyer[:31], market[:31]))
-                if query.casefold() in seen:
+                if normalized_phrase(query) in seen:
                     continue
-                seen.add(query.casefold())
+                seen.add(normalized_phrase(query))
                 queries.append({
                     "query": query,
                     "key": sha256(query.casefold().encode()).hexdigest(),
                     "status": "pending",
                     "round": 1,
                 })
-                if market.casefold() in {"de", "germany", "deutschland", "德国"}:
+                if market.casefold() in {"de", "germany", "deutschland", "德国"} and not blower:
                     follow_up = f"{term[:76]} Hersteller Automobilzulieferer site:.de"
-                    if follow_up.casefold() not in seen:
-                        seen.add(follow_up.casefold())
+                    if normalized_phrase(follow_up) not in seen:
+                        seen.add(normalized_phrase(follow_up))
                         queries.append({
                             "query": follow_up, "key": sha256(follow_up.casefold().encode()).hexdigest(),
                             "status": "pending", "round": 2,
@@ -107,19 +126,24 @@ def proposed_identity(domain, sources):
     return next(iter(names.values())) if len(names) == 1 else None
 
 
+def contains_product(value, terms):
+    text = normalized_phrase(value)
+    for term in terms:
+        phrase = normalized_phrase(term)
+        if not phrase:
+            continue
+        if re.search(r"[\u3040-\u30ff\u3400-\u9fff]", phrase):
+            if phrase in text:
+                return True
+        elif f" {phrase} " in f" {text} ":
+            return True
+    return False
+
+
 def product_match_sources(product, sources):
-    terms = {product, *SEAT_FRAMES} if product in ("汽车座椅骨架", "座椅骨架") else {product}
-    if product == "汽车焊接总成":
-        terms.update(WELDED_ASSEMBLIES)
-    reference = product_reference(PRODUCT_ALIASES.get(product, product))
-    for item in reference["items"]:
-        terms.update(item["search_terms"].values())
-    def normalize(value):
-        return " ".join(re.findall(r"[^\W_]+", value.casefold()))
-    phrases = [f" {normalize(term)} " for term in terms if normalize(term)]
-    return [source["url"] for source in sources if any(
-        phrase in " " + normalize(source["title"] + " " + source["snippet"]) + " " for phrase in phrases
-    )]
+    terms = product_terms(product)
+    return [source["url"] for source in sources if contains_product(source["title"], terms)
+            or contains_product(source["snippet"], terms)]
 
 
 def discover_query(query, *, transport=search_sources):

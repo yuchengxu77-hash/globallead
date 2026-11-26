@@ -62,6 +62,16 @@ def run_next(engine):
         identity, organization_id = task.id, task.organization_id
         query = queries[index]["query"]
         translating = queries[index].get("kind") == "translation"
+        cached_terms = None
+        if translating:
+            previous = db.scalars(select(AcquisitionTask.queries).where(
+                AcquisitionTask.organization_id == organization_id, AcquisitionTask.created_by == user.id,
+                AcquisitionTask.id != identity, AcquisitionTask.request["product"].as_string() == query,
+                AcquisitionTask.updated_at >= now - timedelta(days=7),
+            ).order_by(AcquisitionTask.updated_at.desc()).limit(10))
+            cached_terms = next((entry["translated_terms"] for plan in previous for entry in plan
+                                 if entry.get("kind") == "translation" and entry["key"] == queries[index]["key"]
+                                 and entry["status"] == "completed" and entry.get("translated_terms")), None)
         db.expunge(user)
 
     def save_translation_usage(usage):
@@ -71,7 +81,7 @@ def run_next(engine):
     terms = None
     try:
         if translating:
-            terms = translate_product(query, save_translation_usage)
+            terms = cached_terms or translate_product(query, save_translation_usage)
             result = None
         else:
             result = discover_query(query)
@@ -103,6 +113,7 @@ def run_next(engine):
         queries[index]["error_code"] = error
         if terms is not None and task.status != "cancelled":
             queries[index]["translated_terms"] = terms
+            queries[index]["translation_cache_hit"] = cached_terms is not None
             queries = queries[:index + 1] + search_plan(
                 task.request["product"], task.request["markets"], task.request["buyer_types"], translations=terms,
             )
@@ -126,7 +137,9 @@ def run_next(engine):
                 not bool(item.get("product_match_sources")), not bool(item["company_name"]), item["domain"],
             ))
             target = task.request.get("candidate_target")
-            if target is not None and sum(bool(item["company_name"]) for item in task.candidates) >= target:
+            if target is not None and sum(
+                bool(item["company_name"] and item.get("product_match_sources")) for item in task.candidates
+            ) >= target:
                 for pending in queries:
                     if pending["status"] == "pending":
                         pending["status"] = "skipped"

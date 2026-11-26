@@ -76,3 +76,17 @@ class CatalogSourceRow(Record, Base):
     external_company_id: Mapped[str] = mapped_column(String(200))
     external_id: Mapped[str] = mapped_column(String(200))
     details: Mapped[dict] = mapped_column(JSON)
+
+
+class CatalogFavorite(Base):
+    __tablename__ = "catalog_favorites"
+    __table_args__ = (
+        ForeignKeyConstraint(["organization_id", "user_id"], ["users.organization_id", "users.id"],
+                             ondelete="CASCADE"),
+        ForeignKeyConstraint(["organization_id", "company_id"],
+                             ["catalog_companies.organization_id", "catalog_companies.id"], ondelete="CASCADE"),
+    )
+
+    organization_id: Mapped[UUID] = mapped_column(primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(primary_key=True)
+    company_id: Mapped[UUID] = mapped_column(primary_key=True)

@@ -10,11 +10,13 @@ import { PageHeader, Pagination } from "./page-ui";
 import { useProfile } from "./workspace";
 
 type Entry = { id: string; line: number; name: string; domain: string | null; country: string;
-  industry: string; notes: string; canonical_id?: string; error?: string;
+  industry: string; notes: string; favorite?: boolean; canonical_id?: string; error?: string;
   identity_review?: { evidence: string; conflicts?: Record<string, { canonical: string; source: string }> } };
 type Match = { id: string; name: string; matched_terms: string[]; scores: {
-  priority: number; product_match: number; supply_chain_fit: number; data_confidence: number;
-}; trade_history: { id: string; product_desc: string; date: string; hs_code: string }[] };
+  priority: number; product_match: number; supply_chain_fit: number; data_confidence: number; purchase_potential: number;
+}; relationship: string; recommended: boolean; summary: string; reviewed_evidence_count: number;
+  website_purchase_evidence: boolean; purchase_record_ids: string[];
+  trade_history: { id: string; product_desc: string; date: string; hs_code: string }[] };
 type Batch = { id: string; status: string; source: { label: string; type: string; sha256: string };
   summary: { valid?: number; failed?: number; error?: string } };
 type SourceImportRow = { id: string; line: number; kind: "contacts" | "products"; external_company_id: string;
@@ -30,9 +32,13 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
   const profile = useProfile();
   const [page, setPage] = useState(1);
   const [filters, setFilters] = useState("");
+  const [favorites, setFavorites] = useState(false);
+  const [savingId, setSavingId] = useState<string>();
+  const [listRevision, setListRevision] = useState(0);
   const [list, setList] = useState<CatalogPage>();
   const [selected, setSelected] = useState<string[]>([]);
   const [results, setResults] = useState<Match[]>();
+  const [recommendedOnly, setRecommendedOnly] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState<"search" | "import" | "overview" | "products">("search");
@@ -45,30 +51,49 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
     api<{ items: Product[] }>("/catalog/products", { signal: controller.signal })
       .then(result => setProducts(result.items), () => { if (!controller.signal.aborted) setError(failure); });
     return () => controller.abort();
-  }, [view, failure]);
+  }, [failure]);
 
   useEffect(() => {
     if (view !== "search") return;
     const controller = new AbortController();
-    api<CatalogPage>("/catalog/companies?page=" + page + "&" + filters, { signal: controller.signal })
+    api<CatalogPage>("/catalog/companies?page=" + page + "&favorites=" + favorites + "&" + filters, { signal: controller.signal })
       .then(setList, () => { if (!controller.signal.aborted) setError(failure); });
     return () => controller.abort();
-  }, [page, filters, view, failure]);
+  }, [page, filters, view, failure, favorites, listRevision]);
+
+  async function toggleFavorite(row: Entry) {
+    setSavingId(row.id);
+    setError("");
+    try {
+      await api("/catalog/companies/" + row.id + "/favorite?saved=" + !row.favorite, { method: "PUT" });
+      if (favorites && list?.items.length === 1 && page > 1) setPage(page - 1);
+      setListRevision(current => current + 1);
+    } catch { setError(failure); }
+    finally { setSavingId(undefined); }
+  }
 
   async function score(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setError("");
     setResults(undefined);
+    setRecommendedOnly(false);
     const form = new FormData(event.currentTarget);
     try {
       setResults(await api<Match[]>("/catalog/match", { method: "POST", body: JSON.stringify({
         product: products.find(item => item.id === productId)?.name || form.get("product"),
-        product_id: productId || null, country: form.get("market"), ids: selected,
+        product_id: productId || null, country: form.get("market"), ids: selected, language: t("zh", "en"),
       }) }));
     } catch { setError(failure); }
     finally { setBusy(false); }
   }
+
+  const displayed = results?.filter(row => !recommendedOnly || row.recommended);
+  const relationships: Record<string, string> = {
+    customer: t("潜在采购商", "Potential buyer"), channel_customer: t("中间商", "Intermediary"),
+    supplier: t("供应商", "Supplier"), competitor: t("竞争对手", "Competitor"),
+    unrelated: t("无关企业", "Unrelated"), unknown: t("待确认", "Unresolved"),
+  };
 
   return <>
     <PageHeader title={scoring ? t("数据库获客与评分", "Database acquisition and scoring") : t("全球企业库", "Company database")}
@@ -103,35 +128,55 @@ export function Catalog({ scoring = false }: { scoring?: boolean }) {
           </select></label>
           {!productId && <label>{t("产品名称", "Product name")}<Input name="product" required maxLength={160} /></label>}
           <label>{t("目标市场", "Target market")}<Input name="market" maxLength={80} /></label>
-          <Button variant="outline" disabled={busy}>{selected.length
+          <Button variant="outline" disabled={busy}>{busy ? t("正在评分…", "Scoring…") : selected.length
             ? t("评分所选企业", "Score selected companies") + " (" + selected.length + ")"
             : t("匹配企业库", "Find matches in catalog")}</Button>
         </form>
       </section>
       {error && <p role="alert" className="error">{error}</p>}
-      {results && <section className="panel mb-4">
+      {results && <section className="panel mb-4" aria-label={t("本地匹配结果", "Local match results")}>
         <h2>{t("本地匹配结果", "Local match results")}</h2>
-        {results.length ? <ul className="activity">{results.map(row => <li key={row.id}>
+        <p role="status">{t("有采购证据的推荐", "Recommendations with purchase evidence")} {results.filter(row => row.recommended).length} / {results.length}</p>
+        {!!results.length && <label className="block py-2"><input className="mr-2" type="checkbox" checked={recommendedOnly}
+          onChange={event => setRecommendedOnly(event.target.checked)} />{t("只显示有采购证据的推荐", "Show only recommendations with purchase evidence")}</label>}
+        {displayed?.length ? <ul className="activity">{displayed.map(row => <li key={row.id}>
           <Link className="underline" href={"/companies/" + row.id}>{row.name}</Link>
+          <strong>{relationships[row.relationship] ?? relationships.unknown}</strong>
           <span>{t("优先级", "Priority")} {row.scores.priority}/100 · {t("产品", "Product")} {row.scores.product_match}
             {" · "}{t("供应链", "Supply chain")} {row.scores.supply_chain_fit}
             {" · "}{t("可信度", "Confidence")} {row.scores.data_confidence}</span>
+          <span>{t("采购潜力", "Purchase potential")} {row.scores.purchase_potential}/100
+            {" · "}{t("相关进口记录", "Relevant import records")} {row.purchase_record_ids.length}
+            {" · "}{t("已关联研究证据", "Linked research evidence")} {row.reviewed_evidence_count}</span>
+          {row.website_purchase_evidence && <small>{t("含已核验的官网采购声明", "Verified website procurement statement")}</small>}
+          <details><summary>{t("查看评分依据", "View scoring rationale")}</summary><p>{row.summary}</p></details>
           {!!row.trade_history.length && <small>{t("关联贸易记录", "Linked trade records")} {row.trade_history.length}
             {" · "}{row.trade_history[0].date} {row.trade_history[0].product_desc}</small>}
-        </li>)}</ul> : <p>{t("没有匹配记录。", "No matching companies.")}</p>}
+        </li>)}</ul> : <p>{recommendedOnly ? t("暂无符合采购证据要求的推荐。", "No matches meet the purchase evidence requirement.")
+          : t("企业库暂无匹配。可调整产品、市场或在获客工作台补查。", "No catalog matches. Change the product or market, or continue in the acquisition workspace.")}</p>}
       </section>}
       <section className="table-panel">
-        <div className="table-toolbar">{list ? t("企业数", "Companies") + " " + list.total : t("正在读取企业…", "Loading companies…")}</div>
+        <div className="table-toolbar">
+          <span role="status">{list ? t("企业数", "Companies") + " " + list.total : t("正在读取企业…", "Loading companies…")}</span>
+          <label className="ml-4"><input className="mr-2" type="checkbox" checked={favorites}
+            onChange={event => { setList(undefined); setFavorites(event.target.checked); setPage(1); setSelected([]); }} />
+            {t("只看我的收藏", "My favorites only")}</label>
+        </div>
         {!!list?.items.length && <div className="table-scroll"><table>
           <thead><tr><th>{t("选择", "Select")}</th><th>{t("企业", "Company")}</th><th>{t("域名", "Domain")}</th>
-            <th>{t("国家或地区", "Country or region")}</th><th>{t("行业", "Industry")}</th></tr></thead>
+            <th>{t("国家或地区", "Country or region")}</th><th>{t("行业", "Industry")}</th><th>{t("收藏", "Favorite")}</th></tr></thead>
           <tbody>{list.items.map(row => <tr key={row.id}><td>
             <input type="checkbox" aria-label={row.name} checked={selected.includes(row.id)}
               disabled={selected.length >= 100 && !selected.includes(row.id)}
               onChange={event => setSelected(event.target.checked ? [...selected, row.id] : selected.filter(id => id !== row.id))} />
           </td><td><Link className="underline" href={"/companies/" + row.id}>{row.name}</Link></td>
-            <td>{row.domain ?? "—"}</td><td>{row.country || "—"}</td><td>{row.industry || "—"}</td></tr>)}</tbody>
+            <td>{row.domain ?? "—"}</td><td>{row.country || "—"}</td><td>{row.industry || "—"}</td>
+            <td><Button variant="outline" disabled={savingId !== undefined} aria-pressed={!!row.favorite}
+              onClick={() => void toggleFavorite(row)}>{row.favorite ? t("已收藏", "Favorited") : t("收藏", "Favorite")}</Button></td>
+          </tr>)}</tbody>
         </table></div>}
+        {list?.total === 0 && <p className="p-4">{favorites ? t("当前没有符合条件的收藏。", "No favorites match these filters.")
+          : t("当前没有符合条件的企业。", "No companies match these filters.")}</p>}
         {!!list?.total && <Pagination page={page} pages={Math.ceil(list.total / list.page_size)} move={setPage} />}
       </section>
     </>}

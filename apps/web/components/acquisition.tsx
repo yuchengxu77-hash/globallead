@@ -24,7 +24,7 @@ type Permission = { domain: string; status: string; terms: {
 export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
   const t = useCopy();
   const profile = useProfile();
-  const [matches, setMatches] = useState<{id: string; name: string; scores: {priority: number}}[]>();
+  const [matches, setMatches] = useState<{id: string; name: string; recommended: boolean; scores: {priority: number}}[]>();
 
   const [tasks, setTasks] = useState<Task[]>([]);
   const [error, setError] = useState("");
@@ -73,7 +73,7 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
         if (submitter?.getAttribute("value") !== "online") {
           setMatches(undefined);
           setMatches(await api<NonNullable<typeof matches>>("/catalog/match", {
-            method: "POST", body: JSON.stringify({ product: data.get("product"), country: data.get("market") }),
+            method: "POST", body: JSON.stringify({ product: data.get("product"), country: data.get("market"), language: t("zh", "en") }),
           }));
           return;
         }
@@ -84,7 +84,7 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
             candidate_target: data.get("candidate_target") ? Number(data.get("candidate_target")) : null,
           }),
         });
-        setTasks(rows => [task, ...rows]);
+        setTasks(rows => [task, ...rows.filter(row => row.id !== task.id)]);
       } catch {
         setError(t("获客请求失败，请检查输入和服务状态。", "Acquisition failed. Check the inputs and service status."));
       } finally {
@@ -93,17 +93,18 @@ export function Acquisition({ openJob }: { openJob: (id: string) => void }) {
     }}>
       <label>{t("产品", "Product")}<Input name="product" required minLength={2} maxLength={120} /></label>
       <label>{t("目标市场", "Target market")}<Input name="market" defaultValue="DE" maxLength={80} required /></label>
-      <label>{t("客户类型", "Buyer type")}<Input name="buyer" defaultValue="automotive manufacturer" required /></label>
-      <label>{t("目标候选数（按名称与域名初筛，可选）", "Candidate target (preliminary name/domain matches, optional)")}<Input name="candidate_target" type="number" min={1} /></label>
+      <label>{t("客户类型", "Buyer type")}<Input name="buyer" defaultValue="manufacturer" required /></label>
+      <label>{t("目标候选数（具备初步企业身份及产品线索，可选）", "Candidate target (preliminary company identity and product evidence, optional)")}<Input name="candidate_target" type="number" min={1} /></label>
       <div className="flex flex-wrap gap-2">
-        <Button disabled={busy} type="submit" value="database">{t("先查企业库", "Search company database")}</Button>
-        <Button disabled={busy} type="submit" value="online" variant="outline">{t("启动联网获客", "Start online acquisition")}</Button>
+        <Button disabled={busy} type="submit" value="database">{busy ? t("正在处理…", "Working…") : t("先查企业库", "Search company database")}</Button>
+        {profile?.role === "admin" && <Button disabled={busy} type="submit" value="online" variant="outline">{t("启动联网获客", "Start online acquisition")}</Button>}
       </div>
     </form>
     {error && <p role="alert">{error}</p>}
     {matches && <div role="status"><h3>{t("企业库匹配", "Company database matches")}</h3>
       {matches.length ? <ul className="activity">{matches.map(row => <li key={row.id}>
         <Link className="underline" href={"/companies/" + row.id}>{row.name}</Link><span>{row.scores.priority}/100</span>
+        {row.recommended && <strong>{t("有采购证据", "Purchase evidence available")}</strong>}
       </li>)}</ul> : <p>{t("企业库暂无匹配企业。", "No matches in the company database.")}</p>}
     </div>}
     {tasks.map(task => <details key={task.id} className="border-t py-3">

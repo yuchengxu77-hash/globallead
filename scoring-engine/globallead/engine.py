@@ -191,7 +191,7 @@ class ScoringEngine:
                 0.0,
             ]
         )
-        relationship = RelationshipClassifier(rel_quality * 100.0).classify(
+        relationship = RelationshipClassifier(rel_quality).classify(
             case.candidate,
             product,
             chain,

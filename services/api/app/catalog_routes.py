@@ -4,13 +4,15 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
-from sqlalchemy import Integer, cast, func, literal_column, or_, select, tuple_, union_all
+from sqlalchemy import Integer, cast, delete, func, literal, literal_column, or_, select, tuple_, union_all
+from sqlalchemy.dialects.postgresql import insert
 
 from .analysis_evidence import EvidenceBundleBuilder
 from .auth import CurrentUser, Db
+from .autonomous_search import contains_product, product_terms
 from .candidate_review_models import CandidateReview
 from .catalog_import import RELATED_FIELDS, csv_rows, local_score, normalize_row, source_digest, source_row
-from .catalog_models import CatalogCompany as Entry, CatalogImport as Batch, CatalogSourceRow
+from .catalog_models import CatalogCompany as Entry, CatalogFavorite, CatalogImport as Batch, CatalogSourceRow
 from .companies import lock_company_writes
 from .industry_scoring import EVIDENCE_FIELDS, scorer
 from .models import Company
@@ -47,6 +49,7 @@ class MatchInput(BaseModel):
     ids: list[UUID] = Field(default_factory=list, max_length=100)
     country: str = Field(default="", max_length=80, pattern=r"^[^\x00]*$")
     product_id: UUID | None = None
+    language: Literal["zh", "en"] = "zh"
 
 
 class HSCandidate(BaseModel):
@@ -324,19 +327,23 @@ def company_trades(db, org, companies):
             TradeRecord.organization_id == org, TradeRecord.scope == "authorized_dataset",
             TradeRecord.details.op("->>")(literal_column(f"'{role}_key'")) == keys.c.party_key,
         ).order_by(TradeRecord.trade_date.desc(), TradeRecord.id).limit(10).lateral()
-        statements.append(select(keys.c.company_id, matches).join_from(
+        statements.append(select(keys.c.company_id, literal(role).label("party_role"), matches).join_from(
             keys, matches, literal_column("true")))
     matches = union_all(*statements).subquery()
     result = {}
     for row in db.execute(select(matches).order_by(matches.c.trade_date.desc(), matches.c.id)).mappings():
         records = result.setdefault(row["company_id"], {})
-        if len(records) < 10:
-            records.setdefault(row["id"], {
+        current = records.get(row["id"])
+        direction = "import" if row["party_role"] == "importer" else "export"
+        if current is not None and current["direction"] != direction:
+            current["direction"] = "unknown"
+        elif current is None and len(records) < 20:
+            records[row["id"]] = {
                 "id": str(row["id"]), "hs_code": row["hs_code"], "product_desc": row["product"],
-                "direction": row["direction"], "importer": row["details"]["importer"],
+                "direction": direction, "importer": row["details"]["importer"],
                 "exporter": row["details"]["exporter"], "exporter_country": row["origin"],
-                "date": row["trade_date"].isoformat(), "source_type": "customs",
-            })
+                "date": row["trade_date"].isoformat(), "source_type": "customs", "scope": "authorized_dataset",
+            }
     return result
 
 
@@ -364,13 +371,43 @@ def company_research(db, org, company_ids):
     return linked
 
 
+def company_products(db, org, ids):
+    if not ids:
+        return {}
+    row = CatalogSourceRow
+    keys = select(func.coalesce(Entry.canonical_id, Entry.id).label("company_id"),
+                  row.namespace, row.external_company_id).join(
+        row, (row.catalog_id == Entry.id) & (row.organization_id == Entry.organization_id),
+    ).where(Entry.organization_id == org, row.scope == "authorized_dataset",
+            or_(Entry.id.in_(ids), Entry.canonical_id.in_(ids))).distinct().subquery()
+    products = select(row.details["product_name"].as_string().label("name")).join(
+        Batch, (Batch.id == row.import_id) & (Batch.organization_id == row.organization_id),
+    ).where(row.organization_id == org, row.scope == "authorized_dataset", row.kind == "products",
+            Batch.status == "approved", row.namespace == keys.c.namespace,
+            row.external_company_id == keys.c.external_company_id,
+            row.details["product_name"].as_string().is_not(None),
+    ).distinct().order_by("name").limit(20).lateral()
+    result = {}
+    for company_id, name in db.execute(select(keys.c.company_id, products.c.name).join_from(
+        keys, products, literal_column("true"),
+    )):
+        result.setdefault(company_id, set()).add(name)
+    return result
+
+
 @router.get("/companies")
 def companies(user: CurrentUser, db: Db, q: str = Query("", max_length=160, pattern=r"^[^\x00]*$"),
               country: str = Query("", max_length=80, pattern=r"^[^\x00]*$"),
               industry: str = Query("", max_length=100, pattern=r"^[^\x00]*$"),
               domain: str = Query("", max_length=253, pattern=r"^[^\x00]*$"),
-              page: int = Query(1, ge=1, le=100000)):
+              favorites: bool = False, page: int = Query(1, ge=1, le=100000)):
     query = visible(user).where(Entry.canonical_id.is_(None))
+    saved = select(func.coalesce(Entry.canonical_id, Entry.id)).join(
+        CatalogFavorite, (CatalogFavorite.organization_id == Entry.organization_id)
+        & (CatalogFavorite.company_id == Entry.id),
+    ).where(CatalogFavorite.organization_id == user.organization_id, CatalogFavorite.user_id == user.id)
+    if favorites:
+        query = query.where(Entry.id.in_(saved))
     if q.strip():
         query = query.where(or_(Entry.search_vector.op("@@")(func.websearch_to_tsquery(CONFIG, q)),
                                 Entry.name.icontains(q.strip(), autoescape=True),
@@ -382,30 +419,61 @@ def companies(user: CurrentUser, db: Db, q: str = Query("", max_length=160, patt
     if domain:
         query = query.where(Entry.domain == domain.lower())
     total = db.scalar(select(func.count()).select_from(query.order_by(None).subquery()))
-    rows = db.scalars(query.order_by(Entry.name, Entry.id).offset((page - 1) * 25).limit(25))
-    return {"items": [entry_data(row) for row in rows], "total": total, "page": page, "page_size": 25}
+    rows = db.execute(query.add_columns(Entry.id.in_(saved).label("favorite"))
+                      .order_by(Entry.name, Entry.id).offset((page - 1) * 25).limit(25))
+    return {"items": [{**entry_data(row), "favorite": favorite} for row, favorite in rows],
+            "total": total, "page": page, "page_size": 25}
+
+
+@router.put("/companies/{identity}/favorite", dependencies=WRITE)
+def favorite(identity: UUID, user: CurrentUser, db: Db, saved: bool):
+    # Serialize with identity merges so the selected root remains valid.
+    lock_company_writes(db, user.organization_id)
+    row = db.scalar(visible(user).where(Entry.id == identity))
+    if row is None:
+        raise HTTPException(404, "Catalog company not found")
+    root = row.canonical_id or row.id
+    if saved:
+        db.execute(insert(CatalogFavorite).values(
+            organization_id=user.organization_id, user_id=user.id, company_id=root,
+        ).on_conflict_do_nothing())
+    else:
+        companies = select(Entry.id).where(Entry.organization_id == user.organization_id,
+                                          or_(Entry.id == root, Entry.canonical_id == root))
+        db.execute(delete(CatalogFavorite).where(
+            CatalogFavorite.organization_id == user.organization_id, CatalogFavorite.user_id == user.id,
+            CatalogFavorite.company_id.in_(companies),
+        ))
+    db.commit()
+    return {"favorite": saved}
 
 
 @router.post("/match", dependencies=WRITE)
 def match(body: MatchInput, user: CurrentUser, db: Db):
     profile = product_profile(db, user, body.product_id) if body.product_id else None
     product = profile.name if profile else body.product
+    terms = product_terms(product)
     query = visible(user).where(Entry.canonical_id.is_(None))
     if body.country:
         query = query.where(func.lower(Entry.country) == body.country.lower())
     if body.ids:
         query = query.where(Entry.id.in_(body.ids))
     else:
-        query = query.where(Entry.search_vector.op("@@")(func.plainto_tsquery(CONFIG, product)))
+        phrases = [Entry.search_vector.op("@@")(func.phraseto_tsquery(CONFIG, term)) for term in terms]
+        query = query.where(or_(*phrases)).order_by(phrases[0].desc())
     rows = db.scalars(query.order_by(Entry.id).limit(100)).all()
     trade = company_trades(db, user.organization_id, [row.id for row in rows])
     research = company_research(db, user.organization_id, [row.id for row in rows])
+    products = company_products(db, user.organization_id, [row.id for row in rows])
     engine = scorer()
     results = []
     for row in rows:
         local = local_score(row, product)
         target_country = body.country or engine.kb.normalize_country(row.country) or "DE"
         history = list(trade.get(row.id, {}).values())
+        relevant_history = [record for record in history if record["direction"] != "unknown"
+                            and contains_product(record["product_desc"], terms)]
+        purchasing_records = [record["id"] for record in relevant_history if record["direction"] == "import"]
         items = [item for _, bundle in research.get(row.id, []) for item in bundle.items][:32]
         evidence = [{"id": str(item.evidence_id), "field": EVIDENCE_FIELDS[item.field], "claim": item.excerpt,
                      "source_url": item.source_url, "source_type": "company_website",
@@ -413,6 +481,7 @@ def match(body: MatchInput, user: CurrentUser, db: Db):
                     for item in items]
         result = engine.score_case({
             "industry": "industrial_auto_parts",
+            "language": body.language,
             "user_profile": {"product": {"name": product, **({
                 "specifications": [profile.details["specifications"]],
                 "applications": [profile.details["applications"]],
@@ -420,13 +489,33 @@ def match(body: MatchInput, user: CurrentUser, db: Db):
             } if profile else {})},
                              "target_countries": [target_country]},
             "candidate": {"id": str(row.id), "name": row.name, "country": row.country,
-                          "description": " ".join(filter(None, (row.industry, row.notes))), "trade_history": history,
+                          "description": " ".join(filter(None, (row.industry, row.notes))),
+                          "trade_history": relevant_history,
                           "evidence": evidence,
-                          "main_products": [item.excerpt for item in items if item.field == "product_category_observed"]},
+                          "main_products": list(dict.fromkeys(
+                              [item.excerpt for item in items if item.field == "product_category_observed"]
+                              + sorted(products.get(row.id, ()))[:20]
+                          ))},
         })
+        classification = result["classification"]
+        relationship = classification["relationship"]
+        website_purchase = any(item.field == "procurement_statement_observed"
+                               and item.verification_status == "verified" and contains_product(item.excerpt, terms)
+                               for item in items)
+        recommended = (bool(purchasing_records) or website_purchase) and relationship not in {"competitor", "supplier"}
+        if recommended and relationship in {"unrelated", "unknown"}:
+            relationship = "customer"
         results.append({**local, "scores": result["scores"], "trade_history": history,
+                        "classification": classification, "relationship": relationship,
+                        "summary": result["explanation"]["summary"] if relationship == classification["relationship"] else (
+                            "产品采购线索来自已关联进口记录或已核验的官网采购声明。"
+                            if body.language == "zh" else
+                            "Purchase evidence comes from linked import records or a verified website procurement statement."
+                        ),
+                        "recommended": recommended, "purchase_record_ids": purchasing_records,
+                        "website_purchase_evidence": website_purchase, "reviewed_evidence_count": len(items),
                         "target_market": target_country, "market_explicit": bool(body.country)})
-    return sorted(results, key=lambda row: (-row["scores"]["priority"], str(row["id"])))
+    return sorted(results, key=lambda row: (not row["recommended"], -row["scores"]["priority"], str(row["id"])))
 
 
 @router.get("/companies/{identity}")

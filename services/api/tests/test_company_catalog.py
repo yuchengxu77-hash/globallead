@@ -53,9 +53,16 @@ def test_catalog_review_scoring_identity_and_crm(app_with_accounts, setup_databa
         assert len(rows) == 2
         assert beta.get(ROOT + "/companies").json()["total"] == 0
         first, second = [row["id"] for row in rows]
+        favorite_path = ROOT + "/companies/" + second + "/favorite"
+        for _ in range(2):
+            assert alpha.put(favorite_path, params={"saved": True}, headers=WRITE).json()["favorite"]
+        assert beta.put(favorite_path, params={"saved": True}, headers=WRITE).status_code == 404
         alias = {"canonical_id": first, "evidence": "Same legal identity documented by QA source"}
         response = alpha.post(ROOT + "/companies/" + second + "/identity", json=alias, headers=WRITE)
         assert response.status_code == 200, response.text
+        assert [row["id"] for row in alpha.get(ROOT + "/companies?favorites=true").json()["items"]] == [first]
+        assert alpha.put(ROOT + "/companies/" + first + "/favorite", params={"saved": False}, headers=WRITE).status_code == 200
+        assert alpha.get(ROOT + "/companies?favorites=true").json()["total"] == 0
         profile = alpha.get(ROOT + "/companies/" + first).json()
         assert len(profile["identity_records"]) == 2 and profile["sources"][0]["sha256"]
         assert beta.get(ROOT + "/companies/" + first).status_code == 404
@@ -79,7 +86,7 @@ def test_catalog_review_scoring_identity_and_crm(app_with_accounts, setup_databa
             "request_id": str(uuid4()), "source_type": "authorized_dataset", "source_label": "Isolated test fixture",
             "source_namespace": "test", "usage_authorized": True,
             "content": "record_id,hs_code,hs_version,product,origin,destination,direction,trade_date,importer,exporter\n"
-                       "t1,870829,HS2022,Seat frame,CN,DE,import,2025-01-02,QA Manufacturing,Fixture supplier\n",
+                       "t1,870829,HS2022,Seat frame,CN,DE,export,2025-01-02,QA Manufacturing,Fixture supplier\n",
         })
         assert trade.status_code == 202, trade.text
         assert run_trade_import(setup_database)
@@ -90,6 +97,8 @@ def test_catalog_review_scoring_identity_and_crm(app_with_accounts, setup_databa
         match = alpha.post(ROOT + "/match", json=query, headers=WRITE)
         assert match.status_code == 200, match.text
         assert [row["id"] for row in match.json()[0]["trade_history"]] == [record["id"]]
+        assert match.json()[0]["trade_history"][0]["direction"] == "import"
+        assert match.json()[0]["purchase_record_ids"] == [record["id"]]
 
         job, candidate, evidence = reviewed_fixture_research(setup_database)
         linked = alpha.post(ROOT + "/companies/" + first + "/research", headers=WRITE, json={

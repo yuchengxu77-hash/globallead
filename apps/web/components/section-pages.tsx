@@ -43,7 +43,13 @@ export function Dashboard() {
   const metrics = [[t("CRM 企业", "CRM companies"), Building2], [t("联系人总数", "Contacts"), ContactRound], [t("待处理任务", "Open tasks"), ListTodo]] as const;
   return <>
     <PageHeader title={t("工作台", "Overview")} summary={t("查看当前组织的企业和客户开发进度。", "Track companies and sales work in your organization.")} />
-    {error && <div><p role="alert">无法读取工作台统计。</p><Button variant="outline" onClick={() => setAttempt(value => value + 1)}>重试</Button></div>}
+    {error && <div><p role="alert">{t("无法读取工作台统计。", "Could not load workspace metrics.")}</p>
+      <Button variant="outline" onClick={() => setAttempt(value => value + 1)}>{t("重试", "Retry")}</Button></div>}
+    <nav className="mb-4 flex flex-wrap gap-4" aria-label={t("获客入口", "Acquisition shortcuts")}>
+      <Link className="underline" href="/ai-lead-gen">{t("开始产品获客", "Find buyers by product")}</Link>
+      <Link className="underline" href="/companies">{t("查找企业", "Find companies")}</Link>
+      <Link className="underline" href="/crm">{t("跟进 CRM 客户", "Follow up in CRM")}</Link>
+    </nav>
     <div className="metric-grid">{metrics.map(([label, Icon], index) => <div className="panel" key={label}>
       <div className="metric-label">{label}<span className="metric-icon"><Icon size={18} aria-hidden /></span></div>
       <p className="metric-value" aria-live="polite">{counts?.[index] ?? "—"}</p>

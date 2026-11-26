@@ -8,6 +8,7 @@ from pydantic import EmailStr, Field
 from sqlalchemy import delete, func, select
 
 from .auth import CurrentUser, Db, digest, passwords
+from .autonomous_models import AcquisitionTask
 from .billing_provider import BillingProvider, MockBillingProvider
 from .models import LoginSession, Organization, User
 from .mail_models import EmailSendJob
@@ -344,9 +345,12 @@ def platform_overview(user: CurrentUser, db: Db):
             EmailSendJob.status.in_(("submission_failed", "outcome_unknown")),
         )),
     }
+    acquisition = dict(db.execute(select(AcquisitionTask.status, func.count()).where(
+        AcquisitionTask.created_at >= start, AcquisitionTask.created_at < end,
+    ).group_by(AcquisitionTask.status)).all())
     return {"organization_count": count, "subscription_statuses": statuses,
             "legacy_count": count - sum(statuses.values()), "plan_counts": by_plan,
-            "period_start": start, "period_end": end, "failures": failures,
+            "period_start": start, "period_end": end, "failures": failures, "acquisition_statuses": acquisition,
             "usage": {metric: {"used": value[0], "reserved": value[1]} for metric, value in totals.items()},
             "live_billing_enabled": False}
 

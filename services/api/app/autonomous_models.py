@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from sqlalchemy import ForeignKey, JSON, String, UniqueConstraint
+from sqlalchemy import ForeignKey, Index, JSON, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .models import Base, Record
@@ -8,7 +8,11 @@ from .models import Base, Record
 
 class AcquisitionTask(Record, Base):
     __tablename__ = "acquisition_tasks"
-    __table_args__ = (UniqueConstraint("organization_id", "request_id"),)
+    __table_args__ = (
+        UniqueConstraint("organization_id", "request_id"),
+        Index("ix_acquisition_task_queue", "status", "updated_at", "id"),
+        Index("ix_acquisition_task_actor_recent", "organization_id", "created_by", "updated_at"),
+    )
 
     organization_id: Mapped[UUID] = mapped_column(ForeignKey("organizations.id"))
     created_by: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
