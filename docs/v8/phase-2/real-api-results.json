@@ -1,0 +1,68 @@
+[
+  {
+    "path": "/auth/me",
+    "status": 401,
+    "elapsedMs": 1808,
+    "body": "{\"detail\":\"请先登录\"}"
+  },
+  {
+    "path": "/catalog/overview",
+    "status": 401,
+    "elapsedMs": 487,
+    "body": "{\"detail\":\"请先登录\"}"
+  },
+  {
+    "path": "/catalog/companies?page=1",
+    "status": 401,
+    "elapsedMs": 908,
+    "body": "{\"detail\":\"请先登录\"}"
+  },
+  {
+    "path": "/trade/records",
+    "status": 401,
+    "elapsedMs": 479,
+    "body": "{\"detail\":\"请先登录\"}"
+  },
+  {
+    "path": "/trade/relationships",
+    "status": 401,
+    "elapsedMs": 474,
+    "body": "{\"detail\":\"请先登录\"}"
+  },
+  {
+    "path": "/trade/trends",
+    "status": 401,
+    "elapsedMs": 476,
+    "body": "{\"detail\":\"请先登录\"}"
+  },
+  {
+    "path": "/usage/current",
+    "status": 401,
+    "elapsedMs": 487,
+    "body": "{\"detail\":\"请先登录\"}"
+  },
+  {
+    "path": "/follow-up-tasks?status=todo&page_size=3",
+    "status": 401,
+    "elapsedMs": 477,
+    "body": "{\"detail\":\"请先登录\"}"
+  },
+  {
+    "path": "/catalog/companies/00000000-0000-4000-8000-000000000001",
+    "status": 401,
+    "elapsedMs": 853,
+    "body": "{\"detail\":\"请先登录\"}"
+  },
+  {
+    "path": "/search-jobs/00000000-0000-4000-8000-000000000001/candidates/00000000-0000-4000-8000-000000000002/website-evidence",
+    "status": 401,
+    "elapsedMs": 476,
+    "body": "{\"detail\":\"请先登录\"}"
+  },
+  {
+    "path": "/search-jobs/00000000-0000-4000-8000-000000000001/candidates/00000000-0000-4000-8000-000000000002/analysis",
+    "status": 401,
+    "elapsedMs": 487,
+    "body": "{\"detail\":\"请先登录\"}"
+  }
+]

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobalLead AI V8 — Direction A: Meridian Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主内容</a>
+
+  <div class="app-shell">
+    <!-- Left Collapsible Sidebar (Apple Desktop Pattern) -->
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">GL</span>
+          <div class="brand-text">
+            <strong>GlobalLead AI</strong>
+            <span>Meridian Studio · V8-A</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="toggle-sidebar" type="button" aria-label="折叠侧边栏" title="折叠侧边栏">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+      </div>
+
+      <!-- Tenant Switcher at Top (Respects sidebars.md: no critical info at bottom) -->
+      <div class="tenant-pill" role="region" aria-label="当前工作空间">
+        <span class="tenant-dot" aria-hidden="true"></span>
+        <div class="tenant-meta">
+          <div class="tenant-name">华东精密制造 · 欧洲组</div>
+          <div class="tenant-badge">原型演示数据 · 非真实账户</div>
+        </div>
+      </div>
+
+      <nav class="nav-groups">
+        <div class="nav-group">
+          <div class="nav-group-label">发现</div>
+          <button class="nav-item active" data-nav="overview" data-view="overview" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">◫</span>
+            <span>情报工作台</span>
+          </button>
+          <button class="nav-item" data-nav="discovery" data-view="discovery">
+            <span class="nav-icon" aria-hidden="true">⌕</span>
+            <span>AI 智能获客</span>
+            <span class="nav-count">5</span>
+          </button>
+          <button class="nav-item" data-nav="catalog" data-view="discovery">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>全球企业库</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">研究</div>
+          <button class="nav-item" data-nav="profile" data-view="discovery">
+            <span class="nav-icon" aria-hidden="true">◈</span>
+            <span>企业商业画像</span>
+          </button>
+          <button class="nav-item" data-nav="customs" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">⇵</span>
+            <span>海关贸易情报</span>
+          </button>
+          <button class="nav-item" data-nav="graph" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">☍</span>
+            <span>供应链图谱</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">工作</div>
+          <button class="nav-item" data-nav="crm" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">☑</span>
+            <span>CRM 客户跟进</span>
+            <span class="nav-count">3</span>
+          </button>
+          <button class="nav-item" data-nav="ai" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">✦</span>
+            <span>DeepSeek 工作台</span>
+          </button>
+          <button class="nav-item" data-nav="kb" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">◰</span>
+            <span>产品知识库</span>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="workspace-col">
+      <!-- Single Floating Liquid Glass Utility Bar (Only glass surface on screen) -->
+      <header class="glass-topbar">
+        <div class="topbar-left">
+          <span class="breadcrumb" id="breadcrumb">发现 / 情报工作台</span>
+          <span class="fixture-chip">探索原型 · Direction A</span>
+        </div>
+        <div class="topbar-right">
+          <div class="view-switcher" role="tablist" aria-label="原型页面切换">
+            <button role="tab" class="seg-btn active" data-view="overview" aria-selected="true">首页 Overview</button>
+            <button role="tab" class="seg-btn" data-view="discovery" aria-selected="false">AI 智能获客</button>
+          </div>
+          <button class="ghost-btn" id="theme-toggle" type="button" aria-label="预览浅色或深色主题（正式版随系统切换）">
+            <span id="theme-label">深色预览</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

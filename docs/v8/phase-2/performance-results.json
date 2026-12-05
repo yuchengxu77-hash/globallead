@@ -1,0 +1,70 @@
+{
+  "sample": "local production build, Edge headless, controlled full 25-row fixture / 25-row server contract; no network throttle; not production p75",
+  "renderMs": 104,
+  "lcp": 144,
+  "cls": 0,
+  "events": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+  ],
+  "inpCandidateMs": 24,
+  "firstContentfulPaintMs": 144,
+  "api": [
+    {
+      "name": "api:/auth/me",
+      "durationMs": 17.30000001192093
+    },
+    {
+      "name": "api:/catalog/overview",
+      "durationMs": 16
+    },
+    {
+      "name": "api:/catalog/companies?page=1&q=brake",
+      "durationMs": 10.300000011920929
+    },
+    {
+      "name": "api:/catalog/companies/00000000-0000-4000-8000-000000000001",
+      "durationMs": 5.600000023841858
+    },
+    {
+      "name": "api:/catalog/companies/00000000-0000-4000-8000-000000000001",
+      "durationMs": 16.69999998807907
+    }
+  ],
+  "navigation": [
+    {
+      "duration": 195,
+      "domContentLoaded": 133.80000001192093
+    }
+  ]
+}

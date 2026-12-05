@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="cobalt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobalLead AI V8 — Direction A (V2): Horizon Glass</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./palettes.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主内容</a>
+
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="spatial-shell">
+    <!-- Floating Apple Liquid Glass Sidebar (macOS Tahoe Style) -->
+    <aside class="glass-sidebar" id="sidebar" aria-label="主导航">
+      <div class="sb-header">
+        <div class="brand-lockup">
+          <div class="brand-orb" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+              <ellipse cx="12" cy="12" rx="4.2" ry="9" stroke="currentColor" stroke-width="1.6"/>
+              <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div class="brand-meta">
+            <strong>GlobalLead AI</strong>
+            <span>Horizon Glass · V8-A</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace-card" role="region" aria-label="当前租户工作区">
+        <div class="ws-row">
+          <span class="ws-dot" aria-hidden="true"></span>
+          <strong class="ws-name">华东精密制造 · 欧洲组</strong>
+        </div>
+        <span class="ws-sub">原型演示数据 · 租户隔离</span>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-group">
+          <span class="sb-label">商业发现</span>
+          <button class="sb-item active" data-nav="overview" data-view="overview" aria-current="page">
+            <span class="sb-ico" aria-hidden="true">◫</span><span>情报驾驶舱</span>
+          </button>
+          <button class="sb-item" data-nav="discovery" data-view="discovery">
+            <span class="sb-ico" aria-hidden="true">⌕</span><span>AI 智能获客</span>
+            <span class="sb-pill">5</span>
+          </button>
+          <button class="sb-item" data-nav="catalog" data-view="discovery">
+            <span class="sb-ico" aria-hidden="true">▤</span><span>276万企业库</span>
+          </button>
+        </div>
+        <div class="sb-group">
+          <span class="sb-label">深度情报</span>
+          <button class="sb-item" data-nav="profile" data-view="discovery">
+            <span class="sb-ico" aria-hidden="true">◈</span><span>企业商业画像</span>
+          </button>
+          <button class="sb-item" data-nav="customs" data-view="overview">
+            <span class="sb-ico" aria-hidden="true">⇵</span><span>海关提单情报</span>
+          </button>
+          <button class="sb-item" data-nav="graph" data-view="overview">
+            <span class="sb-ico" aria-hidden="true">☍</span><span>供应链图谱</span>
+          </button>
+        </div>
+        <div class="sb-group">
+          <span class="sb-label">转化与 AI</span>
+          <button class="sb-item" data-nav="crm" data-view="overview">
+            <span class="sb-ico" aria-hidden="true">☑</span><span>CRM 客户跟进</span>
+            <span class="sb-pill">3</span>
+          </button>
+          <button class="sb-item" data-nav="ai" data-view="overview">
+            <span class="sb-ico" aria-hidden="true">✦</span><span>DeepSeek 工作台</span>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Spatial Content Plane -->
+    <div class="content-plane">
+      <header class="floating-toolbar">
+        <div class="tb-left">
+          <span class="tb-crumb" id="breadcrumb">商业发现 / 情报驾驶舱</span>
+          <span class="tb-badge">Apple Spatial × Stripe · V2-A</span>
+        </div>
+        <div class="tb-right">
+          <div class="pal-group" role="group" aria-label="色彩方案对比">
+            <button class="pal-dot active" data-pal="cobalt" title="方案1：深海钴蓝 Pacific Cobalt" aria-label="深海钴蓝"></button>
+            <button class="pal-dot" data-pal="indigo" title="方案2：皇家靛紫 Royal Indigo" aria-label="皇家靛紫"></button>
+            <button class="pal-dot" data-pal="emerald" title="方案3：深翠绿 Deep Emerald" aria-label="深翠绿"></button>
+            <button class="pal-dot" data-pal="copper" title="方案4：石墨琥珀铜 Graphite Copper" aria-label="石墨琥珀铜"></button>
+          </div>
+          <div class="seg-control" role="tablist" aria-label="视图切换">
+            <button role="tab" class="seg-btn active" data-view="overview" aria-selected="true">情报驾驶舱</button>
+            <button role="tab" class="seg-btn" data-view="discovery" aria-selected="false">AI 智能获客</button>
+          </div>
+          <button class="tb-btn" id="theme-toggle" type="button"><span id="theme-label">深色预览</span></button>
+        </div>
+      </header>
+
+      <main id="main-content" class="stage" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <script src="../direction-a/data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

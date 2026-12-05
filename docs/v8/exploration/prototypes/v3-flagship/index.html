@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="cobalt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobalLead AI V8 — V3 Final (Pacific Cobalt · Atlas × Horizon Glass)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主内容</a>
+  <div class="ambient-layer" aria-hidden="true"></div>
+
+  <div class="app-viewport">
+    <!-- Single Floating Liquid Glass Top Command Dock (Zero Left Sidebar) -->
+    <header class="glass-dock" role="banner">
+      <div class="dock-inner">
+        <div class="dock-left">
+          <div class="brand-lockup">
+            <div class="brand-orb" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <ellipse cx="12" cy="12" rx="4.2" ry="9" stroke="currentColor" stroke-width="1.6"/>
+                <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <strong>GlobalLead AI</strong>
+              <span>Pacific Cobalt · V8</span>
+            </div>
+          </div>
+
+          <nav class="top-nav" aria-label="主导航">
+            <button class="nav-tab active" data-nav="overview" aria-current="page">情报总览</button>
+            <button class="nav-tab" data-nav="discovery">AI 智能获客</button>
+            <button class="nav-tab" data-nav="catalog">276万企业库</button>
+            <button class="nav-tab" data-nav="customs">海关与供应链</button>
+            <button class="nav-tab" data-nav="crm">CRM 客户</button>
+          </nav>
+        </div>
+
+        <div class="dock-right">
+          <button class="cmd-trigger" id="open-cmd" type="button" aria-label="打开全局命令面板（快捷键 Command+K 或 Ctrl+K）">
+            <span class="cmd-ico" aria-hidden="true">⌕</span>
+            <span class="cmd-label">检索企业、产品或 HS…</span>
+            <kbd>⌘K</kbd>
+          </button>
+
+          <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换浅色与深色主题">
+            <span id="theme-label">深色</span>
+          </button>
+
+          <button class="menu-btn" id="open-mobile-nav" type="button" aria-label="打开导航菜单" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="v3-stage" tabindex="-1"></main>
+
+    <!-- Dedicated Non-Overlapping Bottom Dock Slot (Respects safe-area-inset-bottom) -->
+    <div id="dock-slot" class="dock-slot" aria-live="polite"></div>
+  </div>
+
+  <div id="live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Mobile Navigation Sheet -->
+  <dialog id="mobile-nav-dialog" class="v3-dialog" aria-label="移动端导航菜单">
+    <div class="dlg-head">
+      <strong style="font-size:15px">导航菜单</strong>
+      <button class="kbd-close" id="close-mobile-nav" type="button">关闭</button>
+    </div>
+    <div class="dlg-body" style="display:flex;flex-direction:column;gap:6px">
+      <button class="cmd-row" data-mnav="overview"><span>◫ 情报总览（Overview）</span><kbd>G O</kbd></button>
+      <button class="cmd-row" data-mnav="discovery"><span>⌕ AI 智能获客</span><kbd>G D</kbd></button>
+      <button class="cmd-row" data-mnav="discovery"><span>▤ 276万企业库</span><span class="kpi-sub">服务端分页</span></button>
+      <button class="cmd-row" data-mnav="overview"><span>⇵ 海关与供应链</span><span class="kpi-sub">独立入口</span></button>
+      <button class="cmd-row" data-mnav="overview"><span>☑ CRM 客户跟进</span><span class="kpi-sub">审核后入库</span></button>
+    </div>
+  </dialog>
+
+  <!-- Global Command Palette Dialog (⌘K / Ctrl+K) -->
+  <dialog id="cmd-dialog" class="v3-dialog" aria-label="全局命令面板">
+    <div class="dlg-head">
+      <input id="cmd-search" type="search" placeholder="输入产品词、HS 候选或快捷键命令…" aria-label="命令搜索" />
+      <button class="kbd-close" id="close-cmd" type="button">Esc</button>
+    </div>
+    <div class="dlg-body">
+      <div class="dlg-label">页面导航（支持键盘连按）</div>
+      <button class="cmd-row" data-cmd-nav="overview"><span>◫ 前往情报总览（Overview）</span><kbd>G O</kbd></button>
+      <button class="cmd-row" data-cmd-nav="discovery"><span>⌕ 前往 AI 智能获客</span><kbd>G D</kbd></button>
+      <div class="dlg-label" style="margin-top:8px">免费规则快检（¥0）</div>
+      <button class="cmd-row" data-cmd-query="Automotive Seat Frame"><span>⚡ 汽车座椅骨架 · HS 9401.99 候选</span><kbd>¥0</kbd></button>
+      <button class="cmd-row" data-cmd-query="Ring Blower"><span>⚡ 漩涡气泵 Ring Blower · HS 8414.59 候选</span><kbd>¥0</kbd></button>
+    </div>
+  </dialog>
+
+  <!-- Explicit DeepSeek Confirmation Dialog -->
+  <dialog id="ai-dialog" class="v3-dialog" aria-label="确认触发 DeepSeek 深度分析">
+    <div class="dlg-head">
+      <strong style="font-size:15px">确认执行 DeepSeek 按需深度分析</strong>
+      <button class="kbd-close" id="close-ai" type="button">Esc</button>
+    </div>
+    <div class="dlg-body" id="ai-dialog-body"></div>
+  </dialog>
+
+  <script src="../direction-a/data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

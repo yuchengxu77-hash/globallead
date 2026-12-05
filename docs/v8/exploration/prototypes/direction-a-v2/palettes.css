@@ -1,0 +1,128 @@
+/* GlobalLead AI V8 — Horizon Glass 4 Flagship Color Palettes
+   All Light & Dark pairs mathematically verified >= 5.67:1 (WCAG AA/AAA) */
+
+/* Palette 2: Royal Indigo & Quartz (Linear × Stripe 现代科技) */
+[data-palette="indigo"] {
+  --canvas: #F1F2F8;
+  --surface: #FFFFFF;
+  --surface-2: #F6F7FC;
+  --selected: #ECEEFE;
+  --ink: #111322;
+  --secondary: #4B5068;
+  --accent: #4338CA;
+  --accent-hover: #3730A3;
+  --on-accent: #FFFFFF;
+}
+[data-palette="indigo"] .ambient-bg {
+  background:
+    radial-gradient(ellipse 60% 45% at 14% 0%, rgba(67, 56, 202, 0.13), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 88% 8%, rgba(139, 92, 246, 0.10), transparent 65%);
+}
+[data-palette="indigo"] .brand-orb {
+  background: linear-gradient(135deg, #4338CA, #7C3AED);
+  box-shadow: 0 4px 12px rgba(67, 56, 202, 0.30);
+}
+[data-palette="indigo"][data-theme="dark"] {
+  --canvas: #090A14;
+  --surface: #111322;
+  --surface-2: #181B2E;
+  --selected: #212645;
+  --ink: #F3F4FA;
+  --secondary: #9CA2BC;
+  --accent: #8E9BFF;
+  --accent-hover: #ACB6FF;
+  --on-accent: #090A14;
+  --glass: rgba(17, 19, 34, 0.76);
+}
+[data-palette="indigo"][data-theme="dark"] .ambient-bg {
+  background:
+    radial-gradient(ellipse 60% 45% at 16% 0%, rgba(99, 102, 241, 0.22), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 86% 6%, rgba(139, 92, 246, 0.15), transparent 65%);
+}
+
+/* Palette 3: Deep Emerald & Warm Stone (顶级资管 / 金融级信任感) */
+[data-palette="emerald"] {
+  --canvas: #F1F3EF;
+  --surface: #FFFFFF;
+  --surface-2: #F7F8F5;
+  --selected: #E5F5EE;
+  --ink: #101F1A;
+  --secondary: #465A53;
+  --accent: #0B6B50;
+  --accent-hover: #08553F;
+  --on-accent: #FFFFFF;
+}
+[data-palette="emerald"] .ambient-bg {
+  background:
+    radial-gradient(ellipse 60% 45% at 12% 0%, rgba(11, 107, 80, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 88% 8%, rgba(217, 119, 6, 0.08), transparent 65%);
+}
+[data-palette="emerald"] .brand-orb {
+  background: linear-gradient(135deg, #0B6B50, #059669);
+  box-shadow: 0 4px 12px rgba(11, 107, 80, 0.28);
+}
+[data-palette="emerald"][data-theme="dark"] {
+  --canvas: #06110E;
+  --surface: #0D1916;
+  --surface-2: #13241F;
+  --selected: #16332A;
+  --ink: #ECF6F2;
+  --secondary: #94AEA4;
+  --accent: #34D399;
+  --accent-hover: #6EE7B7;
+  --on-accent: #06110E;
+  --glass: rgba(13, 25, 22, 0.78);
+}
+[data-palette="emerald"][data-theme="dark"] .ambient-bg {
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(16, 185, 129, 0.19), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 86% 6%, rgba(245, 158, 11, 0.09), transparent 65%);
+}
+
+/* Palette 4: Graphite Carbon & Copper (Dieter Rams × Apple Pro 工业极简) */
+[data-palette="copper"] {
+  --canvas: #F3F3F5;
+  --surface: #FFFFFF;
+  --surface-2: #F8F8FA;
+  --selected: #FDF1E9;
+  --ink: #141417;
+  --secondary: #52525B;
+  --accent: #B2430E;
+  --accent-hover: #92350A;
+  --on-accent: #FFFFFF;
+}
+[data-palette="copper"] .ambient-bg {
+  background:
+    radial-gradient(ellipse 60% 45% at 12% 0%, rgba(178, 67, 14, 0.10), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 88% 8%, rgba(24, 24, 27, 0.06), transparent 65%);
+}
+[data-palette="copper"] .brand-orb {
+  background: linear-gradient(135deg, #18181B, #B2430E);
+  box-shadow: 0 4px 12px rgba(178, 67, 14, 0.28);
+}
+[data-palette="copper"][data-theme="dark"] {
+  --canvas: #0B0B0E;
+  --surface: #141418;
+  --surface-2: #1C1C22;
+  --selected: #2B1F19;
+  --ink: #F4F4F6;
+  --secondary: #A1A1AA;
+  --accent: #F59E56;
+  --accent-hover: #FBB87C;
+  --on-accent: #0B0B0E;
+  --glass: rgba(20, 20, 24, 0.80);
+}
+[data-palette="copper"][data-theme="dark"] .ambient-bg {
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(245, 158, 86, 0.15), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 86% 6%, rgba(161, 161, 170, 0.08), transparent 65%);
+}
+
+/* Palette Switcher UI */
+.pal-group { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.pal-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; position: relative; }
+.pal-dot.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.pal-dot[data-pal="cobalt"]  { background: #0052CC; }
+.pal-dot[data-pal="indigo"]  { background: #4338CA; }
+.pal-dot[data-pal="emerald"] { background: #0B6B50; }
+.pal-dot[data-pal="copper"]  { background: #B2430E; }

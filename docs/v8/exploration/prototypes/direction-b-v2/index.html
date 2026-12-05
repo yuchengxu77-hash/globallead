@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobalLead AI V8 — Direction B (V2): Vanguard Linear × Raycast</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主内容</a>
+  <div class="spotlight-aura" aria-hidden="true"></div>
+
+  <!-- Floating Liquid Glass Top Command Dock (Zero Left Sidebar) -->
+  <header class="vanguard-nav" role="banner">
+    <div class="nav-wrap">
+      <div class="nav-l">
+        <div class="v-brand">
+          <span class="v-mark" aria-hidden="true">✦</span>
+          <strong>GlobalLead</strong>
+          <span class="v-pill">Vanguard · V8-B</span>
+        </div>
+        <nav class="v-tabs" aria-label="主导航">
+          <button class="v-tab active" data-tab="overview" aria-current="page">情报总览</button>
+          <button class="v-tab" data-tab="discovery">AI 智能获客</button>
+          <button class="v-tab" data-tab="catalog">276万企业库</button>
+          <button class="v-tab" data-tab="customs">海关与供应链</button>
+          <button class="v-tab" data-tab="crm">CRM 客户</button>
+        </nav>
+      </div>
+      <div class="nav-r">
+        <button class="omnibar-btn" id="open-cmd" type="button">
+          <span>搜索企业、产品或 HS 编码…</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <span class="tenant-tag">原型演示 · 欧洲组</span>
+        <button class="mode-btn" id="theme-toggle" type="button"><span id="theme-label">浅色预览</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="v-main" tabindex="-1"></main>
+
+  <!-- Raycast-style Command Palette -->
+  <dialog id="cmd-dialog" class="cmd-modal" aria-label="全局命令面板">
+    <div class="cmd-inner">
+      <div class="cmd-top">
+        <input type="search" placeholder="输入产品词、HS 候选、企业名或执行命令…" aria-label="命令输入" />
+        <button class="kbd-btn" id="close-cmd" type="button">Esc</button>
+      </div>
+      <div class="cmd-group">
+        <div class="cmd-glabel">快速跳转与获客</div>
+        <button class="cmd-row" data-go="discovery"><span>⌕ 打开 AI 智能获客（7 列全宽对比表）</span><kbd>G D</kbd></button>
+        <button class="cmd-row" data-go="overview"><span>◫ 返回情报总览（Raycast Command Hero）</span><kbd>G O</kbd></button>
+        <button class="cmd-row" data-go="discovery"><span>⚡ 免费规则检索：Automotive Seat Frame · HS 9401.99</span><kbd>¥0</kbd></button>
+        <button class="cmd-row" data-go="discovery"><span>⚡ 免费规则检索：Ring Blower · HS 8414.59</span><kbd>¥0</kbd></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../direction-a/data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

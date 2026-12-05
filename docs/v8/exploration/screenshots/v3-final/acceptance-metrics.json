@@ -1,0 +1,317 @@
+{
+  "domOverflowTests": [
+    {
+      "viewport": "1440x900",
+      "page": "overview",
+      "theme": "light",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "page": "overview",
+      "theme": "dark",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "page": "discovery",
+      "theme": "light",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "page": "discovery",
+      "theme": "dark",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "1280x800",
+      "page": "overview",
+      "theme": "light",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "1280x800",
+      "page": "overview",
+      "theme": "dark",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "1280x800",
+      "page": "discovery",
+      "theme": "light",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "1280x800",
+      "page": "discovery",
+      "theme": "dark",
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "768x1024",
+      "page": "overview",
+      "theme": "light",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "768x1024",
+      "page": "overview",
+      "theme": "dark",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "768x1024",
+      "page": "discovery",
+      "theme": "light",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "768x1024",
+      "page": "discovery",
+      "theme": "dark",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "390x844",
+      "page": "overview",
+      "theme": "light",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "390x844",
+      "page": "overview",
+      "theme": "dark",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "390x844",
+      "page": "discovery",
+      "theme": "light",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "390x844",
+      "page": "discovery",
+      "theme": "dark",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "320x800",
+      "page": "overview",
+      "theme": "light",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "320x800",
+      "page": "overview",
+      "theme": "dark",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "320x800",
+      "page": "discovery",
+      "theme": "light",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "320x800",
+      "page": "discovery",
+      "theme": "dark",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "pass": true
+    }
+  ],
+  "dockNonOverlapTests": [
+    {
+      "mainBottom": 826,
+      "dockTop": 834,
+      "dockBottom": 888,
+      "summaryHeight": 32,
+      "noOverlap": true,
+      "inViewport": true,
+      "viewport": "1440x900",
+      "dockState": "collapsed",
+      "pass": true
+    },
+    {
+      "mainBottom": 773,
+      "dockTop": 781,
+      "dockBottom": 888,
+      "summaryHeight": 32,
+      "noOverlap": true,
+      "inViewport": true,
+      "viewport": "1440x900",
+      "dockState": "expanded",
+      "pass": true
+    },
+    {
+      "mainBottom": 726,
+      "dockTop": 734,
+      "dockBottom": 788,
+      "summaryHeight": 32,
+      "noOverlap": true,
+      "inViewport": true,
+      "viewport": "1280x800",
+      "dockState": "collapsed",
+      "pass": true
+    },
+    {
+      "mainBottom": 673,
+      "dockTop": 681,
+      "dockBottom": 788,
+      "summaryHeight": 32,
+      "noOverlap": true,
+      "inViewport": true,
+      "viewport": "1280x800",
+      "dockState": "expanded",
+      "pass": true
+    },
+    {
+      "mainBottom": 952,
+      "dockTop": 960,
+      "dockBottom": 1014,
+      "summaryHeight": 32,
+      "noOverlap": true,
+      "inViewport": true,
+      "viewport": "768x1024",
+      "dockState": "collapsed",
+      "pass": true
+    },
+    {
+      "mainBottom": 899,
+      "dockTop": 907,
+      "dockBottom": 1014,
+      "summaryHeight": 32,
+      "noOverlap": true,
+      "inViewport": true,
+      "viewport": "768x1024",
+      "dockState": "expanded",
+      "pass": true
+    },
+    {
+      "mainBottom": 774,
+      "dockTop": 780,
+      "dockBottom": 834,
+      "summaryHeight": 32,
+      "noOverlap": true,
+      "inViewport": true,
+      "viewport": "390x844",
+      "dockState": "collapsed",
+      "pass": true
+    },
+    {
+      "mainBottom": 677,
+      "dockTop": 683,
+      "dockBottom": 834,
+      "summaryHeight": 32,
+      "noOverlap": true,
+      "inViewport": true,
+      "viewport": "390x844",
+      "dockState": "expanded",
+      "pass": true
+    },
+    {
+      "mainBottom": 734,
+      "dockTop": 740,
+      "dockBottom": 790,
+      "summaryHeight": 32,
+      "noOverlap": true,
+      "inViewport": true,
+      "viewport": "320x800",
+      "dockState": "collapsed",
+      "pass": true
+    },
+    {
+      "mainBottom": 637,
+      "dockTop": 643,
+      "dockBottom": 790,
+      "summaryHeight": 32,
+      "noOverlap": true,
+      "inViewport": true,
+      "viewport": "320x800",
+      "dockState": "expanded",
+      "pass": true
+    }
+  ],
+  "interactiveTests": {
+    "imeSafe": {
+      "imeBlockedSubmit": true,
+      "imeConfirmedSubmit": true,
+      "pass": true
+    },
+    "chordNav": {
+      "macCmdK": true,
+      "winCtrlK": true,
+      "chordGO": true,
+      "chordGD": true,
+      "pass": true
+    },
+    "aiCostClear": {
+      "hasCached": true,
+      "hasNew": true,
+      "hasBlocked": true,
+      "dlgBreakdown": true,
+      "pass": true
+    }
+  }
+}

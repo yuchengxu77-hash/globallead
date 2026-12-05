@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobalLead AI V8 — Direction B: Atlas Command</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主内容</a>
+
+  <!-- Single Floating Liquid Glass Top Navigation Bar (Zero Left Sidebar = 100% Full-Width Canvas) -->
+  <header class="atlas-nav" role="banner">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <strong>GlobalLead</strong>
+          <span class="brand-tag">Atlas · V8-B</span>
+        </div>
+        <nav class="top-tabs" aria-label="主导航">
+          <button class="top-tab active" data-view="overview" aria-current="page">情报总览</button>
+          <button class="top-tab" data-view="discovery">AI 智能获客</button>
+          <button class="top-tab" data-view="discovery">全球企业库</button>
+          <button class="top-tab" data-view="overview">海关与供应链</button>
+          <button class="top-tab" data-view="overview">CRM 工作台</button>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <button class="cmd-trigger" id="open-cmd" type="button" aria-label="打开全局命令面板">
+          <span>快速检索企业 / HS / 产品…</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <span class="tenant-chip">原型演示 · 华东精密欧洲组</span>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="预览浅色或深色主题">
+          <span id="theme-label">深色预览</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="atlas-main" tabindex="-1">
+    <!-- Rendered dynamically by app.js -->
+  </main>
+
+  <!-- Lightweight Command Palette Dialog (Esc to close) -->
+  <dialog id="cmd-dialog" class="cmd-dialog" aria-label="全局命令面板">
+    <div class="cmd-box">
+      <div class="cmd-head">
+        <input id="cmd-input" type="search" placeholder="输入产品词、HS 编码或跳转页面…" aria-label="命令搜索" />
+        <button class="cmd-close" id="close-cmd" type="button">Esc</button>
+      </div>
+      <div class="cmd-list">
+        <button class="cmd-item" data-cmd-view="discovery"><span>⌕ 进入 AI 智能获客（全宽对比表）</span><small>发现</small></button>
+        <button class="cmd-item" data-cmd-view="overview"><span>◫ 返回情报总览（Command Hero）</span><small>首页</small></button>
+        <button class="cmd-item" data-cmd-query="Ring Blower"><span>⚡ 检索产品：Ring Blower · HS 8414.59</span><small>免费检索</small></button>
+        <button class="cmd-item" data-cmd-query="Seat Frame"><span>⚡ 检索产品：Automotive Seat Frame · HS 9401.99</span><small>免费检索</small></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../direction-a/data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "path": "/auth/me",
+    "status": 502,
+    "elapsedMs": 70,
+    "body": "{\"detail\":\"API 暂时不可用，请重试\"}"
+  },
+  {
+    "path": "/catalog/overview",
+    "status": 502,
+    "elapsedMs": 12,
+    "body": "{\"detail\":\"API 暂时不可用，请重试\"}"
+  },
+  {
+    "path": "/catalog/companies?page=1",
+    "status": 502,
+    "elapsedMs": 11,
+    "body": "{\"detail\":\"API 暂时不可用，请重试\"}"
+  },
+  {
+    "path": "/trade/records",
+    "status": 502,
+    "elapsedMs": 10,
+    "body": "{\"detail\":\"API 暂时不可用，请重试\"}"
+  },
+  {
+    "path": "/trade/relationships",
+    "status": 502,
+    "elapsedMs": 13,
+    "body": "{\"detail\":\"API 暂时不可用，请重试\"}"
+  },
+  {
+    "path": "/trade/trends",
+    "status": 502,
+    "elapsedMs": 12,
+    "body": "{\"detail\":\"API 暂时不可用，请重试\"}"
+  }
+]

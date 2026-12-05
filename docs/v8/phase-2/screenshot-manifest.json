@@ -1,0 +1,332 @@
+[
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/a11y-contrast.png",
+    "bytes": 116569,
+    "sha256": "c9e5635df7be78070bb0874f3f7c7819c659d1a54e3d0f523afac26eff5bec16"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/a11y-forced.png",
+    "bytes": 107222,
+    "sha256": "10e0d8101bbe5fc03f1331ef23b99f6f5fdd9a770c97cda45e14361eaadfdd9d"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/a11y-reduced.png",
+    "bytes": 119042,
+    "sha256": "17e8fd7328e4bd645705113d8e14424b0da5aae647f43ce23c1515e6eb54c78b"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/a11y-text200.png",
+    "bytes": 428585,
+    "sha256": "5a27675ed821ae125f05455763246facb63d326d35b210e19f7664f6c9d68837"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/discovery-dark-1280.png",
+    "bytes": 150014,
+    "sha256": "48a1495dea712315be4fbcb24f5cb02e0dcd9d420933ee42205e3d9d4132dee1"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/discovery-dark-1440.png",
+    "bytes": 153135,
+    "sha256": "6d0978813c4a2a1b3a066ab9dba3011eaeefb8c8c601256713a5120b96ae6848"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/discovery-dark-320.png",
+    "bytes": 119047,
+    "sha256": "95d5e53ee6bcbfeeca5178da55f4fdca4e0b2f370e196b8934ef91a81a1f88ef"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/discovery-dark-390.png",
+    "bytes": 119378,
+    "sha256": "0354a01f4ab6a3438d776e893ac5b459ba1fa0ec11935bde7f50b2e65d4f9597"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/discovery-dark-768.png",
+    "bytes": 130217,
+    "sha256": "9873a12ff9d2d45e0e8677ac07675995f4daa99fad0df42d4fc7a30be0cc577a"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/discovery-light-1280.png",
+    "bytes": 150229,
+    "sha256": "73006788406723ddeef5569300bce6652eed8d91c9169af36b937a4ee8819a92"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/discovery-light-1440.png",
+    "bytes": 153375,
+    "sha256": "a7fa10f55cf0692a4183dcbd125967c7d0825139187c239b8da44068cdf87e64"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/discovery-light-320.png",
+    "bytes": 119042,
+    "sha256": "17e8fd7328e4bd645705113d8e14424b0da5aae647f43ce23c1515e6eb54c78b"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/discovery-light-390.png",
+    "bytes": 119336,
+    "sha256": "35d185c8fdeb12e4f3a473f655fef3e95b1a5e24e62e3b975323f169d2e2a433"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/discovery-light-768.png",
+    "bytes": 129875,
+    "sha256": "6cf288abab5b6121c108a874c9fd237a6521b32fcf9f1e7bb0c315c93fd1f391"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/overview-dark-1280.png",
+    "bytes": 132691,
+    "sha256": "2b9bf5b69aa9a63f8160cc2c58483f4ef5b3d00931dae540078b6593bb6a10cb"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/overview-dark-1440.png",
+    "bytes": 133976,
+    "sha256": "284f0609c46f8d8f1705bb6c92ad84ca6e988ed5c4e53da1df213f5181204f78"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/overview-dark-320.png",
+    "bytes": 111127,
+    "sha256": "144f2151f1f24e8ebc1c0e635bddd6e77d56d79b0b670390ab77f70bc33cedad"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/overview-dark-390.png",
+    "bytes": 113075,
+    "sha256": "9c2beb423b514b3de625eb33bab037131fd11762249b2ff3b6bac1cb69068880"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/overview-dark-768.png",
+    "bytes": 113004,
+    "sha256": "4439e22681bda75ead71dab333d0187d822b8a34ce61b3a96c1cab10d9ae9581"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/overview-light-1280.png",
+    "bytes": 132587,
+    "sha256": "772ddc9491c16cb13d5209584e1730b6ca214c96c0fe5c6e67c9d6a589ba41dc"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/overview-light-1440.png",
+    "bytes": 133828,
+    "sha256": "861dcd2541d36c910ad5d38bf0ad36a98f19ed5fe2e01783ea8f274a4df69dc8"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/overview-light-320.png",
+    "bytes": 110573,
+    "sha256": "055347f10df335af2b783005690b851c45d6679ab2004b2d143fcce7e2094ebb"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/overview-light-390.png",
+    "bytes": 112553,
+    "sha256": "e844ec841cfa3733d554dcec4f71d5d7b4ec91c1dc1bf3eb85d8aceee6388fe4"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-1/overview-light-768.png",
+    "bytes": 112852,
+    "sha256": "8c1f8ca9e524c539150d4404853d4c03e0b64a674b858e623d17c594ba1a1e44"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-contrast-dark-discovery.png",
+    "bytes": 115340,
+    "sha256": "89c961c1075c6a50daf9326d724e27395d11211c7c7bfd449654f0032a7a737f"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-contrast-dark-overview.png",
+    "bytes": 122175,
+    "sha256": "0c3eaebde4cfa2a682e42bcb6613095c587cdee29fabea407633755c84ab01ff"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-contrast-light-discovery.png",
+    "bytes": 116335,
+    "sha256": "73cb679f3bc630276bc10d85250fcbafbe6d25c34c0b1b40cbf9f563c8458a06"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-contrast-light-overview.png",
+    "bytes": 122882,
+    "sha256": "35080931fa9e379f4ff5192b3657ac6add2ccf0bed50f6c8bc00bea0e0529324"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-contrast.png",
+    "bytes": 116335,
+    "sha256": "73cb679f3bc630276bc10d85250fcbafbe6d25c34c0b1b40cbf9f563c8458a06"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-forced-dark-discovery.png",
+    "bytes": 110237,
+    "sha256": "dad712c51c611928ea74fd33fc925a9205392d52dc190203380b02dbb0077e7d"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-forced-dark-overview.png",
+    "bytes": 116559,
+    "sha256": "27dcf1150b6605b7c36836691ad0db35700a775f55223f95b65ae46dd6103e4c"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-forced-light-discovery.png",
+    "bytes": 106764,
+    "sha256": "e6a05c35b685a0f7d050ce79a7494f83dfecff36a484fdb80b9892d77b7b3b53"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-forced-light-overview.png",
+    "bytes": 113844,
+    "sha256": "7f06b5968543a674bfc3f0beb3543cc287e5c21f9b362189341116e4e1e2669e"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-forced.png",
+    "bytes": 106762,
+    "sha256": "7b198c60021f50b4ec8732674d5cece3eb7b230d2b4356feac2b9c81f8bdcc2e"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-reduced-dark-discovery.png",
+    "bytes": 118964,
+    "sha256": "76e0970d3738bfb77168a1abc415505d2bfc5453e8537edc8ae5708eaee11062"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-reduced-dark-overview.png",
+    "bytes": 123807,
+    "sha256": "80edbab761da49a9738101d0fac423f9b8bd2a42877e3e4dcca204099bf6ccfa"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-reduced-light-discovery.png",
+    "bytes": 118618,
+    "sha256": "a3f410b7b52028f61121d2210bb438b55d3397582aa0ab795e0e54c90a501d02"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-reduced-light-overview.png",
+    "bytes": 123099,
+    "sha256": "5c15ab4a395f92ae0766e143e8b565657a768eb3d24bcc0660cfb727e9f1f416"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-reduced.png",
+    "bytes": 118618,
+    "sha256": "a3f410b7b52028f61121d2210bb438b55d3397582aa0ab795e0e54c90a501d02"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-text200-dark-discovery.png",
+    "bytes": 433083,
+    "sha256": "57025d264546b0c176b003c6c933458f783165e26eb4de0ba374fe88e15c30f0"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-text200-dark-overview.png",
+    "bytes": 434117,
+    "sha256": "b6a9c194509ff70e6221607bc212b9af2e4a7c618e358bdbf71fbaaed657b6d1"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-text200-light-discovery.png",
+    "bytes": 432414,
+    "sha256": "d7d0cd78ecb3e0db3ecbdae71932863b258f3171624e09b7349fddd39b4c29db"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-text200-light-overview.png",
+    "bytes": 433298,
+    "sha256": "ceeb2add2e4fa50ec2e45cc42fc400f5756691bf78799a5e2808264b6801e1e0"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/a11y-text200.png",
+    "bytes": 432418,
+    "sha256": "2e6b428574fcfc09a88963f3009377ea0eb5aee443d7fc54dd2ba74d6f915ad5"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/actual-gateway-dark.png",
+    "bytes": 97416,
+    "sha256": "75a2681a623e72d169ba66a43f12a0952b79392cee7798c186124920a26ceec3"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/actual-gateway-light.png",
+    "bytes": 97781,
+    "sha256": "5d54b9e78809a29c0a321ac06f14448fb6b1bd0976c7c2552db6416ae3227ff7"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/discovery-dark-1280.png",
+    "bytes": 150873,
+    "sha256": "d67a427a2eb3cc6fa100d5b3b76d4a4dcaccf00e30d734347734dd2e6c33affc"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/discovery-dark-1440.png",
+    "bytes": 154043,
+    "sha256": "8223467a91f6d6abeba5351a7e6448dbdd38419429d041997d438794c6583f70"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/discovery-dark-320.png",
+    "bytes": 118925,
+    "sha256": "23d8d90532522b3a92f74cca1885e770f9e6671c78aa706dd997d4fef736d4c4"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/discovery-dark-390.png",
+    "bytes": 120157,
+    "sha256": "5f75f4f1e5f7c86acc63d4e49733647fa2868058ef4b178ea7921b1fafea1cf5"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/discovery-dark-768.png",
+    "bytes": 131090,
+    "sha256": "87f2a47c254aeb7484138c2b677a763d0bd93407450fc869ee5985f889414497"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/discovery-light-1280.png",
+    "bytes": 151070,
+    "sha256": "96ccc55c172e62ff8110402851fbd5bd420de8082cb5e113be044effc6e36a85"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/discovery-light-1440.png",
+    "bytes": 154259,
+    "sha256": "315fb8d78a09a61808a53c2c00490ee7267e66224635408b8b04815663793322"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/discovery-light-320.png",
+    "bytes": 118613,
+    "sha256": "1c6c83f4610f3eccf60225608e531be75b55cda6b4a0273140c6aaedb46030e1"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/discovery-light-390.png",
+    "bytes": 119723,
+    "sha256": "9dd153ac0fb222dbfc294753c5a146528b9996bcc5110022f797f8088d726127"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/discovery-light-768.png",
+    "bytes": 130717,
+    "sha256": "a6c16d150204f4c4ef5b760decf912dace17694eca59be21149d2d0af503f09c"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/overview-dark-1280.png",
+    "bytes": 148227,
+    "sha256": "f4f7959017440da0dbdeeac89549d43412e27978fdcb60a36d8b1d5f4271651a"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/overview-dark-1440.png",
+    "bytes": 149795,
+    "sha256": "4925a3b49c71afe45ab2f60e39210a8c1a36c4da57a496913025e405a13435c2"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/overview-dark-320.png",
+    "bytes": 123747,
+    "sha256": "9d2d7fb740e3e5526e88e4f07f5bdf6b9cb15af7a498997856f0e088f90dae68"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/overview-dark-390.png",
+    "bytes": 125880,
+    "sha256": "162ea938d13c72cdf193d9f549d851b4ff0b68de6d44bb3baddcd1029190102c"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/overview-dark-768.png",
+    "bytes": 127871,
+    "sha256": "b0605a0a708c6beccfa3b60b8bae320e0bb5e22187a16ee0dd43107cfc7e147d"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/overview-light-1280.png",
+    "bytes": 147898,
+    "sha256": "a3b5262c6f5656d43be7d654152512001f05a896c81f2f3f2ed243f48283e9ba"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/overview-light-1440.png",
+    "bytes": 149494,
+    "sha256": "e67ad949251400168f799373049cf44adea1a0570788a36112d209715078fc6a"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/overview-light-320.png",
+    "bytes": 123050,
+    "sha256": "d04d6fcf8b66b03049a803cfac3ae01f1d67e8ca471a8c96176f2ca341ef4b6d"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/overview-light-390.png",
+    "bytes": 125283,
+    "sha256": "9a8db965868f27b4d98f067daa9c8440bd3ee38d0973f6f9542efe54e4c8a64f"
+  },
+  {
+    "file": "docs/v8/phase-2/screenshots/round-2/overview-light-768.png",
+    "bytes": 127668,
+    "sha256": "c5bfd0ea22e9ef913e8bdb9a65765a5df003fa3b2a2e0a5f3a995daf5884eefb"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "path": "cross-platform.md",
+    "sha256": "a000db11336e9328b9791388a95ff58863498be5896542c7079fdaef072bfc25"
+  },
+  {
+    "path": "hig/design-principles.md",
+    "sha256": "08b74fdaf2b806f05b4485f4427906c73bfb4eec2821e090b1a3613aa8b095f9"
+  },
+  {
+    "path": "hig/accessibility.md",
+    "sha256": "5db8933c8ad8baccafff421c0867633909225315428f056160910e6dde4db8b8"
+  },
+  {
+    "path": "hig/layout.md",
+    "sha256": "edbba8dd62808c848e844a3174a307f110b147ce69b7d08652a63eda1d7ec4ee"
+  },
+  {
+    "path": "hig/typography.md",
+    "sha256": "f9e42c9e8cfd350c7428716f9abc315e1f0888edd6919c9faf1fddea4c744f0b"
+  },
+  {
+    "path": "hig/color.md",
+    "sha256": "22116c0cd2b29d4fc6ab0007009bf0ae47fb6e8a5227e7f0ea5c31e2d4eaf002"
+  },
+  {
+    "path": "hig/branding.md",
+    "sha256": "f3c9204114f1bdee03a3c7939b7f3e1b7ad13ed6637295d690ac5febf7b23eaa"
+  },
+  {
+    "path": "hig/lists-and-tables.md",
+    "sha256": "a0693c6ffae51c96fe54f09d0e7c0fbb90566f9f84fadb86c799b0b16bea5582"
+  },
+  {
+    "path": "hig/materials.md",
+    "sha256": "00d8cbfd60782370139e4e67d41654bbdfb671a7d01847be89e6d4e22b25b973"
+  },
+  {
+    "path": "hig/motion.md",
+    "sha256": "6e74cf372e7a9a2c5365c99d2484e6bfb7d95949fe480a33c9ca201b6fef4fc5"
+  },
+  {
+    "path": "hig/dark-mode.md",
+    "sha256": "0ede88ed77aa766101b607b79e586fdc62857f0c32a9362462189c4effce49c5"
+  },
+  {
+    "path": "hig/charting-data.md",
+    "sha256": "9969fa9771ff544e9fa9a6e7b049351a9503dae86f53cd67b4d6e18275a3a425"
+  },
+  {
+    "path": "hig/generative-ai.md",
+    "sha256": "23b3fdd9860d9a0189ab8baebfae9bd494c375a64f8300c5a561b305f3dafae0"
+  },
+  {
+    "path": "hig/liquid-glass.md",
+    "sha256": "27980567ee3241218f1e23694f84e34a1b624a00770e1a439cd2ab915c2446b1"
+  },
+  {
+    "path": "hig/buttons.md",
+    "sha256": "3324012e3b88227f09a40e4438480489da7d76add26a54a9c8961b1469f053f7"
+  },
+  {
+    "path": "hig/searching.md",
+    "sha256": "499bd9f4bdf82bb4e8dca50cb459f2bf3329ab19e4bb7bba45b85425399dd9bd"
+  },
+  {
+    "path": "hig/loading.md",
+    "sha256": "011694fa4eb4ca274f89d931633320f16aa805a43f5ddb222792c3e607918e2e"
+  },
+  {
+    "path": "hig/writing.md",
+    "sha256": "856143c02e4042008ed1dce7a3d8fa00b0c6c5ba68ecfdf29028e41fbce04766"
+  }
+]
