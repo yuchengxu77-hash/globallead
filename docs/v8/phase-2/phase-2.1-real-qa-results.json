@@ -1,0 +1,144 @@
+{
+  "executed_at": "2026-12-05T14:17:06.642Z",
+  "mode": "real_qa_via_v8_same_origin_proxy",
+  "backend_origin": "https://47.114.117.145",
+  "v8_proxy_origin": "http://127.0.0.1:3008",
+  "auth": {
+    "unauthenticated_gate": {
+      "auth_me": 401,
+      "catalog_overview": 401,
+      "catalog_companies": 401,
+      "passed": true
+    },
+    "login": {
+      "post_login_status": 200,
+      "get_me_status": 200,
+      "role": "admin",
+      "organization": "GlobalLead 汽车零部件演示",
+      "passed": true
+    },
+    "logout": {
+      "post_logout_status": 204,
+      "get_me_after_logout": 401,
+      "passed": true
+    }
+  },
+  "apis": {
+    "overview": {
+      "status": 200,
+      "elapsedMs": 871,
+      "company_count": 1,
+      "valid_enterprises": 1,
+      "pending_review_rows": 0,
+      "ui_sparkline_count": 0
+    },
+    "usage_current": {
+      "status": 200,
+      "elapsedMs": 481
+    },
+    "follow_up_tasks": {
+      "status": 200,
+      "elapsedMs": 478,
+      "total": 1
+    },
+    "companies": {
+      "page1": {
+        "status": 200,
+        "total": 1,
+        "count": 1,
+        "page_size": 25,
+        "first_id": "42f1bb3a-8613-4226-92d9-9f8a33d973d4",
+        "first_name": "ZF Friedrichshafen AG"
+      },
+      "search_hit_ZF": {
+        "status": 200,
+        "total": 1
+      },
+      "search_miss": {
+        "status": 200,
+        "total": 0
+      },
+      "filter_country_DE": {
+        "status": 200,
+        "total": 1
+      },
+      "filter_country_JP": {
+        "status": 200,
+        "total": 0
+      },
+      "filter_confirmed": {
+        "status": 200,
+        "total": 1
+      },
+      "filter_candidate": {
+        "status": 200,
+        "total": 0
+      },
+      "pagination_page2": {
+        "status": 200,
+        "page": 2,
+        "total": 1,
+        "count": 0
+      }
+    },
+    "favorite_persistence": {
+      "put_true_status": 200,
+      "persisted_after_reload_count": 1,
+      "persisted_favorite_flag": true,
+      "put_false_status": 200,
+      "restored_after_reload_count": 0,
+      "passed": true
+    },
+    "catalog_match": {
+      "status": 200,
+      "elapsedMs": 873,
+      "items_count": 0,
+      "has_evidence_layers": false,
+      "summary": null
+    },
+    "company_detail": {
+      "status": 200,
+      "elapsedMs": 864,
+      "identity_status": "confirmed",
+      "sources_count": 1,
+      "reviewed_research_count": 0,
+      "ribbon_visible": true
+    },
+    "existing_website_evidence": {
+      "found": false,
+      "scanned_jobs": 30
+    },
+    "existing_ai_analysis": {
+      "found": false,
+      "scanned_jobs": 30
+    },
+    "crm_post": {
+      "company_id": "42f1bb3a-8613-4226-92d9-9f8a33d973d4",
+      "company_name": "ZF Friedrichshafen AG",
+      "status": 409,
+      "detail": "Company already reviewed into CRM",
+      "crm_total_before": 3,
+      "crm_total_after": 3,
+      "duplicate_409_verified": true
+    }
+  },
+  "ui_flows": {
+    "ai_cancel_confirmation": {
+      "analyze_post_calls": 0,
+      "passed": true
+    }
+  },
+  "cost_and_security": {
+    "before": {
+      "model_calls": 16,
+      "search_calls": 140,
+      "crm_total": 3
+    },
+    "after": {
+      "model_calls": 16,
+      "search_calls": 140,
+      "crm_total": 3
+    },
+    "zero_new_paid_ai_calls": true
+  }
+}
