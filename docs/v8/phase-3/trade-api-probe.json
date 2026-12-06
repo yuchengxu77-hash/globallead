@@ -1,0 +1,203 @@
+{
+  "probed_at": "2026-12-06T08:27:49.545Z",
+  "unauth": {
+    "records": 401,
+    "relationships": 401,
+    "trends": 401,
+    "subscriptions": 401,
+    "alerts": 401
+  },
+  "authorized_dataset": {
+    "records": {
+      "status": 200,
+      "elapsedMs": 55,
+      "count": 0,
+      "has_more": false
+    },
+    "relationships": {
+      "status": 200,
+      "elapsedMs": 51,
+      "nodes": 0,
+      "edges": 0,
+      "records": 0
+    },
+    "trends": {
+      "status": 200,
+      "elapsedMs": 48,
+      "months": 0
+    }
+  },
+  "synthetic": {
+    "records": {
+      "status": 200,
+      "elapsedMs": 58,
+      "count": 4,
+      "has_more": false,
+      "sample": {
+        "id": "c4ba07b1-312f-45b4-b400-26f26de06804",
+        "scope": "synthetic",
+        "hs_code": "870829",
+        "hs_version": "HS2022",
+        "product": "v6-synthetic-qa-86f1d181 seat frame",
+        "origin": "CN",
+        "destination": "DE",
+        "direction": "import",
+        "trade_date": "2026-11-25",
+        "importer": "Synthetic V6 Buyer",
+        "exporter": "Synthetic V6 Maker",
+        "importer_key": "8583fa970977daf39a499c689ed0940cada708c43fee5c25d40906ed07b15e8b",
+        "exporter_key": "e372046f3f6a246706206f757ba438bca5f8eb001155d96c71fc18313dabab5c",
+        "quantity": null,
+        "amount": null,
+        "quantity_unit": null,
+        "currency": null
+      }
+    },
+    "relationships": {
+      "status": 200,
+      "elapsedMs": 40,
+      "nodes": 6,
+      "edges": 3,
+      "records": 4,
+      "sample_nodes": [
+        {
+          "id": "HS2022:870829",
+          "label": "870829",
+          "kind": "product",
+          "version": "HS2022"
+        },
+        {
+          "id": "8583fa970977daf39a499c689ed0940cada708c43fee5c25d40906ed07b15e8b",
+          "label": "Synthetic V6 Buyer",
+          "kind": "company",
+          "country": "DE",
+          "roles": [
+            "importer"
+          ]
+        },
+        {
+          "id": "e372046f3f6a246706206f757ba438bca5f8eb001155d96c71fc18313dabab5c",
+          "label": "Synthetic V6 Maker",
+          "kind": "company",
+          "country": "CN",
+          "roles": [
+            "exporter"
+          ]
+        }
+      ],
+      "sample_edges": [
+        {
+          "exporter": "21b2150170a8a186cb100d4db02dbabd1b54e4bff7721d1b5e2a38d09a84fe5a",
+          "importer": "0905989440072763ae0a7312926c96bff7ac135c601f9f86befa036af4cf60fc",
+          "product": "HS2022:870829",
+          "records": 2
+        },
+        {
+          "exporter": "e372046f3f6a246706206f757ba438bca5f8eb001155d96c71fc18313dabab5c",
+          "importer": "8583fa970977daf39a499c689ed0940cada708c43fee5c25d40906ed07b15e8b",
+          "product": "HS2022:870829",
+          "records": 1
+        }
+      ]
+    },
+    "trends": {
+      "status": 200,
+      "elapsedMs": 34,
+      "months": 3,
+      "data": [
+        {
+          "month": "2025-01",
+          "records": 1,
+          "quantity": {
+            "PCS": 20
+          },
+          "amount": {
+            "EUR": 3000
+          },
+          "change": null
+        },
+        {
+          "month": "2025-02",
+          "records": 2,
+          "quantity": {
+            "PCS": 46
+          },
+          "amount": {
+            "EUR": 6900
+          },
+          "change": {
+            "records": 1,
+            "quantity": {
+              "PCS": 26
+            },
+            "amount": {
+              "EUR": 3900
+            }
+          }
+        },
+        {
+          "month": "2026-11",
+          "records": 1,
+          "quantity": {},
+          "amount": {},
+          "change": null
+        }
+      ]
+    },
+    "evidence_sample": {
+      "status": 200,
+      "elapsedMs": 50,
+      "count": 1,
+      "first": {
+        "batch_id": "aa2ddf44-ddd5-489a-a2bb-483864cbc1a7",
+        "source": {
+          "type": "synthetic",
+          "label": "SYNTHETIC V6 QA v6-synthetic-qa-86f1d181",
+          "namespace": "v6-synthetic-qa-86f1d181",
+          "format": "native",
+          "hs_code": null,
+          "hs_version": null,
+          "direction": null,
+          "sha256": "352e77991431c7da174971c754997614b3ee9929141c1ec003e18a50f1b7d12d",
+          "usage_authorized": true,
+          "require_review": true
+        },
+        "line": 2,
+        "locator": "v6-synthetic-qa-86f1d181",
+        "ingested_at": "2026-11-26T08:39:49.192002+00:00"
+      }
+    },
+    "rule_score_sample": {
+      "status": 200,
+      "elapsedMs": 44,
+      "version": "globallead-scoring-1.0.0:v43",
+      "scores": {
+        "product_match": 14,
+        "supply_chain_fit": 30,
+        "customer_type_fit": 30,
+        "market_fit": 90,
+        "procurement_signal": 49.8,
+        "commercial_scale": 35,
+        "match_score": 32.4,
+        "purchase_potential": 35.3,
+        "data_confidence": 25.7,
+        "priority": 5.9
+      },
+      "ai": null
+    }
+  },
+  "subscriptions": {
+    "status": 200,
+    "elapsedMs": 37,
+    "count": 2
+  },
+  "alerts": {
+    "status": 200,
+    "elapsedMs": 43,
+    "count": 4
+  },
+  "official": {
+    "status": 422,
+    "elapsedMs": 36
+  }
+}

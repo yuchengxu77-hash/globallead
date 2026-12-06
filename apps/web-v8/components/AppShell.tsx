@@ -7,7 +7,7 @@ import { Globe2, Menu, Moon, Search, Sun, User, X } from 'lucide-react';
 import { api, type Profile } from '../lib/api';
 
 type AppShellProps = {
-  activePage: 'overview' | 'discovery' | 'database' | 'profile';
+  activePage: 'overview' | 'discovery' | 'database' | 'profile' | 'trade' | 'supply-chain';
   profile?: Profile;
   authError?: string;
   dockSlot?: ReactNode;
@@ -74,6 +74,12 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
       } else if (chordG.current && k === 'b') {
         chordG.current = false;
         router.push('/database');
+      } else if (chordG.current && k === 't') {
+        chordG.current = false;
+        router.push('/trade');
+      } else if (chordG.current && k === 's') {
+        chordG.current = false;
+        router.push('/supply-chain');
       }
     };
     document.addEventListener('compositionstart', onCompStart);
@@ -154,8 +160,12 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
                 <Link href="/database" className={`nav-tab ${activePage === 'database' || activePage === 'profile' ? 'active' : ''}`} aria-current={activePage === 'database' ? 'page' : undefined}>
                   企业数据库
                 </Link>
-                <span className="nav-tab muted" title="即将开放">海关情报</span>
-                <span className="nav-tab muted" title="即将开放">供应链</span>
+                <Link href="/trade" className={`nav-tab ${activePage === 'trade' ? 'active' : ''}`} aria-current={activePage === 'trade' ? 'page' : undefined}>
+                  海关情报
+                </Link>
+                <Link href="/supply-chain" className={`nav-tab ${activePage === 'supply-chain' ? 'active' : ''}`} aria-current={activePage === 'supply-chain' ? 'page' : undefined}>
+                  供应链
+                </Link>
                 <span className="nav-tab muted" title="即将开放">CRM</span>
               </nav>
             </div>
@@ -245,6 +255,12 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
           <button className="cmd-row" type="button" onClick={() => { cmdRef.current?.close(); router.push('/database'); }}>
             <span>企业数据库中心</span><kbd>G B</kbd>
           </button>
+          <button className="cmd-row" type="button" onClick={() => { cmdRef.current?.close(); router.push('/trade'); }}>
+            <span>海关数据中心</span><kbd>G T</kbd>
+          </button>
+          <button className="cmd-row" type="button" onClick={() => { cmdRef.current?.close(); router.push('/supply-chain'); }}>
+            <span>供应链关系分析</span><kbd>G S</kbd>
+          </button>
           {cmdQuery.trim() && (
             <button className="cmd-row" type="button" onClick={() => submitCmdSearch(cmdQuery)}>
               <span>检索产品：{cmdQuery.trim()}</span><kbd>Enter</kbd>
@@ -268,6 +284,12 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
           </button>
           <button className="cmd-row" type="button" onClick={() => { mobileNavRef.current?.close(); router.push('/database'); }}>
             <span>企业数据库中心</span><kbd>G B</kbd>
+          </button>
+          <button className="cmd-row" type="button" onClick={() => { mobileNavRef.current?.close(); router.push('/trade'); }}>
+            <span>海关数据中心</span><kbd>G T</kbd>
+          </button>
+          <button className="cmd-row" type="button" onClick={() => { mobileNavRef.current?.close(); router.push('/supply-chain'); }}>
+            <span>供应链关系分析</span><kbd>G S</kbd>
           </button>
         </div>
       </dialog>

@@ -1,0 +1,189 @@
+{
+  "task_id": "GL-V8-P3-TRADE-001",
+  "executed_at": "2026-12-06T08:43:46.470Z",
+  "qa_origin": "https://47.114.117.145",
+  "v8_proxy_origin": "http://127.0.0.1:3008",
+  "unauth_401": {
+    "/trade/records": 401,
+    "/trade/relationships": 401,
+    "/trade/trends": 401,
+    "/trade/subscriptions": 401,
+    "/trade/alerts": 401,
+    "all_401": true
+  },
+  "trade_center": {
+    "authorized_dataset_empty_state_ok": true,
+    "synthetic_rows_rendered": 4,
+    "synthetic_badge_visible": true,
+    "hs_870829_status": 200,
+    "hs_870829_count": 4,
+    "keyword_seat_status": 200,
+    "keyword_seat_count": 4,
+    "keyword_miss_count": 0,
+    "free_rule_score_status": 200,
+    "passed": true
+  },
+  "supply_chain": {
+    "authorized_dataset_empty_state_ok": true,
+    "synthetic_badge_visible": true,
+    "svg_graph_nodes_rendered": 6,
+    "svg_graph_edge_segments": 6,
+    "strict_id_mapping_notice_visible": true,
+    "passed": true
+  },
+  "responsive_matrix": {
+    "trade-1440-light": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "trade-1440-dark": {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "trade-1280-light": {
+      "width": 1280,
+      "height": 800,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "trade-1280-dark": {
+      "width": 1280,
+      "height": 800,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "trade-768-light": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "trade-768-dark": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "trade-390-light": {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "trade-390-dark": {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "trade-320-light": {
+      "width": 320,
+      "height": 800,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "trade-320-dark": {
+      "width": 320,
+      "height": 800,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "supply-chain-1440-light": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "supply-chain-1440-dark": {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "supply-chain-1280-light": {
+      "width": 1280,
+      "height": 800,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "supply-chain-1280-dark": {
+      "width": 1280,
+      "height": 800,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "supply-chain-768-light": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "supply-chain-768-dark": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "supply-chain-390-light": {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "supply-chain-390-dark": {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "supply-chain-320-light": {
+      "width": 320,
+      "height": 800,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "supply-chain-320-dark": {
+      "width": 320,
+      "height": 800,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    }
+  },
+  "cost_and_security": {
+    "before": {
+      "model_calls": 16,
+      "search_calls": 140
+    },
+    "after": {
+      "model_calls": 16,
+      "search_calls": 140
+    },
+    "zero_new_paid_ai": true,
+    "logout_ok": true
+  },
+  "all_responsive_zero_overflow": true
+}

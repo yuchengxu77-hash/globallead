@@ -272,6 +272,104 @@ export type LocalCompanyDetail = {
   offline_website_knowledge?: OfflineCompanyProfile | null;
 };
 
+export type TradeScope = 'authorized_dataset' | 'synthetic';
+
+export type TradeRecordItem = {
+  id: string;
+  scope: TradeScope;
+  hs_code: string;
+  hs_version: string;
+  product: string;
+  origin: string;
+  destination: string;
+  direction: 'import' | 'export';
+  trade_date: string;
+  importer: string;
+  exporter: string;
+  importer_key: string;
+  exporter_key: string;
+  quantity?: string | number | null;
+  quantity_unit?: string | null;
+  amount?: string | number | null;
+  currency?: string | null;
+};
+
+export type TradeRecordsResponse = {
+  items: TradeRecordItem[];
+  has_more: boolean;
+};
+
+export type TradeEvidenceItem = {
+  batch_id: string;
+  source: {
+    type?: string;
+    label?: string;
+    namespace?: string;
+    format?: string;
+  };
+  line: number;
+  locator: string;
+  ingested_at: string;
+};
+
+export type TradeRelationshipNode = {
+  id: string;
+  label: string;
+  kind: 'company' | 'product';
+  country?: string;
+  roles?: ('importer' | 'exporter')[];
+  version?: string;
+  catalog_id?: string;
+};
+
+export type TradeRelationshipEdge = {
+  exporter: string;
+  importer: string;
+  product: string;
+  records: number;
+};
+
+export type TradeRelationshipsResponse = {
+  nodes: TradeRelationshipNode[];
+  edges: TradeRelationshipEdge[];
+  records: number;
+};
+
+export type TradeTrendPoint = {
+  month: string;
+  records: number;
+  quantity: Record<string, string | number>;
+  amount: Record<string, string | number>;
+  change: {
+    records: number;
+    quantity?: Record<string, string | number>;
+    amount?: Record<string, string | number>;
+  } | null;
+};
+
+export type TradeRuleScoreResponse = {
+  scores: Record<string, number>;
+  explanation: unknown;
+  scope: TradeScope;
+  ai: { status: string; summary?: string } | null;
+  trade_id: string;
+  catalog_id: string | null;
+  version: string;
+};
+
+export type TradeSubscriptionItem = {
+  id: string;
+  scope: TradeScope;
+  filters: Record<string, string>;
+};
+
+export type TradeAlertItem = {
+  id: string;
+  read_at: string | null;
+  created_at: string;
+  trade: TradeRecordItem;
+};
+
 export type CostObject = { peak?: string | number; off_peak?: string | number };
 
 export type AnalysisItem = {
