@@ -7,7 +7,7 @@ import { Globe2, Menu, Moon, Search, Sun, User, X } from 'lucide-react';
 import { api, type Profile } from '../lib/api';
 
 type AppShellProps = {
-  activePage: 'overview' | 'discovery';
+  activePage: 'overview' | 'discovery' | 'database' | 'profile';
   profile?: Profile;
   authError?: string;
   dockSlot?: ReactNode;
@@ -71,6 +71,9 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
       } else if (chordG.current && k === 'd') {
         chordG.current = false;
         router.push('/discovery');
+      } else if (chordG.current && k === 'b') {
+        chordG.current = false;
+        router.push('/database');
       }
     };
     document.addEventListener('compositionstart', onCompStart);
@@ -147,6 +150,9 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
                 </Link>
                 <Link href="/discovery" className={`nav-tab ${activePage === 'discovery' ? 'active' : ''}`} aria-current={activePage === 'discovery' ? 'page' : undefined}>
                   AI 智能获客
+                </Link>
+                <Link href="/database" className={`nav-tab ${activePage === 'database' || activePage === 'profile' ? 'active' : ''}`} aria-current={activePage === 'database' ? 'page' : undefined}>
+                  企业数据库
                 </Link>
                 <span className="nav-tab muted" title="即将开放">海关情报</span>
                 <span className="nav-tab muted" title="即将开放">供应链</span>
@@ -236,6 +242,9 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
           <button className="cmd-row" type="button" onClick={() => { cmdRef.current?.close(); router.push('/discovery'); }}>
             <span>AI 智能获客</span><kbd>G D</kbd>
           </button>
+          <button className="cmd-row" type="button" onClick={() => { cmdRef.current?.close(); router.push('/database'); }}>
+            <span>企业数据库中心</span><kbd>G B</kbd>
+          </button>
           {cmdQuery.trim() && (
             <button className="cmd-row" type="button" onClick={() => submitCmdSearch(cmdQuery)}>
               <span>检索产品：{cmdQuery.trim()}</span><kbd>Enter</kbd>
@@ -256,6 +265,9 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
           </button>
           <button className="cmd-row" type="button" onClick={() => { mobileNavRef.current?.close(); router.push('/discovery'); }}>
             <span>AI 智能获客</span><kbd>G D</kbd>
+          </button>
+          <button className="cmd-row" type="button" onClick={() => { mobileNavRef.current?.close(); router.push('/database'); }}>
+            <span>企业数据库中心</span><kbd>G B</kbd>
           </button>
         </div>
       </dialog>

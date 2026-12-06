@@ -122,6 +122,156 @@ export type UsageCurrent = {
   metrics: Record<string, { used: number; reserved: number }>;
 };
 
+export type OfflineKnowledgeStats = {
+  available: boolean;
+  source_tag: string;
+  review_status?: string;
+  companies_total: number;
+  companies_with_products: number;
+  products_total: number;
+  built_at?: string | null;
+  company_evidence_backed?: boolean;
+  crm_write?: boolean;
+  ai_allowed?: boolean;
+  model_calls?: number;
+};
+
+export type OfflineSearchItem = {
+  canonical_id: string;
+  domain: string | null;
+  name: string;
+  country: string | null;
+  main_business: string;
+  product_categories: string[];
+  products_count: number;
+  last_crawled: string | null;
+  source_tag: string;
+  review_status: string;
+};
+
+export type OfflineSearchResponse = {
+  items: OfflineSearchItem[];
+  count: number;
+  query: string;
+  country: string;
+  source_tag: string;
+  company_evidence_backed: boolean;
+  crm_write: boolean;
+  model_calls: number;
+};
+
+export type OfflineProductDetail = {
+  product_id: string;
+  name: string;
+  category_id: string | null;
+  category_name: string | null;
+  taxonomy_status: string | null;
+  confidence: number | null;
+  source: string | null;
+  page_role: string | null;
+  source_url: string | null;
+  selector: string | null;
+  snippet: string | null;
+  last_seen: string | null;
+  source_tag: string;
+};
+
+export type OfflineCompanyProfile = {
+  canonical_id: string;
+  company_id: string;
+  domain: string | null;
+  domain_root: string | null;
+  website: string | null;
+  display_name: string | null;
+  legal_name: string | null;
+  country: string | null;
+  main_business: string;
+  product_categories: string[];
+  industries_served: string[];
+  applications: string[];
+  products: string[];
+  product_details: OfflineProductDetail[];
+  products_count: number;
+  pages_ok: number;
+  classification_status: string | null;
+  confidence: number | null;
+  quality_score: number | null;
+  last_crawled: string | null;
+  source_tag: string;
+  review_status: string;
+  company_evidence_backed: boolean;
+  crm_write: boolean;
+  ai_allowed: boolean;
+  model_calls: number;
+};
+
+export type LocalCatalogStatus = {
+  enabled: boolean;
+  enhanced?: boolean;
+  scope?: string;
+  ai_allowed?: boolean;
+  online_allowed?: boolean;
+  companies_total?: number;
+  trade_records_total?: number;
+};
+
+export type LocalMatchItem = {
+  canonical_id?: string;
+  id?: string;
+  company_id?: string;
+  name?: string;
+  company_name?: string;
+  domain?: string | null;
+  country?: string | null;
+  industry?: string | null;
+  identity_status?: string | null;
+  score?: number | null;
+  matched_products?: string[];
+  products?: string[];
+  trade_count?: number | null;
+  source?: string | null;
+  reason?: string | null;
+};
+
+export type LocalMatchResponse = {
+  items?: LocalMatchItem[];
+  matches?: LocalMatchItem[];
+  total?: number;
+  count?: number;
+  summary?: Record<string, unknown> | null;
+  elapsed_ms?: number | null;
+};
+
+export type LocalCompanyDetail = {
+  canonical_id?: string;
+  name: string;
+  domain: string | null;
+  country: string | null;
+  industry?: string | null;
+  notes?: string | null;
+  identity_status: string;
+  address?: string | null;
+  registration_id?: string | null;
+  is_branch?: boolean | null;
+  quality_score?: number | null;
+  identity_records?: Record<string, unknown>[];
+  related_counts?: Record<string, number>;
+  products?: (string | Record<string, unknown>)[];
+  trade_observations?: Record<string, unknown>[];
+  purchase_relationship?: Record<string, unknown> | null;
+  ai_analysis?: Record<string, unknown> | null;
+  website_knowledge?: {
+    main_business: string[];
+    products: string[];
+    product_categories: string[];
+    application_industries: string[];
+    business_scope: string[];
+    updated_at: string | null;
+    evidence: { fingerprint: string; value: string; source_excerpt: string; source_url: string; locator: string }[];
+  };
+  offline_website_knowledge?: OfflineCompanyProfile | null;
+};
+
 export type CostObject = { peak?: string | number; off_peak?: string | number };
 
 export type AnalysisItem = {

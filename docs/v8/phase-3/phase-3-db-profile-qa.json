@@ -1,0 +1,93 @@
+{
+  "executed_at": "2026-12-06T08:18:32.686Z",
+  "qa_origin": "https://47.114.117.145",
+  "v8_proxy_origin": "http://127.0.0.1:3008",
+  "database_center": {
+    "unauth_offline_stats_status": 401,
+    "has_171146_stat": true,
+    "has_738564_stat": true,
+    "has_unreviewed_badge": true,
+    "initial_valve_rows": 20,
+    "master_match_status": 200,
+    "master_match_count": 5,
+    "passed": true
+  },
+  "company_profile": {
+    "url_path": "/companies/customs%3Acmp_004cc963f854f1d26ac3",
+    "title": "Mth Tool Campnay Inc.",
+    "has_offline_unreviewed_badge": true,
+    "has_source_tag": true,
+    "has_formal_evidence_boundary": true,
+    "has_zero_ai_notice": true,
+    "passed": true
+  },
+  "responsive_overflow": {
+    "database-1440-light": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "database-1440-dark": {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "database-390-light": {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "database-390-dark": {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "profile-1440-light": {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "profile-1440-dark": {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "profile-390-light": {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "overflow_px": 0,
+      "passed": true
+    },
+    "profile-390-dark": {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "overflow_px": 0,
+      "passed": true
+    }
+  },
+  "cost_and_security": {
+    "before": {
+      "model_calls": 16,
+      "search_calls": 140
+    },
+    "after": {
+      "model_calls": 16,
+      "search_calls": 140
+    },
+    "zero_new_paid_ai": true
+  }
+}
