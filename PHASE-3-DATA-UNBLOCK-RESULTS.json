@@ -1,0 +1,87 @@
+{
+  "task_id": "GL-V8-P3-DATA-UNBLOCK-001",
+  "executed_at": "2026-12-06T09:05:32.541Z",
+  "qa_origin": "https://47.114.117.145",
+  "v8_proxy_origin": "http://127.0.0.1:3008",
+  "overall_status": "BLOCKED",
+  "overall_reason": "No written commercial license or authorized enterprise-level trade dataset file exists in workspaces (docs/data-license-requests-2026-11-26.md). Technical readiness (import preview, synthetic 422 identity guard, Admin TradeIdentity UI, full 7-param URL linkage, batch quality audit) verified on real QA with 0 paid AI calls.",
+  "import_contract_check": {
+    "preview_valid_status": 200,
+    "preview_valid_count": 1,
+    "preview_has_sha256": true,
+    "preview_invalid_status": 422,
+    "preview_invalid_detail": "missing_required_columns",
+    "passed": true
+  },
+  "identity_contract_check": {
+    "synthetic_trade_id": "c4ba07b1-312f-45b4-b400-26f26de06804",
+    "catalog_company_id": "42f1bb3a-8613-4226-92d9-9f8a33d973d4",
+    "synthetic_link_http_status": 422,
+    "synthetic_link_detail": "Synthetic parties cannot link to the company catalog",
+    "synthetic_rejected_422": true,
+    "authorized_dataset_records": 0,
+    "authorized_identity_mapping_status": "BLOCKED_NO_AUTHORIZED_TRADE_DATASET"
+  },
+  "batch_quality_audit": {
+    "http_status": 200,
+    "elapsedMs": 116,
+    "total_batches": 3,
+    "batches": [
+      {
+        "id": "77fb29cf-1d14-44b2-b1c6-c0c8f5722ccc",
+        "status": "rejected",
+        "type": "synthetic",
+        "label": "v6-dce-synthetic-demo/v6-cli-fixture-trade.csv:2-2",
+        "summary": {
+          "valid": 1,
+          "reviewer_id": "7a623f07-b61a-473b-9ca4-72d606eff3e8",
+          "decision": "reject"
+        },
+        "created_at": "2026-11-26T08:42:47.783479+00:00"
+      },
+      {
+        "id": "aa2ddf44-ddd5-489a-a2bb-483864cbc1a7",
+        "status": "completed",
+        "type": "synthetic",
+        "label": "SYNTHETIC V6 QA v6-synthetic-qa-86f1d181",
+        "summary": {
+          "valid": 1,
+          "reviewer_id": "7a623f07-b61a-473b-9ca4-72d606eff3e8",
+          "decision": "approve",
+          "added": 1,
+          "duplicates": 0
+        },
+        "created_at": "2026-11-26T08:39:49.192002+00:00"
+      },
+      {
+        "id": "829eb348-6905-4da4-b055-fc6fd09a76b5",
+        "status": "completed",
+        "type": "synthetic",
+        "label": "V5 QA synthetic fixture",
+        "summary": {
+          "added": 3,
+          "duplicates": 0
+        },
+        "created_at": "2026-11-26T06:32:43.042856+00:00"
+      }
+    ]
+  },
+  "linkage_and_ui_check": {
+    "url_params_loaded_ok": true,
+    "identity_unmatched_badge_visible": true,
+    "overflow_1440_light": 0,
+    "overflow_390_dark": 0,
+    "passed": true
+  },
+  "cost_and_security": {
+    "before": {
+      "model_calls": 16,
+      "search_calls": 140
+    },
+    "after": {
+      "model_calls": 16,
+      "search_calls": 140
+    },
+    "zero_new_paid_ai": true
+  }
+}

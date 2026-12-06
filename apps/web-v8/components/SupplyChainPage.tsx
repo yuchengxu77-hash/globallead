@@ -17,6 +17,8 @@ import AppShell from './AppShell';
 import {
   api,
   ApiError,
+  type Company,
+  type CompanyPage,
   type Profile,
   type TradeRecordItem,
   type TradeRecordsResponse,
@@ -40,7 +42,10 @@ export default function SupplyChainPage() {
   const [scope, setScope] = useState<TradeScope>(initialScope);
   const [hsCode, setHsCode] = useState(sp.get('hs_code') ?? '');
   const [keyword, setKeyword] = useState(sp.get('keyword') ?? '');
-  const [country, setCountry] = useState('');
+  const [country, setCountry] = useState(sp.get('country') ?? '');
+  const [direction, setDirection] = useState(sp.get('direction') ?? '');
+  const [start, setStart] = useState(sp.get('start') ?? '');
+  const [end, setEnd] = useState(sp.get('end') ?? '');
   const [nodeFilter, setNodeFilter] = useState('');
   const [zoom, setZoom] = useState(1);
 
@@ -49,6 +54,17 @@ export default function SupplyChainPage() {
   const [partyRecords, setPartyRecords] = useState<TradeRecordItem[]>([]);
   const [partyBusy, setPartyBusy] = useState(false);
   const [isWide, setIsWide] = useState(true);
+
+  // Admin TradeIdentity mapping state (authorized_dataset only, single-step admin confirmation)
+  const [catQuery, setCatQuery] = useState('');
+  const [catCandidates, setCatCandidates] = useState<Company[]>([]);
+  const [catBusy, setCatBusy] = useState(false);
+  const [chosenCatalogId, setChosenCatalogId] = useState('');
+  const [mapEvidence, setMapEvidence] = useState('');
+  const [mapRole, setMapRole] = useState<'importer' | 'exporter'>('importer');
+  const [mapMsg, setMapMsg] = useState('');
+  const [mapErr, setMapErr] = useState('');
+  const [mapSubmitting, setMapSubmitting] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1120px)');
@@ -70,6 +86,9 @@ export default function SupplyChainPage() {
       if (hsCode.trim()) q.set('hs_code', hsCode.trim());
       if (keyword.trim()) q.set('keyword', keyword.trim());
       if (country.trim()) q.set('country', country.trim().toUpperCase());
+      if (direction) q.set('direction', direction);
+      if (start) q.set('start', start);
+      if (end) q.set('end', end);
 
       const data = await api<TradeRelationshipsResponse>(`/trade/relationships?${q.toString()}`);
       setRel(data);
@@ -168,7 +187,55 @@ export default function SupplyChainPage() {
 
   function switchScope(next: TradeScope) {
     setScope(next);
+    setMapMsg('');
+    setMapErr('');
     void loadGraph(next);
+  }
+
+  async function searchCatalogForMapping() {
+    setCatBusy(true);
+    setMapErr('');
+    try {
+      const q = catQuery.trim() || selectedNode?.label || '';
+      const res = await api<CompanyPage>(`/catalog/companies?q=${encodeURIComponent(q)}&page=1`);
+      setCatCandidates(res.items ?? []);
+      if (res.items?.length) setChosenCatalogId(res.items[0].id);
+    } catch (err) {
+      setMapErr((err as Error).message || '目录企业检索失败');
+    } finally {
+      setCatBusy(false);
+    }
+  }
+
+  async function submitIdentityMapping(e: FormEvent) {
+    e.preventDefault();
+    if (!selectedNode || selectedNode.kind !== 'company' || !partyRecords[0]) return;
+    if (!chosenCatalogId || mapEvidence.trim().length < 12) {
+      setMapErr('请选择企业目录候选并填写不少于 12 个字符的身份核验依据。');
+      return;
+    }
+    setMapSubmitting(true);
+    setMapErr('');
+    setMapMsg('');
+    try {
+      const targetRecord = partyRecords.find(r =>
+        mapRole === 'importer' ? r.importer_key === selectedNode.id : r.exporter_key === selectedNode.id
+      ) || partyRecords[0];
+      await api(`/trade/records/${targetRecord.id}/identity/${mapRole}`, {
+        method: 'POST',
+        body: JSON.stringify({
+          catalog_id: chosenCatalogId,
+          evidence: mapEvidence.trim(),
+        }),
+      });
+      setMapMsg('管理员身份映射已确认并持久化，正在刷新关系图谱…');
+      setMapEvidence('');
+      await loadGraph(scope);
+    } catch (err) {
+      setMapErr((err as Error).message || '身份映射失败');
+    } finally {
+      setMapSubmitting(false);
+    }
   }
 
   return (
@@ -236,6 +303,15 @@ export default function SupplyChainPage() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 90px', gap: 8 }}>
               <input className="filter-in" value={hsCode} onChange={e => setHsCode(e.target.value)} placeholder="HS Code" aria-label="HS编码" />
               <input className="filter-in" maxLength={2} value={country} onChange={e => setCountry(e.target.value.toUpperCase())} placeholder="国家" aria-label="国家代码" />
+            </div>
+            <select className="filter-sel" value={direction} onChange={e => setDirection(e.target.value)} aria-label="贸易方向">
+              <option value="">全部方向</option>
+              <option value="import">进口（Import）</option>
+              <option value="export">出口（Export）</option>
+            </select>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <input className="filter-in" type="date" value={start} onChange={e => setStart(e.target.value)} aria-label="开始日期" />
+              <input className="filter-in" type="date" value={end} onChange={e => setEnd(e.target.value)} aria-label="结束日期" />
             </div>
             <button type="submit" className="btn-primary" disabled={busy || !profile} style={{ minHeight: 34 }}>
               <Search size={14} aria-hidden="true" /> {busy ? '构建图谱…' : '更新关系网络'}
@@ -432,17 +508,71 @@ export default function SupplyChainPage() {
                     贸易实体哈希：{selectedNode.id.slice(0, 16)}…
                   </div>
                   {selectedNode.catalog_id ? (
-                    <Link
-                      href={`/companies/${encodeURIComponent(selectedNode.catalog_id)}`}
-                      className="btn-primary"
-                      style={{ minHeight: 34, fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4, alignSelf: 'flex-start', marginTop: 4 }}
-                    >
-                      进入企业深度画像 <ArrowUpRight size={13} />
-                    </Link>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      <span className="badge ok" style={{ alignSelf: 'flex-start' }}>Verified · 已关联正式目录</span>
+                      <Link
+                        href={`/companies/${encodeURIComponent(selectedNode.catalog_id)}`}
+                        className="btn-primary"
+                        style={{ minHeight: 34, fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4, alignSelf: 'flex-start' }}
+                      >
+                        进入企业深度画像 <ArrowUpRight size={13} />
+                      </Link>
+                    </div>
                   ) : (
-                    <div className="kpi-sub" style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--surface-2)' }}>
-                      未关联正式目录 UUID（不混用贸易哈希与目录 ID）。
-                      <Link href="/database" style={{ color: 'var(--accent)', marginLeft: 4 }}>前往企业数据库检索 →</Link>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      <span className="badge warn" style={{ alignSelf: 'flex-start' }} data-testid="identity-unmatched-badge">
+                        {catCandidates.length > 0 ? 'Candidate Found · 待管理员确认' : 'Unmatched · 未关联正式目录'}
+                      </span>
+                      <div className="kpi-sub" style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--surface-2)' }}>
+                        未关联正式目录 UUID（不混用贸易哈希与目录 ID）。
+                        <Link href="/database" style={{ color: 'var(--accent)', marginLeft: 4 }}>前往企业数据库检索 →</Link>
+                      </div>
+                      {scope === 'synthetic' ? (
+                        <div className="kpi-sub" style={{ fontSize: 12 }}>
+                          合成贸易实体禁止关联正式目录（后端契约拒绝 422）。
+                        </div>
+                      ) : profile?.role === 'admin' ? (
+                        <form onSubmit={submitIdentityMapping} style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 10, borderRadius: 10, border: '1px solid var(--border)' }} aria-label="管理员身份映射">
+                          <div style={{ fontWeight: 600, fontSize: 12 }}>管理员人工确认映射（直接写入 TradeIdentity）</div>
+                          <div style={{ display: 'flex', gap: 6 }}>
+                            <input
+                              className="filter-in"
+                              style={{ flex: 1, minHeight: 30, fontSize: 12 }}
+                              value={catQuery}
+                              onChange={e => setCatQuery(e.target.value)}
+                              placeholder="检索企业目录候选…"
+                              aria-label="检索目录企业"
+                            />
+                            <button type="button" className="btn-secondary" style={{ minHeight: 30, fontSize: 12 }} disabled={catBusy} onClick={() => void searchCatalogForMapping()}>
+                              {catBusy ? '检索中…' : '查目录'}
+                            </button>
+                          </div>
+                          {catCandidates.length > 0 && (
+                            <select className="filter-sel" style={{ minHeight: 30, fontSize: 12 }} value={chosenCatalogId} onChange={e => setChosenCatalogId(e.target.value)} aria-label="选择目录企业">
+                              {catCandidates.map(c => (
+                                <option key={c.id} value={c.id}>{c.name}（{c.country || '—'}）</option>
+                              ))}
+                            </select>
+                          )}
+                          <select className="filter-sel" style={{ minHeight: 30, fontSize: 12 }} value={mapRole} onChange={e => setMapRole(e.target.value as 'importer' | 'exporter')} aria-label="交易角色">
+                            <option value="importer">进口商（importer）</option>
+                            <option value="exporter">出口商（exporter）</option>
+                          </select>
+                          <input
+                            className="filter-in"
+                            style={{ minHeight: 30, fontSize: 12 }}
+                            value={mapEvidence}
+                            onChange={e => setMapEvidence(e.target.value)}
+                            placeholder="填写身份核验依据（至少 12 字）…"
+                            aria-label="身份核验依据"
+                          />
+                          {mapErr && <div className="badge danger">{mapErr}</div>}
+                          {mapMsg && <div className="badge ok">{mapMsg}</div>}
+                          <button type="submit" className="btn-primary" style={{ minHeight: 32, fontSize: 12 }} disabled={mapSubmitting || !chosenCatalogId || partyRecords.length === 0}>
+                            {mapSubmitting ? '提交中…' : '确认建立 TradeIdentity 映射'}
+                          </button>
+                        </form>
+                      ) : null}
                     </div>
                   )}
                 </div>

@@ -256,7 +256,16 @@ export default function TradeCenterPage() {
   const hsNodesCount = useMemo(() => (relRes?.nodes ?? []).filter(n => n.kind === 'product').length, [relRes]);
   const maxTrendRecs = useMemo(() => Math.max(1, ...trends.map(t => t.records)), [trends]);
 
-  const supplyChainHref = `/supply-chain?scope=${encodeURIComponent(scope)}${hsCode.trim() ? `&hs_code=${encodeURIComponent(hsCode.trim())}` : ''}${keyword.trim() ? `&keyword=${encodeURIComponent(keyword.trim())}` : ''}`;
+  const supplyChainHref = `/supply-chain?${buildParams({
+    scope,
+    hs_code: hsCode,
+    keyword,
+    country,
+    direction,
+    start,
+    end,
+    party: '',
+  })}`;
 
   return (
     <AppShell activePage="trade" profile={profile} authError={authError}>
