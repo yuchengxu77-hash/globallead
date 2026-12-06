@@ -1,0 +1,106 @@
+{
+  "executed_at": "2026-12-06T07:26:43.864Z",
+  "backend_origin": "https://47.114.117.145",
+  "v8_proxy_origin": "http://127.0.0.1:3008",
+  "unauth_gate": {
+    "GET /auth/me": 401,
+    "GET /catalog/overview": 401,
+    "GET /catalog/companies?page=1": 401,
+    "GET /companies": 401,
+    "GET /catalog/local/knowledge/offline/stats": 401,
+    "POST /catalog/local/knowledge/offline/search": 401,
+    "all_401": true
+  },
+  "auth": {
+    "login_status": 200,
+    "me_status": 200,
+    "role": "admin",
+    "organization": "GlobalLead 汽车零部件演示",
+    "logout_status": 204,
+    "me_after_logout": 401
+  },
+  "offline_knowledge": {
+    "stats_status": 200,
+    "available": true,
+    "companies_count": null,
+    "products_count": null,
+    "search_status": 200,
+    "search_hits": 5,
+    "detail": {
+      "status": 200,
+      "canonical_id": "customs:cmp_004cc963f854f1d26ac3",
+      "has_offline_knowledge": true,
+      "review_status": "unreviewed",
+      "products_count": 31
+    }
+  },
+  "crm_persistence": {
+    "catalog_total": 1,
+    "crm_total_before": 3,
+    "crm_total_after": 3,
+    "unreviewed_confirmed_candidates_available": 0,
+    "first_write_status": "BLOCKED_NO_UNREVIEWED_QA_COMPANY",
+    "duplicate_409_company_id": "42f1bb3a-8613-4226-92d9-9f8a33d973d4",
+    "duplicate_409_status": 409,
+    "duplicate_409_detail": "Company already reviewed into CRM",
+    "duplicate_409_passed": true
+  },
+  "evidence_and_analysis": {
+    "catalog_detail": {
+      "status": 200,
+      "sources_count": 1,
+      "reviewed_research_count": 0
+    },
+    "crm_evidence_probes": [
+      {
+        "company_id": "309228af-eef9-47d5-a402-0eeaabedb1a6",
+        "status": 404,
+        "count": null
+      },
+      {
+        "company_id": "50e411d4-8b1c-478b-92d0-58fd8f816555",
+        "status": 404,
+        "count": null
+      },
+      {
+        "company_id": "b236a06c-a339-42bd-bd5c-363b99313d94",
+        "status": 404,
+        "count": null
+      }
+    ],
+    "valid_company_evidence_found": false,
+    "historical_ai_analysis_found": false,
+    "note": "Scanned 30 QA search-jobs in prior run (0 non-empty active payloads) and checked catalog reviewed_research (0)."
+  },
+  "rbac_and_tenant": {
+    "admin_verified": true,
+    "unauth_401_verified": true,
+    "members_endpoint_status": 404,
+    "users_endpoint_status": 404,
+    "member_account_available": false,
+    "second_org_account_available": false,
+    "status": "BLOCKED_MISSING_MEMBER_AND_SECOND_ORG_ACCOUNTS"
+  },
+  "timeout_504_recovery": {
+    "injection_mode": "controlled_pre_upstream_client_proxy_504",
+    "analyze_post_calls": 1,
+    "single_post_only": true,
+    "timeout_guard_notice_visible": true,
+    "route_restored": true,
+    "passed": true,
+    "caveat": "Verifies client-side 504 non-resubmit guard & recovery state without triggering upstream billing; does not simulate real upstream post-processing disconnect."
+  },
+  "cost_and_security": {
+    "before": {
+      "model_calls": 16,
+      "search_calls": 140,
+      "crm_total": 3
+    },
+    "after": {
+      "model_calls": 16,
+      "search_calls": 140,
+      "crm_total": 3
+    },
+    "zero_new_paid_ai": true
+  }
+}
