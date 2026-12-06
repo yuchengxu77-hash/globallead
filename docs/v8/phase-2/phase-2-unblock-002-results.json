@@ -1,0 +1,112 @@
+{
+  "task_id": "GL-V8-P2-UNBLOCK-002",
+  "executed_at": "2026-12-06T07:39:02.516Z",
+  "run_tag": "20261206-528303",
+  "qa_origin": "https://47.114.117.145",
+  "v8_proxy_origin": "http://127.0.0.1:3008",
+  "cost_before": {
+    "model_calls": 16,
+    "search_calls": 140,
+    "crm_total": 3
+  },
+  "cost_after": {
+    "model_calls": 16,
+    "search_calls": 140,
+    "crm_total": 3,
+    "zero_new_paid_ai": true
+  },
+  "task_01_crm_persistence": {
+    "import_submit_status": 202,
+    "batch_id": "4bed724f-4839-4784-9f60-0e4a9dce2968",
+    "import_review_status": 200,
+    "quality_review_status": null,
+    "qa_catalog_company_id": null,
+    "qa_catalog_company_name": "QA Test Precision Valve GmbH 20261206-528303",
+    "identity_status": null,
+    "crm_total_before": 3,
+    "first_write_http_status": null,
+    "created_crm_company_id": null,
+    "crm_total_after_first": null,
+    "persisted_after_reload": false,
+    "second_write_http_status": null,
+    "second_write_detail": null,
+    "crm_total_after_second": null,
+    "passed": false,
+    "batch_status_before_review": "review",
+    "batch_final_status": "approved",
+    "batch_summary": {
+      "valid": 1,
+      "failed": 0
+    }
+  },
+  "task_02_evidence_and_history": {
+    "valid_evidence": {
+      "job_id": "44730c81-8f45-4ffa-898b-6b6c94e9df7c",
+      "candidate_id": "c855464d-cce1-4d63-b828-94fd18b1b7fd",
+      "http_status": 200,
+      "permission_decision": "allowed",
+      "policy_version": "site-access-1",
+      "retain_until": "2027-02-22T14:42:05.884904+00:00",
+      "pages_count": 4,
+      "evidence_items_count": 16,
+      "sample_excerpt_present": true,
+      "link_research_status": null,
+      "ui_ribbon_rendered_real_evidence": false,
+      "passed": true
+    },
+    "rejected_evidence": {
+      "job_id": "e40cefa0-d932-4155-9c11-ab4cba221a4f",
+      "candidate_id": "51cad103-880d-4d78-9e10-94151db04d6e",
+      "target_evidence_id": "badde088-d190-4cc5-9a1e-3e980a4c2d9f",
+      "reject_post_status": 404,
+      "hidden_or_filtered_after_reject": false,
+      "verified_status_test_passed": false,
+      "passed": false
+    },
+    "expired_evidence": {
+      "status": "BLOCKED_NO_EXPIRED_RETENTION_SAMPLE_IN_QA",
+      "note": "All QA fixture snapshots retain_until=2027-02-22; no past-due retain_until snapshot exists without DB manipulation."
+    },
+    "historical_ai_analysis": {
+      "job_id": "44730c81-8f45-4ffa-898b-6b6c94e9df7c",
+      "candidate_id": "c855464d-cce1-4d63-b828-94fd18b1b7fd",
+      "http_status_first": 200,
+      "http_status_after_reload": 200,
+      "assessment_id": "3d21477f-5952-493b-9dfe-2763534c388b",
+      "consistent_after_reload": true,
+      "analysis_status": "completed",
+      "provider": "mock",
+      "total_score": 36,
+      "claims_count": 13,
+      "passed": true
+    }
+  },
+  "task_03_rbac_and_tenant": {
+    "invitation_create_status": 201,
+    "invitation_accept_status": 200,
+    "member_rbac": {
+      "email": "qa-v8-rbac-20261206-5ff8@example.com",
+      "login_status": 200,
+      "me_status": 200,
+      "role": "member",
+      "overview_status": 200,
+      "companies_status": 200,
+      "company_detail_status": 200,
+      "crm_write_status": 403,
+      "crm_write_detail": "Administrator required",
+      "analyze_list_status": 403,
+      "analyze_list_detail": "Administrator required",
+      "website_evidence_read_status": 200,
+      "website_evidence_review_write_status": 403,
+      "offline_stats_status": 404,
+      "offline_search_status": 404,
+      "logout_status": 204,
+      "me_after_logout_status": 401,
+      "passed": true
+    },
+    "second_org_isolation": {
+      "status": "BLOCKED_NO_SECOND_ORG_BOOTSTRAP_ACCESS",
+      "reason": "Creating a second organization requires server-side CLI `python -m app.bootstrap` (no public signup API by design)."
+    }
+  }
+}

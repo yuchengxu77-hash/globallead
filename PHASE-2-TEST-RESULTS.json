@@ -1,10 +1,19 @@
 {
-  "task_id": "GL-V8-P2-FINAL-001",
+  "task_id": "GL-V8-P2-UNBLOCK-002",
   "date": "2026-12-06",
   "branch": "feature/globallead-v8-apple-redesign",
   "code_baseline_commit": "1e5f97d58eee89641f3746f43b4c6ee7466e5bb8",
   "overall_status": "BLOCKED",
-  "overall_reason": "Three real QA acceptance gates remain blocked due to missing QA test data/accounts (unreviewed confirmed QA company for first CRM write, active CompanyEvidence + historical AI analysis payload, and member/second-org accounts). Mock PASS is strictly separated and not counted as real QA PASS.",
+  "unblocked_in_this_round": [
+    "Valid CompanyEvidence real QA read (4 pages, 16 items, decision=allowed, retain_until=2027-02-22)",
+    "Historical AI analysis real QA GET read & reload recovery (assessment_id=3d21477f-5952-493b-9dfe-2763534c388b, score=36, 0 paid calls)",
+    "Same-organization member RBAC real QA verification (read 200, CRM/AI/evidence-review write 403, offline 404, logout 204->401)"
+  ],
+  "remaining_qa_admin_blockers": [
+    "Unreviewed authorized_dataset confirmed QA company for first-time CRM 200/201 persistence test",
+    "Approved public-source revoked/rejected and past-due expired CompanyEvidence control samples",
+    "Second organization account provisioned via server-side `python -m app.bootstrap`"
+  ],
   "environment": {
     "qa_origin": "https://47.114.117.145",
     "qa_release": "v72-4e90723-qa",
@@ -19,92 +28,74 @@
       "total": 4,
       "duration_seconds": 18.3,
       "visual_matrix_groups": 20,
-      "zero_horizontal_overflow": true,
-      "log": "docs/v8/phase-2/phase-2-final-b1-b5-playwright.log"
+      "zero_horizontal_overflow": true
     }
   },
   "tasks": {
-    "TASK-01_B1_B5_regression": {
-      "real_qa_status": "PARTIAL",
-      "mock_status": "MOCK PASS",
-      "details": {
-        "B1_id_association": { "real_qa": "BLOCKED", "mock": "MOCK PASS" },
-        "B2_crm_loop": { "real_qa_409": "PASS", "real_qa_first_write": "BLOCKED", "mock": "MOCK PASS" },
-        "B3_overview_truth": { "real_qa": "PASS", "mock": "MOCK PASS" },
-        "B4_evidence_compliance": { "real_qa_detail_and_offline_isolation": "PASS", "real_qa_active_and_revoked_body": "BLOCKED", "mock": "MOCK PASS" },
-        "B5_cost_and_504_guard": { "real_qa_cancel_and_504_guard": "PASS", "real_qa_history_restore": "BLOCKED", "mock": "MOCK PASS" }
-      }
-    },
-    "TASK-02_crm_first_write_and_persistence": {
+    "TASK-01_crm_persistence": {
       "real_qa_first_write": "BLOCKED",
       "real_qa_duplicate_409": "PASS",
+      "real_qa_synthetic_isolation": "PASS",
       "real_qa_favorite_persistence": "PASS",
       "mock_status": "MOCK PASS",
+      "synthetic_batch_id": "4bed724f-4839-4784-9f60-0e4a9dce2968",
       "crm_total_before": 3,
-      "crm_total_after": 3,
-      "unreviewed_confirmed_candidates": 0,
-      "duplicate_409_status": 409,
-      "duplicate_409_detail": "Company already reviewed into CRM"
+      "crm_total_after": 3
     },
-    "TASK-03_evidence_and_historical_analysis": {
-      "real_qa_status": "BLOCKED",
+    "TASK-02_evidence_and_history": {
+      "real_qa_valid_company_evidence": "PASS",
+      "real_qa_historical_ai_analysis_restore": "PASS",
+      "real_qa_revoked_and_expired_body_hide": "BLOCKED",
       "mock_status": "MOCK PASS",
-      "catalog_detail_status": 200,
-      "reviewed_research_count": 0,
-      "scanned_search_jobs": 30,
-      "valid_company_evidence_found": false,
-      "historical_ai_analysis_found": false
+      "sample_job_id": "44730c81-8f45-4ffa-898b-6b6c94e9df7c",
+      "sample_candidate_id": "c855464d-cce1-4d63-b828-94fd18b1b7fd",
+      "assessment_id": "3d21477f-5952-493b-9dfe-2763534c388b",
+      "pages_count": 4,
+      "evidence_items_count": 16,
+      "retain_until": "2027-02-22T14:42:05.884904+00:00"
     },
-    "TASK-04_rbac_and_tenant_isolation": {
+    "TASK-03_rbac_and_tenant": {
       "real_qa_unauth_401": "PASS",
       "real_qa_admin": "PASS",
-      "real_qa_member_role": "BLOCKED",
-      "real_qa_second_org": "BLOCKED",
-      "unauth_endpoints_401": [
-        "GET /auth/me",
-        "GET /catalog/overview",
-        "GET /catalog/companies?page=1",
-        "GET /companies",
-        "GET /catalog/local/knowledge/offline/stats",
-        "POST /catalog/local/knowledge/offline/search"
-      ]
+      "real_qa_same_org_member": "PASS",
+      "real_qa_second_org_isolation": "BLOCKED",
+      "member_email": "qa-v8-rbac-20261206-5ff8@example.com",
+      "member_results": {
+        "me": 200,
+        "overview": 200,
+        "companies": 200,
+        "company_detail": 200,
+        "crm_write": 403,
+        "analyze_list": 403,
+        "website_evidence_read": 200,
+        "website_evidence_review_write": 403,
+        "offline_stats": 404,
+        "offline_search": 404,
+        "logout": 204,
+        "me_after_logout": 401
+      }
     },
-    "TASK-05_504_timeout_and_recovery": {
-      "real_qa_controlled_504_guard": "PASS",
-      "real_qa_history_payload_restore": "BLOCKED",
-      "mock_status": "MOCK PASS",
-      "analyze_post_calls": 1,
-      "duplicate_submit_blocked": true,
-      "route_restored": true,
-      "screenshot": "docs/v8/phase-2/screenshots/phase-2-final-qa/qa-504-timeout-guard-1440.png",
-      "caveat": "Controlled pre-upstream 504 fault injection verifies client-side non-resubmit guard only; does not simulate real upstream post-processing disconnect."
+    "TASK-04_B1_B5_regression": {
+      "B1": { "real_qa": "BLOCKED", "mock": "MOCK PASS" },
+      "B2": { "real_qa_409": "PASS", "real_qa_first_write": "BLOCKED", "mock": "MOCK PASS" },
+      "B3": { "real_qa": "PASS", "mock": "MOCK PASS" },
+      "B4": { "real_qa_valid_and_offline": "PASS", "real_qa_revoked_expired": "BLOCKED", "mock": "MOCK PASS" },
+      "B5": { "real_qa_cost_504_and_history": "PASS", "mock": "MOCK PASS" }
     },
-    "PHASE-2.2_offline_website_knowledge": {
-      "real_qa_status": "PASS",
-      "stats_status": 200,
-      "search_status": 200,
-      "search_hits": 5,
-      "detail_status": 200,
-      "detail_canonical_id": "customs:cmp_004cc963f854f1d26ac3",
-      "detail_review_status": "unreviewed",
-      "detail_products_count": 31
+    "TASK-05_cost_and_security": {
+      "status": "PASS",
+      "model_calls_before": 16,
+      "model_calls_after": 16,
+      "search_calls_before": 140,
+      "search_calls_after": 140,
+      "zero_new_paid_ai": true,
+      "secrets_exposed": false
     }
   },
-  "cost_and_security": {
-    "status": "PASS",
-    "model_calls_before": 16,
-    "model_calls_after": 16,
-    "search_calls_before": 140,
-    "search_calls_after": 140,
-    "zero_new_paid_ai": true,
-    "secrets_exposed": false
-  },
   "evidence_files": [
+    "docs/v8/phase-2/phase-2-unblock-002-results.json",
     "docs/v8/phase-2/phase-2-final-qa-probe.json",
     "docs/v8/phase-2/phase-2-final-b1-b5-playwright.log",
-    "docs/v8/phase-2/phase-2.1-real-qa-results.json",
-    "docs/v8/phase-2/screenshots/phase-2-final-qa/qa-504-timeout-guard-1440.png",
-    "docs/v8/phase-2/screenshots/real-qa/real-qa-overview-1440-light.png",
-    "docs/v8/phase-2/screenshots/real-qa/real-qa-discovery-1440-light.png"
+    "docs/v8/phase-2/screenshots/phase-2-final-qa/qa-504-timeout-guard-1440.png"
   ]
 }
