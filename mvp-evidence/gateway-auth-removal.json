@@ -1,0 +1,6 @@
+{
+  "home_status": 200,
+  "www_authenticate": null,
+  "unauthenticated_platform_status": 401,
+  "basic_auth_credentials_used": false
+}
