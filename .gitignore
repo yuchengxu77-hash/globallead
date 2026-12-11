@@ -10,3 +10,19 @@ next-env.d.ts
 playwright-report/
 test-results/
 *.tsbuildinfo
+
+# Keep runtime data and credentials out of GitHub
+.env.*
+!.env.example
+secrets/
+backups/
+*.duckdb*
+*.sqlite*
+*.db
+*.dump
+*.bak
+*.pem
+*.key
+*password*.txt
+credentials*.json
+
