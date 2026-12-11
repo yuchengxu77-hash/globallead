@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-11T05:32:37.917Z",
+  "missing_write_header_status": 403,
+  "cookies": [
+    {
+      "name": "globallead_session",
+      "secure": true,
+      "httpOnly": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "tls_verified": true
+}

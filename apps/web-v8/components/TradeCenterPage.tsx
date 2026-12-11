@@ -279,7 +279,7 @@ export default function TradeCenterPage() {
             {scope === 'authorized_dataset' ? (
               <span className="badge ok">正式授权贸易数据（authorized_dataset）</span>
             ) : (
-              <span className="badge warn" data-testid="trade-synthetic-badge">合成测试数据（synthetic · 仅作联调与演示）</span>
+              <span className="badge warn" data-testid="trade-synthetic-badge">演示测试数据（synthetic）</span>
             )}
           </div>
         </div>

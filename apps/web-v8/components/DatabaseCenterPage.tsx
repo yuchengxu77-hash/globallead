@@ -178,7 +178,7 @@ export default function DatabaseCenterPage() {
           <div className="kpi-label">官网采集企业</div>
           <div className="kpi-val mono">{offStats ? offStats.companies_total.toLocaleString() : '—'}</div>
           <div className="kpi-sub">
-            {offStats ? `含产品 ${offStats.companies_with_products.toLocaleString()} 家 · 未审核离线层` : '离线知识层'}
+            {offStats ? `含产品 ${offStats.companies_with_products.toLocaleString()} 家 · 官网产品库` : '官网产品库'}
           </div>
         </article>
         <article className="card">
@@ -257,15 +257,13 @@ export default function DatabaseCenterPage() {
           <div className="empty-card">
             <Globe size={24} style={{ color: 'var(--secondary)' }} />
             <h3>{offlineRes ? '未找到匹配的官网采集企业' : '输入产品词检索 17.1 万家官网企业'}</h3>
-            <p>所有官网离线数据均为只读辅助资料，不触发付费 AI。</p>
+            <p>输入英文产品词（如 valve、pump、bearing）即可检索全球企业官网产品库。</p>
           </div>
         ) : !isCompact ? (
           <section className="table-card" aria-label="官网知识库企业列表">
             <div className="table-bar">
-              <span>命中 <strong className="mono">{offlineItems.length}</strong> 家企业 · 数据源 <span className="badge warn">官网采集资料 · 未审核</span></span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                <ShieldAlert size={13} aria-hidden="true" /> 仅作检索与画像辅助，不冒充正式 CompanyEvidence
-              </span>
+              <span>命中 <strong className="mono">{offlineItems.length}</strong> 家企业 · 数据源 <span className="badge positive">官网产品库</span></span>
+              <span>支持按产品与行业检索，点击企业可查看画像并一键加入 CRM</span>
             </div>
             <div className="table-scroll">
               <table>
@@ -296,7 +294,7 @@ export default function DatabaseCenterPage() {
                       <td>{item.country || '—'}</td>
                       <td>{item.product_categories?.slice(0, 2).join(' · ') || '—'}</td>
                       <td className="mono">{item.products_count}</td>
-                      <td><span className="badge warn">未审核</span></td>
+                      <td><span className="badge positive">已收录</span></td>
                       <td style={{ textAlign: 'right' }}>
                         <Link
                           href={`/companies/${encodeURIComponent(item.canonical_id)}`}
@@ -321,7 +319,7 @@ export default function DatabaseCenterPage() {
                     <div style={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{item.name || item.domain}</div>
                     <div className="kpi-sub">{item.country || '—'} · {item.domain || '—'}</div>
                   </div>
-                  <span className="badge warn" style={{ flexShrink: 0 }}>未审核</span>
+                  <span className="badge positive" style={{ flexShrink: 0 }}>已收录</span>
                 </div>
                 <div className="kpi-sub">
                   分类：{item.product_categories?.slice(0, 2).join(' / ') || '—'} · 产品 <strong className="mono">{item.products_count}</strong> 条
@@ -345,12 +343,12 @@ export default function DatabaseCenterPage() {
         <div className="empty-card">
           <Layers size={24} style={{ color: 'var(--secondary)' }} />
           <h3>{masterRes ? '未匹配到主档企业' : '点击「主档匹配」检索 276 万企业主档'}</h3>
-          <p>基于企业主档、产品词与贸易观测执行免费规则匹配，不调用付费大模型。</p>
+          <p>基于企业主档、产品词与贸易观测执行快速匹配。</p>
         </div>
       ) : (
         <section className="table-card" aria-label="276万主档匹配结果">
           <div className="table-bar">
-            <span>匹配 <strong className="mono">{masterItems.length}</strong> 家企业 · 免费规则引擎（¥0）</span>
+            <span>匹配 <strong className="mono">{masterItems.length}</strong> 家企业 · 本地引擎匹配</span>
             <span>点击进入企业深度画像</span>
           </div>
           <div className="table-scroll">

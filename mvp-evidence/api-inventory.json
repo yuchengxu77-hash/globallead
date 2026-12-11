@@ -1,0 +1,31 @@
+{
+  "/companies": {
+    "status": 200,
+    "total": 31
+  },
+  "/contacts": {
+    "status": 200,
+    "total": 3
+  },
+  "/outreach-drafts": {
+    "status": 200,
+    "total": 12
+  },
+  "/follow-up-tasks": {
+    "status": 200,
+    "total": 3
+  },
+  "/sales-assignees": {
+    "status": 200,
+    "total": 5
+  },
+  "/deepseek/usage": {
+    "status": 200,
+    "model_calls": 20,
+    "search_calls": 147
+  },
+  "/email-activity-summary": {
+    "status": 200,
+    "live_enabled": false
+  }
+}

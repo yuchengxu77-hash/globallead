@@ -4,7 +4,10 @@ import React, { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Bookmark, ChevronLeft, ChevronRight, Search, Sparkles, X } from 'lucide-react';
 import AppShell from './AppShell';
+import DiscoveryLocalMatchPanel from './discovery/DiscoveryLocalMatchPanel';
+import DiscoveryWebSearchPanel from './discovery/DiscoveryWebSearchPanel';
 import InlineEvidenceRibbon, { renderAiCostSummary } from './InlineEvidenceRibbon';
+import WebsiteKnowledgeSection from './WebsiteKnowledgeSection';
 import {
   api,
   ApiError,
@@ -34,6 +37,7 @@ const EMPTY_FILTERS: Filters = { q: '', country: '', industry: '', domain: '', i
 
 export default function DiscoveryPage() {
   const searchParams = useSearchParams();
+  const [discMode, setDiscMode] = useState<'web' | 'master' | 'catalog'>('web');
   const [profile, setProfile] = useState<Profile>();
   const [authError, setAuthError] = useState('');
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
@@ -332,14 +336,31 @@ export default function DiscoveryPage() {
       <div className="disc-head">
         <h1>AI 智能获客</h1>
         <div className="disc-actions">
-          <button className="btn-secondary" type="button" disabled={!items.length || !applied.q || busy || matchBusy} onClick={handleMatchPage}>
-            {matchBusy ? '匹配中…' : '本页规则匹配（¥0）'}
+          <button className={discMode === 'web' ? 'btn-primary' : 'btn-secondary'} type="button" onClick={() => setDiscMode('web')}>
+            <Sparkles size={14} /> AI 联网搜索
           </button>
-          <button className="btn-primary" id="open-ai-confirm" type="button" disabled={!selected.length || selected.length > 20 || busy} onClick={() => aiDialogRef.current?.showModal()}>
-            <Sparkles size={15} /> DeepSeek 分析（{selected.length}/20）
+          <button className={discMode === 'master' ? 'btn-primary' : 'btn-secondary'} type="button" onClick={() => setDiscMode('master')}>
+            276 万主档匹配
+          </button>
+          <button className={discMode === 'catalog' ? 'btn-primary' : 'btn-secondary'} type="button" onClick={() => setDiscMode('catalog')}>
+            已导入目录 & AI 分析
           </button>
         </div>
       </div>
+
+      {discMode === 'web' && <DiscoveryWebSearchPanel initialQuery={searchParams.get('q') || ''} />}
+      {discMode === 'master' && <DiscoveryLocalMatchPanel initialQuery={searchParams.get('q') || ''} />}
+
+      {discMode === 'catalog' && (
+        <>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12, justifyContent: 'flex-end' }}>
+            <button className="btn-secondary" type="button" disabled={!items.length || !applied.q || busy || matchBusy} onClick={handleMatchPage}>
+              {matchBusy ? '匹配中…' : '本页规则匹配'}
+            </button>
+            <button className="btn-primary" id="open-ai-confirm" type="button" disabled={!selected.length || selected.length > 20 || busy} onClick={() => aiDialogRef.current?.showModal()}>
+              <Sparkles size={15} /> DeepSeek 分析（{selected.length}/20）
+            </button>
+          </div>
 
       <form className="filter-bar" onSubmit={onSubmitSearch} aria-label="检索与筛选">
         <div className="filter-main-row">
@@ -586,6 +607,11 @@ export default function DiscoveryPage() {
         </div>
       </dialog>
 
+      <WebsiteKnowledgeSection
+        enabled={Boolean(profile)}
+        initialQuery={searchParams.get('wk_q') || ''}
+      />
+
       {/* B2: Real CRM Promotion Confirmation Dialog (POST /catalog/companies/{id}/crm) */}
       <dialog ref={crmDialogRef} id="crm-dialog" className="v3-dialog" aria-label="确认加入 CRM">
         <div className="dlg-head">
@@ -617,6 +643,8 @@ export default function DiscoveryPage() {
           )}
         </div>
       </dialog>
+        </>
+      )}
     </AppShell>
   );
 }

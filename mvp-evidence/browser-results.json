@@ -1,0 +1,121 @@
+{
+  "at": "2026-12-11T05:31:35.823Z",
+  "origin": "https://47.114.117.145",
+  "mock": false,
+  "results": [
+    {
+      "name": "TLS and real V8 page",
+      "status": "PASS",
+      "detail": {
+        "url": "https://47.114.117.145/"
+      }
+    },
+    {
+      "name": "Unauthenticated API isolation",
+      "status": "PASS",
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "Real browser account login",
+      "status": "PASS",
+      "detail": {
+        "role": "admin",
+        "organization": "GlobalLead 汽车零部件演示"
+      }
+    },
+    {
+      "name": "Browser route /discovery",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "path": "/discovery"
+      }
+    },
+    {
+      "name": "Browser route /database",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "path": "/database"
+      }
+    },
+    {
+      "name": "Browser route /trade",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "path": "/trade"
+      }
+    },
+    {
+      "name": "Browser route /supply-chain",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "path": "/supply-chain"
+      }
+    },
+    {
+      "name": "Browser route /crm",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "path": "/crm"
+      }
+    },
+    {
+      "name": "Real business API inventory",
+      "status": "PASS",
+      "detail": {
+        "/companies": {
+          "status": 200,
+          "total": 31
+        },
+        "/contacts": {
+          "status": 200,
+          "total": 3
+        },
+        "/outreach-drafts": {
+          "status": 200,
+          "total": 12
+        },
+        "/follow-up-tasks": {
+          "status": 200,
+          "total": 3
+        },
+        "/sales-assignees": {
+          "status": 200,
+          "total": 5
+        },
+        "/deepseek/usage": {
+          "status": 200,
+          "model_calls": 20,
+          "search_calls": 147
+        },
+        "/email-activity-summary": {
+          "status": 200,
+          "live_enabled": false
+        }
+      }
+    },
+    {
+      "name": "Retained navigation",
+      "status": "PASS",
+      "detail": "All existing navigation retained"
+    },
+    {
+      "name": "Mobile CRM",
+      "status": "PASS",
+      "detail": {
+        "overflow": 0
+      }
+    },
+    {
+      "name": "Browser runtime errors",
+      "status": "PASS",
+      "errors": []
+    }
+  ]
+}

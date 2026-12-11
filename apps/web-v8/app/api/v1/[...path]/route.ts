@@ -47,7 +47,7 @@ async function forward(request: NextRequest, { params }: Context) {
       redirect: "manual",
       signal: AbortSignal.timeout(
         modelRequest ? 100_000
-          : path.join("/") === "deepseek/search" || (path[0] === "catalog" && path[1] === "local") ? 45_000
+          : path.join("/").startsWith("deepseek/search") || (path[0] === "catalog" && path[1] === "local") ? 60_000
           : path[0] === "open-reference" || path.at(-1) === "gleif" ? 28_000 : 10_000,
       ),
     });

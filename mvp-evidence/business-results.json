@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-11T05:31:09.165Z",
+  "mock": false,
+  "controlled_contact": true,
+  "ids": {
+    "company": "e2b80f6b-1092-4d22-9e44-d4fc7373f489",
+    "contact": "7ea243ff-cd4e-4089-bbe8-3c1a24efb717",
+    "draft": "597d191c-2cec-46ce-bd3d-679d56b5ffa6",
+    "task": "f852422f-c2b0-4503-9d75-058a9758a0e3"
+  },
+  "results": [
+    {
+      "name": "Existing company persistence and profile",
+      "status": "PASS",
+      "detail": {
+        "id": "e2b80f6b-1092-4d22-9e44-d4fc7373f489",
+        "name": "Mth Tool Campnay Inc."
+      }
+    },
+    {
+      "name": "Controlled operator contact persisted in real PostgreSQL",
+      "status": "PASS",
+      "detail": {
+        "id": "7ea243ff-cd4e-4089-bbe8-3c1a24efb717",
+        "controlled_sample": true,
+        "no_external_contact": true
+      }
+    },
+    {
+      "name": "English draft and human review persisted",
+      "status": "PASS",
+      "detail": {
+        "id": "597d191c-2cec-46ce-bd3d-679d56b5ffa6",
+        "status": "approved",
+        "external_send": false,
+        "generation_method": "rule_based"
+      }
+    },
+    {
+      "name": "Follow-up created through real browser form",
+      "status": "PASS",
+      "detail": {
+        "id": "f852422f-c2b0-4503-9d75-058a9758a0e3"
+      }
+    },
+    {
+      "name": "Second tenant isolation on real company/contact/draft/task",
+      "status": "PASS",
+      "detail": {
+        "company": 404,
+        "contact": 404,
+        "draft": 404,
+        "task": 404
+      }
+    },
+    {
+      "name": "Real search and AI association readback",
+      "status": "PASS",
+      "detail": {
+        "historical_only": true,
+        "assessment_id": "3d21477f-5952-493b-9dfe-2763534c388b",
+        "new_ai_to_crm_chain": "NOT_VERIFIED"
+      }
+    },
+    {
+      "name": "No model charge or live email growth",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "model_calls": 20,
+          "search_calls": 147
+        },
+        "after": {
+          "model_calls": 20,
+          "search_calls": 147
+        },
+        "live_enabled": false
+      }
+    }
+  ]
+}

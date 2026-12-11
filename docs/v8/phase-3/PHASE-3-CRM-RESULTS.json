@@ -1,0 +1,61 @@
+{
+  "task_id": "GL-V8-P3-CRM-001",
+  "date": "2026-12-07",
+  "branch": "feature/globallead-v8-apple-redesign",
+  "qa_instance": "i-bp15s1ulwuehxyr6x9q0",
+  "qa_host": "47.114.117.145",
+  "compose_project": "globallead-mvp",
+  "deployed_web_image": "globallead-mvp-web:v8-crm-qa",
+  "predeploy_backup_dir": "/opt/globallead-mvp-backups/v8-crm-20261207-predeploy",
+  "static_and_build": {
+    "next_typegen": "PASS",
+    "tsc_no_emit": "PASS",
+    "next_build_webpack": "PASS",
+    "docker_build_on_server": "PASS",
+    "max_new_file_lines": 199
+  },
+  "real_qa_server_e2e": {
+    "status": "PASS",
+    "web_routes": {
+      "/": 200,
+      "/crm": 200,
+      "/discovery": 200,
+      "/database": 200,
+      "/trade": 200,
+      "/supply-chain": 200,
+      "/api/v1/health": 200
+    },
+    "unauth_401_via_web_v8": {
+      "/companies": 401,
+      "/contacts": 401,
+      "/email-templates": 401,
+      "/outreach-drafts": 401,
+      "/follow-up-tasks": 401,
+      "/sales-assignees": 401
+    },
+    "authenticated_crud_and_persistence": {
+      "auth_me": { "status": 200, "role": "admin", "organization": "QA Second Org" },
+      "company_crud": "PASS",
+      "contacts_lifecycle": { "status": "PASS", "version_conflict_409": 409, "opt_out_eligibility": "suppressed" },
+      "templates_lifecycle": { "status": "PASS", "versions": 2 },
+      "outreach_lifecycle": { "status": "PASS", "generation_method": "rule_based", "approved_edit_reverts_to": "needs_review" },
+      "tasks_lifecycle": { "status": "PASS", "overdue_detected": true },
+      "timeline_lifecycle": { "status": "PASS", "total_events": 17 }
+    }
+  },
+  "mock_browser_tests": {
+    "suite": "apps/web-v8/tests/crm-phase3.spec.ts",
+    "status": "PASS",
+    "passed": 2,
+    "failed": 0,
+    "responsive_matrix_10_combos": "PASS",
+    "screenshots_count": 10
+  },
+  "safety_and_boundaries": {
+    "new_backend_tables_created": false,
+    "migration_0008_reused": true,
+    "paid_ai_calls_enabled": false,
+    "real_email_sending_enabled": false,
+    "formal_trade_data_blocked_status_unchanged": true
+  }
+}

@@ -7,7 +7,7 @@ import { Globe2, Menu, Moon, Search, Sun, User, X } from 'lucide-react';
 import { api, type Profile } from '../lib/api';
 
 type AppShellProps = {
-  activePage: 'overview' | 'discovery' | 'database' | 'profile' | 'trade' | 'supply-chain';
+  activePage: 'overview' | 'discovery' | 'database' | 'profile' | 'trade' | 'supply-chain' | 'crm';
   profile?: Profile;
   authError?: string;
   dockSlot?: ReactNode;
@@ -80,6 +80,9 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
       } else if (chordG.current && k === 's') {
         chordG.current = false;
         router.push('/supply-chain');
+      } else if (chordG.current && k === 'c') {
+        chordG.current = false;
+        router.push('/crm');
       }
     };
     document.addEventListener('compositionstart', onCompStart);
@@ -166,7 +169,9 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
                 <Link href="/supply-chain" className={`nav-tab ${activePage === 'supply-chain' ? 'active' : ''}`} aria-current={activePage === 'supply-chain' ? 'page' : undefined}>
                   供应链
                 </Link>
-                <span className="nav-tab muted" title="即将开放">CRM</span>
+                <Link href="/crm" className={`nav-tab ${activePage === 'crm' ? 'active' : ''}`} aria-current={activePage === 'crm' ? 'page' : undefined}>
+                  CRM
+                </Link>
               </nav>
             </div>
 
@@ -261,6 +266,9 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
           <button className="cmd-row" type="button" onClick={() => { cmdRef.current?.close(); router.push('/supply-chain'); }}>
             <span>供应链关系分析</span><kbd>G S</kbd>
           </button>
+          <button className="cmd-row" type="button" onClick={() => { cmdRef.current?.close(); router.push('/crm'); }}>
+            <span>CRM 客户管理中心</span><kbd>G C</kbd>
+          </button>
           {cmdQuery.trim() && (
             <button className="cmd-row" type="button" onClick={() => submitCmdSearch(cmdQuery)}>
               <span>检索产品：{cmdQuery.trim()}</span><kbd>Enter</kbd>
@@ -290,6 +298,9 @@ export default function AppShell({ activePage, profile, authError, dockSlot, chi
           </button>
           <button className="cmd-row" type="button" onClick={() => { mobileNavRef.current?.close(); router.push('/supply-chain'); }}>
             <span>供应链关系分析</span><kbd>G S</kbd>
+          </button>
+          <button className="cmd-row" type="button" onClick={() => { mobileNavRef.current?.close(); router.push('/crm'); }}>
+            <span>CRM 客户管理中心</span><kbd>G C</kbd>
           </button>
         </div>
       </dialog>

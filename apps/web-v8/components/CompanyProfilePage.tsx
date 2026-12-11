@@ -13,12 +13,15 @@ import {
   Sparkles,
 } from 'lucide-react';
 import AppShell from './AppShell';
+import CompanyProfileContactsCard from './crm/CompanyProfileContactsCard';
+import CompanyProfileCrmSection from './crm/CompanyProfileCrmSection';
 import {
   api,
   ApiError,
   formatDate,
   identityLabel,
   type Company,
+  type CrmCompany,
   type LocalCompanyDetail,
   type Profile,
 } from '../lib/api';
@@ -38,7 +41,37 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
 
   const [localDetail, setLocalDetail] = useState<LocalCompanyDetail | null>(null);
   const [tenantDetail, setTenantDetail] = useState<Company | null>(null);
+  const [crmDetail, setCrmDetail] = useState<CrmCompany | null>(null);
+  const [crmBusy, setCrmBusy] = useState(false);
+  const [crmMsg, setCrmMsg] = useState('');
   const [productFilter, setProductFilter] = useState('');
+
+  async function handleQuickAddCrm(): Promise<CrmCompany | null> {
+    if (crmDetail) return crmDetail;
+    if (crmBusy) return null;
+    setCrmBusy(true);
+    setCrmMsg('');
+    try {
+      const created = await api<CrmCompany>('/companies', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: displayName,
+          domain: domain || null,
+          country: country || '',
+          industry: industry || off?.industries_served?.[0] || '',
+          notes: (off?.main_business || tenantDetail?.notes || '').slice(0, 500),
+        }),
+      });
+      setCrmDetail(created);
+      setCrmMsg('已加入 CRM 客户库，可直接管理联系人、开发信与跟进任务。');
+      return created;
+    } catch (err) {
+      setCrmMsg((err as Error).message || '加入 CRM 失败');
+      return null;
+    } finally {
+      setCrmBusy(false);
+    }
+  }
 
   async function loadProfile() {
     setBusy(true);
@@ -49,13 +82,33 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
       setAuthError('');
 
       if (isTenantUuid) {
-        const d = await api<Company>(`/catalog/companies/${companyId}`);
-        setTenantDetail(d);
-        setLocalDetail(null);
+        const [crmRes, catRes] = await Promise.allSettled([
+          api<CrmCompany>(`/companies/${companyId}`),
+          api<Company>(`/catalog/companies/${companyId}`),
+        ]);
+        const crmVal = crmRes.status === 'fulfilled' ? crmRes.value : null;
+        const catVal = catRes.status === 'fulfilled' ? catRes.value : null;
+        if (!crmVal && !catVal) {
+          throw (crmRes.status === 'rejected' ? crmRes.reason : new Error('企业深度画像加载失败'));
+        }
+        setCrmDetail(crmVal);
+        setTenantDetail(catVal);
+        const dom = crmVal?.domain || catVal?.domain;
+        if (dom) {
+          try {
+            const enriched = await api<LocalCompanyDetail>(`/catalog/local/by-domain?domain=${encodeURIComponent(dom)}`);
+            setLocalDetail(enriched);
+          } catch {
+            setLocalDetail(null);
+          }
+        } else {
+          setLocalDetail(null);
+        }
       } else {
         const d = await api<LocalCompanyDetail>(`/catalog/local/companies/${encodeURIComponent(companyId)}`);
         setLocalDetail(d);
         setTenantDetail(null);
+        setCrmDetail(null);
       }
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
@@ -80,11 +133,12 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
     localDetail?.name ||
     off?.display_name ||
     tenantDetail?.name ||
+    crmDetail?.name ||
     companyId;
-  const domain = localDetail?.domain || off?.domain || tenantDetail?.domain || null;
-  const country = localDetail?.country || off?.country || tenantDetail?.country || null;
-  const industry = localDetail?.industry || tenantDetail?.industry || null;
-  const idStatus = localDetail?.identity_status || tenantDetail?.identity_status || 'unknown';
+  const domain = localDetail?.domain || off?.domain || tenantDetail?.domain || crmDetail?.domain || null;
+  const country = localDetail?.country || off?.country || tenantDetail?.country || crmDetail?.country || null;
+  const industry = localDetail?.industry || tenantDetail?.industry || crmDetail?.industry || null;
+  const idStatus = localDetail?.identity_status || tenantDetail?.identity_status || (crmDetail ? 'confirmed' : 'unknown');
 
   const productDetails = off?.product_details ?? [];
   const productStrings = off?.products ?? [];
@@ -114,9 +168,16 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
   return (
     <AppShell activePage="profile" profile={profile} authError={authError}>
       <div style={{ marginBottom: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-        <Link href="/database" className="btn-ghost" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 34, padding: '4px 10px' }}>
-          <ArrowLeft size={15} aria-hidden="true" /> 返回企业数据库
-        </Link>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <Link href="/database" className="btn-ghost" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 34, padding: '4px 10px' }}>
+            <ArrowLeft size={15} aria-hidden="true" /> 返回企业数据库
+          </Link>
+          {crmDetail && (
+            <Link href="/crm" className="btn-secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 34, padding: '4px 10px', fontSize: 13 }}>
+              返回 CRM 工作台
+            </Link>
+          )}
+        </div>
         <span className="kpi-sub mono" style={{ overflowWrap: 'anywhere' }}>ID: {companyId}</span>
       </div>
 
@@ -131,7 +192,7 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
 
       {busy ? (
         <div className="empty-card"><p role="status">正在加载企业深度画像…</p></div>
-      ) : !localDetail && !tenantDetail ? (
+      ) : !localDetail && !tenantDetail && !crmDetail ? (
         <div className="empty-card">
           <Building2 size={24} style={{ color: 'var(--secondary)' }} />
           <h3>暂未找到该企业画像</h3>
@@ -149,10 +210,11 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
                     {identityLabel(idStatus)}
                   </span>
                   {off && (
-                    <span className="badge warn" data-testid="profile-offline-badge">
-                      官网采集资料 · 未审核
+                    <span className="badge positive" data-testid="profile-offline-badge">
+                      官网产品库
                     </span>
                   )}
+                  {crmDetail && <span className="badge positive">已入 CRM</span>}
                 </div>
                 {off?.legal_name && off.legal_name !== displayName && (
                   <div className="kpi-sub" style={{ marginTop: 4 }}>法定名称：{off.legal_name}</div>
@@ -173,7 +235,17 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+                {!crmDetail && (
+                  <button type="button" className="btn-primary" disabled={crmBusy} onClick={() => void handleQuickAddCrm()}>
+                    {crmBusy ? '加入中…' : '一键加入 CRM'}
+                  </button>
+                )}
+                {crmDetail && (
+                  <Link href={`/crm?tab=contacts&company=${encodeURIComponent(crmDetail.id)}`} className="btn-secondary" style={{ minHeight: 34, fontSize: 13 }}>
+                    在 CRM 中管理 →
+                  </Link>
+                )}
                 {localDetail?.quality_score !== undefined && localDetail?.quality_score !== null && (
                   <div className="card" style={{ padding: '8px 14px', minWidth: 96, textAlign: 'center' }}>
                     <div className="kpi-sub">质量分</div>
@@ -189,6 +261,11 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
               </div>
             </div>
 
+            {crmMsg && (
+              <div className="badge positive" role="status" style={{ padding: '6px 10px', alignSelf: 'flex-start' }}>
+                {crmMsg}
+              </div>
+            )}
             {off && (
               <div
                 style={{
@@ -205,7 +282,7 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
               >
                 <ShieldAlert size={14} aria-hidden="true" />
                 <span>
-                  来源标记：<code className="mono">{off.source_tag}</code> · 审核状态：<strong style={{ color: 'var(--text)' }}>未审核</strong> · 不冒充正式 CompanyEvidence，不自动写入 CRM，不触发付费 AI（¥0）。
+                  数据来源：<code className="mono">{off.source_tag}</code> · 已收录 <strong style={{ color: 'var(--text)' }}>{off.products_count}</strong> 项产品明细，可点击右上角「一键加入 CRM」开展客户跟进。
                 </span>
               </div>
             )}
@@ -277,12 +354,21 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
             </section>
           </div>
 
+          {/* Panel 2.5: Discovered Company Contacts & Emails */}
+          {localDetail?.contacts && localDetail.contacts.length > 0 && (
+            <CompanyProfileContactsCard
+              contacts={localDetail.contacts}
+              crmCompany={crmDetail}
+              onEnsureCrmCompany={handleQuickAddCrm}
+            />
+          )}
+
           {/* Panel 3: Offline Website Products Catalog */}
           <section className="card" style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
               <h2 style={{ margin: 0, fontSize: 16, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <Package size={16} aria-hidden="true" /> 官网产品明细
-                <span className="badge warn">未审核辅助资料</span>
+                <span className="badge positive">官网产品库</span>
               </h2>
               {(productDetails.length > 0 || productStrings.length > 0) && (
                 <input
@@ -346,7 +432,7 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
                 </ul>
               ) : (
                 <p className="kpi-sub" style={{ margin: 0 }}>
-                  当前企业尚无已审核的正式授权 CompanyEvidence。上方官网采集资料保持未审核状态，不会自动升级为正式证据。
+                  当前企业暂无额外核验记录，可参考上方官网产品明细或一键加入 CRM 后补充客户信息。
                 </p>
               )}
             </section>
@@ -364,7 +450,7 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
                 {localDetail?.ai_analysis ? (
                   <span className="badge ok">已有缓存分析记录（¥0 读取）</span>
                 ) : (
-                  <span className="badge">未调用付费模型（¥0）</span>
+                  <span className="badge">未发起 AI 分析</span>
                 )}
               </div>
               <p className="kpi-sub" style={{ margin: 0 }}>
@@ -372,6 +458,8 @@ export default function CompanyProfilePage({ rawId }: { rawId: string }) {
               </p>
             </section>
           </div>
+
+          {crmDetail && <CompanyProfileCrmSection companyId={crmDetail.id} />}
         </div>
       )}
     </AppShell>

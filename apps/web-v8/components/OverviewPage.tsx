@@ -15,6 +15,7 @@ import {
   type Company,
   type CompanyPage,
   type FollowUpTaskPage,
+  type OfflineKnowledgeStats,
   type Overview,
   type Profile,
   type UsageCurrent,
@@ -32,6 +33,7 @@ export default function OverviewPage() {
   const [taskError, setTaskError] = useState('');
   const [usage, setUsage] = useState<UsageCurrent>();
   const [usageError, setUsageError] = useState('');
+  const [offlineStats, setOfflineStats] = useState<OfflineKnowledgeStats | null>(null);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const imeComposing = useRef(false);
@@ -55,11 +57,12 @@ export default function OverviewPage() {
       return;
     }
 
-    const [oRes, cRes, tRes, uRes] = await Promise.allSettled([
+    const [oRes, cRes, tRes, uRes, wkRes] = await Promise.allSettled([
       api<Overview>('/catalog/overview'),
       api<CompanyPage>('/catalog/companies?page=1&identity_status=candidate'),
       api<FollowUpTaskPage>('/follow-up-tasks?status=todo&page_size=3'),
       api<UsageCurrent>('/usage/current'),
+      api<OfflineKnowledgeStats>('/catalog/local/knowledge/offline/stats'),
     ]);
 
     if (oRes.status === 'fulfilled') setOverview(oRes.value);
@@ -73,6 +76,9 @@ export default function OverviewPage() {
 
     if (uRes.status === 'fulfilled') setUsage(uRes.value);
     else setUsageError((uRes.reason as ApiError)?.message ?? '用量加载失败');
+
+    if (wkRes.status === 'fulfilled' && wkRes.value?.available) setOfflineStats(wkRes.value);
+    else setOfflineStats(null);
 
     setLoading(false);
   }, []);
@@ -163,6 +169,35 @@ export default function OverviewPage() {
         </article>
       </section>
 
+      {offlineStats?.available && (
+        <section className="card" style={{ marginBottom: 16 }} aria-label="官网离线知识层概览">
+          <div className="sec-head" style={{ flexWrap: 'wrap', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <h2 style={{ margin: 0 }}>官网知识层（离线只读）</h2>
+              <span className="badge positive">官网产品库</span>
+            </div>
+            <Link href="/discovery?wk_q=valve" className="btn-ghost">进入官网产品搜索 →</Link>
+          </div>
+          <p className="kpi-sub" style={{ margin: '4px 0 10px' }}>
+            已采集 <strong>{offlineStats.companies_total.toLocaleString()}</strong> 家企业 · 有产品{' '}
+            <strong>{offlineStats.companies_with_products.toLocaleString()}</strong> 家 · 产品记录{' '}
+            <strong>{offlineStats.products_total.toLocaleString()}</strong> 条产品数据（可一键检索并加入 CRM）
+          </p>
+          <div className="chip-list">
+            {['valve', 'pump', 'cnc', 'bearing'].map(term => (
+              <button
+                key={term}
+                type="button"
+                className="chip"
+                onClick={() => router.push(`/discovery?wk_q=${encodeURIComponent(term)}`)}
+              >
+                搜官网：{term}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div className="overview-grid">
         <section className="card">
           <div className="sec-head">
@@ -217,7 +252,7 @@ export default function OverviewPage() {
           <section className="card">
             <div className="sec-head">
               <h2 style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Clock3 size={16} />待跟进任务</h2>
-              <span className="kpi-sub">{tasks ? `${tasks.total} 项` : ''}</span>
+              <Link href="/crm?tab=tasks" className="link-more">{tasks ? `${tasks.total} 项 →` : '前往 CRM →'}</Link>
             </div>
             {authError ? (
               <p className="kpi-sub" style={{ margin: 0 }}>未登录</p>
@@ -226,10 +261,10 @@ export default function OverviewPage() {
             ) : tasks?.items?.length ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13 }}>
                 {tasks.items.map(t => (
-                  <div key={t.id}>
+                  <Link key={t.id} href="/crm?tab=tasks" style={{ color: 'inherit', textDecoration: 'none' }}>
                     <strong>{t.title}</strong>
                     <div className="kpi-sub">到期：{formatDate(t.due_at)}</div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             ) : (

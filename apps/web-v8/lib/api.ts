@@ -242,12 +242,22 @@ export type LocalMatchResponse = {
   elapsed_ms?: number | null;
 };
 
+export type LocalContactItem = {
+  name: string;
+  title: string;
+  email: string;
+  phone: string;
+  source_family: string;
+  confidence: number;
+};
+
 export type LocalCompanyDetail = {
   canonical_id?: string;
   name: string;
   domain: string | null;
   country: string | null;
   industry?: string | null;
+  contacts?: LocalContactItem[];
   notes?: string | null;
   identity_status: string;
   address?: string | null;
@@ -270,6 +280,149 @@ export type LocalCompanyDetail = {
     evidence: { fingerprint: string; value: string; source_excerpt: string; source_url: string; locator: string }[];
   };
   offline_website_knowledge?: OfflineCompanyProfile | null;
+};
+
+export type CrmCompany = {
+  id: string;
+  name: string;
+  domain: string | null;
+  country: string;
+  industry: string;
+  notes: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type CrmCompanyPage = {
+  items: CrmCompany[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type CrmContact = {
+  id: string;
+  company_id: string;
+  full_name: string;
+  job_title: string;
+  department: string;
+  business_email: string | null;
+  phone: string;
+  country: string;
+  preferred_language: string;
+  source_type: 'manual' | 'authorized_business' | 'authorized_material';
+  source_reference: string;
+  collection_purpose: string;
+  lawful_basis_reference: string;
+  verification_status: string;
+  verification_reference: string;
+  archived: boolean;
+  anonymized: boolean;
+  version: number;
+  email_eligibility?: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type CrmContactPage = {
+  items: CrmContact[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type EmailTemplateItem = {
+  id: string;
+  name: string;
+  category: string;
+  subject_template: string;
+  body_template: string;
+  archived: boolean;
+  version: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type EmailTemplatePage = {
+  items: EmailTemplateItem[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type OutreachDraftItem = {
+  id: string;
+  company_id: string;
+  contact_id: string | null;
+  template_id: string;
+  template_version: number;
+  subject: string;
+  body_text: string;
+  generation_method: string;
+  evidence_references: { id: string; url: string; excerpt?: string }[];
+  missing_information: string[];
+  status: 'draft' | 'needs_review' | 'approved' | 'revision_requested' | 'archived';
+  reviewed_by: string | null;
+  approved_at: string | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type OutreachDraftPage = {
+  items: OutreachDraftItem[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type SalesAssignee = {
+  id: string;
+  email: string;
+};
+
+export type CrmTaskItem = {
+  id: string;
+  company_id: string;
+  contact_id: string | null;
+  outreach_draft_id: string | null;
+  title: string;
+  description: string;
+  task_type: string;
+  priority: 'low' | 'normal' | 'high';
+  status: 'todo' | 'in_progress' | 'completed' | 'cancelled';
+  due_at: string | null;
+  assigned_to: string | null;
+  completed_at: string | null;
+  overdue: boolean;
+  version: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type CrmTaskPage = {
+  items: CrmTaskItem[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type CustomerActivityItem = {
+  id: string;
+  activity_at: string;
+  activity_type: string;
+  source_type: string;
+  description: string;
+  created_by: string;
+  contact_id: string | null;
+  related_draft_id: string | null;
+};
+
+export type CustomerActivityPage = {
+  items: CustomerActivityItem[];
+  total: number;
+  page: number;
+  page_size: number;
 };
 
 export type TradeScope = 'authorized_dataset' | 'synthetic';
