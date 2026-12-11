@@ -24,4 +24,4 @@ API 容器历史配置仍为 `COOKIE_SECURE=false`，但本轮 HTTPS 公网浏�
 
 **结论：上述特定访问与隔离检查通过，不构成全部 P0 安全签收。**
 
-证据：[security-results.json](mvp-evidence/security-results.json)、[business-results.json](mvp-evidence/business-results.json)。
+证据：[security-results.json](evidence/security-results.json)、[business-results.json](evidence/business-results.json)。

@@ -1,18 +1,18 @@
 # GlobalLead AI V8 — Phase 2 核心页面正式开发交接（PHASE-2-HANDOFF）
 
 > 日期：2026-12-05 · 工作区：`C:\Users\axgea\.codex\worktrees\globallead-v8\globallead` · 分支：`feature/globallead-v8-apple-redesign`
-> 基准架构：**Atlas Command × Horizon Glass** · 正式品牌色：**Pacific Cobalt** · 设计规范：[GLOBALLEAD-V8-DESIGN-SYSTEM.md](GLOBALLEAD-V8-DESIGN-SYSTEM.md)（v2.0 正式冻结）
+> 基准架构：**Atlas Command × Horizon Glass** · 正式品牌色：**Pacific Cobalt** · 设计规范：[GLOBALLEAD-V8-DESIGN-SYSTEM.md](../design/GLOBALLEAD-V8-DESIGN-SYSTEM.md)（v2.0 正式冻结）
 
 ## 1. 本阶段正式完成内容
 
 1. **全新可扩展前端架构（`apps/web-v8` · Next.js 16.4.6 / React 19.3.1 / TypeScript 5.9.3）**
-   - **Design Tokens & 样式体系**：[app/globals.css](apps/web-v8/app/globals.css) 完整落地 Pacific Cobalt 浅/深双主题、`100dvh` Flex App-Shell（底部 `#dock-slot` 与 `<main>` 零遮挡 + `safe-area-inset-bottom`）、Liquid Glass 顶部命令坞（含 `prefers-reduced-transparency` / `prefers-contrast: more` / `prefers-reduced-motion` 自动降级）。
-   - **全局壳层与命令导航**：[components/AppShell.tsx](apps/web-v8/components/AppShell.tsx) 实现零固定左侧栏、悬浮顶部导航、IME 安全的 `⌘K` / `Ctrl+K` 命令面板、`G → O` / `G → D` 连按导航、浅/深主题切换、移动端导航抽屉及真实 `/auth/login` / `/auth/logout` 账户弹窗。
-   - **核心标志性组件**：[components/InlineEvidenceRibbon.tsx](apps/web-v8/components/InlineEvidenceRibbon.tsx) 实现行内三栏结构化证据带（四维独立合规状态 / 原始商业证据与过期自动隐藏 / DeepSeek 分析与 CRM 门禁），按展开懒加载 `/catalog/companies/{id}` 与 `/search-jobs/{job}/candidates/{candidate}/website-evidence`。
-2. **Overview（情报总览）正式重建**：[components/OverviewPage.tsx](apps/web-v8/components/OverviewPage.tsx)
+   - **Design Tokens & 样式体系**：[app/globals.css](../../../apps/web-v8/app/globals.css) 完整落地 Pacific Cobalt 浅/深双主题、`100dvh` Flex App-Shell（底部 `#dock-slot` 与 `<main>` 零遮挡 + `safe-area-inset-bottom`）、Liquid Glass 顶部命令坞（含 `prefers-reduced-transparency` / `prefers-contrast: more` / `prefers-reduced-motion` 自动降级）。
+   - **全局壳层与命令导航**：[components/AppShell.tsx](../../../apps/web-v8/components/AppShell.tsx) 实现零固定左侧栏、悬浮顶部导航、IME 安全的 `⌘K` / `Ctrl+K` 命令面板、`G → O` / `G → D` 连按导航、浅/深主题切换、移动端导航抽屉及真实 `/auth/login` / `/auth/logout` 账户弹窗。
+   - **核心标志性组件**：[components/InlineEvidenceRibbon.tsx](../../../apps/web-v8/components/InlineEvidenceRibbon.tsx) 实现行内三栏结构化证据带（四维独立合规状态 / 原始商业证据与过期自动隐藏 / DeepSeek 分析与 CRM 门禁），按展开懒加载 `/catalog/companies/{id}` 与 `/search-jobs/{job}/candidates/{candidate}/website-evidence`。
+2. **Overview（情报总览）正式重建**：[components/OverviewPage.tsx](../../../apps/web-v8/components/OverviewPage.tsx)
    - 命令式产品启动栏（支持回车与快捷词跳转检索）+ 4 张带趋势折线的实时 KPI 卡（对接 `/catalog/overview` 与 `/usage/current`）+ 优先核验队列（`/catalog/companies?identity_status=candidate`）+ 区域分布条（`overview.distributions.country`）+ CRM 待跟进任务（`/follow-up-tasks?status=todo&page_size=3`）。
    - 正式页面无任何演示数据兜底；未登录或数据缺失时如实展示登录提示或 `—`。
-3. **AI Lead Discovery（AI 智能获客）正式重建**：[components/DiscoveryPage.tsx](apps/web-v8/components/DiscoveryPage.tsx)
+3. **AI Lead Discovery（AI 智能获客）正式重建**：[components/DiscoveryPage.tsx](../../../apps/web-v8/components/DiscoveryPage.tsx)
    - 对接真实 `GET /catalog/companies`（服务端 25 条/页分页、`q / country / industry / domain / identity_status / favorites` 筛选、租户隔离会话恢复）。
    - 桌面端（`≥900px`）保留 100% 全宽 7 列表格 + 行内三栏证据带；平板与手机端（`<900px`）自动切换专用企业卡片流 + 纵向证据展开。
    - 对接真实免费规则匹配（`POST /catalog/match`）、单企业收藏（`PUT /catalog/companies/{id}/favorite`）、非遮挡可折叠底部批量操作栏及 DeepSeek 显式二次确认（`POST /catalog/analyze-list`，上限 20 家，105s 超时保护 + `GET /search-jobs/.../analysis` 既有结果恢复，绝不自动重提）。
@@ -24,7 +24,7 @@
 
 - **TypeScript 校验**：`tsc --noEmit` 退出 `0`（0 错误）。
 - **Next.js 生产构建**：`next build --webpack` 退出 `0`（`/`、`/discovery`、`/api/v1/[...path]` 全部构建通过）。
-- **Playwright 真实浏览器业务测试**：[tests/v8-v3-prod.spec.ts](apps/web-v8/tests/v8-v3-prod.spec.ts) 针对本地 `127.0.0.1:3008` 生产服务运行并通过（日志：[docs/v8/phase-2/v3-prod-test.log](docs/v8/phase-2/v3-prod-test.log)），验证：
+- **Playwright 真实浏览器业务测试**：[tests/v8-v3-prod.spec.ts](../../../apps/web-v8/tests/v8-v3-prod.spec.ts) 针对本地 `127.0.0.1:3008` 生产服务运行并通过（日志：[docs/v8/phase-2/v3-prod-test.log](v3-prod-test.log)），验证：
   - Overview 浅/深双主题渲染与真实 API 字段呈现
   - 产品检索跳转 Discovery 且零误触付费 AI（`analyzeCalls === 0`）
   - 免费规则匹配（`/catalog/match`）回填主营产品与 HS 候选

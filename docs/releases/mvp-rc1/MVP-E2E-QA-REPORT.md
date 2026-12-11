@@ -24,11 +24,11 @@
 
 ## 可复核证据
 
-- [浏览器结果](mvp-evidence/browser-results.json)
-- [真实业务结果](mvp-evidence/business-results.json)
-- [安全结果](mvp-evidence/security-results.json)
-- [真实 CRM 手机截图](mvp-evidence/crm-mobile.png)
-- [企业画像](mvp-evidence/real-company-profile.png)
-- [真实跟进任务](mvp-evidence/real-followup-task.png)
+- [浏览器结果](evidence/browser-results.json)
+- [真实业务结果](evidence/business-results.json)
+- [安全结果](evidence/security-results.json)
+- [真实 CRM 手机截图](evidence/crm-mobile.png)
+- [企业画像](evidence/real-company-profile.png)
+- [真实跟进任务](evidence/real-followup-task.png)
 
 复验脚本：`mvp-browser-qa.cjs`、`mvp-business-qa.cjs`、`mvp-security-qa.cjs`。业务脚本会写入受控 QA 记录，不应对生产运行。

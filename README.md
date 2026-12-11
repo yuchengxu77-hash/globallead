@@ -1,5 +1,7 @@
 # GlobalLead AI
 
+[文档导航](docs/README.md) · [MVP 发布状态](docs/releases/mvp-rc1/MVP-RELEASE-READINESS.md) · [演示数据](demo-data/README.md)
+
 面向中国外贸团队的海外客户开发工作台，提供组织账号、企业档案、联系人、英文开发信草稿及销售跟进。数据分析页仍展示明确标注的演示版式。
 
 AI 客户搜索页支持模拟任务、候选筛选、证据核查、人工审核与入库预览。操作步骤见 [02B-6 用户指南](docs/02b-6-user-guide.md)。

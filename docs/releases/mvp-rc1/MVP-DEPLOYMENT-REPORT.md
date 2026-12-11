@@ -43,7 +43,7 @@ sh /opt/globallead-mvp-backups/mvp-release-001-20261211T052618Z/rollback-web.sh
 
 该脚本使用原完整 Compose 链和既有 Fetch 密钥路径，仅切回 web，不回滚或覆盖数据库。切换后验证 HTTPS、登录、CRM 列表和 API 健康。数据库备份用于恢复预案，正常 web 回滚不应恢复数据库，以免覆盖发布后业务写入。
 
-回滚脚本已生成并修正所需变量，但本轮未执行实际回切演练。部署元数据：[deployment.json](mvp-evidence/deployment.json)。
+回滚脚本已生成并修正所需变量，但本轮未执行实际回切演练。部署元数据：[deployment.json](evidence/deployment.json)。
 
 ## QA 网关调整（2026-12-11）
 
