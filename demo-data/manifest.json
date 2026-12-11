@@ -1,0 +1,41 @@
+{
+  "record_count": 100000,
+  "synthetic": true,
+  "source": "generated_only",
+  "contains_real_company_data": false,
+  "contains_personal_contacts": false,
+  "contains_credentials": false,
+  "reserved_domain_suffix": ".example",
+  "integrity_check": "ok",
+  "distinct_domains": 100000,
+  "sqlite_sha256": "5e7e08cc64fce5799d72608362d1ed41a03ab9eb2e7968628c504b8a3f46c916",
+  "archive_sha256": "fb3a965730a2220a12b785f21e66558faa5da6ea6b64d967ca2c8872c0bc2c60",
+  "sqlite_bytes": 29708288,
+  "archive_bytes": 3833064,
+  "countries": {
+    "AU": 8330,
+    "BR": 8330,
+    "CA": 8330,
+    "DE": 8340,
+    "FR": 8340,
+    "GB": 8340,
+    "IT": 8330,
+    "JP": 8330,
+    "KR": 8330,
+    "MX": 8330,
+    "NL": 8330,
+    "US": 8340
+  },
+  "industries": {
+    "Agricultural equipment": 10000,
+    "Automotive components": 10000,
+    "Building materials": 10000,
+    "Electrical equipment": 10000,
+    "Food processing equipment": 10000,
+    "Industrial machinery": 10000,
+    "Packaging": 10000,
+    "Renewable energy": 10000,
+    "Textiles": 10000,
+    "Tools and hardware": 10000
+  }
+}

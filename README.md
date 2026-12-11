@@ -90,3 +90,8 @@ $env:CELERY_BROKER_URL = 'redis://127.0.0.1:6379/0'
 | `docs` | 阶段范围、架构、数据库与开发记录 |
 
 [第一阶段需求](docs/requirements.md) · [架构说明](docs/architecture.md) · [数据库设计](docs/database.md) · [开发记录](docs/progress.md) · [02B-1 实施说明](docs/02b-1-implementation.md)
+
+## 合成数据演示
+
+仓库附带 [10 万条合成企业数据](demo-data/README.md)，包含独立 SQLite 下载包、生成脚本和校验清单。所有记录均为虚构，不包含真实企业数据库或 API 密钥。
+

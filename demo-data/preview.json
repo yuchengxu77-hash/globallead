@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "company_id": "synthetic-demo-000001",
+    "name": "SYNTHETIC DEMO Company 000001",
+    "country": "US",
+    "industry": "Industrial machinery",
+    "product": "Industrial valve",
+    "domain": "company-000001.example",
+    "source_tag": "synthetic_demo",
+    "is_synthetic": 1,
+    "identity_status": "unverified",
+    "ai_allowed": 0,
+    "crm_write": 0
+  },
+  {
+    "id": 2,
+    "company_id": "synthetic-demo-000002",
+    "name": "SYNTHETIC DEMO Company 000002",
+    "country": "US",
+    "industry": "Automotive components",
+    "product": "Seat frame",
+    "domain": "company-000002.example",
+    "source_tag": "synthetic_demo",
+    "is_synthetic": 1,
+    "identity_status": "unverified",
+    "ai_allowed": 0,
+    "crm_write": 0
+  },
+  {
+    "id": 3,
+    "company_id": "synthetic-demo-000003",
+    "name": "SYNTHETIC DEMO Company 000003",
+    "country": "US",
+    "industry": "Electrical equipment",
+    "product": "Electric motor",
+    "domain": "company-000003.example",
+    "source_tag": "synthetic_demo",
+    "is_synthetic": 1,
+    "identity_status": "unverified",
+    "ai_allowed": 0,
+    "crm_write": 0
+  },
+  {
+    "id": 4,
+    "company_id": "synthetic-demo-000004",
+    "name": "SYNTHETIC DEMO Company 000004",
+    "country": "US",
+    "industry": "Building materials",
+    "product": "Ceramic tile",
+    "domain": "company-000004.example",
+    "source_tag": "synthetic_demo",
+    "is_synthetic": 1,
+    "identity_status": "unverified",
+    "ai_allowed": 0,
+    "crm_write": 0
+  },
+  {
+    "id": 5,
+    "company_id": "synthetic-demo-000005",
+    "name": "SYNTHETIC DEMO Company 000005",
+    "country": "US",
+    "industry": "Packaging",
+    "product": "Corrugated carton",
+    "domain": "company-000005.example",
+    "source_tag": "synthetic_demo",
+    "is_synthetic": 1,
+    "identity_status": "unverified",
+    "ai_allowed": 0,
+    "crm_write": 0
+  }
+]

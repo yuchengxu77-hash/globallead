@@ -26,3 +26,7 @@ backups/
 *password*.txt
 credentials*.json
 
+
+# Explicitly allowed synthetic demo archive (no production data)
+!demo-data/globallead-demo.sqlite3.gz
+
